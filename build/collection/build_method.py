@@ -691,8 +691,7 @@ def build():
     toc = TableOfContents()
     toc.levelStyles = [ParagraphStyle("m1", fontName="Sans-Bold", fontSize=10.5, leading=19, textColor=INK, leftIndent=6)]
     story = []
-    story.append(NextPageTemplate("cover")); story.append(Spacer(1,1)); story.append(PageBreak())
-    story.append(NextPageTemplate("body"))
+    story.append(Spacer(1,1)); story.append(PageBreak(nextTemplate="body"))
     story += mentions(PSEUDO); story.append(PageBreak())
     story += before_word(PSEUDO); story.append(PageBreak())
     story += how_to_read(PSEUDO); story.append(PageBreak())
@@ -706,7 +705,7 @@ def build():
     story += part6(PSEUDO);  story += part6c(PSEUDO); story.append(PageBreak())
     story += part7(PSEUDO);  story.append(PageBreak())
     story += part8(PSEUDO); story += part8_extra(PSEUDO)
-    story.append(NextPageTemplate("backplain")); story.append(Spacer(1,1))
+    story.append(PageBreak(nextTemplate="backplain")); story.append(Spacer(1,1))
     doc.multiBuild(story)
     os.replace(tmp_out, out)
     from pypdf import PdfReader

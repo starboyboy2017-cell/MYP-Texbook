@@ -364,8 +364,7 @@ def build_level(n):
     back_tpl = PageTemplate(id="backplain", frames=[Frame(0,0,PAGE_W,PAGE_H,leftPadding=0,rightPadding=0,topPadding=0,bottomPadding=0)], onPage=back_cover_painter(lvl, kind="guide"))
     doc.addPageTemplates([cover_tpl, body_tpl, back_tpl])
     story = []
-    story.append(NextPageTemplate("cover")); story.append(Spacer(1,1)); story.append(PageBreak())
-    story.append(NextPageTemplate("body"))
+    story.append(Spacer(1,1)); story.append(PageBreak(nextTemplate="body"))
     from reportlab.platypus.tableofcontents import TableOfContents
     toc = TableOfContents()
     toc.levelStyles = [ParagraphStyle("g1", fontName="Sans-Bold", fontSize=10.5, leading=19, textColor=INK, leftIndent=6)]
@@ -407,7 +406,7 @@ def build_level(n):
     story.append(PageBreak())
     story += competition_section(lvl); story.append(PageBreak())
     story += closing_notes(lvl)
-    story.append(NextPageTemplate("backplain")); story.append(Spacer(1,1))
+    story.append(PageBreak(nextTemplate="backplain")); story.append(Spacer(1,1))
     doc.multiBuild(story)
     os.replace(tmp_out, out)
     from pypdf import PdfReader

@@ -10,6 +10,21 @@ from docx.oxml import OxmlElement
 
 INK = "22303A"; TEAL = "155E75"; STONE = "8A8A7A"; PARCH = "EDE6D6"; GOLD = "C9A227"; CREAM = "FBF7EF"
 
+def on_band(dom):
+    """Return 'FFFFFF' or INK, whichever contrasts better with dominant colour dom (hex without #)."""
+    def lum(h):
+        h = h.lstrip("#").lstrip("#")
+        vals = []
+        for i in (0, 2, 4):
+            v = int(h[i:i+2], 16) / 255.0
+            vals.append(v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4)
+        return 0.2126 * vals[0] + 0.7152 * vals[1] + 0.0722 * vals[2]
+    def ratio(l1, l2):
+        hi, lo = max(l1, l2), min(l1, l2)
+        return (hi + 0.05) / (lo + 0.05)
+    band_l = lum(dom)
+    return "FFFFFF" if ratio(band_l, 1.0) > ratio(band_l, lum(INK)) else INK
+
 def _rgb(hexstr):
     return RGBColor.from_string(hexstr)
 

@@ -13,7 +13,7 @@ import stories as stories_mod
 from plan_data_bridge import LEVELS
 from wordgen import (new_doc, add_footer_page, h1, h2, h3, h4, body, small, mono,
                      bilingual, hrule, band, col_table, exercise_block, shade, set_col_widths)
-from wordgen import _rgb, INK, TEAL, STONE, PARCH, GOLD, CREAM
+from wordgen import _rgb, INK, TEAL, STONE, PARCH, GOLD, CREAM, on_band
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
@@ -89,8 +89,12 @@ def two_col_items(doc, items, id_key="id", size=8.5, blanks="__________"):
 def cover(doc, lvl):
     n = lvl["n"]; dom = LEVEL_DOM[n]
     kg = bool(lvl.get("kg"))
+    logo = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "logo-icon.png")
+    plogo = doc.add_paragraph(); plogo.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    plogo.paragraph_format.space_before = Pt(10); plogo.paragraph_format.space_after = Pt(2)
+    plogo.add_run().add_picture(logo, width=Cm(2.5))
     # eyebrow
-    p = doc.add_paragraph(); p.paragraph_format.space_before = Pt(26); p.paragraph_format.space_after = Pt(2)
+    p = doc.add_paragraph(); p.paragraph_format.space_before = Pt(4); p.paragraph_format.space_after = Pt(2)
     r = p.add_run("C O L L E C T I O N   M Y P   ·   N C E R T")
     r.font.name = 'Georgia'; r.font.bold = True; r.font.size = Pt(8); r.font.color.rgb = _rgb(STONE)
     p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(2)
@@ -104,10 +108,10 @@ def cover(doc, lvl):
     p = cell.paragraphs[0]
     r = p.add_run(f"NIVEAU {n}\n")
     r.font.name = 'Georgia'; r.font.bold = True; r.font.size = Pt(30)
-    r.font.color.rgb = _rgb("FFFFFF" if n >= 7 else INK)
+    r.font.color.rgb = _rgb(on_band(dom))
     p2 = cell.add_paragraph()
     r = p2.add_run(f"{lvl['classe_en']}  ·  {lvl['classe_bj']}   —   {lvl['age']}")
-    r.font.size = Pt(13); r.font.bold = True; r.font.color.rgb = _rgb("FFFFFF" if n >= 7 else INK); r.font.name = 'Georgia'
+    r.font.size = Pt(13); r.font.bold = True; r.font.color.rgb = _rgb(on_band(dom)); r.font.name = 'Georgia'
     set_table_borders(t, sz=4, color=dom, style="single", inside=False)
     doc.add_paragraph().paragraph_format.space_after = Pt(14)
     bilingual(doc,
@@ -138,8 +142,8 @@ def legal_page(doc, lvl):
     hrule(doc)
     body(doc, f"Abacus Mental Math — Niveau {n} · {lvl['classe_en']} / {lvl['classe_bj']}\nÉdition 2026 — Abacus Mental Math Center of Benin\nAuteur : Moukoddim SADIKOU — Mathematics and abacus Teacher")
     bilingual(doc,
-              "Ouvrage indépendant. Aucune affiliation, approbation ou certification par l'IBO ni par un éditeur tiers. Les références à l'IB MYP servent exclusivement d'alignement curriculaire ; les équivalents NCERT sont marqués « équivalent ». Le logo du centre est emplacé réservé : l'ouvrage ne sera re-imprimé qu'avec l'accord écrit du centre.",
-              "An independent publication. No affiliation with, endorsement by, or certification by the IBO or any third-party publisher is implied or claimed. References to the IB MYP are for curriculum alignment only; NCERT equivalents are marked 'equivalent'. The centre logo space is reserved: the book will only be reprinted with the centre's written agreement.")
+              "Ouvrage indépendant. Aucune affiliation, approbation ou certification par l'IBO ni par un éditeur tiers. Les références à l'IB MYP servent exclusivement d'alignement curriculaire ; les équivalents NCERT sont marqués « équivalent ». Le logo du centre figure en couverture et en quatrième de couverture, avec l'accord écrit du centre.",
+              "An independent publication. No affiliation with, endorsement by, or certification by the IBO or any third-party publisher is implied or claimed. References to the IB MYP are for curriculum alignment only; NCERT equivalents are marked 'equivalent'. The centre logo appears on the front and back covers, with the centre's written agreement.")
     bilingual(doc,
               "Impression : noir et blanc recommandée ; les photographies de billes ciel (rouge brique) et billes terre (bleu pétrole) restent distinguables en photocopie grâce à leur motif central (ciel : point ; terre : ligne).",
               "Printing: black-and-white recommended; heaven (brick red) and earth (petrol blue) beads remain distinguishable in photocopier output thanks to their centre motif (heaven: dot; earth: dash).")
@@ -307,7 +311,7 @@ def passerelle_drills(doc, lvl):
 def unit_opening(doc, lvl, ui, unit):
     n = lvl["n"]; dom = LEVEL_DOM[n]
     ukey, tfr, ten, intro, lessons = unit
-    band(doc, f"UNITÉ {ui} · UNIT {ui}", dom, "FFFFFF" if n >= 7 else INK, size=12)
+    band(doc, f"UNITÉ {ui} · UNIT {ui}", dom, on_band(dom), size=12)
     h1(doc, f"{tfr.upper()}")
     small(doc, ten)
     body(doc, intro)
@@ -663,6 +667,26 @@ def mock_exam(doc, lvl, k):
         two_col_items(doc, sec_items, size=8)
     return answers
 
+
+def back_cover(doc):
+    logo = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "logo-full.png")
+    page_break(doc)
+    p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before = Pt(70)
+    p.add_run().add_picture(logo, width=Cm(4.6))
+    small(doc, "")
+    p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r = p.add_run("Édition 2026 — Abacus Mental Math Center of Benin")
+    r.font.name = 'Georgia'; r.font.size = Pt(9.5); r.font.color.rgb = _rgb(STONE)
+    p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r = p.add_run("Ouvrage indépendant — aucune affiliation avec l'IBO ; références MYP pour alignement curriculaire uniquement.")
+    r.font.size = Pt(7.5); r.font.color.rgb = _rgb(STONE); r.font.name = 'Georgia'
+    p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r = p.add_run("Independent publication — no affiliation with the IBO; MYP references for curriculum alignment only.")
+    r.font.size = Pt(7.5); r.font.color.rgb = _rgb(STONE); r.font.name = 'Georgia'
+    p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r = p.add_run("ISBN : à attribuer · to be assigned")
+    r.font.size = Pt(8); r.font.color.rgb = _rgb(STONE); r.font.name = 'Georgia'
+
 # ============================================================ assembly
 def build_level(n):
     lvl = next(l for l in LEVELS if l["n"] == n)
@@ -744,6 +768,7 @@ def build_level(n):
         eb_answers = mock_exam(doc, lvl, k)
         answers.update(eb_answers); counts["mock"] += len(eb_answers)
         page_break(doc)
+    back_cover(doc)
     doc.save(out)
     total_ex = sum(counts.values())
     manifest = {"niveau": n, "fichier": os.path.basename(out), "format": "docx",

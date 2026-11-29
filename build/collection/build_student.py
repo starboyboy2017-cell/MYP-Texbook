@@ -36,10 +36,28 @@ def character_drawing(name, height_pt):
     return d
 
 # ---------------- cover ----------------
+def _band_text(dom):
+    """Pick the readable text colour for the dominant band: INK on light bands,
+    CREAM on dark bands (WCAG-style contrast, pick the better ratio)."""
+    import math
+    def lum(hexcol):
+        h = hexcol.lstrip("#")
+        vals = []
+        for i in (0, 2, 4):
+            v = int(h[i:i+2], 16) / 255.0
+            vals.append(v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4)
+        return 0.2126 * vals[0] + 0.7152 * vals[1] + 0.0722 * vals[2]
+    def ratio(l1, l2):
+        hi, lo = (max(l1, l2), min(l1, l2))
+        return (hi + 0.05) / (lo + 0.05)
+    ink_l = lum("#22303A"); cream_l = lum("#FBF7EF"); band_l = lum(dom)
+    return "#22303A" if ratio(band_l, ink_l) >= ratio(band_l, cream_l) else "#FBF7EF"
+
 def cover_painter(lvl, kind="student"):
     if kind == "method":
         lvl = dict(lvl); lvl["n"] = 6
     dom = LEVEL_DOM[lvl["n"]]
+    band_text = _band_text(dom)
     light = theme.ACCENT_LIGHT[lvl["n"]]
     if kind == "method":
         level_label = "GUIDE"
@@ -58,27 +76,25 @@ def cover_painter(lvl, kind="student"):
         canv.setFillColor(HexColor(dom)); canv.rect(0, H*0.30, W, H*0.20, fill=1, stroke=0)
         canv.setFillColor(HexColor(light)); canv.rect(0, H*0.30, W, 10, fill=1, stroke=0)
         # kind eyebrow
-        canv.setFillColor(HexColor("#22303A"))
+        canv.setFillColor(HexColor(band_text))
         canv.setFont("Sans-Bold", 10.5)
         eyebrow = {"guide": "GUIDE DE L'ENSEIGNANT · TEACHER GUIDE", "method": "GUIDE MÉTHODOLOGIQUE · METHODOLOGY GUIDE"}.get(kind, "MANUEL SCOLAIRE · STUDENT BOOK")
         canv.drawCentredString(W/2, H*0.4885, spaced_caps(eyebrow))
-        # reserved logo box
-        canv.setStrokeColor(INK); canv.setLineWidth(1.2); canv.setDash(4,3)
-        canv.roundRect(34, H-128, 96, 96, 8, fill=0, stroke=1)
-        canv.setDash()
-        canv.setFillColor(STONE); canv.setFont("Sans-Bold", 6.4)
-        canv.drawCentredString(34+48, H-72, "LOGO DU CENTRE")
-        canv.drawCentredString(34+48, H-84, "EMPLACEMENT")
-        canv.drawCentredString(34+48, H-96, "RÉSERVÉ")
-        canv.setFont("Sans", 5.6)
-        canv.drawCentredString(34+48, H-110, "fichier à fournir / file to come")
+        # centre logo (provided by the centre, 2026-11)
+        import os as _os
+        _root = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+        _logo = _os.path.join(_root, "assets", "logo-icon.png")
+        try:
+            canv.drawImage(_logo, 28, H-134, width=106, height=106, mask="auto", preserveAspectRatio=True, anchor="c")
+        except Exception:
+            pass
         # collection title
         canv.setFillColor(INK)
         canv.setFont("Sans-Bold", 52); canv.drawString(150, H-120, "ABACUS")
         canv.setFont("Sans-Bold", 52); canv.drawString(150, H-178, "MENTAL MATH")
         canv.setFillColor(HexColor(dom)); canv.rect(152, H-192, 240, 7, fill=1, stroke=0)
         # level + class inside band
-        canv.setFillColor(HexColor("#22303A"))
+        canv.setFillColor(HexColor(band_text))
         canv.setFont("Sans-Bold", 34); canv.drawCentredString(W/2, H*0.435, level_label)
         canv.setFont("Serif-Italic", 17); canv.drawCentredString(W/2, H*0.385, cls_line)
         canv.setFont("Serif", 9.5); canv.drawCentredString(W/2, H*0.345, age_line)
@@ -132,9 +148,14 @@ def back_cover_painter(lvl, kind="student"):
         W, H = A4
         canv.saveState()
         canv.setFillColor(HexColor("#FBF7EF")); canv.rect(0,0,W,H,fill=1,stroke=0)
-        canv.setFillColor(INK); canv.setFont("Sans-Bold", 17)
-        canv.drawString(40, H-80, "ABACUS MENTAL MATH")
-        canv.setFillColor(HexColor(dom)); canv.rect(40, H-96, 200, 6, fill=1, stroke=0)
+        import os as _os
+        _root = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+        _logo = _os.path.join(_root, "assets", "logo-full.png")
+        lw = 150.0
+        try:
+            canv.drawImage(_logo, (W-lw)/2, H-58-lw, width=lw, height=lw, mask="auto", preserveAspectRatio=True, anchor="c")
+        except Exception:
+            pass
         # blurb two columns
         canv.setFillColor(INK); canv.setFont("Serif", 10.5)
         def wrap_text(text, x, y, maxw, font, size, leading):
@@ -152,7 +173,7 @@ def back_cover_painter(lvl, kind="student"):
             for line in lines:
                 canv.drawString(x, yy, line); yy -= leading
             return yy
-        y = H-140
+        y = H-58-lw-24
         wrap_text(blurb_fr, 40, y, 240, "Serif", 10.5, 15)
         wrap_text(blurb_en, 316, y, 240, "Serif", 10.5, 15)
         canv.setFont("Serif-Italic", 8.5); canv.setFillColor(STONE)
@@ -180,8 +201,8 @@ def legal_page(lvl):
     fs.append(P(f"<font size=15 color='#22303A'><b>Mentions légales · Publishing note</b></font>"))
     fs.append(HRFlowable(width="100%", thickness=0.7, color=INK, spaceAfter=10))
     fs.append(P("<b>Abacus Mental Math — Niveau %d · %s / %s</b><br/>Édition 2026 — Abacus Mental Math Center of Benin<br/>Auteur : Moukoddim SADIKOU — Mathematics and abacus Teacher" % (n, lvl["classe_en"], lvl["classe_bj"])))
-    fs.append(P("<b>FR</b> — Ouvrage indépendant. Aucune affiliation, approbation ou certification par l'IBO ni par un éditeur tiers. Les références à l'IB MYP servent exclusivement d'alignement curriculaire ; les équivalents NCERT sont marqués « équivalent ». Le logo du centre est emplacé réservé : l'ouvrage ne sera re-imprimé qu'avec l'accord écrit du centre."))
-    fs.append(P("<b>EN</b> — An independent publication. No affiliation with, endorsement by, or certification by the IBO or any third-party publisher is implied or claimed. References to the IB MYP are for curriculum alignment only; NCERT equivalents are marked 'equivalent'. The centre logo space is reserved: the book will only be reprinted with the centre's written agreement."))
+    fs.append(P("<b>FR</b> — Ouvrage indépendant. Aucune affiliation, approbation ou certification par l'IBO ni par un éditeur tiers. Les références à l'IB MYP servent exclusivement d'alignement curriculaire ; les équivalents NCERT sont marqués « équivalent ». Le logo du centre figure en couverture et en quatrième de couverture, avec l'accord écrit du centre."))
+    fs.append(P("<b>EN</b> — An independent publication. No affiliation with, endorsement by, or certification by the IBO or any third-party publisher is implied or claimed. References to the IB MYP are for curriculum alignment only; NCERT equivalents are marked 'equivalent'. The centre logo appears on the front and back covers, with the centre's written agreement."))
     fs.append(P("<b>FR</b> — Impression : noir et blanc recommandée ; les photographies de billes ciel (rouge brique) et billes terre (bleu pétrole) restent distinguables en photocopie grâce à leur motif central (ciel : point ; terre : ligne)."))
     fs.append(P("<b>EN</b> — Printing: black-and-white recommended; heaven (brick red) and earth (petrol blue) beads remain distinguishable in photocopier output thanks to their centre motif (heaven: dot; earth: dash)."))
     fs.append(P("<b>FR</b> — Alignement : référentiels Bénin 2004–2021 (aspects des 6e/5e/4e « à vérifier »), réforme 2025-2026 non encore publiée (« à réviser »). Niveaux KG–N10 pour ≈ 5 à 14 ans."))
@@ -972,8 +993,7 @@ def build_level(n, extra_spreads=0):
     anzan_all = []
     counts = {"lesson": 0, "unit_test": 0, "revision": 0, "general": 0, "passerelle": 0, "end": 0, "mock": 0, "mathlink": 0, "flash": 0}
     story = []
-    story.append(NextPageTemplate("cover")); story.append(Spacer(1,1)); story.append(PageBreak())
-    story.append(NextPageTemplate("body"))
+    story.append(Spacer(1,1)); story.append(PageBreak(nextTemplate="body"))
     story += legal_page(lvl); story.append(PageBreak())
     story += welcome_pages(lvl)
     story += toc_flowables(lvl); story.append(PageBreak())
@@ -1048,9 +1068,11 @@ def build_level(n, extra_spreads=0):
     story += checklist_pages(lvl); story.append(PageBreak())
     for k in (1, 2):
         eb_fs, eb_answers = mock_exam(lvl, k)
-        story += eb_fs; story.append(PageBreak())
+        story += eb_fs
+        if k < 2:
+            story.append(PageBreak())
         answers.update(eb_answers); counts["mock"] += len(eb_answers)
-    story.append(NextPageTemplate("backplain")); story.append(Spacer(1,1))
+    story.append(PageBreak(nextTemplate="backplain")); story.append(Spacer(1,1))
     doc.multiBuild(story)
     os.replace(tmp_out, out)
     from pypdf import PdfReader
