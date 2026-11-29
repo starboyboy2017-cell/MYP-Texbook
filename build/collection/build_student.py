@@ -36,7 +36,7 @@ def character_drawing(name, height_pt):
     return d
 
 # ---------------- cover ----------------
-def cover_painter(lvl):
+def cover_painter(lvl, kind="student"):
     dom = LEVEL_DOM[lvl["n"]]
     light = theme.ACCENT_LIGHT[lvl["n"]]
     level_label = f"NIVEAU {lvl['n']}"
@@ -50,6 +50,11 @@ def cover_painter(lvl):
         # dominant band
         canv.setFillColor(HexColor(dom)); canv.rect(0, H*0.30, W, H*0.20, fill=1, stroke=0)
         canv.setFillColor(HexColor(light)); canv.rect(0, H*0.30, W, 10, fill=1, stroke=0)
+        # kind eyebrow
+        canv.setFillColor(HexColor("#22303A"))
+        canv.setFont("Sans-Bold", 10.5)
+        eyebrow = "GUIDE DE L'ENSEIGNANT · TEACHER GUIDE" if kind == "guide" else "MANUEL SCOLAIRE · STUDENT BOOK"
+        canv.drawCentredString(W/2, H*0.4885, spaced_caps(eyebrow))
         # reserved logo box
         canv.setStrokeColor(INK); canv.setLineWidth(1.2); canv.setDash(4,3)
         canv.roundRect(34, H-128, 96, 96, 8, fill=0, stroke=1)
@@ -103,10 +108,14 @@ def cover_painter(lvl):
         canv.restoreState()
     return on_page
 
-def back_cover_painter(lvl):
+def back_cover_painter(lvl, kind="student"):
     dom = LEVEL_DOM[lvl["n"]]
-    blurb_fr = "Apprends le calcul mental avec l'abacus : technique après technique, du premier geste jusqu'à la vitesse. Bilingue FR/EN, aligné sur les programmes du Bénin (équivalents NCERT) et le MYP — un ouvrage indépendant."
-    blurb_en = "Learn mental arithmetic with the abacus: technique by technique, from the first gesture to full speed. Bilingual FR/EN, aligned to the Bénin curriculum (NCERT equivalents) and the MYP — an independent publication."
+    if kind == "guide":
+        blurb_fr = "Le guide de l'enseignant : plan de chaque leçon, erreurs fréquentes et remédiation, différenciation, questions à poser, corrigés intégraux, test de placement et suivi de classe. Bilingue FR/EN — un ouvrage indépendant."
+        blurb_en = "The teacher guide: every lesson planned — common errors and fixes, differentiation, questions to ask, complete answer keys, placement test and class tracking. Bilingual FR/EN — an independent publication."
+    else:
+        blurb_fr = "Apprends le calcul mental avec l'abacus : technique après technique, du premier geste jusqu'à la vitesse. Bilingue FR/EN, aligné sur les programmes du Bénin (équivalents NCERT) et le MYP — un ouvrage indépendant."
+        blurb_en = "Learn mental arithmetic with the abacus: technique by technique, from the first gesture to full speed. Bilingual FR/EN, aligned to the Bénin curriculum (NCERT equivalents) and the MYP — an independent publication."
     def on_page(canv, doc):
         W, H = A4
         canv.saveState()

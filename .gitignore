@@ -2,3 +2,4 @@
 build/.tmp/
 output/*.tmp
 __pycache__/
+output/guides-enseignant/*.tmp
