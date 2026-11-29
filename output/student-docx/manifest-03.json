@@ -1,0 +1,18 @@
+{
+ "niveau": 3,
+ "fichier": "Abacus-Mental-Math-N03-Student-Book.docx",
+ "format": "docx",
+ "elements": {
+  "lesson": 1504,
+  "unit_test": 180,
+  "revision": 720,
+  "general": 150,
+  "passerelle": 505,
+  "end": 40,
+  "mock": 100,
+  "mathlink": 282,
+  "flash": 470,
+  "competition": 0
+ },
+ "total_items_avec_reponse": 3951
+}

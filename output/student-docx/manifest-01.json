@@ -1,0 +1,18 @@
+{
+ "niveau": 1,
+ "fichier": "Abacus-Mental-Math-N01-Student-Book.docx",
+ "format": "docx",
+ "elements": {
+  "lesson": 680,
+  "unit_test": 160,
+  "revision": 640,
+  "general": 71,
+  "passerelle": 0,
+  "end": 40,
+  "mock": 100,
+  "mathlink": 240,
+  "flash": 400,
+  "competition": 0
+ },
+ "total_items_avec_reponse": 2331
+}
