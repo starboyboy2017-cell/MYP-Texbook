@@ -295,15 +295,18 @@ def gen_problem(rng, cls, lvl, palier):
         ans = a + b if op == "+" else a - b
         return f"{a} {'+' if op == '+' else '−'} {b}", format(ans, 'f'), ans, op
     if cls == "SQUARE":
-        n = rng.randint(11, 15 if lvl <= 8 else 25) if lvl >= 8 else rng.randint(2, 9)
+        n = rng.randint(2, 25)
         return f"{n}²", str(n * n), Decimal(n * n), "²"
     if cls == "POW":
-        b = rng.choice([2, 3, 5, 10])
-        e = {"E": 2, "C": 3, "D": 4}[palier] if b != 10 else {"E": 2, "C": 3, "D": 6}[palier]
+        b = rng.choice([2, 3, 4, 5, 6, 7, 8, 9, 10])
+        if b != 10:
+            e = rng.choice({"E": [2, 3], "C": [2, 3, 4], "D": [2, 3, 4, 5]}[palier])
+        else:
+            e = rng.choice({"E": [2, 3], "C": [3, 4], "D": [4, 6]}[palier])
         ans = Decimal(b) ** e
         return f"{b}^{e}", str(ans), ans, "^"
     if cls == "ROOT":
-        n = rng.choice([4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225])
+        n = rng.choice([m * m for m in range(2, 26)])
         r = int(Decimal(n).sqrt())
         return f"√{n}", str(r), Decimal(r), "√"
     if cls == "STD":
@@ -358,7 +361,8 @@ def make_lesson_exercises(level, unit, lesson, technique, notion, count, seed, l
     cls = tech_class(technique)
     items, seen = [], set()
     # 20% review from earlier technique families
-    n_review = max(1, round(count * 0.2)) if lvl_num > 1 else 0
+    small_pool = tech_class(technique) in ("POW", "SQUARE", "ROOT", "PROP")
+    n_review = max(1, round(count * (0.35 if small_pool else 0.2))) if lvl_num > 1 else 0
     review_pool = []
     for rc in TECH2REVIEW.get(cls, ["DIRECT"]):
         review_pool.append(rc)

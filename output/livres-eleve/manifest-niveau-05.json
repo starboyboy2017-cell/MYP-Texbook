@@ -1,9 +1,9 @@
 {
  "niveau": 5,
  "fichier": "Abacus-Mental-Math-N05-Student-Book.pdf",
- "pages": 272,
+ "pages": 273,
  "exercices_par_categorie": {
-  "lesson": 1410,
+  "lesson": 1504,
   "unit_test": 180,
   "revision": 720,
   "general": 150,
@@ -13,5 +13,5 @@
   "mathlink": 282,
   "flash": 470
  },
- "exercices_total": 3857
+ "exercices_total": 3951
 }

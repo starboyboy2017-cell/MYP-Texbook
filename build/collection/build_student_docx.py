@@ -722,7 +722,7 @@ def build_level(n):
                 answers[f"N{n:02d}-U{ui:02d}-CC{i+1:02d}"] = ans
             counts["competition"] += len(comp_items)
         page_break(doc)
-    gr_items = general_revision(doc, lvl, extra={7: 8, 8: 10, 9: 8}.get(n, 0))
+    gr_items = general_revision(doc, lvl, extra={7: 6, 8: 4, 9: 6}.get(n, 0))
     for it in gr_items:
         answers[it["id"]] = it["answer"]; counts["general"] += 1
     page_break(doc)

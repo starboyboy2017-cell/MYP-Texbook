@@ -3,10 +3,10 @@
  "fichier": "Abacus-Mental-Math-N09-Student-Book.docx",
  "format": "docx",
  "elements": {
-  "lesson": 1300,
+  "lesson": 1360,
   "unit_test": 160,
   "revision": 640,
-  "general": 350,
+  "general": 300,
   "passerelle": 505,
   "end": 40,
   "mock": 100,
@@ -14,5 +14,5 @@
   "flash": 400,
   "competition": 160
  },
- "total_items_avec_reponse": 3895
+ "total_items_avec_reponse": 3905
 }

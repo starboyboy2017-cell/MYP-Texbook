@@ -1,9 +1,9 @@
 {
  "niveau": 6,
  "fichier": "Abacus-Mental-Math-N06-Student-Book.pdf",
- "pages": 269,
+ "pages": 270,
  "exercices_par_categorie": {
-  "lesson": 1358,
+  "lesson": 1472,
   "unit_test": 180,
   "revision": 720,
   "general": 150,
@@ -13,5 +13,5 @@
   "mathlink": 276,
   "flash": 460
  },
- "exercices_total": 3789
+ "exercices_total": 3903
 }

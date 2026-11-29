@@ -1,17 +1,17 @@
 {
  "niveau": 8,
  "fichier": "Abacus-Mental-Math-N08-Student-Book.pdf",
- "pages": 252,
+ "pages": 254,
  "exercices_par_categorie": {
-  "lesson": 1215,
+  "lesson": 1394,
   "unit_test": 160,
   "revision": 640,
-  "general": 400,
+  "general": 250,
   "passerelle": 505,
   "end": 40,
   "mock": 100,
   "mathlink": 246,
   "flash": 410
  },
- "exercices_total": 3716
+ "exercices_total": 3745
 }
