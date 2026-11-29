@@ -1,7 +1,17 @@
 # DECISIONS.md — Collection Abacus Mental Math
 *Journal des décisions d'auteur déléguées, d'après le prompt final (29 nov. 2026), signé « @SADIKOU MOUKODDIM ». Mis à jour à la fin de chaque phase. L'auteur relit ce fichier à chaque validation de phase.*
 
-Phase actuelle : **Phase 1 — Cadrage** (livrée le 29/11/2026). Prochaine phase sur validation de l'auteur : **Phase 2 — Fondations**.
+Phase actuelle : **Phase 2 — Fondations** (démarrée le 29/11/2026, Phase 1 validée par l'auteur le même jour).
+
+## 1bis. Réponses auteur à la Phase 1 (29/11/2026)
+- **Q1** : pas de sommaires NEM → équivalent NCERT maintenu, marqué « équivalent » partout.
+- **Q2** : pas de PDF INIFRCF 2020 → 6e/5e/4e restent « à vérifier » ; production continue.
+- **Q3** : alignement gelé sur référentiels 2004–2021, mention « à réviser » (réforme 2025-2026).
+- **Q4** : logo du centre fourni plus tard → emplacement réservé sur les couvertures ; **aucun faux logo** ne sera dessiné.
+- **Q5** : les PDF MYP du dépôt **n'appartiennent pas à ce projet** : ne pas modifier, supprimer ni copier. Séparation dans un dépôt dédié : non possible proprement dans cette session (Arena suit la branche `arena/7c87e701-myp-texbook` ; un nouveau dépôt sortirait le travail du suivi de session). Statut quo : le dépôt reste tel quel, les PDF MYP restent intouchés et ne seront référencés par les livrables Abacus que comme « documents de l'auteur présents dans le dépôt ». Toute séparation ultérieure relève d'une opération Git dédiée avec l'auteur.
+- **Q6** : pas d'e-mail. Rapports = conversation + `decisions/rapport-phase-N.md`. Le brouillon Gmail (r-4796011295647818547) reste non envoyé ; à supprimer sur simple demande de l'auteur.
+- **Abacus** : amorce de la multiplication au Niveau 5 confirmée ; prérequis carrés ≤ 25 avant le Niveau 8 confirmé.
+- **D-06** : encadrés « Lien maths » adossés aux stratégies (estimation, décomposition, vérification), pas à la taille des nombres.
 
 ---
 
@@ -79,6 +89,13 @@ La structure (5 paliers × 6 ex. ; acquis à 5/6 ; reprise au 1er palier non acq
 
 ### D-13 — Rapports de phase & e-mail
 Le prompt demande « un bref rapport » en fin de phase. Un **brouillon de courriel** (non envoyé) est préparé dans la Boîte d'envoi Gmail de l'auteur avec le rapport de Phase 1 ; l'auteur décide de l'envoyer ou non. Aucun envoi automatique sans feu vert explicite. Signature : « Moukoddim SADIKOU — Abacus Mental Math, Phase 1 ».
+
+### D-15 — Unité ajoutée au Niveau 10 (29/11/2026, Phase 2)
+- Le plan initial de Niveau 10 comptait **7 unités**, sous le minimum commissionné de 8 unités/livre. Unité **N10-U6 « Divisibilité et nombres premiers » / "Divisibility and prime numbers"** ajoutée : primalité mentale ≤ 100, critères de divisibilité (2, 3, 5, 9, 11), PGCD/PPCM mentaux, décomposition en facteurs premiers, problèmes type concours.
+- Placement : avant « Compétition » et « Révision générale » — cohérent avec l'axe N10 fixé (algèbre mentale, notation scientifique, prépa concours) ; aucun axe inversé, aucune technique avancée avant ses prérequis.
+- Volumes N10 après ajout : 8 unités, 40 leçons, cible exercices ≈ 44/leçon, livre-cible 260–350 pp.
+- **Proposition soumise à validation auteur en Phase 2** (au même titre que les autres choix) ; si l'auteur préfère une autre Unité U6, elle se substitue sans impact sur le reste du plan.
+- Tes pages estimées : ex_target N10 porté de 1750 à ≥ 1760 (40 leçons × 44).
 
 ### D-14 — Ordre de build (pour la suite, sur validation)
 1. Phase 2 : charte (SVG, couleurs, 2–4 personnages), glossaire.csv, alignement.csv, plan directeur (unités×leçons×exercices par niveau), modèles de pages HTML/CSS.

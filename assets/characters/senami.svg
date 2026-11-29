@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250">
+  <!-- Sènami — guide « Touche » / Touch guide. Original character, Abacus Mental Math collection. -->
+  <g stroke="#22303A" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- legs -->
+    <path d="M82 192 L82 232" stroke-width="14" stroke="#2E5A87"/>
+    <path d="M118 192 L118 232" stroke-width="14" stroke="#2E5A87"/>
+    <!-- shoes -->
+    <path d="M70 234 L94 234" stroke-width="10" stroke="#22303A"/>
+    <path d="M106 234 L130 234" stroke-width="10" stroke="#22303A"/>
+    <!-- torso (sunflower tee) -->
+    <path d="M60 122 Q60 114 72 114 L128 114 Q140 114 140 122 L138 192 Q138 200 128 200 L72 200 Q62 200 62 192 Z" fill="#FFD23F"/>
+    <!-- arms outstretched to the abacus -->
+    <path d="M62 126 L34 162" stroke-width="11" stroke="#6B3F1D"/>
+    <path d="M138 126 L166 162" stroke-width="11" stroke="#6B3F1D"/>
+    <!-- tee dots motif (three teal dots) -->
+    <circle cx="100" cy="168" r="4" fill="#155E75" stroke="none"/>
+    <circle cx="84" cy="156" r="4" fill="#155E75" stroke="none"/>
+    <circle cx="116" cy="156" r="4" fill="#155E75" stroke="none"/>
+    <!-- head -->
+    <circle cx="100" cy="70" r="33" fill="#6B3F1D"/>
+    <!-- hair puffs -->
+    <circle cx="70" cy="38" r="13.5" fill="#141414"/>
+    <circle cx="130" cy="38" r="13.5" fill="#141414"/>
+    <path d="M70 52 Q100 16 130 52 Q100 36 70 52 Z" fill="#141414"/>
+    <!-- face -->
+    <circle cx="88" cy="70" r="4.2" fill="#141414" stroke="none"/>
+    <circle cx="112" cy="70" r="4.2" fill="#141414" stroke="none"/>
+    <circle cx="89.5" cy="68.5" r="1.3" fill="#FFFFFF" stroke="none"/>
+    <circle cx="113.5" cy="68.5" r="1.3" fill="#FFFFFF" stroke="none"/>
+    <path d="M88 84 Q100 93 112 84" fill="none"/>
+    <path d="M80 58 L92 56" stroke-width="3"/>
+    <path d="M108 56 L120 58" stroke-width="3"/>
+    <!-- abacus held in hands -->
+    <rect x="66" y="146" width="68" height="40" rx="6" fill="#EDE6D6"/>
+    <line x1="83" y1="150" x2="83" y2="182" stroke="#8A8A7A" stroke-width="2.6"/>
+    <line x1="100" y1="150" x2="100" y2="182" stroke="#8A8A7A" stroke-width="2.6"/>
+    <line x1="117" y1="150" x2="117" y2="182" stroke="#8A8A7A" stroke-width="2.6"/>
+    <line x1="68" y1="166" x2="132" y2="166" stroke="#3F4A3C" stroke-width="3.4"/>
+    <!-- heaven beads (terracotta) -->
+    <path d="M76 161.5 Q83 156.5 90 161.5 Z" fill="#C8442C" stroke-width="1.6"/>
+    <path d="M93 156 Q100 151 107 156 Z" fill="#C8442C" stroke-width="1.6"/>
+    <path d="M110 156 Q117 151 124 156 Z" fill="#C8442C" stroke-width="1.6"/>
+    <!-- earth beads (teal) -->
+    <ellipse cx="83" cy="172" rx="6.4" ry="3.4" fill="#155E75" stroke-width="1.4"/>
+    <ellipse cx="100" cy="177" rx="6.4" ry="3.4" fill="#155E75" stroke-width="1.4"/>
+    <ellipse cx="117" cy="177" rx="6.4" ry="3.4" fill="#155E75" stroke-width="1.4"/>
+    <!-- hands -->
+    <circle cx="64" cy="166" r="7" fill="#6B3F1D"/>
+    <circle cx="136" cy="166" r="7" fill="#6B3F1D"/>
+  </g>
+</svg>

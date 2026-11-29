@@ -1,3 +1,4 @@
 .venv/
 build/.tmp/
 output/*.tmp
+__pycache__/
