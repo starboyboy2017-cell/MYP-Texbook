@@ -17,6 +17,12 @@ INK    = spec.INK
 SOFT   = spec.INK_SOFT
 MUTE   = spec.INK_MUTE
 RULE   = spec.RULE
+NAVY   = INDIGO
+INK_MUTE = MUTE
+GOLD_PALE = SAND
+GREEN_TINT = MIST
+NAVY_TINT = MIST
+PLUM   = SLATE
 
 
 # =====================================================================
@@ -1064,7 +1070,12 @@ def rel_freq_graph(c, x, y, w, h, trials=(10, 20, 40, 60, 80, 100),
 
 
 def tree_diagram(c, x, y, w, h, s1=(("R", "3/5"), ("B", "2/5")),
-                 s2_top=(("R", "2/4"), ("B", "2/4")), s2_bot=(("R", "3/4"), ("B", "1/4"))):
+                 s2_top=(("R", "2/4"), ("B", "2/4")), s2_bot=(("R", "3/4"), ("B", "1/4")),
+                 s2a=None, s2b=None):
+    if s2a is not None:
+        s2_top = s2a
+    if s2b is not None:
+        s2_bot = s2b
     x0, x1, x2 = x + 22, x + w * 0.42, x + w * 0.78
     cy = y + h * 0.50
     y_t, y_b = y + h * 0.74, y + h * 0.26
@@ -1137,3 +1148,280 @@ opener_ch11 = make_dual_opener("Club Membership Venn Set", venn2, dict(label_a="
                                "Morning Transport Bar Survey", bar_chart, dict(cats=("Walk", "Bus", "Bike", "Car"), vals=(14, 11, 8, 5), y_max=15, y_step=5))
 opener_ch12 = make_dual_opener("Fair 6-Sector Game Spinner", spinner, dict(sectors=("Win", "Lose", "Win", "Lose", "Win", "Lose")),
                                "Long-Run Relative Frequency", rel_freq_graph, dict(target=0.50))
+
+
+def sample_space_grid(c, x, y, w, h, row_vals=("1", "2", "3", "4"), col_vals=("1", "2", "3", "4"),
+                      target_sums=(5, 6), row_lbl="Die A", col_lbl="Die B"):
+    """2D sample-space outcome lattice with shaded target outcomes."""
+    nr, nc = len(row_vals), len(col_vals)
+    gx, gy = x + 36, y + 18
+    gw, gh = max(60, w - 48), max(32, h - 26)
+    cw, ch_cell = gw / nc, gh / nr
+    txt(c, gx + gw / 2, y + 4, col_lbl, 6.8, "Inter-Bold", NAVY, "center")
+    txt(c, x + 2, gy + gh / 2, row_lbl, 6.6, "Inter-Bold", TERRA, "left")
+    for j, cv in enumerate(col_vals):
+        txt(c, gx + (j + 0.5) * cw, gy - 8, str(cv), 6.5, "Inter-Semi", INK_MUTE, "center")
+    for i, rv in enumerate(row_vals):
+        ry = gy + (nr - 1 - i) * ch_cell
+        txt(c, gx - 6, ry + ch_cell * 0.32, str(rv), 6.5, "Inter-Semi", INK_MUTE, "right")
+        for j, cv in enumerate(col_vals):
+            cx = gx + j * cw
+            try:
+                hit = (int(rv) + int(cv)) in target_sums
+            except ValueError:
+                hit = (i == j)
+            fill_c = GOLD_PALE if hit else PAPER
+            stroke_c = TERRA if hit else RULE
+            rect(c, cx + 1, ry + 1, cw - 2, ch_cell - 2, fill=fill_c, stroke=stroke_c, lw=0.65, r=1.5)
+            lbl = f"({rv},{cv})"
+            txt(c, cx + cw / 2, ry + ch_cell * 0.30, lbl, 5.8, "Inter-Bold" if hit else "Inter", INK, "center")
+
+
+def flowchart_diagram(c, x, y, w, h, start_lbl="Input x", step1="Multiply by 3",
+                      decision="Result > 20?", yes_lbl="Subtract 5", no_lbl="Add 4", end_lbl="Output y"):
+    """Algorithmic flowchart with start/process/decision diamond/branching arrows."""
+    cy = y + h * 0.54
+    xs = [x + w * p for p in (0.09, 0.30, 0.54, 0.78, 0.93)]
+    bw, bh = w * 0.16, min(22, h * 0.36)
+    # Start oval/rounded pill
+    rect(c, xs[0] - bw * 0.48, cy - bh / 2, bw * 0.96, bh, fill=GREEN_TINT, stroke=GREEN, lw=0.85, r=8)
+    txt(c, xs[0], cy - 2.5, start_lbl, 6.2, "Inter-Bold", GREEN, "center")
+    # Process box
+    rect(c, xs[1] - bw * 0.55, cy - bh / 2, bw * 1.10, bh, fill=PAPER, stroke=NAVY, lw=0.85, r=2)
+    txt(c, xs[1], cy - 2.5, step1, 6.0, "Inter-Semi", INK, "center")
+    # Decision diamond
+    dw, dh = bw * 0.68, bh * 0.78
+    poly(c, [(xs[2] - dw, cy), (xs[2], cy + dh), (xs[2] + dw, cy), (xs[2], cy - dh)],
+         fill=GOLD_PALE, stroke=TERRA, lw=0.85)
+    txt(c, xs[2], cy - 2.2, decision, 5.7, "Inter-Bold", TERRA, "center")
+    # Yes / No branches
+    y_hi, y_lo = cy + h * 0.24, cy - h * 0.26
+    rect(c, xs[3] - bw * 0.52, y_hi - bh * 0.42, bw * 1.04, bh * 0.84, fill=PAPER, stroke=GREEN, lw=0.75, r=2)
+    txt(c, xs[3], y_hi - 2.2, yes_lbl, 5.8, "Inter-Semi", GREEN, "center")
+    rect(c, xs[3] - bw * 0.52, y_lo - bh * 0.42, bw * 1.04, bh * 0.84, fill=PAPER, stroke=PLUM, lw=0.75, r=2)
+    txt(c, xs[3], y_lo - 2.2, no_lbl, 5.8, "Inter-Semi", PLUM, "center")
+    # Output pill
+    rect(c, xs[4] - bw * 0.42, cy - bh / 2, bw * 0.84, bh, fill=NAVY_TINT, stroke=NAVY, lw=0.85, r=8)
+    txt(c, xs[4], cy - 2.5, end_lbl, 6.0, "Inter-Bold", NAVY, "center")
+    # Connectors
+    arrow(c, xs[0] + bw * 0.48, cy, xs[1] - bw * 0.55, cy, INK, 0.8, 3.4)
+    arrow(c, xs[1] + bw * 0.55, cy, xs[2] - dw, cy, INK, 0.8, 3.4)
+    arrow(c, xs[2], cy + dh, xs[3] - bw * 0.52, y_hi, GREEN, 0.75, 3.2)
+    txt(c, (xs[2] + xs[3]) * 0.48, y_hi + 3, "Yes", 5.6, "Inter-Bold", GREEN, "center")
+    arrow(c, xs[2], cy - dh, xs[3] - bw * 0.52, y_lo, PLUM, 0.75, 3.2)
+    txt(c, (xs[2] + xs[3]) * 0.48, y_lo - 7, "No", 5.6, "Inter-Bold", PLUM, "center")
+    arrow(c, xs[3] + bw * 0.52, y_hi, xs[4] - bw * 0.42, cy + 4, INK, 0.75, 3.2)
+    arrow(c, xs[3] + bw * 0.52, y_lo, xs[4] - bw * 0.42, cy - 4, INK, 0.75, 3.2)
+
+
+def pictograph_chart(c, x, y, w, h, rows=(("Solar", 4.5), ("Wind", 3.0), ("Hydro", 2.5), ("Biomass", 1.5)),
+                     key_lbl="Key: 1 full icon = 10 GWh"):
+    """Clean vector pictogram with whole and half circular tokens."""
+    n = len(rows)
+    top_y = y + h - 12
+    row_h = (h - 22) / max(1, n)
+    lx = x + 58
+    line(c, lx, y + 14, lx, top_y + 4, INK, 0.8)
+    for idx, (cat, count) in enumerate(rows):
+        cy = top_y - (idx + 0.5) * row_h
+        txt(c, lx - 6, cy - 2.5, cat, 6.8, "Inter-Semi", INK, "right")
+        whole = int(count)
+        frac = count - whole
+        r = min(5.2, row_h * 0.34)
+        for k in range(whole):
+            cx = lx + 12 + k * (2.5 * r)
+            dot(c, cx, cy, r=r, fill=TERRA, stroke=GREEN)
+        if frac >= 0.25:
+            cx = lx + 12 + whole * (2.5 * r)
+            c.saveState()
+            c.setFillColor(GOLD_PALE)
+            c.setStrokeColor(GREEN)
+            c.setLineWidth(0.75)
+            c.wedge(cx - r, cy - r, cx + r, cy + r, 90, 180, stroke=1, fill=1)
+            c.restoreState()
+    txt(c, lx, y + 3, key_lbl, 6.2, "Inter-Bold", NAVY, "left")
+
+
+def select_topic_opener(title, branch, ch=1):
+    """Return a bespoke topic-matched dual-panel chapter opener illustration."""
+    t = title.lower()
+    if "venn" in t or ("set" in t and "offset" not in t):
+        return make_dual_opener(
+            "Three-Set Logical Partition", venn3,
+            dict(labels=("A", "B", "C"), counts=("6", "5", "7", "3", "2", "4", "3", "4")),
+            "Interval & Error-Bound Continuum", bounds_interval,
+            dict(center="12.5", lo="12.45", hi="12.55", unit="u"),
+        )
+    if "probabil" in t or "chance" in t or "combinat" in t or "bayes" in t:
+        return make_dual_opener(
+            "Two-Stage Conditional Tree", tree_diagram,
+            dict(s1=(("A", "3/5"), ("A'", "2/5")), s2a=(("B", "3/4"), ("B'", "1/4")), s2b=(("B", "1/3"), ("B'", "2/3"))),
+            "Sample-Space Lattice", sample_space_grid,
+            dict(row_vals=("1", "2", "3", "4"), col_vals=("1", "2", "3", "4"), target_sums=(5, 6)),
+        )
+    if "statistic" in t or "univariate" in t or "bivariate" in t or "histogram" in t or "data" in t or "cumulative" in t:
+        return make_dual_opener(
+            "Cumulative Frequency & Quartiles", cum_freq_curve,
+            dict(xs=(0, 10, 20, 30, 40, 50), ys=(0, 7, 24, 47, 56, 60), xlab="Score"),
+            "Bivariate Regression Trend", scatter_plot,
+            dict(pts=((1, 2.2), (2, 3.5), (3, 4.4), (4, 5.9), (5, 7.1), (6, 8.3))),
+        )
+    if "circle theorem" in t:
+        return make_dual_opener(
+            "Central vs Inscribed Angle Theorem", circle_theorem,
+            dict(mode="central", labels=("124\u00b0", "62\u00b0")),
+            "Cyclic Quadrilateral Geometry", circle_theorem,
+            dict(mode="cyclic", labels=("108\u00b0", "72\u00b0")),
+        )
+    if "trigonomet" in t or "sine" in t or "pythag" in t or "bearing" in t:
+        return make_dual_opener(
+            "Right-Angled & 3D Elevation", right_triangle_trig,
+            dict(a="7.5 m", b="10.0 m", hyp="12.5 m", angle_lbl="\u03b8", mode="trig"),
+            "General Sine & Cosine Triangle", non_right_trig,
+            dict(mode="triangle", sides=("9 cm", "12 cm", "c"), angles=("52\u00b0", "B", "C")),
+        )
+    if "vector" in t or "matri" in t or "transform" in t:
+        return make_dual_opener(
+            "Planar Geometric Transformation", coord_grid,
+            dict(polygon_pts=[(-4, 1), (-1, 1), (-2, 3)], poly2_pts=[(1, -1), (4, -1), (2, -3)], mirror_axis="y"),
+            "Directed Vector Resultant", linear_graph,
+            dict(xlim=(0, 6), ylim=(0, 5), lines=[((2/3), 0, "u + v", TERRA)], points=[(3, 2, "P"), (6, 4, "Q")]),
+        )
+    if "cone" in t or "sphere" in t or "cylinder" in t or "mensuration" in t or "surface area" in t or "perimeter" in t:
+        return make_dual_opener(
+            "3D Tapered & Curved Solids", mensuration_shape,
+            dict(kind="cone", dims=("r = 6 cm", "h = 8 cm", "l = 10 cm")),
+            "Composite Cross-Section Prism", mensuration_shape,
+            dict(kind="cylinder", dims=("r = 5 cm", "h = 12 cm")),
+        )
+    if "coordinate" in t or "simultaneous" in t or "inequalit" in t or "linear programming" in t:
+        return make_dual_opener(
+            "Intersecting Linear System", linear_graph,
+            dict(xlim=(-1, 6), ylim=(-1, 6), lines=[(-1, 5, "x + y = 5", GREEN), (1, -1, "y = x - 1", TERRA)], points=[(3, 2, "(3, 2)")]),
+            "Feasible Half-Plane Region", linear_graph,
+            dict(xlim=(0, 6), ylim=(0, 6), lines=[(-1, 5, "x + y <= 5", NAVY)], shade_region=[(0, 0), (5, 0), (0, 5)]),
+        )
+    if "sequence" in t or "series" in t or "sigma" in t or "pattern" in t:
+        return make_dual_opener(
+            "Structured Pattern Progression", tile_pattern,
+            dict(base=2, add=3, stages=3, title="Term"),
+            "Geometric Convergence & Growth", growth_curve,
+            dict(p0=100, rate=0.35, years=6, label="u_n = u_1 r^(n-1)"),
+        )
+    if "exponent" in t or "logarithm" in t or "financial" in t or "rate" in t or "proportion" in t or "variation" in t:
+        return make_dual_opener(
+            "Exponential Growth Trajectory", growth_curve,
+            dict(p0=500, rate=0.22, years=7, label="f(x) = k a^x"),
+            "Proportional Allocation Model", bar_model,
+            dict(parts=(("Part A", 5), ("Part B", 3)), total_lbl="Proportional Split"),
+        )
+    if "quadratic" in t or "parabola" in t or "polynomial" in t or "function" in t or "calculus" in t or "derivative" in t:
+        return make_dual_opener(
+            "Parabola Turning Point & Roots", curve_graph,
+            dict(kind="parabola", coeffs=(1, -2, -3), xlim=(-3, 5), ylim=(-5, 6)),
+            "Composite Mapping Architecture", func_machine,
+            dict(op1="g(x)", op2="f(u)", inp="x", out="f(g(x))"),
+        )
+    if "network" in t or "algorithm" in t or "project" in t or "eassessment" in t:
+        return make_dual_opener(
+            "Weighted Network Optimization", network_graph, dict(),
+            "Algorithmic Decision Structure", flowchart_diagram, dict(),
+        )
+    if "angle" in t or "polygon" in t or "congruen" in t or "similar" in t or "deductive" in t:
+        return make_dual_opener(
+            "Parallel & Polygon Angle Reasoning", angle_figure,
+            dict(mode="parallel", labels=("118\u00b0", "62\u00b0")),
+            "Euclidean Locus Construction", compass_construction,
+            dict(kind="bisector"),
+        )
+    if "fraction" in t or "decimal" in t or "percent" in t or "ratio" in t:
+        return make_dual_opener(
+            "Rational Equivalence Model", fraction_strip,
+            dict(rows=((3, 4, "3/4"), (6, 8, "6/8"), (9, 12, "9/12"))),
+            "Proportional Bar Structure", bar_model,
+            dict(parts=(("3", 3), ("2", 2)), total_lbl="100%"),
+        )
+    if "surd" in t or "index" in t or "indices" in t or "bound" in t or "integer" in t or "prime" in t:
+        return make_dual_opener(
+            "Measurement Accuracy Interval", bounds_interval,
+            dict(center="25.0", lo="24.95", hi="25.05", unit="cm"),
+            "Prime & Radical Structure", factor_tree,
+            dict(root=72, pair1=(8, 9), leaves=((2, 4), (3, 3))),
+        )
+    return opener_ch01
+
+
+# =====================================================================
+# UNIVERSAL COMPATIBILITY ADAPTERS ACROSS ALL VOLUMES (MYP 1-5)
+# =====================================================================
+_orig_venn3 = venn3
+def venn3(c, x, y, w, h, labels=("A", "B", "C"), counts=("4", "5", "6", "2", "3", "1", "2", "5"),
+          u_label="U", regions=None, u_total=None):
+    if regions is not None:
+        counts = tuple(str(regions.get(k, "")) for k in ("A", "B", "C", "AB", "BC", "AC", "ABC", "out"))
+    if u_total is not None and u_label == "U":
+        u_label = f"U (n = {u_total})"
+    return _orig_venn3(c, x, y, w, h, labels=labels, counts=counts, u_label=u_label)
+
+
+_orig_ssg = sample_space_grid
+def sample_space_grid(c, x, y, w, h, row_vals=("1", "2", "3", "4"), col_vals=("1", "2", "3", "4"),
+                      target_sums=(5, 6), row_lbl="Die A", col_lbl="Die B",
+                      rows=None, cols=None, highlight_fn=None, title=None):
+    if rows is not None:
+        row_vals = tuple(str(v) for v in rows)
+    if cols is not None:
+        col_vals = tuple(str(v) for v in cols)
+    if highlight_fn is not None:
+        ts = set()
+        for rv in row_vals:
+            for cv in col_vals:
+                try:
+                    ri, ci = int(rv), int(cv)
+                    if highlight_fn(ri, ci):
+                        ts.add(ri + ci)
+                except Exception:
+                    pass
+        if ts:
+            target_sums = tuple(sorted(ts))
+    if title is not None:
+        col_lbl = title
+    return _orig_ssg(c, x, y, w, h, row_vals=row_vals, col_vals=col_vals,
+                     target_sums=target_sums, row_lbl=row_lbl, col_lbl=col_lbl)
+
+
+def chapter_opener_split(c, x, y, w, h, left_fn, right_fn, left_title="Visual Model A", right_title="Visual Model B"):
+    return make_dual_opener(left_title, left_fn, {}, right_title, right_fn, {})(c, x, y, w, h)
+
+
+def inequality_ray(c, x, y, w, h, val=0, op=">=", vmin=-5, vmax=5, label=""):
+    rdir = "gt" if ">" in op else "lt"
+    closed = "=" in op
+    step = max(1, int(round((vmax - vmin) / 8)))
+    return number_line(c, x, y, w, h, vmin=vmin, vmax=vmax, step=step, marks=(), ray=(val, rdir, closed, label))
+
+
+def coord_plane(c, x, y, w, h, xlim=(-5, 5), ylim=(-5, 5), lines=(), pts=None, points=None, shade_region=None):
+    norm_lines = tuple((ls[0], ls[1], ls[2] if len(ls) > 2 else "") for ls in lines) if lines else ()
+    return linear_graph(c, x, y, w, h, xlim=xlim, ylim=ylim, lines=norm_lines,
+                        points=(pts if pts is not None else points), shade_region=shade_region)
+
+
+def circle_theorem_fig(c, x, y, w, h, mode="tangent", labels=("90\u00b0", "PA = PB")):
+    m = mode if mode in ("central", "semicircle", "tangent", "cyclic") else "tangent"
+    return circle_theorem(c, x, y, w, h, mode=m, labels=labels)
+
+
+def non_right_triangle(c, x, y, w, h, a_lbl="a", b_lbl="b", c_lbl="c", A_lbl="A", B_lbl="B", C_lbl="C"):
+    return non_right_trig(c, x, y, w, h, mode="triangle", sides=(a_lbl, b_lbl, c_lbl), angles=(C_lbl or A_lbl, B_lbl, A_lbl))
+
+
+_orig_scatter = scatter_plot
+def scatter_plot(c, x, y, w, h, pts=((1, 2.1), (2, 3.4), (3, 4.2), (4, 5.8), (5, 6.9), (6, 8.1)),
+                 fit=(1.0, 1.2), xlab="x", ylab="y", line_ab=None, r_lbl=None):
+    if line_ab is not None:
+        fit = line_ab
+    return _orig_scatter(c, x, y, w, h, pts=pts, fit=fit, xlab=xlab, ylab=ylab)
+
+
+

@@ -1384,10 +1384,34 @@ def _ch12_item(k, marks=None):
     return qd, f"Net `${net}` ({fair_s})", f"Revenue `= {n_pl}\u00d7${ticket} = ${rev}`; expected wins `= {n_pl}\u00d7({win_sectors}/{tot_sectors}) = {n_pl*win_sectors//tot_sectors}`, payout `= ${pay}`; surplus `= ${net}`."
 
 
+from qgen_myp1_enriched import (
+    gen_extra_ch01, gen_extra_ch05, gen_extra_ch07,
+    gen_ch10, gen_ch11, gen_ch12, gen_ch13,
+    make_crit_b_split, make_crit_d_split,
+)
+
+
+def _blend(base_fn, extra_fn):
+    def _fn(k, marks=None):
+        return extra_fn(k, marks=marks) if (k % 5 == 4) else base_fn(k, marks=marks)
+    return _fn
+
+
 CH_GEN_MAP = {
-    1: _ch01_item, 2: _ch02_item, 3: _ch03_item, 4: _ch04_item,
-    5: _ch05_item, 6: _ch06_item, 7: _ch07_item, 8: _ch08_item,
-    9: _ch09_item, 10: _ch10_item, 11: _ch11_item, 12: _ch12_item,
+    1: _blend(_ch01_item, gen_extra_ch01),
+    2: _ch02_item,
+    3: _ch03_item,
+    4: _ch04_item,
+    5: _blend(_ch05_item, gen_extra_ch05),
+    6: _ch06_item,
+    7: _blend(_ch07_item, gen_extra_ch07),
+    8: _ch08_item,
+    9: _ch09_item,
+    10: gen_ch10,
+    11: gen_ch11,
+    12: gen_ch12,
+    13: gen_ch13,
+    14: _ch12_item,
 }
 
 
@@ -1397,6 +1421,10 @@ CH_GEN_MAP = {
 
 def _make_crit_b(ch):
     """Two full multi-part Criterion B pattern investigations per chapter with tables/diagrams & full solutions."""
+    if ch in (10, 11, 12, 13):
+        return make_crit_b_split(ch)
+    if ch == 14:
+        ch = 12
     if ch == 1:
         q1 = q(
             "**Investigation B1 \u2014 Palindromic Place-Value Differences:** Choose two-digit numbers `AB` (`10A + B` with `A > B`) and subtract their digit-reversals `BA` (`10B + A`).\n"
@@ -1547,6 +1575,10 @@ def _make_crit_b(ch):
 
 def _make_crit_d(ch):
     """Two full real-life modelling Criterion D tasks per chapter with tables/diagrams & complete evaluation."""
+    if ch in (11, 12, 13):
+        return make_crit_d_split(ch)
+    if ch == 14:
+        ch = 12
     d_specs = {
         1: [
             ("Emergency Water Purification Fleet", CITIES[0],
@@ -1767,13 +1799,13 @@ def _make_exam_qs(ch, gen_fn):
     return out
 
 
-def build_chapter_qpack(ch):
-    """Assemble all computationally verified question & worked-solution sets for Chapter `ch` (1..12)."""
+def build_chapter_qpack(ch, n_wes=6):
+    """Assemble all computationally verified question & worked-solution sets for Chapter `ch` (1..14)."""
     gen = CH_GEN_MAP[ch]
     base = ch * 1000
 
     warmup = [gen(base + 1 + i) for i in range(5)]
-    try_sets = [[gen(base + 20 + w * 10 + j) for j in range(4)] for w in range(6)]
+    try_sets = [[gen(base + 20 + w * 10 + j) for j in range(4)] for w in range(n_wes)]
     core = [gen(base + 100 + i) for i in range(25)]
     developing = [gen(base + 200 + i) for i in range(20)]
     challenge = [gen(base + 300 + i) for i in range(15)]

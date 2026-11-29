@@ -1,196 +1,197 @@
-"""MYP Mathematics 4 — Chapter 06: Quadratic, Cubic, Reciprocal and Exponential Functions & Graphs."""
+"""MYP Mathematics 4 — Chapter 06: Quadratic Equations: Factorising, Completing the Square & Quadratic Formula."""
 import diagrams as D
 from qgen_myp4 import build_chapter_qpack
 from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
 
-QP = build_chapter_qpack(6)
 
 SPEC = {
     "num": 6,
     "branch": "Algebra",
-    "unit_title": "Polynomial, Hyperbolic & Exponential Families and Non-Linear Intersections",
-    "title": "Quadratic, Cubic, Reciprocal and Exponential Functions & Graphs",
-    "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  CURVE FAMILIES, ASYMPTOTES & SYSTEMS",
-    "key_concept": "Relationships",
-    "related_concepts": "Change, Representation, Models",
-    "global_context": "Personal and cultural expression",
-    "soi": "Every algebraic family—parabolic, cubic, hyperbolic, and exponential—carries a unmistakable geometric signature of roots, turning points, and asymptotes.",
+    "unit_title": "Completing the Square, Universal Roots & Discriminant Logic",
+    "title": "Quadratic Equations: Factorising, Completing the Square & Quadratic Formula",
+    "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  VERTEX FORM, FORMULA & \u0394",
+    "key_concept": "Logic",
+    "related_concepts": "Equivalence, Generalization, Justification",
+    "global_context": "Scientific and technical innovation",
+    "soi": "Al-Khwarizmi's geometric square-completion transforms any quadratic `ax^2 + bx + c` into vertex form, proving the universal quadratic formula and encoding root multiplicity inside `\u0394 = b^2 - 4ac`.",
     "criteria": "A, B, C, D",
-    "atl_focus": "Thinking (switching fluently among 3 parabola forms) & Communication (asymptote equations)",
+    "atl_focus": "Thinking (proving the quadratic formula deductively) & Self-management (choosing the fastest method)",
     "intro": (
-        "Chapter 6 brings together the four flagship non-linear function families of MYP 4: **three equivalent "
-        "parabola forms** (`standard`, `factored`, `vertex`), **cubic polynomials** (`S-curves` & end behaviour), "
-        "**translated rectangular hyperbolas (`y = a/(x - h) + q`)** with horizontal & vertical asymptotes, and "
-        "**exponential curves (`y = k b^x + c`)**, culminating in **`[EXTENDED]` non-linear simultaneous systems & "
-        "line–curve tangency**."
+        "In MYP 3 Chapters 4 & 6 you solved factorisable quadratics. What when `x^2 + 6x - 4 = 0` has **irrational** "
+        "roots? Around 820 CE in Baghdad, Muhammad ibn Musa al-Khwarizmi literally **completed a geometric square** "
+        "to solve every quadratic! Chapter 6 masters **completing the square** (`(x + h)^2 + k` and **`[EXTENDED]`** "
+        "`a(x - h)^2 + k`), **proves the Quadratic Formula from scratch**, analyses the **discriminant `\u0394 = b^2 - 4ac`**, "
+        "and solves **`[EXTENDED]` parameter & disguised-quadratic equations**."
     ),
     "objectives": [
-        "Convert fluently between standard `ax^2+bx+c`, factored `a(x-r_1)(x-r_2)`, and vertex `a(x-h)^2+k` parabola forms, and find equations from graphs.",
-        "Sketch **cubic curves** `y = a(x - r_1)(x - r_2)(x - r_3)` and `y = a(x - r_1)^2(x - r_2)` (tangent bounce at repeated root!).",
-        "Identify **vertical (`x = h`)** and **horizontal (`y = q`) asymptotes** and domains/ranges of `y = a/(x - h) + q` and `y = k b^x + c`.",
-        "**`[EXTENDED]`** Solve **linear–quadratic** and **linear–reciprocal** simultaneous systems and use `\u0394` to classify `2`, `1` (`tangent`), or `0` intersections.",
+        "Complete the square for monic `x^2 + bx + c` and **`[EXTENDED]`** non-monic `ax^2 + bx + c = a(x - h)^2 + k` to read exact turning points and extrema.",
+        "Derive and apply the **Quadratic Formula** `x = (-b \u00b1 \u221a(b^2 - 4ac)) / (2a)` (`a \u2260 0`) in exact surd and decimal forms.",
+        "Use the **discriminant `\u0394 = b^2 - 4ac`** to classify roots (`\u0394 > 0`, `\u0394 = 0`, `\u0394 < 0`) and **`[EXTENDED]`** solve parameter problems.",
+        "**`[EXTENDED]`** Recognise and solve **disguised quadratics** (`x^4 + px^2 + q = 0`, `x - 5\u221ax + 6 = 0`, `2^{2x} - 5\u00b72^x + 4 = 0`).",
     ],
-    "prior": "MYP 3 Chapter 6 (Introductory parabolas) and MYP 4 Chapters 4 & 5 (Completing the square, `\u0394`, domain & range)",
-    "warmup_diag": lambda c, x, y, w, h: D.curve_graph(c, x, y, w, h, kind="cubic", coeffs=(1, 0, -3, 0), xlim=(-2.5, 2.5), ylim=(-4, 4), label="y = x\u00b3 - 3x"),
-    "warmup_diag_h": 60,
+    "prior": "MYP 3 Chapters 2, 4 & 6 (Surds, quadratic factorisation & parabola graphs)",
+    "warmup_diag": lambda c, x, y, w, h: D.area_brackets(c, x, y, w, h, top_terms=("x", "+ 3"), side_terms=("x", "+ 3"), cells=(("x\u00b2", "3x"), ("3x", "+ 9!"))),
+    "warmup_diag_h": 58,
     "explore": {
-        "title": "Why Does a Single Root Cross the Axis While a Squared Factor `(x - r)^2` Bounces?!",
-        "intro": "Compare `f(x) = (x + 2)(x - 1)(x - 3)` against `g(x) = (x + 2)(x - 1)^2` near `x = 1`.",
+        "title": "Al-Khwarizmi's Missing Corner Tile: Proving the Quadratic Formula Yourself!",
+        "intro": "Start with the completely general quadratic `ax^2 + bx + c = 0` (`a \u2260 0`) and divide through by `a`: `x^2 + (b/a)x + c/a = 0`.",
         "steps": [
-            "Test `x = 0.9` and `x = 1.1` in `(x - 1)`: `(x - 1)` **flips sign** from `-0.1` to `+0.1`, so `f(x)` **crosses** the `x`-axis!",
-            "Now test `x = 0.9` and `x = 1.1` in `(x - 1)^2`: `(-0.1)^2 = +0.01` and `(+0.1)^2 = +0.01`—the sign **does NOT flip**!",
-            "What must the graph of `g(x)` do at `(1, 0)` without crossing to the other side?",
+            "Split the middle rectangle `(b/a)x` into two equal strips `(b/(2a))x + (b/(2a))x` along the sides of an `x \u00d7 x` square: what tiny corner square is missing to complete `(x + b/(2a))^2`? (**`(b/(2a))^2 = b^2 / (4a^2)`**!)",
+            "Rewrite `(x + b/(2a))^2 = b^2 / (4a^2) - c/a = (b^2 - 4ac) / (4a^2)`!",
+            "Take `\u00b1\u221a` of both sides (`\u221a(4a^2) = 2|a|`) and subtract `b/(2a)`: what timeless formula appears before your eyes?!",
         ],
-        "conjecture": "Odd-multiplicity factors `(x - r)^1` **cross** the `x`-axis; even-multiplicity factors `(x - r)^2` **touch and bounce tangentially**!",
+        "conjecture": "**`x = (-b \u00b1 \u221a(b^2 - 4ac)) / (2a)`**—and the expression inside `\u221a(\u22ef)` (`\u0394 = b^2 - 4ac`) decides how many real solutions exist!",
     },
     "sections": [
         {
             "num": "6.1",
-            "title": "The Three Parabola Forms & Reconstructing Equations From Graphs",
-            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  THREE VIEWS",
+            "title": "Completing the Square & Vertex Form (`(x - h)^2 + k` & `[EXTENDED] a(x - h)^2 + k`)",
+            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  STANDARD & [EXTENDED]",
             "paragraphs": [
-                "\u2022 **Standard `y = ax^2 + bx + c`:** instant `y`-intercept `(0, c)`.\n"
-                "\u2022 **Factored `y = a(x - r_1)(x - r_2)`:** instant `x`-intercepts `(r_1, 0), (r_2, 0)` — **use this form whenever roots + 1 point are given**!\n"
-                "\u2022 **Vertex `y = a(x - h)^2 + k`:** instant turning point `(h, k)` — **use this form whenever the vertex + 1 point are given**! (**Never** assume `a = 1`—always substitute the extra point to solve for `a`!)",
+                "For monic `x^2 + bx + c`: halve `b` to `b/2`, write `(x + b/2)^2`, and **subtract `(b/2)^2` immediately** so equivalence holds: **`x^2 + bx + c \u2261 (x + b/2)^2 - (b/2)^2 + c`**.",
+                "**`[EXTENDED]` Non-monic (`a \u2260 1`):** factor `a` out of the first two terms ONLY (`2x^2 - 12x + 7 = 2[x^2 - 6x] + 7 = 2[(x - 3)^2 - 9] + 7 = 2(x - 3)^2 - 11`—watch `2 \u00d7 (-9) = -18`!). Because `(x - h)^2 \u2265 0` for all `x \u2208 \u211d`, vertex `(h, k)` is the **global minimum** (`a > 0`) or **global maximum** (`a < 0`)—without any calculus!",
             ],
             "key_terms": [
-                ("Asymptote", "Straight line that a curve approaches arbitrarily closely as `x \u2192 \u00b1\u221e` or `y \u2192 \u00b1\u221e`."),
-                ("Tangent line", "Line meeting a smooth curve locally in a repeated root (`\u0394 = 0` for conics/quadratics)."),
+                ("Vertex form", "`a(x - h)^2 + k`, displaying turning point `(h, k)` and axis `x = h` by inspection."),
+                ("Discriminant (`\u0394`)", "`\u0394 = b^2 - 4ac`, determining the number and rationality of roots."),
             ],
         },
         {
             "num": "6.2",
-            "title": "Cubic Polynomials (`y = ax^3 + bx^2 + cx + d`)",
-            "Badge": "CRITERION A, C  \u2666  REPRESENTATION  \u2666  END BEHAVIOUR",
+            "title": "The Quadratic Formula & Strategic Method Selection",
+            "Badge": "CRITERION A, C  \u2666  GENERALIZATION  \u2666  EXACT & DECIMAL",
             "paragraphs": [
-                "If `a > 0`, `y \u2192 -\u221e` on the far left and `y \u2192 +\u221e` on the far right (`bottom-left to top-right`); if `a < 0`, it runs `top-left to bottom-right`. Every real cubic crosses the `x`-axis **at least once** (and up to `3` times), with at most `2` local turning points.",
+                "Before plugging into `x = (-b \u00b1 \u221a(b^2 - 4ac))/(2a)`, rearrange to **`ax^2 + bx + c = 0`** and read signs carefully (`for 3x^2 - 5x - 2 = 0: a = 3, b = -5, c = -2`, so `-b = +5` and `b^2 = (-5)^2 = +25`!).\n"
+                "**Strategic choice:** `(1)` Quick inspection factorisation (`3` seconds if `\u0394` is a small square!); `(2)` Completing the square when vertex/range is also needed or `a = 1` with even `b`; `(3)` Quadratic formula for general coefficients or decimal roots.",
             ],
         },
         {
             "num": "6.3",
-            "title": "Translated Reciprocal Hyperbolas & Exponential Curves",
-            "Badge": "CRITERION A, C  \u2666  CHANGE  \u2666  ASYMPTOTES",
+            "title": "The Discriminant `\u0394 = b^2 - 4ac` & `[EXTENDED]` Parameter Problems",
+            "Badge": "CRITERION A, B  \u2666  LOGIC  \u2666  STANDARD & [EXTENDED]",
             "paragraphs": [
-                "1. **Rectangular hyperbola `y = a / (x - h) + q`:** vertical asymptote **`x = h`** (`domain x \u2260 h`), horizontal asymptote **`y = q`** (`range y \u2260 q`), occupying quadrants `1 & 3` relative to `(h, q)` if `a > 0` (`2 & 4` if `a < 0`).\n"
-                "2. **Exponential curve `y = k \u00b7 b^x + c` (`b > 0, b \u2260 1`):** domain `\u211d`, horizontal asymptote **`y = c`** (`range y > c` if `k > 0`; `y < c` if `k < 0`), `y`-intercept `(0, k + c)` (**NOT `(0, k)`** when `c \u2260 0`!).",
+                "\u2022 **`\u0394 > 0`:** **Two distinct real roots** (`2` `x`-intercepts; rational iff `\u0394` is a perfect square for rational `a,b,c`!).\n"
+                "\u2022 **`\u0394 = 0`:** **One repeated real root** `x = -b/(2a)` (parabola **touches** the `x`-axis tangentially!).\n"
+                "\u2022 **`\u0394 < 0`:** **Zero real roots** (parabola floats strictly above or strictly below the `x`-axis).",
             ],
             "diagram": {
-                "fn": lambda c, x, y, w, h: D.curve_graph(c, x, y, w, h, kind="exp", coeffs=(2, 2, -3), xlim=(-3, 3), ylim=(-4, 14), label="y = 2(2^x) - 3"),
+                "fn": lambda c, x, y, w, h: D.curve_graph(c, x, y, w, h, kind="parabola", coeffs=(1, -4, 4), xlim=(-1, 5), ylim=(-2, 9), label="\u0394 = 0: touches at x = 2"),
                 "h": 58,
-                "cap": "Exponential curve y = 2(2^x) - 3: horizontal asymptote y = -3 and y-intercept (0, -1).",
+                "cap": "When \u0394 = b\u00b2 - 4ac = 0, the vertex sits directly on the x-axis (repeated root).",
             },
         },
         {
             "num": "6.4",
-            "title": "`[EXTENDED]` Non-Linear Simultaneous Systems & Line–Parabola Tangency",
-            "Badge": "CRITERION A, B  \u2666  SYSTEMS  \u2666  [EXTENDED]",
+            "title": "`[EXTENDED]` Disguised Quadratics (`u`-Substitution)",
+            "Badge": "CRITERION A, C  \u2666  FORM  \u2666  [EXTENDED]",
             "paragraphs": [
-                "Substituting `y = mx + c` into `y = ax^2 + bx + d` (or `x^2 + y^2 = r^2` or `xy = k`!) creates a quadratic in `x` whose discriminant `\u0394` tells the whole geometric story: **`\u0394 > 0` (`secant`: `2` intersections)**, **`\u0394 = 0` (`tangent`: `1` touch point)**, **`\u0394 < 0` (`misses` completely)**!",
+                "Any three-term equation `a[g(x)]^2 + b[g(x)] + c = 0` where one power is **double** the other collapses via **`u = g(x)`**! Classic families: **biquadratics** (`u = x^2 \u2265 0`), **radical quadratics** (`u = \u221ax \u2265 0`), and **exponential quadratics** (`u = 2^x > 0`—reject any `u \u2264 0`!).",
             ],
         },
     ],
     "worked_examples": [
         {
-            "title": "Finding a Parabola's Equation From Roots & `y`-Intercept",
-            "problem": "A parabola crosses the `x`-axis at `(-1, 0)` and `(5, 0)` and crosses the `y`-axis at `(0, 10)`. Find its equation in standard form `y = ax^2 + bx + c`.",
+            "title": "`[EXTENDED]` Non-Monic Completing the Square & Maximum Value",
+            "problem": "Express `-2x^2 + 12x - 11` in the form `a(x - h)^2 + k` and state its maximum value.",
             "steps": [
-                ("Start in factored form `y = a(x + 1)(x - 5)`!", "Substitute `(0, 10)`: `10 = a(1)(-5) = -5a \u21d2 a = -2`"),
-                ("Expand `-2(x^2 - 4x - 5)`", "`y = -2x^2 + 8x + 10`"),
+                ("Factor `-2` from `x^2` and `x` terms!", "`-2(x^2 - 6x) - 11`"),
+                ("Complete inside & distribute `-2`!", "`-2[(x - 3)^2 - 9] - 11 = -2(x - 3)^2 + 18 - 11 = -2(x - 3)^2 + 7`"),
             ],
-            "answer": "`y = -2x^2 + 8x + 10`",
-            "check": "`a = -2 < 0` (`\u2229`-shaped, rising from `0` at `x=-1` through `10` at `x=0`!) \u2713.",
+            "answer": "`-2(x - 3)^2 + 7`; maximum value `7` at `x = 3`",
+            "check": "Expand `-2(x^2 - 6x + 9) + 7 = -2x^2 + 12x - 11` \u2713!",
         },
         {
-            "title": "Asymptotes & Intercepts of a Reciprocal Function",
-            "problem": "For `f(x) = 6 / (x - 2) - 3`, state both asymptotes and both axis intercepts.",
+            "title": "Exact Surd & Decimal Roots via Quadratic Formula",
+            "problem": "Solve `2x^2 - 6x - 3 = 0` in simplified surd form and to `2` d.p.",
             "steps": [
-                ("Asymptotes by inspection", "Vertical `x = 2`, Horizontal `y = -3`"),
-                ("`y`-intercept (`x = 0`) & `x`-intercept (`y = 0`)", "`f(0) = 6/(-2) - 3 = -6 \u2192 (0, -6)`; `6/(x - 2) = 3 \u21d2 x - 2 = 2 \u21d2 (4, 0)`"),
+                ("Identify `a = 2, b = -6, c = -3` \u2192 `\u0394`", "`\u0394 = (-6)^2 - 4(2)(-3) = 36 + 24 = 60`"),
+                ("Substitute & simplify `\u221a60 = 2\u221a15`!", "`x = (6 \u00b1 2\u221a15) / 4 = (3 \u00b1 \u221a15) / 2` (`x \u2248 3.44` or `-0.44`)"),
             ],
-            "answer": "Asymptotes `x = 2, y = -3`; intercepts `(0, -6)` and `(4, 0)`",
-            "check": "Domain `x \u2260 2`, Range `y \u2260 -3` \u2713.",
+            "answer": "`x = (3 \u00b1 \u221a15) / 2` (`3.44` or `-0.44`)",
+            "check": "Divide BOTH `6` AND `2\u221a15` by `2` when simplifying `/4` to `/2`!",
         },
         {
-            "title": "Newton's Law of Cooling (`Exponential Decay to Room Temperature`)",
-            "problem": "Hot tea cools according to `T(t) = 68(0.85)^t + 22` (`\u00b0C` after `t` minutes). State `(a)` its initial temperature, `(b)` room temperature (horizontal asymptote), and `(c)` temperature after `10` minutes (`1` d.p.).",
+            "title": "`[EXTENDED]` Discriminant Parameter Problem (`Repeated Root`)",
+            "problem": "Find all values of `k` for which `kx^2 + (2k + 2)x + (k + 3) = 0` (`k \u2260 0`) has **equal roots**.",
             "steps": [
-                ("At `t = 0`: `68(1) + 22`!", "`T(0) = 90\u00b0C` (**NOT `68\u00b0C`!**)"),
-                ("As `t \u2192 \u221e`: `0.85^t \u2192 0`", "Room temperature `= 22\u00b0C`; `T(10) = 68(0.85)^{10} + 22 \u2248 35.4\u00b0C`"),
+                ("Set `\u0394 = b^2 - 4ac = 0`", "`(2k + 2)^2 - 4(k)(k + 3) = 0`"),
+                ("Expand & solve", "`(4k^2 + 8k + 4) - (4k^2 + 12k) = 0 \u21d2 -4k + 4 = 0 \u21d2 k = 1` (`\u2260 0`)"),
             ],
-            "answer": "`(a) 90\u00b0C`, `(b) 22\u00b0C`, `(c) 35.4\u00b0C`",
-            "check": "Classic exam favourite—watch `k + c = 68 + 22 = 90` at `t = 0`!",
+            "answer": "`k = 1`",
+            "check": "At `k = 1`: `x^2 + 4x + 4 = (x + 2)^2 = 0` (repeated root `x = -2`) \u2713!",
         },
         {
-            "title": "`[EXTENDED]` Solving a Circle–Line Simultaneous System!",
-            "problem": "Find both points where the line `y = x + 1` intersects the circle `x^2 + y^2 = 25`.",
+            "title": "`[EXTENDED]` Disguised Exponential Quadratic!",
+            "problem": "Solve `3^{2x} - 12 \u00b7 3^x + 27 = 0`.",
             "steps": [
-                ("Substitute `y = x + 1` into `x^2 + y^2 = 25`!", "`x^2 + (x + 1)^2 = 25 \u21d2 2x^2 + 2x - 24 = 0 \u21d2 x^2 + x - 12 = (x + 4)(x - 3) = 0`"),
-                ("Pair each `x` with `y = x + 1`!", "`x = -4 \u21d2 y = -3`; `x = 3 \u21d2 y = 4`"),
+                ("Let `u = 3^x > 0` (`note 3^{2x} = (3^x)^2 = u^2`!)", "`u^2 - 12u + 27 = (u - 3)(u - 9) = 0 \u21d2 u = 3` or `u = 9`"),
+                ("Undo substitution `3^x = u`!", "`3^x = 3^1 \u21d2 x = 1`, or `3^x = 3^2 \u21d2 x = 2`"),
             ],
-            "answer": "`(-4, -3)` and `(3, 4)`",
-            "check": "Both satisfy `(-4)^2 + (-3)^2 = 25` and `3^2 + 4^2 = 25` \u2713!",
+            "answer": "`x = 1` or `x = 2`",
+            "check": "Never stop at `u = 3, 9`—always back-substitute to find **`x`**!",
         },
         {
-            "title": "`[EXTENDED]` Finding Tangents to a Parabola via `\u0394 = 0`",
-            "problem": "Find the value(s) of `m` for which the line `y = mx - 4` is **tangent** to `y = x^2 + 2x + 5`.",
+            "title": "`[EXTENDED]` Biquadratic Where One `u`-Branch Has No Real Roots",
+            "problem": "Find all **real** solutions of `x^4 - 5x^2 - 36 = 0`.",
             "steps": [
-                ("Equate & rearrange to `= 0`", "`x^2 + (2 - m)x + 9 = 0`"),
-                ("Tangency \u21d4 `\u0394 = 0`!", "`(2 - m)^2 - 4(1)(9) = 0 \u21d2 (2 - m)^2 = 36 \u21d2 2 - m = \u00b16 \u21d2 m = -4` or `m = 8`!"),
+                ("Let `u = x^2 \u2265 0`", "`u^2 - 5u - 36 = (u - 9)(u + 4) = 0 \u21d2 u = 9` or `u = -4`"),
+                ("Solve `x^2 = 9` and reject `x^2 = -4` over `\u211d`!", "`x = \u00b13` (`only 2 real roots`, not `4`!)"),
             ],
-            "answer": "`m = -4` or `m = 8`",
-            "check": "From `(0, -4)` outside the parabola, **two** distinct tangent lines can be drawn \u2713!",
+            "answer": "`x = 3` or `x = -3`",
+            "check": "`3^4 - 5(3^2) - 36 = 81 - 45 - 36 = 0` \u2713.",
         },
         {
-            "title": "Equation of a Cubic With a Repeated Root",
-            "problem": "Cubic `y = f(x)` touches `(2, 0)` tangentially, crosses `(-1, 0)`, and has `y`-intercept `(0, -8)`. Find `f(x)`.",
+            "title": "Revenue Optimization via Completing the Square",
+            "problem": "A theatre sells `400` tickets at `$20` each. Every `$1` price rise (`p = 20 + x`) loses `10` patrons (`n = 400 - 10x`). Find the ticket price that **maximises revenue** and the maximum revenue.",
             "steps": [
-                ("Repeated root at `2` \u2192 `(x - 2)^2`; crossing at `-1` \u2192 `(x + 1)`", "`f(x) = a(x + 1)(x - 2)^2`"),
-                ("Plug in `(0, -8)`", "`-8 = a(1)(4) = 4a \u21d2 a = -2 \u21d2 f(x) = -2(x + 1)(x - 2)^2`"),
+                ("Model `R(x) = (20 + x)(400 - 10x)`", "`R(x) = -10x^2 + 200x + 8000 = -10(x^2 - 20x) + 8000 = -10(x - 10)^2 + 9000`"),
+                ("Read peak at `x = 10`", "Optimal price `20 + 10 = $30` (`300` patrons), Max Revenue `= $9,000`!"),
             ],
-            "answer": "`f(x) = -2(x + 1)(x - 2)^2`",
-            "check": "`f(0) = -2(1)(4) = -8`, `f(2) = 0` (bounce), `f(-1) = 0` (cross) \u2713!",
+            "answer": "Price `$30`, Maximum Revenue `$9,000`",
+            "check": "Beats initial `$20 \u00d7 400 = $8,000` by `$1,000` \u2713!",
         },
     ],
     "mispractices": [
-        {"title": "Saying Initial Value of `T(t) = 68(0.85)^t + 22` Is `68`!", "work": "Read coefficient `68` as `T(0)`.", "prompt": "Plug in `t = 0`: `0.85^0 = 1`, NOT `0`!", "fix": "`T(0) = 68(1) + 22 = 90` (`k + c`)!"},
-        {"title": "Writing Asymptotes as Numbers `'2'` and `'-3'` Instead of LINE EQUATIONS!", "work": "Vertical asymptote `= 2`, horizontal `= -3`.", "prompt": "An asymptote is a **line**, so it MUST be an equation!", "fix": "Always write **`x = 2`** and **`y = -3`**!"},
-        {"title": "Assuming Leading Coefficient `a = 1` When Finding Equation From Roots!", "work": "Roots `-1` and `5` \u21d2 `y = (x + 1)(x - 5)` (`gives y(0) = -5 \u2260 10`!).", "prompt": "Infinitely many parabolas share roots `-1` and `5`!", "fix": "Include scale factor **`a`**: `y = a(x - r_1)(x - r_2)` and solve for `a`!"},
-        {"title": "Mixing Up `x_1` With `y_2` in Two-Point Non-Linear Intersections!", "work": "Paired `x = -4` with `y = 4`.", "prompt": "Keep each `(x_i, y_i)` pair strictly together!", "fix": "`x_1 = -4 \u21d2 y_1 = -3` \u2192 `(-4, -3)`."},
-        {"title": "Expanding `(x + 1)^2 = x^2 + 1` Inside `x^2 + y^2 = 25`!", "work": "`x^2 + x^2 + 1 = 25` (dropped `+ 2x`!).", "prompt": "`(x + 1)^2 = x^2 + 2x + 1`!", "fix": "Never drop middle `2ab` terms when substituting into circles/quadratics."},
-        {"title": "Drawing Exponential or Hyperbola Curves Crossing/Curling Away From Their Asymptote", "work": "Curled `2^x` back upward on the left.", "prompt": "`2^{-1}, 2^{-2}, 2^{-3}` gets steadily closer to `0`!", "fix": "Approach the asymptote smoothly and monotonically."},
-        {"title": "Drawing a Single Connected Curve Across `x = h` on a Hyperbola!", "work": "Joined left branch to right branch across `x = 2`.", "prompt": "`f(2)` is undefined!", "fix": "Hyperbola `a/(x - h) + q` has **two separate branches** split by dashed line `x = h`."},
-        {"title": "Using `(x - 2)^1` Instead of `(x - 2)^2` Where a Cubic Bounces!", "work": "Wrote `a(x + 1)(x - 2)` (that's a quadratic!).", "prompt": "Tangent touch on the `x`-axis = **even multiplicity (`^2`)**!", "fix": "Use `(x - 2)^2`."},
+        {"title": "Typing `-6^2 = -36` Instead of `(-6)^2 = +36` in `b^2 - 4ac`!", "work": "`b = -6 \u21d2 b^2 - 4ac = -36 - 4(2)(-3) = -12 < 0`!", "prompt": "`b^2` is ALWAYS `\u2265 0` for real `b`!", "fix": "Bracket **`(-6)^2 = +36`** every single time!"},
+        {"title": "Dividing Only `-b` by `2a` (`-b/(2a) \u00b1 \u221a\u0394`!)", "work": "Short fraction bar missed `\u00b1\u221a\u0394`.", "prompt": "The ENTIRE `-b \u00b1 \u221a\u0394` sits over `2a`!", "fix": "`(-b \u00b1 \u221a\u0394) / (2a)`."},
+        {"title": "Forgetting to Multiply `-(h^2)` by `a` in `a(x - h)^2 + k`!", "work": "`2(x^2 - 6x) + 7 = 2(x - 3)^2 - 9 + 7`!", "prompt": "`-9` was INSIDE `2[\u22ef]`!", "fix": "`2[(x - 3)^2 - 9] + 7 = 2(x - 3)^2 - 18 + 7 = 2(x - 3)^2 - 11`!"},
+        {"title": "Reading Vertex `(3, -11)` Off `2(x - 3)^2 - 11` as `(-3, -11)`!", "work": "Flipped neither sign or flipped `k`'s sign.", "prompt": "Ask: what `x` makes `(x - 3)^2 = 0`?!", "fix": "`x = +3` (`h` flips sign inside `(x - h)^2`; `k = -11` keeps its sign)!"},
+        {"title": "Stopping at `u = 3, 9` in a Disguised Quadratic!", "work": "Wrote `x = 3, 9` when `u = 3^x`.", "prompt": "Always check which variable was requested!", "fix": "Undo `3^x = 3 \u21d2 x = 1` and `3^x = 9 \u21d2 x = 2`."},
+        {"title": "Cancelling `6` and `4` in `(6 \u00b1 \u221a60)/4 = (3 \u00b1 \u221a60)/2`!", "work": "Divided `6` and `4` by `2` without dividing `\u221a60`!", "prompt": "Simplify `\u221a60 = 2\u221a15` FIRST, then factor `2` from the whole numerator!", "fix": "`2(3 \u00b1 \u221a15)/4 = (3 \u00b1 \u221a15)/2`."},
+        {"title": "Forgetting `-4ac` Turns POSITIVE When `c < 0`!", "work": "`36 - 4(2)(-3) = 36 - 24 = 12`.", "prompt": "Count negative signs in `-4 \u00d7 2 \u00d7 (-3)` (`two negatives = +24`)!", "fix": "`36 + 24 = 60`."},
+        {"title": "Keeping `k = 0` When `kx^2 + \u22ef = 0` Was Stated as a Quadratic!", "work": "Included `k = 0` for two equal quadratic roots.", "prompt": "If `k = 0`, is `kx^2 + \u22ef` even quadratic (`degree 2`)?!", "fix": "Verify `a = k \u2260 0`!"},
     ],
     "challenge_spotlight": {
-        "title": "`[EXTENDED]` Rewriting `(2x + 1) / (x - 2)` Into `q + a / (x - h)` by Algebraic Splitting!",
-        "problem": "How do you spot the horizontal and vertical asymptotes of `y = (2x + 1) / (x - 2)` in `5` seconds?!",
-        "hint": "Rewrite numerator `2x + 1 = 2(x - 2) + 5` and split the fraction!",
-        "solution_outline": "`(2(x - 2) + 5) / (x - 2) = 2 + 5 / (x - 2)`! Instantly: vertical asymptote **`x = 2`**, horizontal asymptote **`y = 2`** (`ratio of leading x coefficients 2/1`)—launching MYP 5 Chapter 3 Rational Functions!",
+        "title": "`[EXTENDED]` Vieta's Root–Coefficient Formulas (`r_1 + r_2 = -b/a` & `r_1 r_2 = c/a`!)",
+        "problem": "Without solving `2x^2 - 7x + 4 = 0` (whose roots `\u03b1, \u03b2` are messy surds!), find the **exact rational value** of `\u03b1^2 + \u03b2^2`!",
+        "hint": "Expand `ax^2 + bx + c \u2261 a(x - \u03b1)(x - \u03b2) = a(x^2 - (\u03b1+\u03b2)x + \u03b1\u03b2)` \u21d2 `\u03b1 + \u03b2 = 7/2` and `\u03b1\u03b2 = 2`, then use `\u03b1^2 + \u03b2^2 = (\u03b1 + \u03b2)^2 - 2\u03b1\u03b2`!",
+        "solution_outline": "`\u03b1^2 + \u03b2^2 = (7/2)^2 - 2(2) = 49/4 - 4 = 33/4`—in `10` seconds with zero square roots!",
     },
-    "applications_title": "Newton's Cooling Forensics, Boyle's Gas Hyperbolas (`PV = k`), Suspension Bridges & Bezier Curves",
-    "idu": ("Sciences (Chemistry & Physics) & Visual Arts", "Modelling Boyle's Law `P = k/V`, Newton's Law of Cooling, and cubic Bezier splines in typography/graphic design."),
-    "service": "Community Project: Using Newton's cooling & insulation curves to audit classroom heat-loss savings.",
-    "rubrics": default_rubrics(6, "Forensic Cooling Curve & Parabolic Arch Clearance"),
+    "applications_title": "Ballistic Safety Envelopes, Pricing Revenue Optimization, Bridge Arch Paraboloids & Optics",
+    "idu": ("Sciences (Physics — 2D Projectile Motion)", "Solving `y = x tan \u03b8 - g x^2 / (2 v_0^2 cos^2\u03b8)` as a quadratic in `x` (or `tan \u03b8`!)."),
+    "service": "Community Project: Pricing charity concert tickets via quadratic demand curves to maximise scholarship funds.",
+    "rubrics": default_rubrics(4, "Charity Concert Pricing & Projectile Clearance"),
     "summary": [
-        "Three parabola forms: `ax^2+bx+c` (`y`-int `c`), `a(x-r_1)(x-r_2)` (`roots`), `a(x-h)^2+k` (`vertex`).",
-        "Cubics: odd factors `(x - r)` cross; squared factors `(x - r)^2` bounce tangentially.",
-        "Hyperbola `y = a/(x - h) + q`: asymptotes **`x = h`** and **`y = q`**; Exponential `y = kb^x + c`: asymptote **`y = c`**, `y(0) = k + c`.",
-        "**`[EXTENDED]`** Line–curve quadratic discriminant: `\u0394 > 0` (`2` pts), `\u0394 = 0` (`tangent`), `\u0394 < 0` (`0` pts).",
+        "Vertex form: `ax^2 + bx + c = a(x - h)^2 + k` with vertex `(h, k)` (`h = -b/(2a)`).",
+        "Quadratic formula: `x = (-b \u00b1 \u221a(b^2 - 4ac)) / (2a)` (`a \u2260 0`).",
+        "Discriminant `\u0394 = b^2 - 4ac`: `> 0` (`2` real), `= 0` (`1` repeated / tangent), `< 0` (`0` real).",
+        "**`[EXTENDED]`** Disguised quadratics `a[g(x)]^2 + b[g(x)] + c = 0`: substitute `u = g(x)` and check domain of `u`.",
     ],
     "glossary": [
-        ("Vertical / horizontal asymptote", "Line `x = h` / `y = q` approached by a curve at extreme outputs / inputs."),
-        ("Rectangular hyperbola", "Graph of `y = a/(x - h) + q` with perpendicular asymptotes."),
-        ("Root multiplicity", "Exponent `m` of `(x - r)^m`; odd crosses, even touches tangentially."),
-        ("Secant vs tangent", "Line cutting a curve twice (`\u0394 > 0`) vs touching at a repeated point (`\u0394 = 0`)."),
+        ("Completing the square", "Rewriting `ax^2 + bx + c` as `a(x - h)^2 + k` by forming a binomial square."),
+        ("Discriminant (`\u0394`)", "`b^2 - 4ac`, governing multiplicity and nature of quadratic roots."),
+        ("Disguised quadratic", "Equation reducible to `au^2 + bu + c = 0` via substitution `u = g(x)`."),
+        ("Vieta's formulas", "Sum of roots `-b/a` and product of roots `c/a` of `ax^2 + bx + c = 0`."),
     ],
     "reflections": [
-        "Why did `y = kb^x + c` have `y`-intercept `k + c` instead of `k`?",
-        "Notice how every single graph in `6.3` (`(x - h)` and `+ q`) is really a **geometric translation** of a parent curve—previewing MYP 5 Chapter 4 Function Transformations!",
-        "How do linear, quadratic, and exponential functions behave when we sample them only at `n = 1, 2, 3, \u2026`?",
-        "Welcome to Chapter 7: **Arithmetic, Quadratic, and Geometric Sequences**!",
+        "How did Al-Khwarizmi's visual `(x + b/(2a))^2` square turn a seemingly mysterious formula into pure geometry?",
+        "Why does vertex form `a(x - h)^2 + k` find global maxima and minima instantly without needing calculus?",
+        "How does `(x - h)^2 \u2265 0` dictate the **Range** of a quadratic function? Let's formalise **Functions, Domain & Range** in Chapter 5!",
+        "Notice how Vieta's `\u03b1 + \u03b2 = -b/a` also confirms the axis of symmetry `x = (\u03b1 + \u03b2)/2 = -b/(2a)`!",
     ],
 }
 
+QP = build_chapter_qpack(SPEC["num"], n_wes=len(SPEC["worked_examples"]))
 ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 

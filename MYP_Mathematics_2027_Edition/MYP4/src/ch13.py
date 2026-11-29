@@ -1,197 +1,227 @@
-"""MYP Mathematics 4 — Chapter 13: Algorithms, Flowcharts, Networks and Graph Theory [EXTENDED]."""
+"""MYP Mathematics 4 — Chapter 13: Sampling Methods, Histograms, Cumulative Frequency and Box Plots."""
 import diagrams as D
 from qgen_myp4 import build_chapter_qpack
 from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
 
-QP = build_chapter_qpack(13)
 
 SPEC = {
     "num": 13,
-    "branch": "Algebra",
-    "unit_title": "Computational Thinking, Eulerian Trails & Network Optimization",
-    "title": "Algorithms, Flowcharts, Networks and Graph Theory [EXTENDED]",
-    "kicker": "ALGEBRA & DISCRETE  \u00b7  STANDARD ALGORITHMS & [EXTENDED] NETWORKS",
-    "key_concept": "Logic",
-    "related_concepts": "Systems, Models, Simplification",
-    "global_context": "Scientific and technical innovation",
-    "soi": "Step-by-step deterministic algorithms and abstract vertex-edge networks reduce sprawling logistical, routing, and telecommunication systems to provably optimal structures.",
+    "branch": "Statistics and Probability",
+    "unit_title": "Unbiased Sampling, Tukey Outlier Fences & Continuous Density",
+    "title": "Sampling, Box Plots, Cumulative Frequency, Histograms and Bivariate Scatter",
+    "kicker": "STATISTICS  \u00b7  STANDARD & [EXTENDED]  \u00b7  SAMPLING, OUTLIERS, FD & SCATTER",
+    "key_concept": "Relationships",
+    "related_concepts": "Representation, Validity, Approximation",
+    "global_context": "Identities and relationships",
+    "soi": "Representative sampling designs prevent selection bias at the source, while formal `1.5 \u00d7 IQR` outlier fences, ogives, and frequency-density histograms portray skewed distributions faithfully.",
     "criteria": "A, B, C, D",
-    "atl_focus": "Thinking (algorithmic trace invariants & greedy MST optimality) & Digital-literacy",
+    "atl_focus": "Critical-thinking (identifying selection/survivorship bias) & Communication (comparative distribution claims)",
     "intro": (
-        "Introduced in the 2020/2027 IB MYP Mathematics curriculum update and central to IB DP *Applications & "
-        "Interpretation HL*, Chapter 13 pairs **Standard computational algorithms** (pseudocode, flowcharts, dry-run "
-        "**trace tables**, Euclid's `GCD` algorithm, and iterative root bisection) with **`[EXTENDED]` Graph Theory & "
-        "Networks**: **Euler's Königsberg Bridge Theorem**, **Handshaking Lemma (`\u03a3 deg = 2|E|`)**, **Hamiltonian "
-        "cycles**, **Kruskal's & Prim's Minimum Spanning Tree (`MST`) algorithms**, and **Dijkstra's shortest-path "
-        "algorithm**!"
+        "No amount of fancy graphing can rescue a biased sample! Chapter 13 opens with **sampling theory** "
+        "(**simple random, systematic, stratified `n_i = (N_i/N)n`**, quota, and convenience sampling + famous historical "
+        "biases), formalises **John Tukey's `1.5 \u00d7 IQR` outlier fences** on modified box plots, sharpens **ogive "
+        "percentile & grouped-mean analysis**, and deepens **`[EXTENDED]` unequal-width histogram interpolation**."
     ),
     "objectives": [
-        "Construct and dry-run **algorithmic trace tables** for loops, conditionals, Euclid's `GCD`, and Collatz/Horner evaluations.",
-        "**`[EXTENDED]`** Apply the **Handshaking Lemma** `\u03a3 deg(v) = 2|E|` and classify connected graphs as **Eulerian** (`0` odd), **semi-Eulerian** (`2` odd), or neither, vs **Hamiltonian**.",
-        "**`[EXTENDED]`** Find **Minimum Spanning Trees (`MST`)** of weighted networks (`|V| - 1` edges) using **Kruskal's** and **Prim's** greedy algorithms.",
-        "**`[EXTENDED]`** Determine **shortest paths** across weighted networks using **Dijkstra's labelling algorithm**.",
+        "Design **simple random**, **systematic (`k = N/n`)**, and **proportional stratified (`n_i = (N_i/N)n`)** samples, and critique sampling/non-response/survivorship bias.",
+        "Apply **Tukey's `1.5 \u00d7 IQR` criterion** (`Q_1 - 1.5 IQR`, `Q_3 + 1.5 IQR`) to identify outliers and compare distributions in context (`centre + spread + skewness`).",
+        "Estimate grouped means `\u03a3(f m)/\u03a3f` and read quartiles/percentiles/interpercentile ranges off **cumulative frequency curves**.",
+        "**`[EXTENDED]`** Construct and interpolate **unequal-width histograms** (`FD = f/w`, `Area = f`, including estimating medians/counts across partial bars).",
     ],
-    "prior": "MYP 1 Chapter 4 (`HCF/LCM`), MYP 2 Chapter 9 (Euler's `V - E + F = 2`), and MYP 4 Chapter 7 (Iteration)",
-    "warmup_diag": lambda c, x, y, w, h: D.network_graph(c, x, y, w, h),
-    "warmup_diag_h": 62,
+    "prior": "MYP 2 Chapter 13 (Box plots & grouped tables) and MYP 3 Chapter 13 (Introductory ogives & frequency density)",
+    "warmup_diag": lambda c, x, y, w, h: D.box_plot(c, x, y, w, h, stats=((14, 22, 27, 34, 46, "Clinic A"), (18, 25, 31, 37, 49, "Clinic B")), vmin=10, vmax=55),
+    "warmup_diag_h": 60,
     "explore": {
-        "title": "Leonhard Euler & the Seven Bridges of Königsberg (`1736` — Birth of Graph Theory!)",
-        "intro": "Citizens of Königsberg wondered whether anyone could stroll across all `7` river bridges connecting `4` landmasses (`A, B, C, D`) **exactly once** without swimming! The `4` landmasses had bridge counts (**degrees**) **`5, 3, 3, 3`**.",
+        "title": "Abraham Wald's Returning Bombers: The Ultimate Lesson in Survivorship Bias!",
+        "intro": "In 1943, military analysts mapped bullet holes on bombers **that returned safely to base**: wings and fuselage were peppered with holes, while **engines and cockpit had almost zero holes**. Generals proposed bolting heavy armour onto the wings!",
         "steps": [
-            "Every time you **enter AND leave** an intermediate landmass `X`, how many unused bridges at `X` get used up? (**`2` bridges—an EVEN number!**)",
-            "So EVERY intermediate vertex on a walk using every edge once MUST have **even degree**! Only the **start** and **finish** (if different!) can have **odd degree**!",
-            "Since Königsberg had **FOUR odd-degree landmasses (`5, 3, 3, 3`)**, what did Euler prove in `3` sentences?!",
+            "Statistician Abraham Wald stopped them immediately: **which planes were MISSING from the sample**?!",
+            "Why did returning planes have zero engine hits? Because planes hit in the **engines** crashed and **never made it back into the dataset**!",
+            "Where did Wald put the armour—saving hundreds of aircrews?",
         ],
-        "conjecture": "**Euler's Theorem (`1736`):** A connected graph has a closed **Eulerian circuit** iff **`0` vertices have odd degree**, and an open **Eulerian trail** iff **`2` vertices have odd degree** (`starting at one odd vertex and ending at the other`)!",
+        "conjecture": "**Survivorship / selection bias** occurs whenever the sampling mechanism systematically excludes part of the target population—armour belongs on the **unscathed engines** of the survivors!",
     },
     "sections": [
         {
             "num": "13.1",
-            "title": "Algorithms, Flowcharts & Dry-Run Trace Tables (`Standard`)",
-            "Badge": "CRITERION A, C  \u2666  SYSTEMS  \u2666  COMPUTATIONAL THINKING",
+            "title": "Sampling Designs (`SRS, Systematic, Stratified`) & Sources of Bias",
+            "Badge": "CRITERION C, D  \u2666  VALIDITY  \u2666  REPRESENTATIVENESS",
             "paragraphs": [
-                "An **algorithm** is a finite, unambiguous sequence of instructions guaranteed to terminate with a defined output. When tracing loops (`WHILE` / `FOR`), build a **column-by-column trace table** recording every variable update in exact chronological order—watch `S \u2190 S + i` (**assignment**, NOT algebraic `S = S + i`!) and boundary conditions (`< n` vs `\u2264 n`!).",
+                "\u2022 **Simple Random Sample (`SRS`):** every subset of size `n` from a numbered **sampling frame** `1..N` has equal probability (via RNG).\n"
+                "\u2022 **Systematic (`k = \u230aN/n\u230b`):** random start `r \u2208 {1..k}`, then every `k`-th item `r, r+k, r+2k, \u2026` (beware **periodic cycles** matching `k`!).\n"
+                "\u2022 **Proportional Stratified:** partition heterogeneous population `N` into homogeneous strata `N_1, \u2026, N_m` and draw **`n_i = (N_i / N) \u00d7 n`** randomly inside each stratum (reconciling `1`-person rounding so `\u03a3n_i = n`!).",
             ],
             "key_terms": [
-                ("Trace table", "Step-by-step table tracking variable states across each loop iteration."),
-                ("Minimum Spanning Tree (`MST`)", "Cycle-free connected subgraph spanning all `|V|` vertices using `|V|-1` edges of minimum total weight."),
+                ("Stratified sample", "Random sample within each subgroup proportional to population share `N_i / N`."),
+                ("Outlier (`Tukey fence`)", "Observation `< Q_1 - 1.5\u00b7IQR` or `> Q_3 + 1.5\u00b7IQR`."),
             ],
         },
         {
             "num": "13.2",
-            "title": "`[EXTENDED]` Graph Theory: Handshaking Lemma, Eulerian vs Hamiltonian",
-            "Badge": "CRITERION A, B  \u2666  LOGIC  \u2666  [EXTENDED]",
+            "title": "Tukey's `1.5 \u00d7 IQR` Outlier Fences, Skewness & Robust Statistics",
+            "Badge": "CRITERION A, C  \u2666  REPRESENTATION  \u2666  ROBUSTNESS",
             "paragraphs": [
-                "Because every edge connects `2` endpoints, summing degrees across all vertices counts every edge twice: **`\u03a3 deg(v) = 2|E|`** (**Handshaking Lemma**—proving the number of odd-degree vertices in ANY graph is **always EVEN**!).\n"
-                "**Crucial distinction:** **Eulerian** walks visit **every EDGE** once (`snowplough, street-sweeper, grit lorry`); **Hamiltonian** cycles visit **every VERTEX** once (`delivery van, Travelling Salesperson`)!",
+                "Compute **`IQR = Q_3 - Q_1`**: any point outside **`[Q_1 - 1.5\u00b7IQR,  Q_3 + 1.5\u00b7IQR]`** is flagged as a formal **outlier** (`plotted as \u00d7 / *`, with whiskers stopping at the most extreme **non-outlier** data values!). Notice why **Median & IQR are robust** to outliers (`a billionaire walking into a caf\u00e9 barely nudges the median, while exploding the mean and range`!).\n"
+                "**Skewness:** **Right/positively skewed** (`long upper tail: Mean > Median`, `Q_3 - Med > Med - Q_1`); **Left/negatively skewed** (`Mean < Median`).",
             ],
         },
         {
             "num": "13.3",
-            "title": "`[EXTENDED]` Minimum Spanning Trees: Kruskal's & Prim's Algorithms",
-            "Badge": "CRITERION A, D  \u2666  SIMPLIFICATION  \u2666  [EXTENDED]",
+            "title": "Grouped Means, Ogives & Two-Part Distribution Comparisons",
+            "Badge": "CRITERION A, C  \u2666  APPROXIMATION  \u2666  IN CONTEXT",
             "paragraphs": [
-                "Connecting `n` villages with fibre-optic cable or water pipes at **minimum total trench length** requires an **`MST`** (`always n - 1 edges, 0 cycles`):\n"
-                "\u2022 **Kruskal's Algorithm (`Global edge-sort`):** sort ALL edges from cheapest to dearest; add each edge **unless it forms a cycle** with already-chosen edges; stop at `n - 1` edges.\n"
-                "\u2022 **Prim's Algorithm (`Grow one connected tree`):** start at any vertex `A`; repeatedly add the **cheapest edge connecting a visited vertex to an UNVISITED vertex** (`works directly on distance tables too`!).",
+                "Why is `\u03a3(f \u00b7 m) / \u03a3f` only an **estimate** of the mean of grouped continuous data? Because raw individual values inside each class are unknown, so we approximate every observation in `[a, b)` by its **midpoint `m = (a + b)/2`**!\n"
+                "**Comparing two distributions (`2` marks every time):** `(1)` compare **central tendency** (*'Group B has a higher median reaction time of `31 ms` vs `27 ms`'*), AND `(2)` compare **spread/consistency** (*'Group A is more consistent because its `IQR = 12 ms` is smaller than Group B's `15 ms`'*—**always in context**, never bare numbers!).",
             ],
-            "diagram": {
-                "fn": lambda c, x, y, w, h: D.network_graph(c, x, y, w, h, edges=[("A", "C", "3*"), ("B", "C", "2*"), ("B", "D", "5*"), ("D", "E", "2*"), ("D", "F", "3*"), ("A", "B", "4"), ("C", "E", "6"), ("E", "F", "4")]),
-                "h": 62,
-                "cap": "[EXTENDED] Minimum Spanning Tree (*) connects all 6 nodes using 5 edges of minimum total weight 15.",
-            },
         },
         {
             "num": "13.4",
-            "title": "`[EXTENDED]` Dijkstra's Shortest-Path Algorithm",
-            "Badge": "CRITERION A, D  \u2666  MODELS  \u2666  [EXTENDED]",
+            "title": "`[EXTENDED]` Unequal-Width Histogram Interpolation (`Halving Total Area!`)",
+            "Badge": "CRITERION A, B  \u2666  EQUIVALENCE  \u2666  [EXTENDED]",
             "paragraphs": [
-                "Beware: the **shortest path from `A` to `F` does NOT have to lie along the MST**! **Dijkstra's algorithm** (`non-negative weights`) assigns tentative distance `0` to `A` (`\u221e` elsewhere), permanently locks the unvisited vertex `u` with smallest label `d(u)`, and relaxes every neighbour `v` via **`d(v) \u2190 min(d(v), d(u) + w(u, v))`** until `F` is permanently locked!",
+                "Because **histogram area = frequency**, the **median** is the exact vertical line `x = M` that **splits total bar area `N` into `N/2` on each side**! If cumulative count up to `x = 20` is `18` out of `N = 50` (`need 25 - 18 = 7` more inside `[20, 40)` where `FD = 1.4`), then `width \u00d7 1.4 = 7 \u21d2 width = 5 \u21d2 Median \u2248 20 + 5 = 25`!",
+            ],
+            "diagram": {
+                "fn": lambda c, x, y, w, h: D.histogram_fd(c, x, y, w, h, bins=((0, 10, 0.8), (10, 20, 1.0), (20, 40, 1.4), (40, 70, 0.467))),
+                "h": 58,
+                "cap": "[EXTENDED] Interpolating the median on a histogram: slice the median class so cumulative area = N/2.",
+            },
+        },
+        {
+            "num": "13.5",
+            "title": "Bivariate Scatter Diagrams, Correlation, Mean-Point Best Fit & Extrapolation",
+            "Badge": "CRITERION A, C, D  \u2666  RELATIONSHIPS  \u2666  BIVARIATE DATA",
+            "paragraphs": [
+                "When **two quantitative variables `(x, y)`** are measured on each unit (`e.g. altitude x and boiling point y`), plot a **scatter diagram** and classify **three attributes**:\n"
+                "1. **Direction:** positive (`y` rises with `x`), negative (`y` falls as `x` rises), or zero/no correlation.\n"
+                "2. **Form:** linear vs non-linear (`curved`).\n"
+                "3. **Strength:** strong, moderate, or weak.\n"
+                "**Drawing a Line of Best Fit by Eye:** compute the **bivariate mean point `(x\u0304, y\u0304)`**, plot `(x\u0304, y\u0304)` explicitly, and pivot your ruler **through `(x\u0304, y\u0304)`** balancing residuals above and below! Use the line only for **interpolation** (`within [x_{min}, x_{max}]`)—**extrapolation** far outside the observed domain is unreliable, and **correlation NEVER proves causation** (`confounding variable`, e.g. summer heat driving both ice-cream sales and sunburns)!",
+            ],
+            "diagram": {
+                "fn": lambda c, x, y, w, h: D.scatter_plot(c, x, y, w, h, pts=((1, 2.2), (2, 3.8), (3, 5.1), (4, 6.9), (5, 8.0), (6, 9.8)), line_ab=(0.7, 1.5), r_lbl="Strong positive linear (passes through (x\u0304, y\u0304))"),
+                "h": 62,
+                "cap": "Scatter plot with line of best fit anchored through the bivariate mean point (x\u0304, y\u0304).",
+            },
+            "key_terms": [
+                ("Mean point `(x\u0304, y\u0304)`", "Anchor point `(\u03a3x/n, \u03a3y/n)` through which every valid line of best fit must pass."),
+                ("Interpolation vs Extrapolation", "Predicting within `[x_{min}, x_{max}]` (reliable) vs outside `[x_{min}, x_{max}]` (risky)."),
             ],
         },
     ],
     "worked_examples": [
         {
-            "title": "Tracing Euclid's `GCD` Algorithm (`2,300` Years Old & Still Optimal!)",
-            "problem": "Trace `WHILE b \u2260 0: r \u2190 a mod b; a \u2190 b; b \u2190 r; OUTPUT a` starting from `a = 252, b = 105`.",
+            "title": "Proportional Stratified Sample With Rounding Reconciliation",
+            "problem": "A hospital has `52` doctors, `185` nurses, and `63` technicians (`N = 300`). Design a stratified sample of `n = 40` staff.",
             "steps": [
-                ("Pass 1 (`252 = 2 \u00d7 105 + 42`)", "`r = 42, a \u2190 105, b \u2190 42`"),
-                ("Pass 2 (`105 = 2 \u00d7 42 + 21`) & Pass 3 (`42 = 2 \u00d7 21 + 0`)", "Pass 2: `r = 21, a \u2190 42, b \u2190 21`; Pass 3: `r = 0, a \u2190 21, b \u2190 0` \u2192 `OUTPUT 21`!"),
+                ("Exact quotas `(N_i / 300) \u00d7 40`", "Doctors `= 6.93 \u2192 7`; Nurses `= 24.67 \u2192 25`; Techs `= 8.40 \u2192 8`"),
+                ("Verify sum `= n`!", "`7 + 25 + 8 = 40` \u2713 (randomly draw that many inside each role)"),
             ],
-            "answer": "`gcd(252, 105) = 21` (`in just 3 divisions`!)",
-            "check": "`252 = 12 \u00d7 21` and `105 = 5 \u00d7 21` (`coprime 12, 5`) \u2713!",
+            "answer": "`7` doctors, `25` nurses, `8` technicians",
+            "check": "Always check `\u03a3 n_i = n` (`adjust largest/smallest remainder if rounding gave 39 or 41`)!",
         },
         {
-            "title": "`[EXTENDED]` Handshaking Lemma Puzzle (`Impossible Graph Proof`!)",
-            "problem": "Can a simple network of `7` people exist in which **every person shakes hands with exactly `3` others**?",
+            "title": "Tukey's `1.5 \u00d7 IQR` Outlier Test",
+            "problem": "Daily rainfall (`mm`, `15` storm days) has `Min = 4, Q_1 = 12, Med = 17, Q_3 = 26, Max = 51` (second-highest `= 42`). Identify any outliers and state where the upper box-plot whisker ends.",
             "steps": [
-                ("Sum degrees `\u03a3 deg = 7 \u00d7 3 = 21`", "By Handshaking Lemma, `2|E| = 21 \u21d2 |E| = 10.5`!"),
-                ("Conclude by contradiction", "Edge count `|E|` must be an integer (`odd-degree count 7 is odd!`) \u21d2 **Impossible**!"),
+                ("Compute `IQR` & fences", "`IQR = 26 - 12 = 14 \u21d2 1.5 \u00d7 14 = 21`; Lower `= 12 - 21 = -9`, Upper `= 26 + 21 = 47`"),
+                ("Classify `51` and `42`", "`51 > 47` is an **upper outlier** (`plot * at 51`); `42 \u2264 47`, so upper whisker stops at **`42`**!"),
             ],
-            "answer": "Impossible (`\u03a3 deg = 21` is odd, violating `\u03a3 deg = 2|E|`)",
-            "check": "`2`-second proof of something you could waste an hour trying to draw!",
+            "answer": "`51 mm` is an outlier (`> 47 mm`); upper whisker ends at `42 mm`",
+            "check": "Modified whisker stops at the **highest non-outlier observation (`42`)**, NOT at the fence `47`!",
         },
         {
-            "title": "`[EXTENDED]` Snowplough Route (`Semi-Eulerian Start & Finish`)",
-            "problem": "A park trail network has `6` junctions `A..F` with degrees `A:3, B:4, C:2, D:4, E:3, F:2`. `(a)` How many trail segments exist? `(b)` Can a ranger inspect every trail **once** without repeating any trail—and if so, where MUST they start and finish?",
+            "title": "Critiquing Convenience & Non-Response Bias",
+            "problem": "To estimate teen screen-time across a city, a blogger posts an online poll on their gaming stream at `23:30` on a Tuesday. Give **two distinct statistical reasons** why the sample is biased.",
             "steps": [
-                ("`|E| = (3+4+2+4+3+2)/2 = 18/2 = 9` trails", "Count odd vertices: **`2` (`A` and `E`)**!"),
-                ("Apply Euler's Theorem", "Semi-Eulerian! Yes—provided the ranger **starts at `A` and finishes at `E`** (or `E \u2192 A`)!"),
+                ("Reason 1 (`Undercoverage / Selection Bias`)", "Late-night gaming stream viewers are heavy screen users and exclude teens asleep or offline"),
+                ("Reason 2 (`Voluntary Response Bias`)", "Self-selected respondents tend to hold extreme habits compared to randomly chosen teens"),
             ],
-            "answer": "`(a) 9` trails; `(b)` Yes, starting at `A` (`or E`) and ending at `E` (`or A`)",
-            "check": "To return to `A` (`closed circuit`), `1` extra pass along shortest path `E \u2192 A` is needed (`Chinese Postman preview!`).",
+            "answer": "Selection bias (`late-night gamers only`) + voluntary-response self-selection bias",
+            "check": "Always name the **mechanism** AND **how it skews the estimate** (`overestimates screen time`)!",
         },
         {
-            "title": "`[EXTENDED]` Kruskal's Minimum Spanning Tree (`6` Campus Buildings)",
-            "problem": "Find the MST weight of `6` buildings (`AB=4, AC=3, BC=2, BD=5, CE=6, DE=2, DF=3, EF=4`).",
+            "title": "`[EXTENDED]` Linear Interpolation of the Median From a Histogram",
+            "problem": "For `N = 60` commuters: `0\u2264t<10` (`f=9`), `10\u2264t<20` (`f=13`), `20\u2264t<35` (`f=24`), `35\u2264t<60` (`f=14`). Estimate the median commute time (`2` d.p.).",
             "steps": [
-                ("Sort edges ascending", "`BC(2), DE(2), AC(3), DF(3), AB(4), EF(4), BD(5), CE(6)`"),
-                ("Select greedily, skipping cycles!", "Add `BC(2)` \u2713, `DE(2)` \u2713, `AC(3)` \u2713, `DF(3)` \u2713; **skip `AB(4)`** (`cycle ABC`!); **skip `EF(4)`** (`cycle DEF`!); add `BD(5)` \u2713 (`5 = 6 - 1` edges, STOP!)"),
+                ("Target half-area `N/2 = 30`; cumulative to `t = 20` is `9 + 13 = 22`", "Need `30 - 22 = 8` commuters inside `[20, 35)` (`width 15, f = 24`)"),
+                ("Take fraction `8 / 24` of class width `15`!", "`Median \u2248 20 + (8 / 24) \u00d7 15 = 20 + 5 = 25.00 min`"),
             ],
-            "answer": "`MST = 2 + 2 + 3 + 3 + 5 = 15` (`edges BC, DE, AC, DF, BD`)",
-            "check": "Prim from `A`: `AC(3) \u2192 CB(2) \u2192 BD(5) \u2192 DE(2) \u2192 DF(3) = 15` (`identical MST weight!`) \u2713.",
+            "answer": "`25.00` minutes",
+            "check": "`FD` in `[20, 35)` is `24/15 = 1.6`, and `5 \u00d7 1.6 = 8` area units (`22 + 8 = 30`) \u2713!",
         },
         {
-            "title": "`[EXTENDED]` Dijkstra's Shortest Path (`Proving Shortest Path \u2260 MST Path`!)",
-            "problem": "On a `4`-node network `A, B, C, D` with `AB = 3, BC = 3, CD = 3, AD = 8`: compare the **MST path from `A` to `D`** against the **shortest path from `A` to `D`**!",
+            "title": "`[EXTENDED]` Partial-Bar Count Across a Threshold",
+            "problem": "Using the same histogram (`20\u2264t<35` has `f = 24`, `35\u2264t<60` has `f = 14`), estimate how many commuters took **longer than `30` minutes**.",
             "steps": [
-                ("MST (`3` cheapest edges)", "`AB(3) + BC(3) + CD(3) = 9` (`walk A\u2192B\u2192C\u2192D along MST has length 9`!)"),
-                ("Dijkstra shortest path `A \u2192 D`", "Direct edge `A \u2192 D` has length **`8 < 9`**!"),
+                ("Split `[20, 35)` at `t = 30` (`upper 5 min out of 15 min`!)", "`(5 / 15) \u00d7 24 = 8` commuters in `[30, 35)`"),
+                ("Add `[35, 60)` (`f = 14`)", "`8 + 14 = 22` commuters"),
             ],
-            "answer": "Shortest path `A \u2192 D` is `8` (`direct`), whereas the MST path is `9`!",
-            "check": "Classic misconception buster: MST minimises **whole-network cable**, NOT pairwise travel time!",
+            "answer": "`22` commuters",
+            "check": "Uniform density inside each bin makes sub-interval counts proportional to sub-width \u2713.",
         },
         {
-            "title": "Bisection Root-Finding Algorithm Trace (`1` Step)",
-            "problem": "`f(x) = x^3 + x - 5` has `f(1) = -3 < 0` and `f(2) = 5 > 0` (`root in [1, 2]`). Perform **two** bisection iterations to narrow the interval to width `0.25`.",
+            "title": "Model 2-Sentence Contextual Box-Plot Comparison",
+            "problem": "Compare Seed Variety A (`Med = 42 cm, IQR = 8 cm`) and Variety B (`Med = 47 cm, IQR = 19 cm`).",
             "steps": [
-                ("Midpoint `m_1 = 1.5`: `f(1.5) = 3.375 + 1.5 - 5 = -0.125 < 0`", "Sign change lies in **`[1.5, 2.0]`**!"),
-                ("Midpoint `m_2 = 1.75`: `f(1.75) = 5.359 + 1.75 - 5 = +2.109 > 0`", "Sign change lies in **`[1.5, 1.75]`** (`root \u2248 1.516`)!"),
+                ("Centre in context", "On average, **Variety B grows taller** than Variety A (`median height 47 cm vs 42 cm`)"),
+                ("Spread in context", "However, **Variety A grows much more uniformly/consistently** (`smaller IQR of 8 cm vs 19 cm`)"),
             ],
-            "answer": "`x \u2208 [1.5, 1.75]`",
-            "check": "`10` bisections shrink interval `[1, 2]` by `1/2^{10} < 0.001`!",
+            "answer": "B has higher median height (`47 > 42 cm`); A has greater height consistency (`IQR 8 < 19 cm`)",
+            "check": "Notice the word `'consistent/uniform'` paired with `'height'`—earns full Criterion C marks!",
+        },
+        {
+            "title": "Mean-Point Line of Best Fit, Interpolation & Extrapolation Critique",
+            "problem": "Five solar panels recorded daily sunshine `x \u2208 {2, 4, 5, 7, 12}` hours and output `y \u2208 {5, 9, 11, 15, 25}` kWh. `(a)` Find the mean point `(x\u0304, y\u0304)` and line of best fit if it also passes through `(2, 5)`, `(b)` estimate output at `x = 8` h, and `(c)` critique predicting `x = 24` h.",
+            "steps": [
+                ("Mean point `(x\u0304, y\u0304)` & gradient", "`x\u0304 = 30/5 = 6` h, `y\u0304 = 65/5 = 13` kWh; `m = (13 - 5)/(6 - 2) = 2 \u21d2 y = 2x + 1`"),
+                ("Interpolate `x = 8` & critique `x = 24`", "`y(8) = 17` kWh (**reliable interpolation** inside `[2, 12]`); `x = 24` h is **extreme extrapolation** (and physically unrealistic at night/high panel heat)!"),
+            ],
+            "answer": "`(a) (6, 13)`, `y = 2x + 1`; `(b) 17` kWh; `(c)` unreliable extrapolation beyond `[2, 12]` h",
+            "check": "Notice `(2,5),(4,9),(5,11),(7,15),(12,25)` all lie cleanly along `y = 2x + 1` \u2713!",
         },
     ],
     "mispractices": [
-        {"title": "Confusing Eulerian (`Every EDGE Once`) With Hamiltonian (`Every VERTEX Once`)!", "work": "Used odd-vertex degree test to check if a delivery van can visit `6` cities once.", "prompt": "Degrees test **Eulerian (`edges`: snowplough/postman)**; **Hamiltonian (`vertices`: delivery tour)** has NO simple degree test!", "fix": "Match problem goal first: **all roads (`Eulerian`)** vs **all nodes (`Hamiltonian`)**!"},
-        {"title": "Picking `AB(4)` in Kruskal Without Noticing Cycle `A-C-B-A`!", "work": "Selected the `5` smallest weights `2, 2, 3, 3, 4 = 14` (`left {A,B,C} disconnected from {D,E,F}`!!).", "prompt": "A cycle wastes an edge and leaves another part disconnected!", "fix": "Sketch chosen edges as you go—**reject any edge whose two endpoints are ALREADY connected**!"},
-        {"title": "Picking `6` Edges Instead of `|V| - 1 = 5` Edges for an MST on `6` Vertices!", "work": "Added `1` extra edge closing a loop.", "prompt": "Every tree on `n` vertices has **exact `n - 1` edges**!", "fix": "Stop immediately at `|V| - 1` edges."},
-        {"title": "Assuming Shortest Path `A \u2192 F` Must Follow the Minimum Spanning Tree!", "work": "Read `A \u2192 F` distance off the MST.", "prompt": "Remember Worked Example 5 (`AD = 8 < 3+3+3 = 9`)!", "fix": "Use **Dijkstra** for point-to-point shortest paths, **Kruskal/Prim** for whole-network wiring!"},
-        {"title": "Off-by-One Loop Execution on `WHILE i < 5` vs `WHILE i \u2264 5`!", "work": "Executed `i = 5` inside `WHILE i < 5`.", "prompt": "At `i = 5`, is `5 < 5` true or false?!", "fix": "`5 < 5` is **FALSE**—loop exits immediately!"},
-        {"title": "Updating `a \u2190 b` Before Saving `r \u2190 a mod b` in Euclid/Swap Code!", "work": "`a \u2190 b; b \u2190 a` (`overwrote old a`!).", "prompt": "Computer variables overwrite instantly!", "fix": "Always compute/store into temporary `r` FIRST."},
-        {"title": "Forgetting to Divide `\u03a3 deg` by `2` in Handshaking Lemma!", "work": "Reported `|E| = \u03a3 deg = 18` instead of `9`.", "prompt": "Each edge was counted at **both** ends!", "fix": "`|E| = (\u03a3 deg) / 2`."},
-        {"title": "Applying Dijkstra When Network Has Negative-Weight Cycles", "work": "Locked tentative labels despite `-5` rebate edge.", "prompt": "Dijkstra requires **non-negative edge weights (`w \u2265 0`)**!", "fix": "Verify all edge weights `\u2265 0` before locking Dijkstra labels."},
+        {"title": "Drawing the Modified Whisker Out to the Fence `47` Instead of Data Point `42`!", "work": "Stopped whisker at theoretical fence `Q_3 + 1.5 IQR = 47` (where NO data point exists!).", "prompt": "Whiskers must land on an **actual observed value** in the dataset!", "fix": "Stop the whisker at the **largest non-outlier observation (`42`)**."},
+        {"title": "Dividing `\u03a3(f \u00d7 m)` by Number of Rows (`4`) Instead of Total Frequency `\u03a3f` (`60`)!", "work": "`\u03a3(fm) / 4 = 385` (`impossible mean > max = 60`!).", "prompt": "Check whether your mean lies between `x_{min}` and `x_{max}`!", "fix": "Always divide by **`\u03a3f = N`**!"},
+        {"title": "Rounding Stratified Quotas so `\u03a3 n_i = 41 \u2260 40`!", "work": "Left `7 + 25 + 9 = 41` for a sample of `40`.", "prompt": "Sum MUST equal requested `n = 40`!", "fix": "Adjust the stratum closest to `.5` so `\u03a3n_i = n`."},
+        {"title": "Calling Smaller `IQR` 'Higher Quality / Better' When It Means Consistently LOW!", "work": "'Team A (`Med = 15%, IQR = 2%`) performed better because it was more consistent!'", "prompt": "Consistently scoring `15%` is consistently *low*!", "fix": "Say **more consistent/less variable**, NOT 'better', when interpreting `IQR`!"},
+        {"title": "Saying Systematic Sampling Is Unsafe Only Because `k` Is Even", "work": "Vague comment on `k = 10`.", "prompt": "Name the **exact periodic trap**!", "fix": "If every `7`-th day is a Sunday (`k = 7`), systematic sampling hits **only Sundays** (**periodicity bias**)!"},
+        {"title": "Using Upper Class Boundaries Instead of Midpoints for Grouped Mean!", "work": "Multiplied `f` by `10, 20, 35, 60` (`overestimates every single class`!).", "prompt": "Upper boundaries are for **Ogives**; **Midpoints** are for **Grouped Means**!", "fix": "Keep the rule crystal clear: `Mean \u2192 Midpoint`; `Ogive \u2192 Upper Boundary`; `Histogram \u2192 Width \u00d7 FD`!"},
+        {"title": "Calling Quota Sampling 'Random'", "work": "'Interviewer stops the first `20` men and `20` women on High Street = stratified random'.", "prompt": "Did every citizen have a known non-zero probability via a sampling frame?", "fix": "Street-corner quota selection is **non-random** (**quota**, not stratified random!)."},
+        {"title": "Claiming Equal Box-Plot Widths Mean Equal Sample Sizes!", "work": "'Box B is wider, so Sample B had more people'.", "prompt": "Box width shows **spread (`IQR`)**, telling you **nothing** about sample size `N`!", "fix": "`N` cannot be read off a standard box plot."},
     ],
     "challenge_spotlight": {
-        "title": "`[EXTENDED]` Why Does `P vs NP` Million-Dollar Clay Prize Hinge on Eulerian vs Hamiltonian?!",
-        "problem": "Determining whether a `10,000`-node network has an **Eulerian circuit** takes `0.001` seconds (`just check every degree is even`—Class `P`!). Why does determining whether an arbitrary `10,000`-node network has a **Hamiltonian cycle** stump the fastest supercomputers on Earth (`(n-1)!/2` tours—`NP-complete`)?!",
-        "hint": "Local degree parity completely determines global Eulerian traversability—no local property characterises Hamiltonian cycles!",
-        "solution_outline": "Proving whether a fast polynomial-time algorithm exists for Hamiltonian cycles (`P = NP` vs `P \u2260 NP`) carries a **`$1,000,000` Millennium Prize** from the Clay Mathematics Institute!",
+        "title": "The 1936 *Literary Digest* Poll Disaster: Why `2,400,000` Biased Responses Lost to `50,000` Stratified Ones!",
+        "problem": "In 1936, *Literary Digest* mailed `10 million` ballots drawn from **telephone directories and car registrations**, receiving **`2.4 million`** replies predicting Landon (`57%`) would crush Roosevelt (`43%`). Young George Gallup surveyed just **`50,000`** voters via proportional demographic quotas and predicted Roosevelt (`actual: Roosevelt 61% landslide`!). Why did `2.4 million` fail?!",
+        "hint": "In the 1936 Great Depression, **who owned telephones and cars**—and who mailed back voluntary postcards?",
+        "solution_outline": "**Massive selection bias** (affluent phone/car owners) + **`76%` non-response bias**! **A huge `N` NEVER cures sampling bias—it just gives a hyper-precise estimate of the WRONG population!**",
     },
-    "applications_title": "GPS Turn-by-Turn Routing (`Dijkstra`), Rural Micro-Grid Wiring (`Kruskal/Prim`), Municipal Gritters (`Euler`) & Cryptography (`Euclid`)",
-    "idu": ("Digital Design / Computer Science & Geography", "Implementing Dijkstra's routing in Python and designing minimum-cost rural water/fibre networks."),
-    "service": "Community Project: Using Eulerian street-circuits to optimize neighbourhood litter-pick sweeps and Kruskal MSTs for garden drip-irrigation piping (`Chapter 14`!).",
-    "rubrics": default_rubrics(13, "Rural Solar Micro-Grid MST & Municipal Sweep Routing"),
+    "applications_title": "Election Polling, Clinical-Trial Stratification, Epidemiological Outlier Detection & Income Skewness",
+    "idu": ("Individuals & Societies (Psychology / Economics)", "Explaining why national statistical agencies report **median** household income rather than **mean** income (`right-skewed billionaire tail`), and designing unbiased psychology experiments."),
+    "service": "Community Project: Designing a stratified student/parent needs-assessment survey (`Chapter 14`!).",
+    "rubrics": default_rubrics(11, "Stratified Poll Audit & Skewed Income Density Analysis"),
     "summary": [
-        "Algorithmic trace tables track each variable assignment chronologically through `WHILE`/`FOR` conditions.",
-        "**`[EXTENDED]`** Handshaking Lemma: **`\u03a3 deg(v) = 2|E|`**; Eulerian circuit `\u21d4 0` odd vertices; Eulerian trail `\u21d4 2` odd vertices.",
-        "**`[EXTENDED]`** Minimum Spanning Tree on `n` vertices has **`n - 1` edges** and `0` cycles (**Kruskal** or **Prim**).",
-        "**`[EXTENDED]`** **Dijkstra's algorithm** finds minimum-weight paths from a source across non-negative networks.",
+        "Stratified sample quota: **`n_i = (N_i / N) \u00d7 n`** (`check \u03a3n_i = n`); large `n` never fixes selection bias.",
+        "Tukey outlier fences: **`[Q_1 - 1.5\u00b7IQR,  Q_3 + 1.5\u00b7IQR]`**; median & `IQR` are robust to outliers.",
+        "Golden trio: **Grouped Mean \u2192 Midpoints**; **Ogive \u2192 Upper Boundaries**; **Histogram \u2192 `FD = f / width`**.",
+        "**`[EXTENDED]`** Histogram median splits total bar area `N` into `N/2` on each side by linear interpolation.",
     ],
     "glossary": [
-        ("Handshaking Lemma", "In any graph, the sum of all vertex degrees equals twice the number of edges (`2|E|`)."),
-        ("Eulerian circuit / trail", "Closed / open walk traversing **every edge** of a graph exactly once."),
-        ("Hamiltonian cycle", "Closed cycle visiting **every vertex** of a graph exactly once."),
-        ("Kruskal / Prim algorithm", "Greedy algorithms guaranteed to construct a Minimum Spanning Tree."),
+        ("Sampling frame", "Complete numbered list of every member of the target population."),
+        ("Survivorship bias", "Selection bias arising from analysing only subjects that survived a filter."),
+        ("Tukey fences", "Thresholds `Q_1 - 1.5\u00b7IQR` and `Q_3 + 1.5\u00b7IQR` flagging statistical outliers."),
+        ("Robust statistic", "Measure (such as median or `IQR`) insensitive to extreme outliers."),
     ],
     "reflections": [
-        "How incredible is it that snowplough routing (`Eulerian`) takes milliseconds while delivery-van routing (`Hamiltonian`) is a `$1,000,000` open problem?",
-        "Why did Kruskal and Prim ALWAYS produce the exact same minimum total weight on every network?",
-        "Now let's put ALL `13` chapters of *MYP Mathematics 4* into action in Chapter 14: **The MYP Community Project**!",
-        "You'll use stratified sampling (`Ch 11`), quadratic/mensuration optimization (`Ch 4, 10`), finance (`Ch 2`), and networks (`Ch 13`) together!",
+        "Why should Abraham Wald's returning-bombers story be taught to every data scientist, doctor, and business leader?",
+        "Why do newspapers say 'average house price' (`mean`) vs 'typical household income' (`median`)?",
+        "Next in Chapter 12: **Diagnostic Bayes Trees, Expected Payoffs & `[EXTENDED]` Quadratic Probability Algebra**!",
+        "And in MYP 5 Chapter 10, we add **Standard Deviation `\u03c3` and Pearson's Regression `r`**!",
     ],
 }
 
+QP = build_chapter_qpack(SPEC["num"], n_wes=len(SPEC["worked_examples"]))
 ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 

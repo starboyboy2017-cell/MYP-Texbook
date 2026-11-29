@@ -1126,13 +1126,38 @@ def gen_ch14(idx, marks=None):
     return _mk(q, sa, fs, marks, diag=lambda c, x, y, w, h, r=r: D.bar_chart(c, x, y, w, h, cats=("Yr 0", "Yr 1", "Yr 2", "Yr 3"), vals=(100, round(100*(1-r/100)), round(100*(1-r/100)**2), round(100*(1-r/100)**3)), y_max=100, y_step=25), dh=54)
 
 
+import qgen_myp4_enriched as _enr
+
+
+def _interleave(base_fn, extra_fn):
+    def _gen(idx, marks=None):
+        if idx % 3 == 0:
+            return extra_fn(idx, marks=marks)
+        return base_fn(idx, marks=marks)
+    return _gen
+
+
 CH_GEN_MAP = {
-    1: gen_ch01, 2: gen_ch02, 3: gen_ch03, 4: gen_ch04, 5: gen_ch05, 6: gen_ch06, 7: gen_ch07,
-    8: gen_ch08, 9: gen_ch09, 10: gen_ch10, 11: gen_ch11, 12: gen_ch12, 13: gen_ch13, 14: gen_ch14,
+    1: _enr.gen_ch01,
+    2: _interleave(gen_ch01, _enr.gen_extra_ch02),
+    3: _interleave(gen_ch02, _enr.gen_extra_ch03),
+    4: gen_ch03,
+    5: _enr.gen_ch05,
+    6: gen_ch04,
+    7: gen_ch05,
+    8: gen_ch06,
+    9: gen_ch07,
+    10: _interleave(gen_ch08, _enr.gen_extra_ch10),
+    11: _interleave(gen_ch09, _enr.gen_extra_ch11),
+    12: gen_ch10,
+    13: _interleave(gen_ch11, _enr.gen_extra_ch13),
+    14: _interleave(gen_ch12, _enr.gen_extra_ch14),
+    15: gen_ch13,
+    16: gen_ch14,
 }
 
 
-def build_chapter_qpack(ch: int):
+def build_chapter_qpack(ch: int, n_wes: int = 6):
     gen = CH_GEN_MAP[ch]
     base = ch * 1000
     cur = base + 10
@@ -1146,7 +1171,7 @@ def build_chapter_qpack(ch: int):
         return out
 
     warmup = take(5)
-    try_sets = [take(4) for _ in range(6)]
+    try_sets = [take(4) for _ in range(max(n_wes, 6))]
     core = take(25)
     developing = take(20)
     challenge = take(15)

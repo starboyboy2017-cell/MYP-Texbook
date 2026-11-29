@@ -1,222 +1,203 @@
-"""MYP Mathematics 5 — Chapter 13: The MYP Personal Project & On-Screen eAssessment Mastery."""
+"""MYP Mathematics 5 — Chapter 13: Vectors in 2D/3D and 2x2 Transformation Matrices."""
 import diagrams as D
 from qgen_myp5 import build_chapter_qpack
 from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
 
-QP = build_chapter_qpack(13)
 
 SPEC = {
     "num": 13,
-    "branch": "Statistics and Probability",
-    "unit_title": "Year 5 Capstone: Personal Project Mathematical Modelling & eAssessment Mastery",
-    "title": "The MYP Personal Project & On-Screen eAssessment Mastery",
-    "kicker": "YEAR 5 CAPSTONE  \u00b7  PERSONAL PROJECT & ON-SCREEN eASSESSMENT (TASKS 1\u20133)  \u00b7  DP BRIDGE",
-    "key_concept": "Systems",
-    "related_concepts": "Models, Validity, Generalization, Justification",
-    "global_context": "Globalization and sustainability",
-    "soi": "Authentic mathematical inquiry synthesises algebraic, geometric, probabilistic, and calculus tools to validate personal innovations, excel on the on-screen eAssessment, and launch Diploma study.",
+    "branch": "Geometry and Trigonometry",
+    "unit_title": "Vector Algebra, Scalar Product & Linear Matrix Transformations",
+    "title": "Vectors in 2D/3D and 2x2 Transformation Matrices",
+    "kicker": "GEOMETRY & TRIGONOMETRY  \u00b7  STANDARD & [EXTENDED]  \u00b7  VECTORS & MATRICES",
+    "key_concept": "Form",
+    "related_concepts": "Space, Representation, Equivalence",
+    "global_context": "Scientific and technical innovation",
+    "soi": "Vectors and matrices encode spatial magnitude, direction, and linear geometric transformations as compact algebraic operations.",
     "criteria": "A, B, C, D",
-    "atl_focus": "Self-management (`120`-minute eAssessment pacing across Tasks 1\u20133) & Critical-thinking (Criterion B proof & Criterion D model critique)",
+    "atl_focus": "Critical-thinking (proving collinearity via `PQ = k QR` & tracking non-commutative matrix order `BA` vs `AB`)",
     "intro": (
-        "Welcome to the **grand capstone of the five-volume** *MYP Mathematics 1\u20135 (2027 Flagship Edition)* **series**! "
-        "Year 5 brings two defining milestones—and an exciting launchpad:\n"
-        "1. **The MYP Personal Project** (`mandatory independent inquiry`): turning your product/outcome success criteria "
-        "into rigorous, measurable mathematical models (`regression, cooling/logistic curves, calculus optimization, z-scores`).\n"
-        "2. **The `2`-Hour MYP On-Screen Mathematics eAssessment (`Standard` or `Extended`)**: mastering the digital canvas, "
-        "interactive simulators, equation editor, and exact mark-scheme architecture of **Task 1 (`Criteria A & C`)**, "
-        "**Task 2 (`Criteria B & C`)**, and **Task 3 (`Criteria D & C`)**.\n"
-        "3. **Your IB Diploma Bridge**: choosing confidently between **Mathematics: Analysis and Approaches (`AA SL / HL`)** "
-        "and **Mathematics: Applications and Interpretation (`AI SL / HL`)**."
+        "How does a flight computer combine aircraft airspeed with a crosswind, or a `3D` graphics engine rotate `100,000` "
+        "mesh vertices `60` times per second? Chapter 13 builds **2D position & displacement vector geometry**, "
+        "vector proofs of **parallelism & collinearity**, **`[EXTENDED]` 3D vectors & the scalar (`dot`) product "
+        "`u \u00b7 v = |u||v| cos \u03b8`**, and **`[EXTENDED]` `2 \u00d7 2` matrix algebra, determinants (`signed area scale factor!`), "
+        "inverses `M^{-1}`, and linear plane transformations**."
     ),
     "objectives": [
-        "Embed quantitative success criteria, mathematical models, and data validation into all three **MYP Personal Project** criteria (`Planning, Applying Skills, Reflecting`).",
-        "Execute the **`120`-minute (`~100`-mark) MYP On-Screen eAssessment** strategy across **Task 1 (`Knowing & Communicating`)**, **Task 2 (`Investigating Patterns`)**, and **Task 3 (`Real-Life Global Context Modelling`)**.",
-        "Earn full **Criterion C (`Communicating`)** marks on-screen using the formula editor (`\u2248` vs `=`, defined variables, never calculator syntax `2.4E-5`!) and full **Criterion D (`Level 7\u20138`)** marks (`accuracy + real-life sense + model limitations & improvements`).",
-        "Compare **IB DP `AA SL/HL` vs `AI SL/HL`** against your Standard/`[EXTENDED]` strengths and university goals.",
+        "Add, subtract, and scale vectors in component and `i, j` notation; find magnitude `|v| = \u221a(x^2 + y^2)`, unit vectors `v / |v|`, and `AB = OB - OA`.",
+        "Construct deductive vector proofs of midpoints, internal ratio division, parallelism (`u = \u03bbv`), and collinearity (`AB = \u03bb BC` sharing `B`).",
+        "**`[EXTENDED]`** Compute 3D magnitudes, distances, and the **scalar product `u \u00b7 v = u_1 v_1 + u_2 v_2 + u_3 v_3 = |u||v|cos \u03b8`** (`u \u22a5 v \u21d4 u \u00b7 v = 0`).",
+        "**`[EXTENDED]`** Multiply `2 \u00d7 2` matrices, evaluate `det(M) = ad - bc` (`area scale factor |det M|`) & `M^{-1}`, and map polygons under matrix transformations.",
     ],
-    "prior": "All 62 preceding chapters across *MYP Mathematics 1, 2, 3, 4 & 5* (`Number, Algebra, Geometry & Trigonometry, Statistics & Probability`)",
-    "warmup_diag": lambda c, x, y, w, h: D.eassess_panel(
-        c, x, y, w, h,
-        title="IB MYP ON-SCREEN eASSESSMENT  \u00b7  120 MIN  \u00b7  TASKS 1, 2 & 3",
-        left_fn=D.cum_freq_curve, left_kw=dict(xs=(0, 5, 10, 15, 20, 25), ys=(50, 280, 650, 890, 970, 995), xlab="t"),
-        notes=("Task 1: Crit A & C (~50m)", "Task 2: Crit B & C (~25m)", "Task 3: Crit D & C (~25m)"),
-    ),
-    "warmup_diag_h": 64,
+    "prior": "MYP 3–4 Transformations (Reflections, rotations & negative enlargements) & Chapter 8 Cosine Rule",
+    "warmup_diag": lambda c, x, y, w, h: D.coord_grid(c, x, y, w, h, polygon_pts=[(0, 0), (3, 1), (1, 3)], poly2_pts=[(0, 0), (-1, 3), (-3, 1)]),
+    "warmup_diag_h": 58,
     "explore": {
-        "title": "Anatomy of the `2`-Hour MYP On-Screen eAssessment: Where Every Single Criterion Mark Lives!",
-        "intro": "Unlike paper exams with `30` disconnected questions, the IB MYP on-screen examination (`Standard` or `Extended`, `120 minutes`) is structured into **three purposeful assessment tasks**:",
+        "title": "Where Do `2 \u00d7 2` Transformation Matrices Come From? Watch Only `(1, 0)` and `(0, 1)`!",
+        "intro": "Apply ANY linear matrix `M = [[a, b], [c, d]]` to the two standard unit basis vectors `i = (1, 0)` and `j = (0, 1)`:",
         "steps": [
-            "**Task 1 (`~50%` of marks, `~55 min` — Criteria `A` & `C`):** Multi-branch structured questions across Number, Algebra, Geometry/Trig, and Stats/Prob using interactive graphing/geometry media panels.",
-            "**Task 2 (`~25%` of marks, `~32 min` — Criteria `B` & `C`):** Open-ended **Investigating Patterns** simulator—generate missing table rows, state predictions, formulate a general rule `u_n` in words & algebra, **verify** on a new unseen case, and **justify/prove** why the rule always holds!",
-            "**Task 3 (`~25%` of marks, `~33 min` — Criteria `D` & `C`):** Extended **Global-Context Real-Life Modelling** challenge—identify variables, build & refine a mathematical model (e.g., upgrading unbounded exponential growth to a **logistic carrying-capacity model**!), justify **degree of accuracy**, and critique **real-world validity & model assumptions**!",
+            "`M \u00b7 (1, 0)^T = (a, c)^T` (**Column `1` of `M` is simply where `(1, 0)` lands!**) and `M \u00b7 (0, 1)^T = (b, d)^T` (**Column `2` of `M` is simply where `(0, 1)` lands!**)!",
+            "Want `90\u00b0` anticlockwise rotation? `(1, 0) \u2192 (0, 1)` and `(0, 1) \u2192 (-1, 0)` \u21d2 instant matrix **`R_{90} = [[0, -1], [1, 0]]`** (`zero memorisation!`)!",
+            "Even better: the unit `1 \u00d7 1` square maps to the parallelogram spanned by `(a, c)` and `(b, d)` of signed area **`ad - bc = det(M)`**!",
         ],
-        "conjecture": "Students who know the exact rubric checklist for Task 2 (`Predict \u2192 Rule \u2192 Verify \u2192 Justify`) and Task 3 (`Identify \u2192 Model \u2192 Accuracy \u2192 Sense & Limitations`) routinely jump `2` full IB grade boundaries!",
+        "conjecture": "Two basis columns encode the fate of the ENTIRE coordinate plane, and `|det(M)|` is its exact area scale factor!",
     },
     "sections": [
         {
             "num": "13.1",
-            "title": "Quantifying Your MYP Personal Project (`Planning, Applying ATL & Reflecting`)",
-            "Badge": "PERSONAL PROJECT  \u2666  MODELS  \u2666  INDEPENDENT INQUIRY",
+            "title": "2D Vectors, Position Vectors `AB = OB - OA` & Collinearity Proofs",
+            "Badge": "CRITERION A, B, C  \u2666  SPACE  \u2666  STANDARD",
             "paragraphs": [
-                "Whether your Personal Project builds a **solar desalination still**, composes **algorithmic music**, designs **sustainable fashion**, or codes a **mental-health study app**, embedding Year 5 mathematics makes your report stand out immediately:\n"
-                "\u2022 **Criterion A (Planning — Measurable Success Criteria):** Replace vague goals (*'keeps water hot'*) with testable mathematical thresholds (*'Newton cooling constant `k \u2264 0.015 min^{-1}` so `T(60) \u2265 55\u00b0C`'* or *'survey sample `n \u2265 80` stratified across MYP 1\u20135 with mean usability `\u03bc \u2265 4.2/5` and `\u03c3 \u2264 0.7`'*).\n"
-                "\u2022 **Criterion B (Applying Skills — ATL Evidence):** Showcase log-log or residual regression plots (`Ch 1 & 10`), `2 \u00d7 2` matrix/Bezier geometry (`Ch 3 & 9`), or calculus surface-area minimisation (`Ch 12`).\n"
-                "\u2022 **Criterion C (Reflecting — Impact Evaluation):** Quantify before-vs-after improvement using paired box plots, `%` reduction, `z`-scores, and honest sample/model limitation analysis!",
+                "A **vector** possesses both **magnitude** `|v| = \u221a(x^2 + y^2)` and **direction** (unlike a scalar: mass, speed, temperature). Relative to origin `O`, point `A` has **position vector `OA = a`**, and the displacement from `A` to `B` is **`AB = AO + OB = b - a`** (**'head minus tail'**!).\n"
+                "**Section / Ratio Theorem:** If `P` divides `AB` in ratio `AP : PB = p : q`, then `OP = OA + (p/(p+q))AB =` **`(q a + p b)/(p + q)`** (`midpoint p = q = 1 \u21d2 (a + b)/2`).\n"
+                "**Collinearity Proof:** Show **`AB = \u03bb BC`** (`nonzero scalar \u03bb \u21d2 parallel`) AND explicitly state **'since `AB` and `BC` share common point `B`, `A, B, C` are collinear'**!",
             ],
             "key_terms": [
-                ("Success specification", "Testable quantitative target (`units, tolerance, sample size`) defined in Planning."),
-                ("Logistic model", "`P(t) = K / (1 + A e^{-rt})`, S-curve respecting finite carrying capacity `K`."),
+                ("Unit vector `v\u0302`", "Vector of length `1` in the direction of `v`: `v\u0302 = (1 / |v|) v`."),
+                ("Collinear points", "Points lying on one line, proved via `AB = \u03bb BC` + shared point `B`."),
             ],
         },
         {
             "num": "13.2",
-            "title": "Mastering eAssessment Task 2 (`Investigating Patterns` — Criteria `B` & `C`)",
-            "Badge": "CRITERION B, C  \u2666  GENERALIZATION  \u2666  TASK 2 CHECKLIST",
+            "title": "`[EXTENDED]` 3D Vectors & The Scalar (`Dot`) Product `u \u00b7 v`",
+            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  [EXTENDED]",
             "paragraphs": [
-                "On Task 2, NEVER jump straight to typing a formula! Follow the **Five-Step Criterion B Ladder** explicitly:\n"
-                "1. **Generate & Organise Data:** Complete all table rows accurately from the on-screen simulator.\n"
-                "2. **Describe Patterns in Words AND Symbols:** State first/second differences (`constant 2nd diff 2a \u21d2 quadratic an^2 + bn + c`; `constant ratio r \u21d2 geometric u_1 r^{n-1}`).\n"
-                "3. **State Explicit General Rule:** Define both variables clearly (e.g., *'Let `n \u2208 \u2124^+` be the stage number and `T_n` the number of struts: `T_n = 2n^2 + 3n + 1`'*).\n"
-                "4. **VERIFY (`Crucial!`):** Test your formula on a **NEW stage `n` NOT used to derive `a, b, c`** AND count/compute that stage independently from the diagram (`both give 66 \u2713`)!\n"
-                "5. **JUSTIFY / PROVE (`Level 7\u20138`):** Explain **structurally/algebraically** *why* stage `n` always decomposes into `2` `n \u00d7 n` grids plus `3` `n`-bars plus `1` corner (`never say 'it worked for n = 1, 2, 3 so it is proved'`)!",
+                "In `\u211d^3`, `|u| = \u221a(u_1^2 + u_2^2 + u_3^2)`. Applying the Cosine Rule (`Ch 8!`) to `\u25b3OAB` with sides `|u|, |v|, |v - u|` proves the **Scalar Product Theorem**:\n"
+                "**`u \u00b7 v = u_1 v_1 + u_2 v_2 + u_3 v_3 = |u| |v| cos \u03b8`** (`0\u00b0 \u2264 \u03b8 \u2264 180\u00b0`)!\n"
+                "**Perpendicularity Test:** For non-zero vectors, **`u \u22a5 v \u21d4 cos \u03b8 = 0 \u21d4 u \u00b7 v = 0`**!",
             ],
         },
         {
             "num": "13.3",
-            "title": "Mastering eAssessment Task 3 (`Global-Context Modelling` — Criteria `D` & `C`)",
-            "Badge": "CRITERION D, C  \u2666  VALIDITY  \u2666  TASK 3 CHECKLIST",
+            "title": "`[EXTENDED]` `2 \u00d7 2` Matrix Algebra, Determinant & Inverse `M^{-1}`",
+            "Badge": "CRITERION A, C  \u2666  FORM  \u2666  [EXTENDED]",
             "paragraphs": [
-                "Task 3 unfolds as a multi-part real-world story (urban transit, vaccine cold-chains, coastal flood defences, solar microgrids). Lock in **Level `7\u20138` on Criterion D** (*Applying Mathematics in Real-Life Contexts*) with four habits:\n"
-                "1. **Identify Relevant Elements:** List variables, parameters, units, and constraints before computing.\n"
-                "2. **Justify Degree of Accuracy:** Contrast raw decimal output (`14.23 buses` or `$4812.664`) against real-life context (*'Round UP to `15` buses so the last `0.23` busload of students is not stranded; nearest `$100` because electricity tariffs fluctuate \u00b15%'*).\n"
-                "3. **Evaluate Real-Life Sense:** Flag unrealistic long-run behaviour (e.g., *'`P(t) = 50(1.4)^t` predicts `44,000` app users in Year `22` inside a school of `900` students—impossible!'*).\n"
-                "4. **Propose Concrete Mathematical Refinements:** Suggest upgrading linear/exponential models to **piecewise, periodic sinusoidal (`Ch 8`), or logistic carrying-capacity (`K / (1 + Ae^{-rt})`)** models!",
+                "Multiply row-by-column: `[[a, b], [c, d]] [[p, q], [r, s]] = [[ap + br, aq + bs], [cp + dr, cq + ds]]` (**`AB \u2260 BA` in general!**). Identity matrix **`I = [[1, 0], [0, 1]]`** leaves every vector unchanged.\n"
+                "For `M = [[a, b], [c, d]]`, the **determinant** is **`det(M) = ad - bc`**. `M` is **invertible (non-singular)** iff **`det(M) \u2260 0`**, with:\n"
+                "**`M^{-1} = (1 / (ad - bc)) [[d, -b], [-c, a]]`** (`swap main diagonal a \u2194 d, negate off-diagonal b, c`)!",
             ],
-            "diagram": {
-                "fn": lambda c, x, y, w, h: D.eassess_panel(
-                    c, x, y, w, h,
-                    title="CRITERION C ON-SCREEN EQUATION EDITOR DISCIPLINE",
-                    left_fn=D.linear_graph, left_kw=dict(xlim=(0, 8), ylim=(0, 12), lines=((1.2, 2.0, "Model 1"),), shade_region=[(0, 0), (8, 0), (8, 11.6), (0, 2)]),
-                    notes=("Write 2.4 \u00d7 10^-5 (NOT 2.4E-5!)", "Use \u2248 for rounded values", "Define every variable + unit"),
-                ),
-                "h": 62,
-                "cap": "On-screen Criterion C essentials: proper equation-editor notation, defined variables, and units on conclusions.",
-            },
         },
         {
             "num": "13.4",
-            "title": "Criterion C Digital Exam Craft & Your IB Diploma (`AA` vs `AI`) Bridge",
-            "Badge": "CRITERION C  \u2666  DIPLOMA BRIDGE  \u2666  AA & AI PATHWAYS",
+            "title": "`[EXTENDED]` Linear Geometric Transformations & Composition Order `BA`",
+            "Badge": "CRITERION B, C  \u2666  REPRESENTATION  \u2666  [EXTENDED]",
             "paragraphs": [
-                "**On-Screen Criterion C Rules:** Use the built-in equation editor for fractions, powers, roots, `\u03c0`, and `\u2248`; **NEVER type calculator shorthand** (`2.4E-5`, `sqrt(x)`, `*`, `^`, or `sin^-1` without argument); keep unrounded values in memory and round **only at the final line**!\n"
-                "**Choosing Your IB Diploma Mathematics Course:**\n"
-                "\u2022 **Mathematics: Analysis and Approaches (`AA SL` / `AA HL`):** Built for lovers of **deductive proof, exact surd/log/trig algebra, identities, and deep calculus** (`engineering, physics, pure math, theoretical CS, quantitative economics`). **MYP 5 `[EXTENDED]`** gives direct preparation for **`AA HL`**!\n"
-                "\u2022 **Mathematics: Applications and Interpretation (`AI SL` / `AI HL`):** Built for lovers of **technology-rich modelling, bivariate/normal/chi-squared statistics, matrices, Voronoi geometry, and graph algorithms** (`biology, medicine, psychology, business, architecture, data science`). **MYP 5 Standard** leads smoothly to **`AI SL`** (or `AA SL` with strong algebra); **MYP 5 `[EXTENDED]`** also unlocks **`AI HL`** (`matrices Ch 9 + graph theory MYP 4 Ch 13 + calculus Ch 12`)!",
+                "Read columns from images of `(1, 0)` and `(0, 1)`:\n"
+                "\u2022 Reflections: `x`-axis `[[1,0],[0,-1]]`; `y`-axis `[[-1,0],[0,1]]`; `y = x` `[[0,1],[1,0]]`; `y = -x` `[[0,-1],[-1,0]]`.\n"
+                "\u2022 Anticlockwise rotation by `\u03b8` about `(0, 0)`: **`R_\u03b8 = [[cos \u03b8, -sin \u03b8], [sin \u03b8, cos \u03b8]]`** (`det = cos^2\u03b8 + sin^2\u03b8 = 1`!).\n"
+                "\u2022 Enlargement `(0, 0)` factor `k`: `[[k, 0], [0, k]]` (`det = k^2`!).\n"
+                "**Composition Order (`Just Like f(g(x))!`):** Applying transformation **`A` FIRST, then `B` SECOND** to vector `v` computes `B(Av) = (BA)v`—the combined matrix is **`BA`** (**right-to-left**!), and **`Area(Image) = |det(M)| \u00d7 Area(Object)`** (`det < 0` means orientation reversed, as in reflections)!",
             ],
+            "diagram": {
+                "fn": lambda c, x, y, w, h: D.coord_grid(c, x, y, w, h, polygon_pts=[(0, 0), (2, 0), (0, 2)], poly2_pts=[(0, 0), (4, 2), (2, 4)]),
+                "h": 58,
+                "cap": "[EXTENDED] Linear matrix transformation mapping right triangle area 2 to parallelogram-half area |det(M)| * 2.",
+            },
         },
     ],
     "worked_examples": [
         {
-            "title": "Full eAssessment Task 2 Walkthrough (`Predict \u2192 Rule \u2192 Verify \u2192 Justify`)",
-            "problem": "Hexagonal solar tiles in Stage `n` (`n = 1, 2, 3, 4`) use `P_n = 6, 16, 30, 48` perimeter struts. Predict `P_5`, derive `P_n`, verify at `n = 5`, and justify structurally.",
+            "title": "Deductive Vector Proof: Medians Intersect `2 : 1` (`Centroid Theorem`!)",
+            "problem": "In `\u25b3OAB`, `OA = a` and `OB = b`. `M` is the midpoint of `OB` and `N` is the midpoint of `AB`. Point `G` divides `AM` in ratio `2 : 1` (`AG : GM = 2 : 1`). Express `OG` and `ON` in terms of `a, b` and prove `O, G, N` are collinear!",
             "steps": [
-                ("Compute `1`st diffs (`10, 14, 18`) & `2`nd diffs (`4, 4` \u21d2 `2a = 4 \u21d2 a = 2`!)", "Predict `P_5 = 48 + 22 = 70`. Subtract `2n^2` (`2, 8, 18, 32`) from `P_n`: `4, 8, 12, 16 = 4n` \u21d2 **`P_n = 2n^2 + 4n`** (`n \u2208 \u2124^+`)"),
-                ("Verify on `n = 5` & Justify (`Level 7\u20138`)", "Formula: `2(5)^2 + 4(5) = 50 + 20 = 70` = independent diff/diagram count \u2713! Structural proof: Stage `n` has `n` rings containing `2n(n + 2) = 2n^2 + 4n` boundary edges across `6` symmetric sectors \u25a0"),
+                ("Find `OM = (1/2)b`, `ON = (1/2)(a + b)`, and `AM = OM - OA = (1/2)b - a`", "`OG = OA + (2/3)AM = a + (2/3)((1/2)b - a) = (1/3)a + (1/3)b = (1/3)(a + b)`"),
+                ("Compare `OG` and `ON`!", "`OG = (2/3) ON`! Since `OG` is a scalar multiple of `ON` and both pass through `O`, **`O, G, N` are collinear** (`with OG : GN = 2 : 1`) \u25a0"),
             ],
-            "answer": "`P_5 = 70`; `P_n = 2n^2 + 4n` (`verified at n = 5 & structurally justified`)",
-            "check": "Notice `n = 1..3` found `2n^2 + 4n`, and **`n = 5`** (`not used in fitting!`) served as the genuine verification!",
+            "answer": "`OG = (1/3)(a + b) = (2/3)ON \u21d2 O, G, N` collinear",
+            "check": "Symmetric `(1/3)(a + b)` proves ALL THREE medians concur at centroid `G`!",
         },
         {
-            "title": "Task 3 Model Upgrade: Exponential vs Logistic Carrying Capacity!",
-            "problem": "Early infection cases on an island of `K = 4000` residents grow as `t = 0 \u2192 40`, `t = 5 \u2192 160` (`days`). Contrast (a) exponential `E(t) = 40(2)^{t/5}` at `t = 40` against (b) `[EXTENDED]` logistic `L(t) = 4000 / (1 + 99 e^{-0.2877 t})` at `t = 40`.",
+            "title": "Velocity Resultant & True Ground Speed (`Airspeed + Wind`)",
+            "problem": "A drone flies with airspeed vector `v_a = (12, 16) m/s` while a crosswind blows at `w = (3, -8) m/s`. Find the resultant ground velocity `v_g`, ground speed `|v_g|`, and unit vector in the direction of travel.",
             "steps": [
-                ("Evaluate unbounded exponential at `t = 40` (`8` doublings)", "(a) `E(40) = 40 \u00d7 2^8 = 10,240` cases—**exceeds the entire island population of `4000` (`invalid`)**!"),
-                ("Evaluate logistic S-curve at `t = 40`", "(b) `L(40) = 4000 / (1 + 99 e^{-11.508}) \u2248 3996` residents (`approaches horizontal asymptote K = 4000` realistically!)"),
+                ("Add vector components", "`v_g = v_a + w = (12 + 3, 16 - 8) = (15, 8) m/s`"),
+                ("Compute magnitude & unit vector", "`|v_g| = \u221a(15^2 + 8^2) = \u221a289 = 17 m/s`; unit vector `= (15/17, 8/17)`"),
             ],
-            "answer": "(a) `E(40) = 10,240` (`impossible > 4000`); (b) `L(40) \u2248 3996` (`respects finite population K = 4000`)",
-            "check": "Comparing unbounded `ab^t` against bounded `K/(1 + Ae^{-rt})` is a textbook Task 3 Level `8` move!",
+            "answer": "`v_g = (15, 8) m/s`, ground speed `17 m/s`, unit vector `(15/17, 8/17)`",
+            "check": "`(15/17)^2 + (8/17)^2 = (225 + 64)/289 = 1` \u2713!",
         },
         {
-            "title": "Personal Project Acoustic Studio Design (`Logs + Regression + Optimization`)",
-            "problem": "A student's Personal Project foam thickness `x` (`cm`) reduces reverberation according to `R(x) = 1.8 e^{-0.35 x} + 0.25` (`seconds`). Find minimum thickness `x` (`nearest 0.5 cm` panel sold) so `R(x) \u2264 0.50 s`.",
+            "title": "`[EXTENDED]` Angle Between 3D Vectors via Scalar Product",
+            "problem": "Find the interior angle `\u2220BAC` (`1 d.p.`) of 3D triangle `A(1, 2, -1)`, `B(3, 1, 1)`, `C(0, 4, 1)`.",
             "steps": [
-                ("Isolate exponential & take `ln`", "`1.8 e^{-0.35 x} \u2264 0.25 \u21d2 e^{-0.35 x} \u2264 5/36 \u21d2 -0.35 x \u2264 ln(5/36)`"),
-                ("Divide by `-0.35` (`flip \u2264 to \u2265!`) & round in context", "`x \u2265 -ln(5/36) / 0.35 \u2248 5.64 cm \u21d2` purchase **`6.0 cm`** panels (`5.5 cm` leaves `R \u2248 0.51 s > 0.50 s`!)"),
+                ("Form BOTH vectors radiating OUT from vertex `A` (`AB` and `AC`!)", "`AB = (2, -1, 2)` (`|AB| = 3`); `AC = (-1, 2, 2)` (`|AC| = 3`)"),
+                ("Compute `cos A = (AB \u00b7 AC) / (|AB||AC|)`", "`AB \u00b7 AC = (2)(-1) + (-1)(2) + (2)(2) = -2 - 2 + 4 = 0 \u21d2 cos A = 0 \u21d2 \u2220BAC = 90.0\u00b0`!"),
             ],
-            "answer": "`6.0 cm` panels (`rounded UP to next manufactured 0.5 cm thickness`)",
-            "check": "Contextual rounding to available commercial stock (`0.5 cm` increments) earns full Criterion D accuracy marks!",
+            "answer": "`\u2220BAC = 90.0\u00b0` (`isosceles right triangle in 3D!`)",
+            "check": "Using `BA` with `AC` (`tail-to-head`) instead of `AB` with `AC` (`tail-to-tail`) flips the sign of `cos A` (`180\u00b0 - \u03b8`)!",
         },
         {
-            "title": "Task 1 Multi-Branch Synthesis: Vectors + Trigonometry + Exact Area",
-            "problem": "Vertices `O(0, 0)`, `A(6, 2)`, and `B(2, 5)` form `\u25b3OAB`. Find exact `Area(\u25b3OAB)` in TWO independent ways: (a) `[EXTENDED]` determinant `|(1/2) det([OA, OB])|` and (b) dot product `cos \u03b8` + `(1/2)|OA||OB|sin \u03b8`!",
+            "title": "`[EXTENDED]` Solving a `2 \u00d7 2` Linear System via Matrix Inverse `M^{-1}`",
+            "problem": "Use a matrix inverse to solve `5x + 2y = 16` and `3x + 2y = 12`.",
             "steps": [
-                ("(a) Matrix determinant shortcut (`Ch 9`)", "`(1/2)|6(5) - 2(2)| = (1/2)|30 - 4| = 13` square units!"),
-                ("(b) Vector trig verification (`Ch 8 & 9`)", "`|OA|=\u221a40, |OB|=\u221a29, OA\u00b7OB = 22 \u21d2 cos \u03b8 = 22/\u221a1160 \u21d2 sin \u03b8 = \u221a(1 - 484/1160) = 26/\u221a1160 \u21d2 Area = (1/2)\u221a1160(26/\u221a1160) = 13` \u2713!"),
+                ("Write `M X = B` with `M = [[5, 2], [3, 2]]`", "`det(M) = 5(2) - 2(3) = 4 \u21d2 M^{-1} = (1/4)[[2, -2], [-3, 5]]`"),
+                ("Multiply `X = M^{-1} B`", "`X = (1/4)[[2(16) - 2(12)], [-3(16) + 5(12)]] = (1/4)[[8], [12]] = [[2], [3]]`"),
             ],
-            "answer": "`Area = 13` square units",
-            "check": "Cross-checking an answer via two independent branches guarantees `100%` confidence under exam pressure!",
+            "answer": "`x = 2, y = 3`",
+            "check": "`5(2)+2(3) = 16` and `3(2)+2(3) = 12` \u2713!",
         },
         {
-            "title": "Criterion C Makeover: Turning a `Level 3` Response Into `Level 8`!",
-            "problem": "Upgrade messy student screen work `'1200*1.045^t = 2000 -> t = 11.6 = 11 yrs'` into a `Level 8` Criterion C & D communication.",
+            "title": "`[EXTENDED]` Composite Matrix Order (`First A, Then B \u2192 BA`!)",
+            "problem": "Find the single `2 \u00d7 2` matrix representing reflection in the `x`-axis (`A`) followed by `90\u00b0` anticlockwise rotation about `(0, 0)` (`B`), and identify the single equivalent transformation.",
             "steps": [
-                ("Define variables, use `=` vs `\u2248`, show `ln` step", "Let `t` be time in years after `2027` and `P(t)` the fund balance (`USD`): `1200(1.045)^t = 2000 \u21d2 1.045^t = 5/3 \u21d2 t = ln(5/3) / ln(1.045) \u2248 11.60` years."),
-                ("State contextual conclusion", "If interest is credited annually at year-end, the balance first exceeds `$2000` at the end of **Year `12`** (`P(11) \u2248 $1947.42 < $2000`, `P(12) \u2248 $2035.06`)."),
+                ("Multiply **`BA`** (`B` on the left, `A` on the right!)", "`B A = [[0, -1], [1, 0]] [[1, 0], [0, -1]] = [[0, 1], [1, 0]]`"),
+                ("Inspect images `(1,0) \u2192 (0,1)` & `(0,1) \u2192 (1,0)` (`det = -1`)", "Single transformation: **reflection in the line `y = x`**!"),
             ],
-            "answer": "Defined `(t, P)`, exact `ln` step, `\u2248`, and year-end contextual check (`Year 12`)",
-            "check": "Every single Criterion C strand (`language, representation, lines of reasoning`) is visibly satisfied!",
+            "answer": "`BA = [[0, 1], [1, 0]]` (`reflection in y = x`; note `AB = [[0, -1], [-1, 0]]` is reflection in `y = -x`!)",
+            "check": "Test `(2, 1) \u2192_A (2, -1) \u2192_B (1, 2)`—swaps `x` and `y` (`reflection in y = x`) \u2713!",
         },
         {
-            "title": "120-Minute On-Screen Pacing & Recovery Allocation",
-            "problem": "An on-screen eAssessment awards `100` marks in `120` minutes (`Task 1: 50 m`, `Task 2: 25 m`, `Task 3: 25 m`). Allocate target timestamps with a `10`-minute final audit buffer.",
+            "title": "`[EXTENDED]` Recovering Original Polygon Area Using `|det(M)|`",
+            "problem": "Under `M = [[3, -1], [2, 2]]`, triangle `T` maps to image `T'` of area `40 cm^2`. Find the area of original triangle `T`.",
             "steps": [
-                ("Reserve `10 min` buffer \u2192 `110 min / 100 marks = 1.1 min/mark`", "Task 1 (`50 m`): `0:00 \u2192 0:55`; Task 2 (`25 m`): `0:55 \u2192 1:23` (`28 min`); Task 3 (`25 m`): `1:23 \u2192 1:50` (`27 min`); Audit: `1:50 \u2192 2:00`!"),
-                ("Never let Task 1 steal Task 3's final `15` minutes!", "Task 3's concluding Criterion D reflection marks (`accuracy + limitations`) are often the highest-yield `6\u20138` marks on the entire exam!"),
+                ("Compute `det(M)`", "`det(M) = (3)(2) - (-1)(2) = 6 + 2 = 8`"),
+                ("Use `Area(T') = |det(M)| \u00d7 Area(T)`", "`40 = 8 \u00d7 Area(T) \u21d2 Area(T) = 5 cm^2`"),
             ],
-            "answer": "`0:55` finish Task 1, `1:23` finish Task 2, `1:50` finish Task 3, `10 min` notation/mode audit",
-            "check": "Stick to the `0:55` and `1:23` checkpoints religiously so Task 3 always gets full daylight!",
+            "answer": "`Area(T) = 5 cm^2`",
+            "check": "Never use `|det M|^2`—`det(M)` ALREADY multiplies two dimensions (`ad - bc`), so `|det M|` IS the area factor!",
         },
     ],
     "mispractices": [
-        {"title": "Typing Calculator `E` Notation (`3.2E-4`) on Screen!", "work": "Copied `3.2E-4` directly from calculator display.", "prompt": "IB examiners penalise calculator syntax under Criterion C (`Mathematical Language`)!", "fix": "Always write **`3.2 \u00d7 10^{-4}`** using the equation editor."},
-        {"title": "Verifying a Task 2 Rule Using `n = 1` (`Which You Used to Find c`)!", "work": "Derived `u_n = 2n^2 + 4n` from `n = 1, 2, 3` and 'verified' at `n = 2`!", "prompt": "Testing a fitted point only checks arithmetic, NOT predictive validity!", "fix": "Verify on an **unseen stage** (`n = 4` or `n = 5`) against an independent diagram/difference count."},
-        {"title": "Confusing 'Verify' (`Test One New Case`) With 'Justify / Prove' (`All n`)!", "work": "Tested `n = 5` and `n = 6` under the 'Justify your general rule' prompt.", "fix": "**Verify** = concrete unseen `n`; **Justify/Prove** = general algebraic/geometric structure for **every** `n`."},
-        {"title": "Writing Generic 'Human Calculation Error' as a Task 3 Model Limitation!", "work": "'The model might fail if someone types the wrong number.'", "prompt": "Pressing a wrong key is an *operator mistake*, NOT a limitation of the mathematical model!", "fix": "Critique **model assumptions** (`constant growth rate, ignoring carrying capacity, seasonal cycles, friction, tax brackets`)."},
-        {"title": "Spending `80` Minutes on Task 1 and Leaving Task 3 Blank!", "work": "Chased `2` hard algebra marks in Task 1 and forfeited `20` accessible Criterion D marks in Task 3!", "fix": "Move to Task 2 at `0:55` and Task 3 at `1:23`—you can return in the final `10`-minute buffer."},
-        {"title": "Writing Chains of False Equalities (`4x = 12 = x = 3` or `sin 30\u00b0 = 0.5 \u00d7 8 = 4`)!", "work": "Used `=` as a 'next step' arrow (`0.5 \u2260 4`!).", "fix": "Use `\u21d2` (`implies`) or start a new line for each new equation."},
-        {"title": "Leaving Variables Undefined in Task 2 & Task 3 (`y = 45 + 4x`)!", "work": "Never stated whether `x` is hours, minutes, or days, or what `x = 0` represents!", "fix": "Begin every model with *'Let `t` be time in hours since 00:00 and `h(t)` depth in metres\u2026'*."},
-        {"title": "Rounding Intermediate Values Early in Multi-Part Tasks!", "work": "Used rounded `k = 0.12` from part (a) in part (c), drifting `8%` off the mark scheme!", "fix": "Always carry full `6+ s.f.` / exact `ln` expressions forward into subsequent sub-parts."},
+        {"title": "Writing `AB = a - b` Instead of `AB = b - a` (`Head Minus Tail`!)!", "work": "`A(1, 4), B(5, 2) \u21d2 AB = (-4, 2)`.", "prompt": "Start at `A`, go via `O` to `B`: `AO + OB = -a + b = b - a`!", "fix": "Destination minus start: **`AB = OB - OA = (4, -2)`**."},
+        {"title": "Multiplying `AB` Instead of `BA` for '`A` Followed by `B`'!", "work": "Computed `AB` when `A` acts first and `B` second.", "prompt": "`A` acts on column vector `v` first (`Av`), then `B` acts on the result: `B(Av) = (BA)v`!", "fix": "Write matrices right-to-left matching function composition `(B \u2218 A)(v)`."},
+        {"title": "Squaring `det(M)` for Area Scale Factor!", "work": "`det(M) = 3 \u21d2 Area' = 3^2 \u00d7 Area`.", "prompt": "For enlargement `[[k,0],[0,k]]`, `det = k^2` ALREADY has the square built in!", "fix": "`Area(Image) = |det(M)| \u00d7 Area(Object)` (not `(det M)^2`!)."},
+        {"title": "Saying `u \u00b7 v` Is a Vector `(u_1 v_1, u_2 v_2, u_3 v_3)`!", "work": "Left `(2, -1, 2) \u00b7 (-1, 2, 2)` as `(-2, -2, 4)`.", "prompt": "It is called the **SCALAR** product because you **sum** the component products into ONE number!", "fix": "`u \u00b7 v = -2 + (-2) + 4 = 0` (`a scalar!`)."},
+        {"title": "Computing `\u2220BAC` Using `BA \u00b7 AC` Instead of `AB \u00b7 AC`!", "work": "Used incoming vector `BA` with outgoing `AC`, getting `180\u00b0 - A`.", "fix": "Both vectors must point **AWAY from vertex `A`** (`AB` and `AC`)."},
+        {"title": "Stopping Collinearity Proof at `AB = 2 BC` Without Naming Shared Point `B`!", "work": "Wrote `AB = 2 BC`, Q.E.D.", "prompt": "`AB = 2 CD` only proves **parallel lines**!", "fix": "Add: *'Since `AB \u2225 BC` and both share point `B`, `A, B, C` are collinear.'*"},
+        {"title": "Forgetting to Swap `a \u2194 d` OR Negate `b, c` in `M^{-1}`!", "work": "Negated `a, d` instead of `b, c`.", "fix": "Always check `M M^{-1} = I = [[1, 0], [0, 1]]` in `5` seconds!"},
+        {"title": "Adding Speeds `|v_a| + |w|` Instead of Adding Vectors First `|v_a + w|`!", "work": "`20 + \u221a73 \u2260 17 m/s`!", "fix": "Triangle inequality `|u + v| \u2264 |u| + |v|`: add components FIRST, then take magnitude."},
     ],
     "challenge_spotlight": {
-        "title": "Series Finale Synthesis: Proving Logistic Inflection Occurs at Exactly Half Carrying Capacity `P = K / 2`!",
-        "problem": "`[EXTENDED]` For logistic growth `P(t) = K / (1 + A e^{-rt})`, its rate of growth obeys `dP/dt = (r / K) P (K - P)` (`quadratic in P`!). Without heavy quotient differentiation, find the population `P` at which growth `dP/dt` is **FASTEST**!",
-        "hint": "`f(P) = (r/K) P(K - P)` is a downward-opening parabola with roots at `P = 0` and `P = K`—where is its vertex?!",
-        "solution_outline": "By parabola symmetry (`MYP 4 Ch 4`) OR differentiating `d/dP[P(K - P)] = K - 2P = 0` (`MYP 5 Ch 12`), maximum growth rate `rK / 4` occurs at **`P = K / 2`**—exactly halfway to carrying capacity!",
+        "title": "`[EXTENDED]` Cauchy–Schwarz Inequality `(u \u00b7 v)^2 \u2264 |u|^2 |v|^2` in One Line!",
+        "problem": "Use `u \u00b7 v = |u||v| cos \u03b8` and `-1 \u2264 cos \u03b8 \u2264 1` to prove `(a_1 b_1 + a_2 b_2 + a_3 b_3)^2 \u2264 (a_1^2 + a_2^2 + a_3^2)(b_1^2 + b_2^2 + b_3^2)` for all real numbers—and state when equality holds!",
+        "hint": "Square `|u \u00b7 v| = |u||v| |cos \u03b8| \u2264 |u||v|`!",
+        "solution_outline": "Since `cos^2\u03b8 \u2264 1`, `(u \u00b7 v)^2 = |u|^2 |v|^2 cos^2\u03b8 \u2264 |u|^2 |v|^2`, with equality iff `cos \u03b8 = \u00b11` (`u` and `v` parallel)!",
     },
-    "applications_title": "MYP Personal Project Showcase, Digital eAssessment Simulation & IB Diploma (`AA / AI`) University Pathways",
-    "idu": ("All MYP Subject Groups (Personal Project Exhibition & Diploma Core `TOK` Preview)", "Asking the Theory of Knowledge question: *'Why do abstract axioms invented in pure mathematics (`e, \u03c0, matrices, derivatives`) predict physical reality with unreasonable effectiveness?'*"),
-    "service": "Mentoring MYP 3 & MYP 4 students on Community Project data analysis and hosting peer eAssessment workshops.",
-    "rubrics": default_rubrics(13, "Personal Project Mathematical Modelling & Full Task 1–3 eAssessment"),
+    "applications_title": "Aviation Crosswind Navigation, 3D Game-Engine GPU Shaders, Robotics Kinematics & Structural Force Equilibrium",
+    "idu": ("Design & Computer Science (3D Graphics Ray-Tracing Illumination)", "Computing diffuse surface brightness on every screen pixel via Lambert's Cosine Law `Brightness = max(0, n\u0302 \u00b7 l\u0302)` using the unit-vector dot product!"),
+    "service": "Personal Project: Programming an interactive `2 \u00d7 2` matrix transformation visualizer in Python/GeoGebra for younger MYP 3 geometry students.",
+    "rubrics": default_rubrics(9, "Matrix Transformation Invariants & Vector Geometry Proofs"),
     "summary": [
-        "Personal Project excellence pairs **measurable quantitative Planning criteria** with **mathematical ATL modelling** and **honest statistical Reflection**.",
-        "eAssessment Task 2 (`Crit B & C`): `Complete Table \u2192 Describe Pattern \u2192 Explicit Rule (define vars) \u2192 Verify on NEW n \u2192 Justify/Prove generally`.",
-        "eAssessment Task 3 (`Crit D & C`): `Identify Vars \u2192 Build Model \u2192 Justify Accuracy \u2192 Evaluate Real-Life Sense & Critique Assumptions (propose logistic/periodic upgrades)`.",
-        "IB DP Bridge: **`AA SL/HL`** emphasises proof, algebra & calculus; **`AI SL/HL`** emphasises modelling, statistics, matrices & technology.",
+        "Displacement & ratio: `AB = b - a`; internal division `AP : PB = p : q \u21d2 OP = (qa + pb)/(p + q)`.",
+        "**`[EXTENDED]`** Scalar product: `u \u00b7 v = \u03a3 u_i v_i = |u||v|cos \u03b8`; non-zero `u \u22a5 v \u21d4 u \u00b7 v = 0`.",
+        "**`[EXTENDED]`** `2 \u00d7 2` matrix `M = [[a, b], [c, d]]`: `det(M) = ad - bc`, `M^{-1} = (1/det M)[[d, -b], [-c, a]]` (`det M \u2260 0`).",
+        "**`[EXTENDED]`** Geometry: columns of `M` are images of `(1,0)` & `(0,1)`; `'A then B' = BA`; `Area' = |det M| \u00d7 Area`.",
     ],
     "glossary": [
-        ("MYP Personal Project", "Culminating Year 5 independent inquiry assessed on Planning, Applying Skills, and Reflecting."),
-        ("On-screen eAssessment", "`2`-hour digital IB MYP examination organised into Task 1 (`A/C`), Task 2 (`B/C`), and Task 3 (`D/C`)."),
-        ("Carrying capacity `K`", "Upper horizontal asymptote `lim_{t\u2192\u221e} P(t) = K` of a bounded logistic growth system."),
-        ("Verification vs proof", "Checking one unseen concrete case `n = k` vs establishing universal validity for all `n \u2208 \u2124^+`."),
+        ("Position vector", "Vector `OA` from fixed origin `O` to point `A`."),
+        ("Scalar (dot) product", "`u \u00b7 v = |u||v|cos \u03b8`, scalar measuring directional alignment (`0` iff orthogonal)."),
+        ("Determinant `det(M)`", "`ad - bc` for a `2 \u00d7 2` matrix; signed area scale factor (`0` iff singular)."),
+        ("Singular matrix", "Matrix with `det(M) = 0` (collapses plane onto a line/point; no inverse exists)."),
     ],
     "reflections": [
-        "Looking back from *MYP Mathematics 1* Chapter 1 (`Place Value`) to *MYP Mathematics 5* Chapter 13 (`Calculus, Matrices, Bayes & Logistic Models`), which mathematical idea changed how you see the world most?",
-        "Which real-world passion will you quantify in your **MYP Personal Project**?",
-        "Which IB Diploma pathway—**`AA SL`**, **`AA HL`**, **`AI SL`**, or **`AI HL`**—best matches your curiosity and future goals?",
-        "Congratulations on completing all `63` chapters of the **MYP Mathematics 1\u20135 (2027 Flagship Edition)** series! Carry curiosity, rigour, and intellectual honesty into the IB Diploma and beyond!",
+        "Why does watching ONLY `(1, 0)` and `(0, 1)` let you write down ANY reflection, rotation, or shear matrix in `5` seconds?",
+        "How does Lambert's dot product `n\u0302 \u00b7 l\u0302` shade millions of triangles inside every animated film and video game?",
+        "Why do both composite functions `(B \u2218 A)(x)` (`Ch 4`) and composite matrices `BA` (`Ch 9`) act right-to-left?",
+        "Next in Chapter 10: **Standard Deviation, Linear Coding, Correlation, Regression & the Normal Curve**!",
     ],
 }
 
+QP = build_chapter_qpack(SPEC["num"], n_wes=len(SPEC["worked_examples"]))
 ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 

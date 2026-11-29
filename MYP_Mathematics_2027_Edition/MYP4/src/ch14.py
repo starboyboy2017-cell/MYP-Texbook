@@ -1,196 +1,229 @@
-"""MYP Mathematics 4 — Chapter 14: The MYP Community Project: Sampling, Optimization and Sustainable Action."""
+"""MYP Mathematics 4 — Chapter 14: Combined Probability, Conditional Tree Diagrams and Venn Algebra."""
 import diagrams as D
 from qgen_myp4 import build_chapter_qpack
 from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
 
-QP = build_chapter_qpack(14)
 
 SPEC = {
     "num": 14,
     "branch": "Statistics and Probability",
-    "unit_title": "Capstone Synthesis: Investigating Needs, Optimizing Resources & Measuring Impact",
-    "title": "The MYP Community Project: Sampling, Optimization and Sustainable Action",
-    "kicker": "INTEGRATED CAPSTONE  \u00b7  COMMUNITY PROJECT  \u00b7  STANDARD & [EXTENDED]",
-    "key_concept": "Relationships",
-    "related_concepts": "Models, Validity, Justification",
-    "global_context": "Globalization and sustainability",
-    "soi": "Authentic community service moves from good intentions to measurable sustainable impact when guided by unbiased needs sampling, constrained resource optimization, and transparent statistical evaluation.",
+    "unit_title": "Diagnostic Bayes Trees, Expected Value & Algebraic Probability",
+    "title": "Probability: Sample Spaces, Venn & Tree Diagrams, Conditional Events and Expectation",
+    "kicker": "PROBABILITY  \u00b7  STANDARD & [EXTENDED]  \u00b7  GRIDS, VENNS, TREES, BAYES & E(X)",
+    "key_concept": "Logic",
+    "related_concepts": "Systems, Models, Validity",
+    "global_context": "Fairness and development",
+    "soi": "Partitioning sample spaces across Bayes trees, algebraic Venn systems, and expected-value distributions exposes hidden base-rate fallacies and defines mathematical fairness.",
     "criteria": "A, B, C, D",
-    "atl_focus": "Collaboration, Research (ethical primary data collection) & Reflective critique (Criterion D)",
+    "atl_focus": "Critical-thinking (base-rate fallacy in rare-disease screening!) & Thinking (`[EXTENDED]` quadratic probability)",
     "intro": (
-        "In IB MYP Schools running a 3- or 4-year programme (or preparing for the Year 5 Personal Project), the "
-        "**MYP Community Project** challenges student teams to **investigate** a genuine community need, **plan** "
-        "sustainable action, **take action**, and **reflect** on impact. Chapter 14 synthesises the entire *MYP "
-        "Mathematics 4* toolkit—**stratified needs surveys (`Ch 11`)**, **break-even & payback finance (`Ch 2`)**, "
-        "**cistern & garden mensuration (`Ch 10`)**, **`[EXTENDED]` quadratic area/revenue optimization (`Ch 4`)**, "
-        "and **network routing (`Ch 13`)**—into a complete mathematical playbook for high-impact service!"
+        "Building on MYP 3 Chapter 12's conditional probability `P(A \u2223 B)` and `3`-set Venns, Chapter 14 steps up "
+        "to **medical/forensic diagnostic Bayes trees** (`sensitivity`, `specificity`, and the shocking **base-rate "
+        "paradox**!), **discrete expected value `E(X) = \u03a3 x P(X = x)` & fair games**, **algebraic Venn systems**, "
+        "and **`[EXTENDED]` non-replacement probability equations leading to quadratics**."
     ),
     "objectives": [
-        "**Investigating:** Design an unbiased **stratified needs-assessment survey** and establish quantitative baseline metrics.",
-        "**Planning:** Build **linear break-even budgets**, **LED/solar payback schedules**, and **3D rainwater/compost capacities** (`1 m^3 = 1000 L`).",
-        "**`[EXTENDED]` Optimizing:** Maximise enclosed garden areas (`L + 2W = F`), fundraising revenues, and minimum-pipe irrigation networks (`MST`).",
-        "**Reflecting:** Evaluate post-action percentage reductions, confidence/error bounds, and real-world model limitations (Criterion D Level 7–8!).",
+        "Construct **two- and three-stage conditional / diagnostic Bayes trees** to compute total probability `P(+)` and posterior `P(D \u2223 +)`.",
+        "Calculate **expected value `E(X) = \u03a3 x_i p_i`** of discrete payouts/insurance policies and determine fair entry fees.",
+        "Solve **algebraic `2`- and `3`-set Venn equations** using inclusion–exclusion, De Morgan's laws `(A \u222a B)' = A' \u2229 B'`, and independence.",
+        "**`[EXTENDED]`** Form and solve **quadratic equations arising from dependent sampling without replacement**.",
     ],
-    "prior": "Synthesis of MYP 4 Chapters 1–13 (Bounds, Finance, Quadratics, Mensuration, Stratified Sampling, Expected Value & Networks)",
-    "warmup_diag": lambda c, x, y, w, h: D.linear_graph(c, x, y, w, h, xlim=(0, 8), ylim=(0, 10), lines=((1.25, 0, "Fundraising Revenue"), (0.45, 2.4, "Total Cost"))),
-    "warmup_diag_h": 60,
+    "prior": "MYP 3 Chapter 14 (`P(A \u2223 B)`, dependent trees & `3`-set Venns) and MYP 4 Chapter 4 (Quadratics)",
+    "warmup_diag": lambda c, x, y, w, h: D.tree_diagram(c, x, y, w, h, s1=(("D", "0.01"), ("D'", "0.99")), s2_top=(("+", "0.99"), ("-", "0.01")), s2_bot=(("+", "0.05"), ("-", "0.95"))),
+    "warmup_diag_h": 64,
     "explore": {
-        "title": "Why Guesswork Wastes Charity Funds—Whereas `15` Minutes of Maths Doubles Impact!",
-        "intro": "A student team has `40 m` of wire mesh to fence a rectangular vegetable garden against a long brick school wall (`wall forms one side, mesh forms L + 2W = 40`).",
+        "title": "The Base-Rate Shock: You Test Positive on a `99%`-Accurate Test—Why Is Your Chance of Having the Rare Condition Only `16.7%`?!",
+        "intro": "Suppose `1` in `100` people (`1%`) has a rare condition `D`. A test has `99%` sensitivity (`P(+ \u2223 D) = 0.99`) and `95%` specificity (`5%` false-positive rate `P(+ \u2223 D') = 0.05`). Imagine **`10,000` people** take the test:",
         "steps": [
-            "Guess #1: make it long and skinny (`W = 4 m, L = 32 m`) \u2192 `Area = 128 m^2`.",
-            "Guess #2: make it a square (`W = 13.33 m, L = 13.33 m`) \u2192 `Area = 177.8 m^2` (better, because `4`-wall squares win in an open field—**WAIT: can we beat a square when ONE side is a free brick wall?!**).",
-            "Write `A(W) = W(40 - 2W) = -2(W - 10)^2 + 200`! At **`W = 10 m, L = 20 m`**, **`Area = 200 m^2`**—`56%` more food grown with the **exact same `40 m` roll of wire**!",
+            "Out of `10,000` people, `100` have `D` \u2192 `99` test **True Positive (`+`)**.",
+            "Out of the **`9,900` healthy people**, `5%` test **False Positive (`+`)** \u2192 **`495` healthy people test `+`** (`5\u00d7` more than the `99` sick people!!).",
+            "Out of all `99 + 495 = 594` positive results, what fraction actually has `D`? **`99 / 594 = 1/6 \u2248 16.7%`**!",
         ],
-        "conjecture": "Against an existing wall (`L + 2W = F`), optimal dimensions satisfy **`L = 2W`** (`width = F/4, length = F/2, max area = F^2/8`)—mathematics turns fixed resources into extra community food!",
+        "conjecture": "When prevalence `P(D)` is small, false positives from the huge healthy majority (`P(D')P(+ \u2223 D')`) swamp true positives—**Bayes' tree `P(D \u2223 +) = P(D \u2229 +)/P(+)`** is essential!",
     },
     "sections": [
         {
             "num": "14.1",
-            "title": "Phase 1 (Investigating): Stratified Needs Surveys & Baseline Metrics",
-            "Badge": "CRITERION C, D  \u2666  VALIDITY  \u2666  ETHICAL RESEARCH",
+            "title": "Sample-Space Grids, Two-Way Contingency Tables & Addition Rule",
+            "Badge": "CRITERION A, C  \u2666  SYSTEMS  \u2666  SAMPLE SPACES",
             "paragraphs": [
-                "Strong Community Project proposals never state *'Everyone thinks the park needs benches'*—they present **stratified baseline data**! Define your sampling frame (`residents, students, shopkeepers, seniors`), compute proportional strata `n_i = (N_i/N)n`, pre-test neutral non-leading questions (`avoid 'Don't you agree that\u2026?'`!), and record a **quantitative pre-intervention baseline** (e.g., `420 kg/week` cafeteria waste, `SD/IQR` across `10` days).",
-            ],
-            "key_terms": [
-                ("Break-even point", "Output `q_{BE} = F / (p - v)` where total revenue `p q` equals fixed + variable cost `F + v q`."),
-                ("Payback period", "Time `T = Initial Capital / Net Periodic Saving` required to recoup an investment."),
-            ],
-        },
-        {
-            "num": "14.2",
-            "title": "Phase 2 (Planning): Break-Even Budgets, Payback & `1 m^3 = 1000 L` Cisterns",
-            "Badge": "CRITERION A, D  \u2666  MODELS  \u2666  RESOURCE PLANNING",
-            "paragraphs": [
-                "Every project budget separates **fixed setup costs `F`** (`screen-printing stencil, permit, tool hire`) from **unit variable cost `v`**: selling at price `p` (`p > v`) gives **unit contribution margin `p - v`** and break-even **`q_{BE} = \u2308F / (p - v)\u2309`**. For rainwater harvesting off roof plan area `A_{roof} (m^2)` with rainfall `R (mm)`: **`1 mm` of rain on `1 m^2` equals EXACTLY `1 Litre`** (`0.001 m \u00d7 1 m^2 = 0.001 m^3 = 1 L`!)—multiply by runoff coefficient `\u03b7 \u2248 0.85`!",
+                "Before multi-stage trees, choose the cleanest visual organiser for two attributes or trials:\n"
+                "\u2022 **2D Sample-Space Grid (`m \u00d7 n` equally likely pairs):** ideal for two dice or spinners (`count favourable lattice dots / mn`).\n"
+                "\u2022 **Two-Way Contingency Table:** cross-classifies `N` individuals by Row (`A / A'`) and Column (`B / B'`), making joint `P(A \u2229 B) = n(A \u2229 B)/N` and **conditional `P(A \u2223 B) = n(A \u2229 B) / n(B)`** (`restrict denominator to column B!`) effortless!\n"
+                "\u2022 **General Addition Rule:** **`P(A \u222a B) = P(A) + P(B) - P(A \u2229 B)`** (`collapsing to P(A)+P(B) iff A, B are mutually exclusive`).",
             ],
             "diagram": {
-                "fn": lambda c, x, y, w, h: D.mensuration_shape(c, x, y, w, h, kind="cylinder", dims=("r = 1.2 m", "h = 2.5 m")),
-                "h": 58,
-                "cap": "Rainwater cistern sizing: V = \u03c0(1.2)\u00b2(2.5) \u2248 11.31 m\u00b3 = 11,310 litres.",
+                "fn": lambda c, x, y, w, h: D.sample_space_grid(c, x, y, w, h, rows=(1, 2, 3, 4), cols=(1, 2, 3, 4), highlight_fn=lambda r, col: r + col >= 6, title="4x4 Spinner Grid: Sum >= 6 (6/16 = 3/8)"),
+                "h": 68,
+                "cap": "2D sample-space grid highlighting the 6 outcomes with r + c >= 6 out of 16.",
             },
         },
         {
-            "num": "14.3",
-            "title": "`[EXTENDED]` Phase 3 (Optimizing): Quadratic Enclosures & Pipe/Sweep Networks",
-            "Badge": "CRITERION B, D  \u2666  JUSTIFICATION  \u2666  [EXTENDED]",
+            "num": "14.2",
+            "title": "With-Replacement vs Without-Replacement Tree Diagrams",
+            "Badge": "CRITERION A, C  \u2666  MODELS  \u2666  SEQUENTIAL TREES",
             "paragraphs": [
-                "Combine completing-the-square optimization (`garden fencing L + 2W = F`, `parallel-divider beds L + 3W = F`, `workshop ticket pricing`) with Kruskal's **Minimum Spanning Tree** (`minimising PVC drip-irrigation trenching between raised beds`) and **bounds propagation** (`ordering +5\u201310% contingency above UB` so volunteers never run out of paint!).",
+                "On any sequential **tree diagram**:\n"
+                "1. **Multiply ALONG branches** (`P(A \u2229 B) = P(A) \u00b7 P(B \u2223 A)`).\n"
+                "2. **Add ACROSS mutually exclusive branch tips** satisfying the target event.\n"
+                "**With replacement (`independent`):** denominators and numerators stay unchanged on Pick 2. **Without replacement (`dependent`):** total denominator drops by `1` (`N \u2192 N - 1`) on Pick 2, and the picked colour's count also drops by `1`!",
+            ],
+        },
+        {
+            "num": "14.3",
+            "title": "Law of Total Probability & Diagnostic Bayes Trees",
+            "Badge": "CRITERION A, D  \u2666  VALIDITY  \u2666  BAYES REASONING",
+            "paragraphs": [
+                "Partitioning by `D` and `D'` gives the **Law of Total Probability**: **`P(+) = P(D)P(+ \u2223 D) + P(D')P(+ \u2223 D')`**, and **Bayes' Rule**: **`P(D \u2223 +) = P(D)P(+ \u2223 D) / P(+)`**! Notice why doctors order a **second independent confirmatory test**: now the *new* prior entering Test 2 is `16.7%` (not `1%`), jumping `P(D \u2223 ++)` above `79%`!",
+            ],
+            "key_terms": [
+                ("Expected value `E(X)`", "Probability-weighted long-run mean payout `\u03a3 x_i P(X = x_i)`."),
+                ("Fair game", "Game whose net expected profit is `$0` (`E(payout) = entry fee`)."),
             ],
         },
         {
             "num": "14.4",
-            "title": "Phase 4 (Reflecting): Evaluating Impact & Criterion D Level `7–8` Critique",
-            "Badge": "CRITERION C, D  \u2666  REFLECTION  \u2666  AUTHENTIC CRITIQUE",
+            "title": "Expected Value `E(X)` & Insurance / Fair-Game Modelling",
+            "Badge": "CRITERION A, D  \u2666  MODELS  \u2666  FAIRNESS",
             "paragraphs": [
-                "To earn **Level `7\u20138` on Criterion D** (*Applying Mathematics in Real-Life Contexts*), go beyond bare numbers:\n"
-                "1. **Justify degree of accuracy** (`why you rounded bags UP to an integer, cisterns to nearest 10 L, money to 2 d.p.`).\n"
-                "2. **Justify whether the solution makes sense** in the real-life context (`can 3 volunteers actually sell 600 totebags in 1 lunch hour?!`).\n"
-                "3. **Critique model assumptions** (`linear demand ignores saturation; simple payback ignores discount rates & bulb replacement; annual rainfall ignores 3-month dry-season droughts`!).",
+                "First verify `\u03a3 P(X = x_i) = 1`! Then **`E(X) = \u03a3 x_i P(X = x_i)`** represents the **long-run average per trial** as `N \u2192 \u221e` (note `E(X)` does NOT have to equal any single possible payout—just as the expected score of a fair die is `3.5`!). For net profit when paying entry fee `$F` upfront: **`E(Net) = E(Gross Payout) - F`** (`fair iff E(Net) = 0`).",
             ],
+        },
+        {
+            "num": "14.5",
+            "title": "De Morgan's Set Laws & Mutually Exclusive vs Independent Contrast",
+            "Badge": "CRITERION A, C  \u2666  LOGIC  \u2666  SET ALGEBRA",
+            "paragraphs": [
+                "Master **De Morgan's Laws** on Venn diagrams: **`(A \u222a B)' = A' \u2229 B'`** (*neither `A` nor `B`*) and **`(A \u2229 B)' = A' \u222a B'`** (*not both*). And never confuse **mutually exclusive** (`P(A \u2229 B) = 0`: cannot happen together!) with **independent** (`P(A \u2229 B) = P(A)P(B)`): for non-zero `P(A), P(B) > 0`, **mutually exclusive events are NEVER independent** (`knowing A happened forces P(B \u2223 A) = 0 \u2260 P(B)`!)!",
+            ],
+        },
+        {
+            "num": "14.6",
+            "title": "`[EXTENDED]` Algebraic Non-Replacement Quadratic Probability",
+            "Badge": "CRITERION A, B  \u2666  SYSTEMS  \u2666  [EXTENDED]",
+            "paragraphs": [
+                "When a bag holds `x` red and `n - x` blue counters (or `6` red and `x` blue, total `x + 6`), 'same colour' vs 'different colours' without replacement yields clean rational equations like **`[6/(x+6)][5/(x+5)] + [x/(x+6)][(x-1)/(x+5)] = k`**, which clear into a **quadratic in `x`**!",
+            ],
+            "diagram": {
+                "fn": lambda c, x, y, w, h: D.venn2(c, x, y, w, h, label_a="A", label_b="B", only_a="0.25", both="0.15", only_b="0.35", outside="0.25"),
+                "h": 58,
+                "cap": "De Morgan check: P((A \u222a B)') = P(A' \u2229 B') = 0.25 outside both circles.",
+            },
         },
     ],
     "worked_examples": [
         {
-            "title": "Roof Rainwater Harvesting & Cistern Sizing (`1 mm \u00d7 1 m^2 = 1 L`!)",
-            "problem": "A school gymnasium roof has horizontal footprint `25 m \u00d7 16 m` (`400 m^2`) with gutter collection efficiency `\u03b7 = 0.85`. `(a)` How many litres are captured during a `30 mm` storm? `(b)` What minimum height `h` (`2` d.p.) must a cylindrical tank of radius `1.5 m` have to store that single storm?",
+            "title": "Two-Way Contingency Table: Joint vs Conditional Probability",
+            "problem": "Among `120` commuters: `45` cycle (`36` arrive early, `9` late) and `75` drive (`44` arrive early, `31` late). Find `(a) P(Early)`, `(b) P(Cycle \u2229 Early)`, and `(c) P(Cycle \u2223 Early)`.",
             "steps": [
-                ("Part (a) `V_L = 400 m^2 \u00d7 30 mm \u00d7 0.85`", "`12,000 \u00d7 0.85 = 10,200 L = 10.2 m^3`"),
-                ("Part (b) solve `\u03c0(1.5^2) h = 10.2`", "`h = 10.2 / (2.25\u03c0) \u2248 1.44 m`"),
+                ("Row/Column totals", "Total Early `= 36 + 44 = 80`; `P(Early) = 80/120 = 2/3`; `P(Cycle \u2229 Early) = 36/120 = 3/10`"),
+                ("Conditional `P(Cycle \u2223 Early)` restricts denominator to the `80` early commuters!", "`36 / 80 = 9 / 20 = 0.45`"),
             ],
-            "answer": "`(a) 10,200 L`, `(b) h = 1.44 m`",
-            "check": "Dimensional gem: `1 mm = 10^{-3} m` and `1 m^3 = 10^3 L` cancel `10^{-3} \u00d7 10^3 = 1`!",
+            "answer": "`(a) 2/3`, `(b) 3/10`, `(c) 9/20`",
+            "check": "`P(Cycle \u2229 Early) / P(Early) = (36/120) / (80/120) = 36/80 = 9/20` \u2713!",
         },
         {
-            "title": "Charity Event Break-Even & Target Surplus",
-            "problem": "Hiring a solar cinema projector costs `$210` fixed, plus `$1.50` popcorn cost per attendee. Tickets (with popcorn) sell for `$6.00`. `(a)` Find the minimum integer attendees to **break even**. `(b)` How many attendees are needed to raise at least `$450` for library books?",
+            "title": "Medical Screening Bayes Tree (`Sensitivity & Specificity`)",
+            "problem": "`4%` of batteries from an assembly line have a micro-fault (`F`). An automated scanner flags `95%` of faulty batteries (`P(+ \u2223 F) = 0.95`) and mistakenly flags `2%` of good batteries (`P(+ \u2223 F') = 0.02`). Find `(a) P(+)` and `(b) P(F \u2223 +)` (`3` d.p.).",
             "steps": [
-                ("Unit contribution `$6.00 - $1.50 = $4.50`", "Break-even: `210 / 4.50 = 46.67 \u2192` **`47` attendees** (`round UP`!)"),
-                ("Target surplus `(4.50 n - 210 \u2265 450)`", "`4.50 n \u2265 660 \u21d2 n \u2265 146.67 \u2192` **`147` attendees**"),
+                ("Law of Total Probability", "`P(+) = (0.04)(0.95) + (0.96)(0.02) = 0.0380 + 0.0192 = 0.0572`"),
+                ("Bayes ratio `P(F \u2229 +) / P(+)`", "`0.0380 / 0.0572 = 95 / 143 \u2248 0.664` (`66.4%`)"),
             ],
-            "answer": "`(a) 47` attendees, `(b) 147` attendees",
-            "check": "At `46` attendees: `46(4.50) - 210 = -$3.00` (`still a loss`!); at `47`: `+$1.50` \u2713!",
+            "answer": "`(a) 0.0572`, `(b) 95/143 \u2248 0.664`",
+            "check": "Even at `98%` specificity, `1/3` of flagged batteries are actually fine!",
         },
         {
-            "title": "`[EXTENDED]` Three-Compartment Compost/Garden Enclosure (`L + 4W = F`!)",
-            "problem": "Using `48 m` of timber edging against a straight shed wall (`no edging needed on wall side`), a team builds `3` side-by-side rectangular beds (`1` outer front `L` + **`4` perpendicular dividers `W`** \u21d2 `L + 4W = 48`). Find `W, L,` and maximum total bed area!",
+            "title": "Charity Raffle Expected Profit & Fair Ticket Price",
+            "problem": "A school sells `500` tickets at `$5` each for `1` grand prize of `$800`, `4` prizes of `$100`, and `10` prizes of `$20`. Find `(a)` a ticket buyer's expected net gain/loss, `(b)` the **fair** ticket price, and `(c)` the charity's total profit.",
             "steps": [
-                ("Express `A(W) = W(48 - 4W) = -4W^2 + 48W`", "Complete square: `-4(W^2 - 12W) = -4(W - 6)^2 + 144`"),
-                ("Read vertex at `W = 6`", "`W = 6 m`, `L = 48 - 24 = 24 m` (`three 8 m \u00d7 6 m beds`), Max Area `= 144 m^2`!"),
+                ("Expected gross payout `E(W)`", "`800(1/500) + 100(4/500) + 20(10/500) = (800 + 400 + 200)/500 = $2.80`"),
+                ("Net buyer gain & charity surplus", "`E(Net) = $2.80 - $5.00 = -$2.20` (`fair price = $2.80`); Charity raises `500 \u00d7 $2.20 = $1,100`!"),
             ],
-            "answer": "`W = 6 m, L = 24 m`, Maximum Area `= 144 m^2`",
-            "check": "Notice the universal symmetry law: **total length of `X`-fencing (`L = 24 m`) equals total length of `Y`-fencing (`4W = 24 m`)**!",
+            "answer": "`(a) -$2.20`/ticket, `(b) $2.80` fair price, `(c) $1,100` charity surplus",
+            "check": "Revenue `$2,500` minus `$1,400` prizes `= $1,100` (`exact match!`) \u2713.",
         },
         {
-            "title": "LED Tube Retrofit Payback vs Compound Electricity Inflation",
-            "problem": "Replacing `40` fluorescent classroom tubes with LEDs costs `$960` total and saves `4,000 kWh/year` at `$0.18/kWh`. Find `(a)` the simple payback period (`years`, `2` d.p.) and `(b)` total `5`-year net savings if electricity tariffs rise `5%` p.a. (`Year 1 = $720`).",
+            "title": "Proving Non-Zero Mutually Exclusive Events Cannot Be Independent!",
+            "problem": "Given `P(A) = 0.3` and `P(B) = 0.4`. Find `P(A \u222a B)` if `(a)` `A, B` are mutually exclusive vs `(b)` `A, B` are independent.",
             "steps": [
-                ("Year-1 saving `4000 \u00d7 0.18 = $720`", "Simple payback `= 960 / 720 = 1.33` years (`16` months!)"),
-                ("`5`-year compounding savings (`0..4` powers of `1.05`)", "`720(1 + 1.05 + 1.05^2 + 1.05^3 + 1.05^4) \u2248 720(5.52563) = $3,978.45 \u21d2 Net = 3978.45 - 960 = $3,018.45`!"),
+                ("`(a)` Mutually exclusive (`P(A \u2229 B) = 0`)", "`P(A \u222a B) = 0.3 + 0.4 = 0.70`"),
+                ("`(b)` Independent (`P(A \u2229 B) = 0.3 \u00d7 0.4 = 0.12`)", "`P(A \u222a B) = 0.3 + 0.4 - 0.12 = 0.58`"),
             ],
-            "answer": "`(a) 1.33` years (`16` months); `(b) $3,018.45` net `5`-year saving",
-            "check": "Previews Geometric Series `S_n` in MYP 5 Chapter 5 \u2713!",
+            "answer": "`(a) 0.70`, `(b) 0.58`",
+            "check": "Crispest side-by-side contrast in probability—never mix up `0` vs `P(A)P(B)`!",
         },
         {
-            "title": "Before-and-After Box-Plot Evaluation of a Zero-Waste Campaign",
-            "problem": "Daily cafeteria bin weights (`kg`) over `20` days dropped from **Before** (`Med = 64 kg, IQR = 14 kg`) to **After** (`Med = 41.6 kg, IQR = 8 kg`). Compute the percentage reduction in median waste and interpret both changes.",
+            "title": "`[EXTENDED]` Different-Colours Non-Replacement Quadratic!",
+            "problem": "A box holds `3` Gold and `x` Silver coins (`total x + 3`). Two coins are drawn **without replacement**, and `P(one of each colour) = 1/2`. Find all possible values of `x`!",
             "steps": [
-                ("Percentage reduction in median", "`(64 - 41.6) / 64 \u00d7 100% = 22.4 / 64 \u00d7 100% = 35.0%` reduction!"),
-                ("Contextual spread interpretation", "Lower `IQR` (`8 kg < 14 kg`) shows daily waste also became **much more consistent** across menu days"),
+                ("Sum BOTH orders `GS + SG`!", "`[3/(x+3)][x/(x+2)] + [x/(x+3)][3/(x+2)] = 6x / ((x+3)(x+2)) = 1/2`"),
+                ("Cross-multiply & factorise!", "`12x = x^2 + 5x + 6 \u21d2 x^2 - 7x + 6 = (x - 1)(x - 6) = 0 \u21d2 x = 1` **or** `x = 6`!"),
             ],
-            "answer": "`35.0%` median waste reduction + `42.9%` tighter daily consistency (`IQR 14 \u2192 8 kg`)",
-            "check": "Strong quantitative impact evidence for a Community Project showcase!",
+            "answer": "`x = 1` or `x = 6` (`BOTH` positive integers work!!)",
+            "check": "Check `x=1` (`3G, 1S`): `2(3/4)(1/3) = 1/2` \u2713! Check `x=6` (`3G, 6S`): `2(3/9)(6/8) = 36/72 = 1/2` \u2713!!",
         },
         {
-            "title": "Writing a Level `7–8` Criterion D Reflection Critique",
-            "problem": "A team uses `V_{rain} = 400 m^2 \u00d7 900 mm/yr \u00d7 0.85 = 306,000 L/yr` to claim a tiny `2,000 L` tank can supply `800 L/day` (`292,000 L/yr`) to a school garden year-round without tap water! Identify the **fatal real-world flaw** in their model.",
+            "title": "Three-Stage Without-Replacement Conditional Question",
+            "problem": "A box of `10` chocolates has `4` dark (`D`) and `6` milk (`M`). Three are eaten at random. Find `P(exactly two dark)`.",
             "steps": [
-                ("Compare **annual totals** vs **daily overflow & dry spells**!", "A `30 mm` storm dumps `10,200 L` in `2` hours—**`8,200 L` overflows down the drain** because the `2,000 L` tank is full! Meanwhile a `10`-day dry spell needs `8,000 L > 2,000 L` (`runs dry on Day 3`!)!"),
+                ("Count all `3` orderings `DDM, DMD, MDD`!", "Each ordering has identical product `(4 \u00d7 3 \u00d7 6) / (10 \u00d7 9 \u00d7 8) = 72 / 720 = 1/10`!"),
+                ("Multiply by `3` orderings", "`3 \u00d7 (1/10) = 3/10 = 0.30`"),
             ],
-            "answer": "Annual averages hide storm overflow (`tank cap 2,000 L`) and dry-season deficits; daily mass-balance `S_{t+1} = min(2000, max(0, S_t + In_t - Out_t))` is required!",
-            "check": "THAT is exact Level `8` Criterion D thinking!",
+            "answer": "`3/10`",
+            "check": "Notice why `DDM, DMD, MDD` have the exact same numerators `{4,3,6}` and denominators `{10,9,8}`—previewing `nCr` in MYP 5!",
+        },
+        {
+            "title": "Set Algebra With De Morgan & Conditional Probability",
+            "problem": "Given `P(A) = 0.45`, `P(B) = 0.35`, and `P(A' \u2229 B') = 0.32`, find `P(A \u2229 B)` and `P(B \u2223 A)`.",
+            "steps": [
+                ("By De Morgan, `P(A \u222a B) = 1 - P((A \u222a B)') = 1 - 0.32 = 0.68`", "`P(A \u2229 B) = 0.45 + 0.35 - 0.68 = 0.12`"),
+                ("Compute `P(B \u2223 A)`", "`0.12 / 0.45 = 12/45 = 4/15`"),
+            ],
+            "answer": "`P(A \u2229 B) = 0.12`, `P(B \u2223 A) = 4/15`",
+            "check": "Venn regions: `A` only `0.33`, overlap `0.12`, `B` only `0.23`, outside `0.32` (`sum = 1.00`) \u2713!",
         },
     ],
     "mispractices": [
-        {"title": "Rounding Break-Even Attendees `46.2` DOWN to `46`!", "work": "Student rounded exact break-even `46.2 \u2192 46`.", "prompt": "At `46` tickets when exact break-even is `46.2`, are you in profit or **still losing money**?!", "fix": "To cover costs, **ALWAYS round UP (`\u2308q_{BE}\u2309 = 47`)**, even from `46.01`!"},
-        {"title": "Converting `11.31 m^3` to Litres by Multiplying by `100` Instead of `1,000`!", "work": "`1 m = 100 cm`, so `11.31 m^3 = 1,131 L` (`10\u00d7` error!).", "prompt": "`1 m^3 = 100^3 cm^3 = 1,000,000 cm^3 = 1,000 L`!", "fix": "**`1 m^3 = 1,000 L`** (`and 1 cm^3 = 1 mL`)."},
-        {"title": "Using Slanted Roof Area Instead of Horizontal Plan Footprint `L \u00d7 W` for Vertical Rain!", "work": "Thought steeper `45\u00b0` roof (`\u221a2 \u00d7` larger tiles) catches `\u221a2 \u00d7` more vertical rain!", "prompt": "Vertical rain falls across the **horizontal sky opening (`plan projection L \u00d7 W`)**!", "fix": "Vertical rainfall catchment depends on **horizontal footprint**, NOT roof pitch!"},
-        {"title": "Asking Leading Survey Questions (`'How Badly Do We Need More Bike Racks?'`)", "work": "Reported `94%` support from a biased prompt.", "prompt": "Neutral wording lets respondents disagree freely!", "fix": "Use neutral Likert scales (*'Rate current bike-parking adequacy from 1 to 5'*)."},
-        {"title": "Using `2W + 2L = 40` When One Side Is Already a Brick Wall!", "work": "Wasted wire mesh along the brick wall (`gave 10 \u00d7 10 = 100 m^2` instead of `10 \u00d7 20 = 200 m^2`!).", "prompt": "Draw the wall and count ONLY the **fenced** sides!", "fix": "`3` sides fenced \u21d2 `L + 2W = 40` (`doubles the area`!)."},
-        {"title": "Writing Vague Criterion D Reflections (`'Humans Might Make Calculation Mistakes'`!)", "work": "Listed 'human calculator error' as a mathematical model limitation.", "prompt": "IB examiners award **`0` marks** for 'human error'!", "fix": "Critique **mathematical model assumptions** (`constant demand, uniform rainfall, zero evaporation, constant inflation`)!"},
-        {"title": "Equating Annual Mean Supply `> ` Annual Demand With `100%` Reliability", "work": "Ignored tank capacity cap (`overflow`) and seasonal clustering.", "fix": "Simulate monthly/daily storage recurrence `S_{t+1}`."},
-        {"title": "Ordering Exact Theoretical Paint Area With `0%` Waste/Porosity Margin", "work": "Ran out of mural primer with `15%` wall unfinished.", "fix": "Apply upper-bound + `10%` absorption contingency (`round UP to whole tins`)."},
+        {"title": "Forgetting the SECOND Ordering (`SG` Alongside `GS`!) in 'One of Each Colour'!", "work": "Wrote `(3/(x+3))(x/(x+2)) = 1/2` (`missed SG`, halving the numerator!).", "prompt": "'One Gold and one Silver' happens via **`GS` OR `SG`**!", "fix": "Double `(3x)/((x+3)(x+2)) \u2192 6x/((x+3)(x+2))`!"},
+        {"title": "Equating Mutually Exclusive (`P(A \u2229 B) = 0`) With Independent (`P(A \u2229 B) = P(A)P(B)`)!", "work": "'Since `A` and `B` don't overlap, they have nothing to do with each other, so they're independent!'", "prompt": "If `A` and `B` can NEVER happen together, knowing `A` occurred forces `P(B \u2223 A) = 0` (**extreme dependence**!)!", "fix": "Disjoint `\u2260` independent!"},
+        {"title": "Rounding `E(X) = $2.80` or `3.5` to an Integer Because Payouts Are Integers!", "work": "Rounded expected die roll `3.5 \u2192 4`.", "prompt": "`E(X)` is a **long-run average**, NOT a single outcome!", "fix": "Never round `E(X)` to an integer!"},
+        {"title": "Forgetting to Subtract the Upfront Entry Fee `$F` When Asked for Expected NET Gain!", "work": "Reported gross `$2.80` as net gain when the ticket cost `$5.00`!", "prompt": "Net profit `= Payout - Ticket Cost`!", "fix": "`$2.80 - $5.00 = -$2.20`."},
+        {"title": "Only Counting `DDM` (`1` Branch Instead of `3`: `DDM, DMD, MDD`)!", "work": "Found `(4/10)(3/9)(6/8) = 1/10` for 'two dark in `3` picks'.", "prompt": "Which pick was the milk chocolate—`1st, 2nd,` or `3rd`?", "fix": "Multiply by `3` (`DDM + DMD + MDD`)."},
+        {"title": "Rejecting `x = 1` Automatically When **Both** Quadratic Roots Are Valid Integers!", "work": "Assumed one quadratic root must always be rejected.", "prompt": "In Worked Example 4, BOTH `x = 1` and `x = 6` are positive integers `\u2265 1`!", "fix": "Check domain constraints (`x \u2208 \u2124^+`); keep ALL roots that satisfy them!"},
+        {"title": "Reading `P(A' \u2229 B')` as `1 - P(A \u2229 B)`!", "work": "`P(A' \u2229 B') = 1 - P(A \u2229 B)` (confused De Morgan!).", "prompt": "`A' \u2229 B' = (A \u222a B)'` (**outside the UNION**!), NOT `(A \u2229 B)'`!", "fix": "`P(A' \u2229 B') = 1 - P(A \u222a B)`."},
+        {"title": "Ignoring Base Rate `P(D)` in Medical Screening (`95%` Test \u21d2 `95%` Sick)", "work": "Quoted `P(+ \u2223 D)` when asked for `P(D \u2223 +)`.", "fix": "Always build the `2`-branch `D / D'` Bayes tree!"},
     ],
     "challenge_spotlight": {
-        "title": "Universal Fencing Theorem: Why Does `Total X-Fence = Total Y-Fence` ALWAYS Maximise Rectangular Area?!",
-        "problem": "Whether you have `4` sides (`2L + 2W = F`), `3` sides against a wall (`L + 2W = F`), or `k` parallel compartments (`aL + bW = F` for ANY positive constants `a, b`), prove that `Area = L \u00d7 W` is ALWAYS maximised when **`aL = bW = F / 2`** (`exactly half the fencing runs lengthwise and half runs widthwise`)!",
-        "hint": "Maximise `(aL)(bW)` given `aL + bW = F` (`completed square or AM–GM from Ch 7`!)!",
-        "solution_outline": "`a b LW = (aL)(F - aL) = -(aL - F/2)^2 + F^2/4`, peaking at **`aL = F/2 = bW`** (`max area F^2 / (4ab)`)! Check every case: `2L=2W \u21d2 L=W`; `L=2W`; `L=4W`—one theorem solves them all!",
+        "title": "Actuarial Science: How Insurance Companies Price `$100,000` Storm Policies Fairly + Sustainably!",
+        "problem": "Each year a coastal home faces a `0.2%` (`0.002`) risk of a `$100,000` total loss and a `1.5%` (`0.015`) risk of a `$10,000` repair claim (`98.3%` `$0` claim). What is the **pure risk premium `E(Claim)`**, and what annual premium gives the insurer a `$60` operating/reserve margin per policy?",
+        "hint": "`E(Claim) = 100000(0.002) + 10000(0.015) + 0(0.983)`!",
+        "solution_outline": "`E(Claim) = $200 + $150 = $350`/year! Charging **`$410`/year** pools risk across `10,000` homeowners so catastrophic losses are covered while maintaining a `$60` safety reserve!",
     },
-    "applications_title": "MYP Community Project Showcase: Urban Rainwater Harvesting, Zero-Waste Audits, Solar Retrofits & Social Enterprise",
-    "idu": ("All MYP Subject Groups (Service as Action & Community Project)", "Providing rigorous quantitative inquiry, optimization, and impact verification across environmental, health, and educational service projects."),
-    "service": "Direct Capstone Guide for planning, executing, and presenting the IB MYP Community Project!",
-    "rubrics": default_rubrics(14, "Complete Community Project Mathematical Portfolio"),
+    "applications_title": "Medical Screening Protocols, Actuarial Climate Insurance, Spam Filters (`Naive Bayes`) & Quality Control",
+    "idu": ("Sciences (Public Health Epidemiology) & Economics", "Designing two-stage HIV/cancer screening protocols and climate catastrophe-insurance pools."),
+    "service": "Community Project: Designing transparent charity-raffle prize structures with guaranteed positive surplus (`Chapter 14`).",
+    "rubrics": default_rubrics(12, "Two-Stage Medical Screening & Actuarial Storm Pool"),
     "summary": [
-        "**Investigate:** Stratified random sampling `n_i = (N_i/N)n` + neutral wording + baseline median/`IQR`.",
-        "**Plan:** Break-even `q_{BE} = \u2308F / (p - v)\u2309`; Rainwater `V_L = A_{plan}(m^2) \u00d7 R(mm) \u00d7 \u03b7` (`1 m^3 = 1,000 L`).",
-        "**`[EXTENDED]` Optimize:** General fencing `aL + bW = F` peaks at `aL = bW = F/2`; pipe/cable layout via Kruskal `MST`.",
-        "**Reflect (Criterion D `7\u20138`):** Justify precision, contextual realism, and **mathematical model assumptions** (never 'human error').",
+        "Law of Total Probability & Bayes: `P(D \u2223 +) = P(D)P(+ \u2223 D) / [P(D)P(+ \u2223 D) + P(D')P(+ \u2223 D')]`.",
+        "Expected value: `E(X) = \u03a3 x_i P(X = x_i)`; Fair game `\u21d4 E(Gross) = Entry Fee` (`E(Net) = 0`).",
+        "De Morgan: `(A \u222a B)' = A' \u2229 B'` and `(A \u2229 B)' = A' \u222a B'`; disjoint non-zero events are **never** independent.",
+        "**`[EXTENDED]`** Algebraic non-replacement equations: count **all valid branch orders** (`GS + SG`) before solving the quadratic.",
     ],
     "glossary": [
-        ("Contribution margin", "Unit selling price minus unit variable cost (`p - v`)."),
-        ("Runoff coefficient (`\u03b7`)", "Fraction of incident rainfall captured after evaporation/splash losses."),
-        ("Mass-balance recurrence", "`S_{t+1} = min(C_{max}, max(0, S_t + In_t - Out_t))` tracking finite storage."),
-        ("Model limitation", "Simplifying mathematical assumption (e.g., constant rate) that diverges from reality."),
+        ("Sensitivity / Specificity", "`P(+ \u2223 D)` true-positive rate / `P(- \u2223 D')` true-negative rate of a diagnostic test."),
+        ("Base-rate fallacy", "Ignoring low prior prevalence `P(D)` when interpreting a positive test."),
+        ("Expected value (`E(X)`)", "Long-run theoretical mean `\u03a3 x_i p_i` of a discrete random variable."),
+        ("De Morgan's laws", "Complement dualities `(A \u222a B)' = A' \u2229 B'` and `(A \u2229 B)' = A' \u222a B'`."),
     ],
     "reflections": [
-        "Which real need in your local community (`Porto-Novo, Zurich, Nairobi, or your school!`) could your team transform using this chapter's toolkit?",
-        "Why do IB examiners love a thoughtful critique of overflow/seasonality (`Worked Example 6`) infinitely more than 'we might press the wrong calculator button'?",
-        "How did `aL = bW = F/2` unify every rectangular fencing problem in a single stroke of algebra?",
-        "Congratulations on completing all `14` chapters of ***MYP Mathematics 4***! Onward to ***MYP Mathematics 5***—the pinnacle of the series!",
+        "Why does ordering a second independent test transform `P(D \u2223 +) = 16.7%` into `P(D \u2223 ++) > 79%`?",
+        "How does `E(Claim) = $350` explain why insurance benefits BOTH the homeowner (avoiding ruin) AND the mutual pool?",
+        "Next in Chapter 13: **`[EXTENDED]` Algorithms, Flowcharts, Eulerian Networks, Minimum Spanning Trees & Shortest Paths**!",
+        "Notice how spam filters on your email (`Gmail!`) use this exact Chapter 14 Bayes formula on word frequencies!",
     ],
 }
 
+QP = build_chapter_qpack(SPEC["num"], n_wes=len(SPEC["worked_examples"]))
 ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 

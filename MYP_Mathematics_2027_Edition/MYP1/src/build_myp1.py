@@ -11,18 +11,20 @@ import runner
 import qa_check
 
 CHAPTERS = [
-    ("ch01", "Number Systems, Place Value and Estimation", "Number"),
+    ("ch01", "Number Systems, Place Value, Scales and Time", "Number"),
     ("ch02", "Directed Numbers and the Four Operations", "Number"),
     ("ch03", "Powers, Roots and Order of Operations", "Number"),
     ("ch04", "Factors, Multiples and Prime Factorisation", "Number"),
-    ("ch05", "Fractions, Decimals and Equivalence", "Number"),
+    ("ch05", "Fractions, Decimals and Rational Operations", "Number"),
     ("ch06", "Percentages and Introductory Ratios", "Number"),
-    ("ch07", "Patterns, Sequences and Generalisation", "Algebra"),
+    ("ch07", "Patterns, Flowcharts, Sequences and Generalisation", "Algebra"),
     ("ch08", "Algebraic Expressions, Equations and Formulae", "Algebra"),
     ("ch09", "Angles, Polygons and Geometric Constructions", "Geometry and Trigonometry"),
-    ("ch10", "Coordinates, Symmetry, Perimeter, Area and Volume", "Geometry and Trigonometry"),
-    ("ch11", "Sets, Venn Diagrams and Data Representation", "Statistics and Probability"),
-    ("ch12", "Chance and Introductory Probability", "Statistics and Probability"),
+    ("ch10", "Perimeter, Area, 3D Solids, Nets, Surface Area and Volume", "Geometry and Trigonometry"),
+    ("ch11", "Coordinates, Compass Location, Scale Diagrams and Transformations", "Geometry and Trigonometry"),
+    ("ch12", "Sets, Logical Classification and Two-Set Venn Diagrams", "Statistics and Probability"),
+    ("ch13", "Data Management, Averages, Pictograms and Line Graphs", "Statistics and Probability"),
+    ("ch14", "Chance, Sample Spaces and Introductory Probability", "Statistics and Probability"),
 ]
 
 
@@ -41,7 +43,7 @@ def main():
     )
     rep = qa_check.audit_book(
         level=1,
-        min_pages=350,
+        min_pages=460,
         pdf_path=out_pdf,
         docx_path=out_docx,
         chapter_modules=CHAPTERS,

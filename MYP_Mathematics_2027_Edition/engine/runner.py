@@ -13,13 +13,13 @@ import back
 
 def _assemble_toc(reg, chapter_modules):
     toc = []
-    seen_branches = set()
+    last_branch = None
     for kind, ch, title, page_lbl, br_name in reg.entries:
         if kind == "front":
             toc.append(("front", 0, title, page_lbl, "Number"))
         elif kind == "chapter":
-            if br_name not in seen_branches:
-                seen_branches.add(br_name)
+            if br_name != last_branch:
+                last_branch = br_name
                 toc.append(("branch", 0, br_name, "", br_name))
             toc.append(("chapter", ch, title, page_lbl, br_name))
         elif kind == "back":

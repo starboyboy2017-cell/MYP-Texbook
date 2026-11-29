@@ -36,9 +36,9 @@ def _mk(q_txt, ans_txt, diag=None, table=None, marks=None, dh=56, fs_txt=None):
     return _hq(q_txt, diag_fn=diag_fn, diag_h=dh, table_data=t_data, marks=marks), sa, fs
 
 
-def _ch_gen(ch, idx, marks=None):
+def _legacy_ch_gen(ch, idx, marks=None, uid_ch=None):
     rng = random.Random(95000 + ch * 1000 + idx)
-    uid = f"#{ch:02d}{idx:03d}"
+    uid = f"#{(uid_ch or ch):02d}{idx:03d}"
 
     # ------------------------------------------------------------------
     # CH 01: Direct/Inverse Variation, Power Models & Dimensional Analysis
@@ -1102,14 +1102,61 @@ def _with_marks(triple, marks):
     return qd, sa, fs
 
 
-CH_GEN_MAP = {
-    ch: (lambda idx, marks=None, _c=ch: _with_marks(_ch_gen(_c, idx, marks=marks), marks))
-    for ch in range(1, 14)
+import qgen_myp5_enriched as _ENR
+
+_NEW_TO_OLD = {
+    2: 1,
+    3: 2,
+    5: 3,
+    6: 4,
+    8: 5,
+    9: 6,
+    11: 7,
+    12: 8,
+    13: 9,
+    14: 10,
+    15: 11,
+    16: 12,
+    17: 13,
 }
 
 
-def build_chapter_qpack(ch: int):
-    """Build all 182 chapter questions as 3-tuples (qd, sa, fs) with 0 duplicates."""
+def _ch_gen(ch, idx, marks=None):
+    if ch == 1:
+        return _ENR.gen_ch01(idx, marks=marks)
+    if ch == 4:
+        return _ENR.gen_ch04(idx, marks=marks)
+    if ch == 7:
+        return _ENR.gen_ch07(idx, marks=marks)
+    if ch == 10:
+        return _ENR.gen_ch10(idx, marks=marks)
+    # Interleave deepened Standard/[EXTENDED] archetypes on enriched chapters:
+    if ch == 3 and idx % 4 == 0:
+        return _ENR.gen_extra_ch03(idx, marks=marks)
+    if ch == 6 and idx % 5 == 0:
+        return _ENR.gen_extra_ch06(idx, marks=marks)
+    if ch == 9 and idx % 5 == 0:
+        return _ENR.gen_extra_ch09(idx, marks=marks)
+    if ch == 12 and idx % 4 == 0:
+        return _ENR.gen_extra_ch12(idx, marks=marks)
+    if ch == 14 and idx % 3 == 0:
+        return _ENR.gen_extra_ch14(idx, marks=marks)
+    if ch == 15 and idx % 2 == 0:
+        return _ENR.gen_extra_ch15(idx, marks=marks)
+    if ch == 17 and idx % 5 == 0:
+        return _ENR.gen_extra_ch17(idx, marks=marks)
+    old_ch = _NEW_TO_OLD[ch]
+    return _legacy_ch_gen(old_ch, idx, marks=marks, uid_ch=ch)
+
+
+CH_GEN_MAP = {
+    ch: (lambda idx, marks=None, _c=ch: _with_marks(_ch_gen(_c, idx, marks=marks), marks))
+    for ch in range(1, 18)
+}
+
+
+def build_chapter_qpack(ch: int, n_wes: int = 6):
+    """Build all chapter questions as 3-tuples (qd, sa, fs) with 0 duplicates."""
     gen = CH_GEN_MAP[ch]
     seen = set()
     cur = 10
@@ -1128,7 +1175,7 @@ def build_chapter_qpack(ch: int):
         return out
 
     warmup = take(5)
-    try_sets = [take(4) for _ in range(6)]
+    try_sets = [take(4) for _ in range(n_wes)]
     core = take(25)
     developing = take(20)
     challenge = take(15)

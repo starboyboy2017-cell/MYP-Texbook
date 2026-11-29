@@ -10,8 +10,8 @@ SPEC = {
         "chapter_no": 5,
         "branch": "Number",
         "kicker": "Branch \u00b7 Number \u00b7 Rational Equivalence",
-        "title": "Fractions, Decimals and Equivalence",
-        "title_lines": ["Fractions, Decimals", "and Equivalence"],
+        "title": "Fractions, Decimals and Rational Operations",
+        "title_lines": ["Fractions, Decimals and", "Rational Operations"],
         "lead": "Two different symbolic costumes\u2014ratios of integers `a/b` and base-10 decimal expansions\u2014reveal complementary strengths of the exact same rational numbers.",
         "soi": "Equivalent representations of fractional quantity reveal deep relationships between division, proportion, and positional decimals across cultures.",
         "key_concept": "Relationships",
@@ -171,6 +171,26 @@ SPEC = {
                 },
             ],
         },
+        {
+            "num": "5.5",
+            "title": "Combined Fraction\u2013Decimal BIDMAS & Recurring Decimal Dot Notation",
+            "crit": "A, C",
+            "rel": ["Equivalence", "Representation"],
+            "paragraphs": [
+                "When an expression mixes fractions and decimals (such as `3/8 + 0.45` or `(1.25 - 1/3) \u00d7 6`), convert to **exact fractions** whenever a recurring third/sixth/seventh appears (`since 1/3 = 0.333\u2026` loses accuracy if rounded!), and write recurring blocks compactly with over-dots (`5/12 = 0.416\u0307`, `3/11 = 0.2\u03077\u0307`).",
+            ],
+            "worked_examples": [
+                {
+                    "title": "Exact Mixed Fraction\u2013Decimal Calculation & Recurring Notation",
+                    "problem": "(a) Evaluate `(1.5 - 2/3) \u00f7 0.25` exactly.  (b) Express `5/12` in recurring decimal dot notation.",
+                    "steps": [
+                        ("Part (a) convert 1.5 = 3/2 and 0.25 = 1/4", "(3/2 - 2/3) \u00f7 (1/4) = (9/6 - 4/6) \u00d7 4 = (5/6) \u00d7 4 = 10/3 = 3 1/3", "Zero rounding error!"),
+                        ("Part (b) divide 5.000\u2026 \u00f7 12", "5 \u00f7 12 = 0.41666\u2026 = 0.416\u0307 (only digit 6 repeats!)", "Dot sits over 6 only"),
+                    ],
+                    "answer": "(a) `10/3` (`3 1/3`);  (b) `0.416\u0307`",
+                },
+            ],
+        },
     ],
     "challenge_spotlight": (
         "Why `0.999\u2026 = 1` Exactly",
@@ -233,7 +253,7 @@ SPEC = {
     },
 }
 
-_QPACK = build_chapter_qpack(5)
+_QPACK = build_chapter_qpack(5, n_wes=7)
 ANSWERS = build_answers_table(SPEC, _QPACK)
 GLOSSARY = SPEC["close"]["glossary"]
 

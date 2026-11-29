@@ -1,232 +1,193 @@
-"""MYP 1 Chapter 11: Sets, Venn Diagrams and Data Representation."""
+"""MYP Mathematics 1 — Chapter 11: Coordinates, Compass Location, Scale Diagrams and Transformations."""
 import diagrams as D
-from chapter_builder import assemble_chapter, build_answers_table
 from qgen_myp1 import build_chapter_qpack
+from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
+
 
 SPEC = {
-    "topic_short": "set notation, Venn diagrams, averages and data displays",
-    "unit_test_min": 40,
-    "meta": {
-        "chapter_no": 11,
-        "branch": "Statistics and Probability",
-        "kicker": "Branch \u00b7 Statistics & Prob \u00b7 Reasoning With Data",
-        "title": "Sets, Venn Diagrams and Data Representation",
-        "title_lines": ["Sets, Venn Diagrams and", "Data Representation"],
-        "lead": "Logical set language and honest statistical summaries turn messy observations into clear evidence about communities, health, and our shared planet.",
-        "soi": "Logical set systems and valid visual representations enable communities to summarise relationships and expose misleading claims.",
-        "key_concept": "Logic",
-        "related": ["Representation", "Systems", "Validity"],
-        "global_context": "Identities and relationships",
-        "lens": "Community Surveys, Well-Being & Honest Data",
-        "factual": "How do set symbols (`\u2208, \u2282, \u2229, \u222a, A'`), two-set Venn diagrams, averages, range, and statistical charts organise information?",
-        "conceptual": "Why can the mean and median tell dramatically different stories about the exact same dataset when outliers are present?",
-        "debatable": "Can a chart that plots `100%` accurate numbers still tell a visual lie?",
-        "objectives": [
-            "Use formal set notation (`{ }`, `\u2208`, `\u2209`, `\u2205`, `U`, `n(A)`, `\u2286`, `\u2282`, `A'`, `A \u2229 B`, `A \u222a B`) fluently.",
-            "Construct two-set Venn diagrams and apply `n(A \u222a B) = n(A) + n(B) - n(A \u2229 B)` to survey problems.",
-            "Classify categorical vs numerical (discrete/continuous) data and calculate mean, median, mode, and range (including from frequency tables) while assessing outlier impact.",
-            "Construct and interpret bar charts, dot plots, pie charts (`360\u00b0` sectors), and line graphs, and critique misleading visualisations.",
-        ],
-        "opener_art": D.opener_ch11,
-        "art_caption": "Two-set Venn classification alongside comparative bar and sector data displays.",
-    },
-    "before_you_start": {
-        "prereq_ref": "MYP 1 Chapters 4, 6 & 9 (Venn Overlaps, Percentages & `360\u00b0` Angles)",
-        "intro": "Recall prime Venn overlaps from Chapter 4, percentage fractions from Chapter 6, and `360\u00b0` around a point from Chapter 9.",
-        "diag_fn": D.venn2,
-        "diag_h": 58,
-        "diag_caption": "Four mutually exclusive regions partition universal set U across two events/sets A and B.",
-    },
+    "num": 11,
+    "branch": "Geometry and Trigonometry",
+    "unit_title": "Spatial Location, 4-Quadrant Coordinates, Scales & Isometries",
+    "title": "Coordinates, Compass Location, Scale Diagrams and Transformations",
+    "kicker": "GEOMETRY & TRIG  \u00b7  YEAR 1  \u00b7  LOCATION, SCALES & TRANSFORMATIONS",
+    "key_concept": "Form",
+    "related_concepts": "Space, Movement, Representation",
+    "global_context": "Orientation in space and time",
+    "soi": "Coordinate systems, directional compass scales, and isometric transformations provide precise mathematical language to locate, map, and move shapes across space.",
+    "criteria": "A, B, C, D",
+    "atl_focus": "Communication (precise transformation descriptions) & Thinking (coordinate sign invariants)",
+    "intro": (
+        "How does a maritime rescue chart pinpoint a reef, or a West African Kente weaver repeat a geometric motif "
+        "across cloth without distorting a single angle? This chapter unites **grid references and `8`-point compass "
+        "directions**, **Descartes' `4`-quadrant coordinate plane and midpoints**, **scale diagrams (`1 cm : k m`)**, "
+        "and the three congruent **isometric transformations**: **translations**, **reflections**, and **rotations**."
+    ),
+    "objectives": [
+        "Locate positions using **alphanumeric grid references**, **`8`-point compass directions** (`N, NE, E, SE, S, SW, W, NW`), and **map scales**.",
+        "Plot and read ordered pairs `(x, y)` in **all four quadrants** and find **horizontal/vertical lengths and midpoints**.",
+        "Identify **lines of reflection symmetry** and **order of rotational symmetry (`\u2265 1`)** of 2D polygons.",
+        "Perform and describe **translations** (`(x + a, y + b)`), **reflections** (across `x`-axis, `y`-axis, `x = k`, `y = k`), and **rotations** (`90\u00b0` cw/acw and `180\u00b0` about a centre).",
+    ],
+    "prior": "MYP 1 Chapters 2, 6 & 9 (Negative number lines, introductory ratios & quarter/half turns `90\u00b0, 180\u00b0`)",
+    "warmup_diag": lambda c, x, y, w, h: D.coord_grid(c, x, y, w, h, xlim=(-4, 4), ylim=(-3, 3), points=[(-3, 2, "P(-3,2)"), (3, 2, "Q(3,2)"), (2, -2, "R(2,-2)")], mirror_axis="y"),
+    "warmup_diag_h": 60,
     "explore": {
-        "title": "Why `18 + 14` Students Can Fit Inside a `25`-Student Classroom!",
-        "scenario": "In a `25`-student homeroom, `18` speak French (`F`), `14` speak Spanish (`S`), and `3` speak neither. Adding `18 + 14 + 3 = 35` exceeds `25` by `10`!",
-        "diag_fn": D.venn2,
-        "diag_h": 62,
-        "diag_kwargs": {"label_a": "French (18)", "label_b": "Spanish (14)", "only_a": "8", "both": "10", "only_b": "4", "outside": "3", "u_label": "U (25)"},
-        "diag_caption": "Filling the intersection n(F \u2229 S) = 10 FIRST resolves the double-counting immediately: 8 + 10 + 4 + 3 = 25.",
+        "title": "What Changes—and What Stays Invariant—When You Flip or Turn a Triangle?",
+        "intro": "Plot `\u25b3ABC` with `A(1, 1), B(4, 1), C(1, 3)` in Quadrant I (`area = 3` square units).",
         "steps": [
-            "How many students speak **at least one** of French or Spanish (`n(F \u222a S) = 25 - 3`)?",
-            "Why did `18 + 14 = 32` exceed `n(F \u222a S) = 22` by exactly `10`?",
-            "Fill the central overlap `10` first, then subtract `10` to find **French only** (`18 - 10 = 8`) and **Spanish only** (`14 - 10 = 4`).",
-            "Write a general formula expressing `n(A \u222a B)` in terms of `n(A)`, `n(B)`, and `n(A \u2229 B)`.",
+            "**Translate** every vertex `5` units left and `2` units down: `A'(-4, -1), B'(-1, -1), C'(-4, 1)`.",
+            "**Reflect** `\u25b3ABC` across the `y`-axis: `A''(-1, 1), B''(-4, 1), C''(-1, 3)` (`notice sense reverses!`).",
+            "**Rotate** `\u25b3ABC` by `180\u00b0` about `(0, 0)`: `A'''(-1, -1), B'''(-4, -1), C'''(-1, -3)`.",
         ],
-        "discovery": "Adding `n(A) + n(B)` counts every element in `A \u2229 B` **twice**; subtracting the overlap once yields the **Principle of Inclusion\u2013Exclusion**: **`n(A \u222a B) = n(A) + n(B) - n(A \u2229 B)`**.",
+        "conjecture": "Translations, reflections, and rotations are **isometries**: every side length, angle, and area stays `100%` unchanged (**congruent image**!), while only reflections reverse clockwise/anticlockwise vertex orientation!",
     },
     "sections": [
         {
             "num": "11.1",
-            "title": "Set Notation, Subsets, Complements, Intersection & Union",
-            "crit": "A, C",
-            "rel": ["Systems", "Representation"],
+            "title": "Grid References, `8`-Point Compass Directions & Scale Maps",
+            "Badge": "CRITERION A, D  \u2666  SPACE  \u2666  NAVIGATION & SCALES",
             "paragraphs": [
-                "A **set** is a well-defined collection of distinct objects (**elements**), where order and repetition inside `{ }` do not matter (`{2, 4, 6} = {6, 2, 4}`). Its **cardinality** `n(A)` counts its distinct elements; the **empty set** `\u2205` (or `{ }`) has `n(\u2205) = 0`.",
-                "Relative to a **universal set `U`**: `A'` (**complement**) holds elements in `U` *not* in `A`; `A \u2229 B` (**intersection**, logical **AND**) holds elements in *both*; `A \u222a B` (**union**, logical **OR**—inclusive!) holds elements in `A` or `B` or both; and `A \u2286 B` (**subset**) means every element of `A` belongs to `B`.",
-            ],
-            "did_you_know": ("John Venn (1880) & Stained-Glass Logic at Cambridge", "British logician **John Venn** introduced overlapping circle diagrams in `1880` to visualise George Boole's symbolic logic—now commemorated in a famous stained-glass window at Gonville and Caius College, Cambridge!"),
-            "worked_examples": [
-                {
-                    "title": "Listing Set Operations & Cardinalities",
-                    "problem": "Given `U = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}`, `A = {primes in U}`, and `B = {odd numbers in U}`, list `A`, `A \u2229 B`, `A \u222a B`, and `(A \u222a B)'`, and state `n(A \u2229 B)`.",
-                    "steps": [
-                        ("List A and B", "A = {2, 3, 5, 7},   B = {1, 3, 5, 7, 9}", "Recall 1 is not prime, 2 is prime"),
-                        ("Intersection & union", "A \u2229 B = {3, 5, 7};   A \u222a B = {1, 2, 3, 5, 7, 9}", "n(A \u2229 B) = 3"),
-                        ("Complement in U", "(A \u222a B)' = {4, 6, 8, 10}", "Remaining even composites in U"),
-                    ],
-                    "answer": "`A \u2229 B = {3, 5, 7}` (`n = 3`), `A \u222a B = {1, 2, 3, 5, 7, 9}`, `(A \u222a B)' = {4, 6, 8, 10}`",
-                },
+                "\u2022 **`8`-Point Compass:** cardinal directions `N (000\u00b0), E (090\u00b0), S (180\u00b0), W (270\u00b0)` bisect at `45\u00b0` into intercardinals **`NE (045\u00b0), SE (135\u00b0), SW (225\u00b0), NW (315\u00b0)`**. Note that opposite directions swap `N\u2194S` and `E\u2194W` (`if B is NE of A, then A is SW of B`!).\n"
+                "\u2022 **Scale Diagrams:** if a map scale is `1 cm represents 250 m` (`1 : 25,000`), multiply map `cm` by `250` for real metres, and divide real metres by `250` for map `cm`!",
             ],
         },
         {
             "num": "11.2",
-            "title": "Two-Set Venn Diagrams & Inclusion\u2013Exclusion",
-            "crit": "A, C, D",
-            "rel": ["Logic", "Systems"],
+            "title": "The Four-Quadrant Cartesian Plane, Midpoints & Symmetry",
+            "Badge": "CRITERION A, C  \u2666  REPRESENTATION  \u2666  COORDINATES",
             "paragraphs": [
-                "Always populate a Venn diagram **from the inside out**: place `n(A \u2229 B)` in the lens first, subtract it from `n(A)` and `n(B)` to obtain the *'A only'* and *'B only'* crescents, and check that all four regions sum to `n(U)`!",
-            ],
-            "worked_examples": [
-                {
-                    "title": "Solving an Unknown Overlap `x` in a Survey Venn Diagram",
-                    "problem": "Of `60` MYP 1 students, `38` take Drama (`D`), `29` take Art (`A`), and `7` take neither. Let `x = n(D \u2229 A)`. Express the regions in terms of `x` and find how many take **Drama only**.",
-                    "steps": [
-                        ("Write four disjoint regions", "D-only = 38 - x,  Both = x,  A-only = 29 - x,  Neither = 7", "Inside-out setup"),
-                        ("Sum to n(U) = 60", "(38 - x) + x + (29 - x) + 7 = 60 \u21d2 74 - x = 60 \u21d2 x = 14", "Algebraic Venn equation"),
-                        ("Find Drama only", "38 - 14 = 24 students", "Check: 24 + 14 + 15 + 7 = 60 \u2713"),
-                    ],
-                    "answer": "`n(D \u2229 A) = 14`; **Drama only** `= 24`",
-                },
+                "An ordered pair **`(x, y)`** moves horizontally `x` first (*along the corridor*), then vertically `y` (*up/down the stairs*) from origin `(0, 0)`, partitioning the plane into **QI `(+,+)`, QII `(-,+)`, QIII `(-,-)`, QIV `(+,-)`**. The **midpoint** of `(x_1, y_1)` and `(x_2, y_2)` averages each coordinate: **`M = ((x_1 + x_2)/2, (y_1 + y_2)/2)`**.\n"
+                "A polygon's **rotational symmetry order `k \u2265 1`** counts how many times it matches its outline in one `360\u00b0` spin (`a rectangle has 2 lines of symmetry & order 2; a parallelogram has 0 lines & order 2; a regular n-gon has n lines & order n`).",
             ],
         },
         {
             "num": "11.3",
-            "title": "Data Types, Measures of Centre, Range & Outliers",
-            "crit": "A, C, D",
-            "rel": ["Validity", "Quantity"],
+            "title": "Translations & Reflections Across Axes and `x = k, y = k`",
+            "Badge": "CRITERION A, C  \u2666  MOVEMENT  \u2666  SLIDES & MIRRORS",
             "paragraphs": [
-                "Statistical variables divide into **categorical/qualitative** (e.g., blood group, transport mode) and **numerical/quantitative**, which further splits into **discrete** (counted: siblings, goals) and **continuous** (measured on an unbroken scale: height, time).",
-                "Three averages summarise **centre** while **range** (`max - min`) summarises **spread**:\n\u2022 **Mean** `x\u0304 = (\u03a3x)/n` (or `(\u03a3fx)/(\u03a3f)` from a frequency table): uses every value, but is pulled strongly toward **outliers**.\n\u2022 **Median**: middle value at position `(n+1)/2` **after sorting** (`average of middle pair` when `n` is even); **resistant** to extreme outliers!\n\u2022 **Mode**: value(s) occurring with highest frequency (the *only* average valid for non-numeric categorical data!).",
+                "\u2022 **Translation `(a` right/left, `b` up/down`)`:** slides every point identically via **`(x, y) \u2192 (x + a, y + b)`** (`+a` right, `-a` left; `+b` up, `-b` down).\n"
+                "\u2022 **Reflection in a Mirror Line:** every image point `P'` lies the **same perpendicular distance** on the opposite side of the mirror! Specifically: in the **`x`-axis**: `(x, y) \u2192 (x, -y)`; in the **`y`-axis**: `(x, y) \u2192 (-x, y)`; in vertical line **`x = k`**: `(x, y) \u2192 (2k - x, y)`!",
             ],
-            "worked_examples": [
-                {
-                    "title": "Mean, Median, Mode & Range From an Ungrouped Frequency Table",
-                    "problem": "Students recorded books read last month: `0` books (`2` students), `1` (`5`), `2` (`8`), `3` (`4`), `4` (`1`). Find the total students, mode, median, range, and mean.",
-                    "steps": [
-                        ("Sum frequencies \u03a3f", "n = 2 + 5 + 8 + 4 + 1 = 20 students", "Even n \u2192 average 10th & 11th"),
-                        ("Mode, median & range", "Mode = 2 (highest f=8); cumulative counts 2, 7, 15 place 10th & 11th in '2' \u21d2 Median = 2; Range = 4 - 0 = 4", "Sorted position check"),
-                        ("Sum \u03a3fx for mean", "\u03a3fx = 0(2)+1(5)+2(8)+3(4)+4(1) = 0+5+16+12+4 = 37 \u21d2 Mean = 37/20 = 1.85", "Never divide by 5 rows!"),
-                    ],
-                    "answer": "`n = 20`, Mode `= 2`, Median `= 2`, Range `= 4`, Mean `= 1.85` books",
-                },
-                {
-                    "title": "Reverse-Mean Problem",
-                    "problem": "Five parcels have a mean mass of `4.2 kg`. When a sixth parcel is added, the mean of all six becomes `4.7 kg`. Find the mass of the sixth parcel.",
-                    "steps": [
-                        ("Total mass of 5 parcels", "5 \u00d7 4.2 = 21.0 kg", "Total = n \u00d7 mean"),
-                        ("Total mass of 6 parcels", "6 \u00d7 4.7 = 28.2 kg", "New total"),
-                        ("Subtract", "28.2 - 21.0 = 7.2 kg", "Exact mass of 6th parcel"),
-                    ],
-                    "answer": "`7.2 kg`",
-                },
-            ],
+            "diagram": {
+                "fn": lambda c, x, y, w, h: D.coord_grid(c, x, y, w, h, xlim=(-5, 5), ylim=(-4, 4), polygon_pts=[(1, 1), (4, 1), (1, 3)], poly2_pts=[(-1, 1), (-4, 1), (-1, 3)], mirror_axis="y"),
+                "h": 62,
+                "cap": "Reflecting triangle ABC across the y-axis maps (x, y) \u2192 (-x, y) while preserving congruence.",
+            },
         },
         {
             "num": "11.4",
-            "title": "Statistical Charts (`Bar, Dot, Pie, Line`) & Spotting Misleading Graphs",
-            "crit": "C, D",
-            "rel": ["Representation", "Validity"],
+            "title": "Rotations (`90\u00b0` Clockwise/Anticlockwise & `180\u00b0`) About a Centre",
+            "Badge": "CRITERION A, B, C  \u2666  MOVEMENT  \u2666  TURNS",
             "paragraphs": [
-                "Match every display to its data type: **bar charts** (with uniform bar widths and gaps!) and **pie charts** (`angle = (f / N) \u00d7 360\u00b0`) display categorical or discrete shares; **dot plots** display small discrete distributions; and **line graphs** track trends over continuous **time**.",
-                "Always audit graphs critically for three classic distortions: (1) a **truncated vertical axis** not starting at `0`, exaggerating small differences; (2) **2D/3D pictograms** scaling both width and height (`2\u00d7` height gives `4\u00d7` area!); and (3) **unequal time intervals** along the horizontal axis.",
-            ],
-            "worked_examples": [
-                {
-                    "title": "Constructing Pie-Chart Sector Angles",
-                    "problem": "In a transport survey of `90` students, `35` walk, `27` take the bus, `18` cycle, and `10` travel by car. Calculate the four central angles and verify they sum to `360\u00b0`.",
-                    "steps": [
-                        ("Find degrees per student", "360\u00b0 \u00f7 90 = 4\u00b0 per student", "Unitary multiplier"),
-                        ("Multiply each frequency by 4\u00b0", "Walk = 140\u00b0,  Bus = 108\u00b0,  Cycle = 72\u00b0,  Car = 40\u00b0", "Check: 140+108+72+40 = 360\u00b0 \u2713"),
-                    ],
-                    "answer": "`140\u00b0, 108\u00b0, 72\u00b0, 40\u00b0`",
-                    "diag_fn": D.pie_chart,
-                    "diag_h": 60,
-                    "diag_kwargs": {"slices": (("Walk", 140), ("Bus", 108), ("Cycle", 72), ("Car", 40))},
-                },
-                {
-                    "title": "Evaluating Mean vs Median With an Extreme Outlier",
-                    "problem": "Seven café workers earn `$15, $16, $16, $17, $18, $18` per hour and the owner earns `$112` per hour. Compare the mean and median hourly pay and state which is fairer to quote in a job advert.",
-                    "steps": [
-                        ("Calculate mean", "(15+16+16+17+18+18+112) \u00f7 7 = 212 \u00f7 7 \u2248 $30.29/h", "Exceeds ALL 6 workers' pay!"),
-                        ("Identify median (4th sorted)", "Median = $17.00/h", "Unaffected by $112 outlier"),
-                    ],
-                    "answer": "Mean `$30.29` vs Median `$17.00`; **Median `$17.00`** represents typical staff pay honestly.",
-                },
+                "A full description of a **rotation** ALWAYS requires **three facts**: (1) **angle** (`90\u00b0` or `180\u00b0`), (2) **direction** (`clockwise` or `anticlockwise`—not needed for `180\u00b0`!), and (3) **centre of rotation `(a, b)`**!\n"
+                "About the origin **`(0, 0)`**:\n"
+                "\u2022 **`90\u00b0` clockwise:** `(x, y) \u2192 (y, -x)`  |  **`90\u00b0` anticlockwise:** `(x, y) \u2192 (-y, x)`  |  **`180\u00b0` half-turn:** `(x, y) \u2192 (-x, -y)`!",
             ],
         },
     ],
-    "challenge_spotlight": (
-        "De Morgan's Set Laws: `(A \u222a B)' = A' \u2229 B'` and `(A \u2229 B)' = A' \u222a B'`",
-        "Shade the region outside `A \u222a B`: an element is in *neither* `A` nor `B`, meaning it is in `A'` **AND** in `B'` (`A' \u2229 B'`)! Augustus De Morgan's dualities govern every database query and digital logic gate.",
-    ),
-    "mispractice": [
-        {"title": "Forgetting to Sort Data Before Picking the Middle Value for Median", "work": ["Find median of 12, 4, 19, 7, 15:", "Middle (3rd) number listed is 19."], "fix": "Line 2 error: **sort ascending first** (`4, 7, 12, 15, 19`) \u2192 middle value is `12`!"},
-        {"title": "Forgetting to Subtract Overlap When Filling 'A Only' in a Venn Diagram", "work": ["n(A) = 20, n(B) = 15, n(A \u2229 B) = 6:", "Writes 20 in left crescent and 6 in overlap (\u21d2 A has 26!)."], "fix": "Line 2 error: left crescent is `A` **only** `= 20 - 6 = 14` (and `B` only `= 15 - 6 = 9`)."},
-        {"title": "Dividing `\u03a3fx` by Number of Table Rows Instead of `\u03a3f`", "work": ["5 score rows with \u03a3f = 25 and \u03a3fx = 60:", "Mean = 60 \u00f7 5 = 12."], "fix": "Line 2 error: divide total score `60` by total students `\u03a3f = 25` \u2192 `60 \u00f7 25 = 2.4`."},
-        {"title": "Writing `{0}` or `0` for the Empty Set `\u2205`", "work": ["Even multiples of 3 that are odd:", "Set = {0}, so n = 0."], "fix": "Line 2 error: `{0}` contains one element (`0`, so `n({0}) = 1`!). Write `\u2205` or `{ }`."},
-        {"title": "Ignoring Zero Values When Computing the Mean", "work": ["Scores 0, 4, 5, 7:", "0 adds nothing, so 16 \u00f7 3 = 5.33."], "fix": "Line 2 error: `0` is a genuine observation (`n = 4`), so mean `= 16 \u00f7 4 = 4`."},
-        {"title": "Multiplying Frequency by `100` Instead of `360\u00b0` for Pie Charts", "work": ["15 out of 60 students:", "Angle = (15/60) \u00d7 100 = 25\u00b0."], "fix": "Line 2 error: a full circle has `360\u00b0` (`25%` of `360\u00b0 = 90\u00b0`, not `25\u00b0`!)."},
-        {"title": "Writing Range as `'4 to 19'` Instead of a Single Number `15`", "work": ["Range of {4, 8, 11, 19}:", "Range is 4\u201319."], "fix": "Line 2 error: in statistics, `Range = max - min = 19 - 4 = 15` (a single number)."},
-        {"title": "Confusing `A \u2229 B` (AND) with `A \u222a B` (OR)", "work": ["Students in Music OR Drama:", "Takes overlap A \u2229 B only."], "fix": "Line 2 error: mathematical **OR** is inclusive union **`A \u222a B`** (Music only + Both + Drama only)."},
+    "worked_examples": [
+        {
+            "title": "Compass Return Direction & Map Scale Conversion",
+            "problem": "Lighthouse `L` lies `NW` of Harbour `H` and measures `6.4 cm` away on a chart of scale `1 cm : 500 m`. State the compass direction of `H` from `L` and the real distance in `km`.",
+            "steps": [
+                ("Opposite of `NW` (`swap N\u2194S, W\u2194E`)", "`SE` (`South-East`)"),
+                ("Scale `6.4 \u00d7 500 m`", "`3,200 m = 3.2 km`"),
+            ],
+            "answer": "`SE`; `3.2 km`",
+            "check": "`3.2 km = 3,200 m = 6.4 \u00d7 500 m` \u2713.",
+        },
+        {
+            "title": "Missing Rectangle Vertex & Midpoint in Four Quadrants",
+            "problem": "Three vertices of axis-aligned rectangle `ABCD` are `A(-3, 4), B(5, 4), C(5, -2)`. Find `D` and the centre `M` of the rectangle.",
+            "steps": [
+                ("Match `x` of `A` and `y` of `C`", "`D = (-3, -2)` (`Quadrant III`)"),
+                ("Midpoint of diagonal `AC`", "`M = ((-3 + 5)/2, (4 + (-2))/2) = (1, 1)`"),
+            ],
+            "answer": "`D(-3, -2)`, centre `M(1, 1)`",
+            "check": "Width `5 - (-3) = 8`, height `4 - (-2) = 6` \u2713.",
+        },
+        {
+            "title": "Translating a Triangle & Finding the Reverse Translation",
+            "problem": "Triangle `P(2, -1), Q(5, -1), R(2, 3)` is translated `6` units left and `4` units up to `P'Q'R'`. Find `P', Q', R'` and state the translation mapping `P'Q'R'` back to `PQR`.",
+            "steps": [
+                ("Apply `(x - 6, y + 4)`", "`P'(-4, 3), Q'(-1, 3), R'(-4, 7)`"),
+                ("Reverse signs", "`6` units right and `4` units down (`(x + 6, y - 4)`)"),
+            ],
+            "answer": "`P'(-4, 3), Q'(-1, 3), R'(-4, 7)`; reverse: `6` right, `4` down",
+            "check": "`(-4 + 6, 3 - 4) = (2, -1) = P` \u2713!",
+        },
+        {
+            "title": "Reflecting Across Vertical Mirror Line `x = 1`",
+            "problem": "Reflect `A(4, 2)` and `B(-3, -1)` across the vertical mirror line `x = 1`.",
+            "steps": [
+                ("Horizontal distance to `x = 1` (`y` unchanged!)", "`A` is `3` right of `x=1 \u2192 3` left of `x=1`: `A'(-2, 2)`"),
+                ("For `B(-3, -1)` (`4` left of `x = 1`)", "`4` right of `x = 1`: `B'(5, -1)` (`check 2(1) - (-3) = 5`)"),
+            ],
+            "answer": "`A'(-2, 2)` and `B'(5, -1)`",
+            "check": "Midpoint of `AA'` is `(1, 2)` which lies on `x = 1` \u2713!",
+        },
+        {
+            "title": "Rotating `90\u00b0` Clockwise & `180\u00b0` About the Origin",
+            "problem": "Find the image of `T(-2, 5)` under: (a) a `90\u00b0` clockwise rotation about `(0, 0)`; (b) a `180\u00b0` rotation about `(0, 0)`.",
+            "steps": [
+                ("Part (a) `(x, y) \u2192 (y, -x)`", "`(-2, 5) \u2192 (5, 2)` (`QII \u2192 QI`!)"),
+                ("Part (b) `(x, y) \u2192 (-x, -y)`", "`(-2, 5) \u2192 (2, -5)` (`QII \u2192 QIV`!)"),
+            ],
+            "answer": "(a) `(5, 2)`; (b) `(2, -5)`",
+            "check": "`L`-shape `2` left, `5` up rotates `90\u00b0` cw to `2` up, `5` right `= (5, 2)` \u2713!",
+        },
+        {
+            "title": "Line vs Rotational Symmetry of Quadrilaterals",
+            "problem": "Compare the number of lines of reflection symmetry and order of rotational symmetry of a **rhombus** (non-square) and a **parallelogram** (non-rhombus, non-rectangle).",
+            "steps": [
+                ("Rhombus (`4` equal sides, diagonals bisect angles at `90\u00b0`)", "`2` lines of symmetry (diagonals), rotational order `2`"),
+                ("General parallelogram", "`0` lines of symmetry, rotational order `2` (`180\u00b0` half-turn matches!)"),
+            ],
+            "answer": "Rhombus: `2` lines, order `2`; Parallelogram: `0` lines, order `2`",
+            "check": "Folding a slanted parallelogram along a diagonal misses—test with paper!",
+        },
     ],
-    "applications": {
-        "title": "Public-Health Epidemiology, Climate Dashboards & Honest Journalism",
-        "intro": "Epidemiologists classify symptoms and test results using Venn intersections, climate scientists compare multi-decade temperature means and medians, and data journalists verify baseline-zero axes before publishing.",
-        "diag_fn": D.bar_chart,
-        "diag_h": 62,
-        "diag_kwargs": {"cats": ("Solar", "Wind", "Hydro", "Bio"), "vals": (14, 11, 9, 6), "y_max": 16, "y_step": 4},
-        "diag_caption": "Honest zero-baseline bar chart preserving exact visual proportionality across categories.",
-        "subject_links": [
-            "**Sciences:** Taxonomic classification sets (`Mammals \u2282 Vertebrates`) and experimental repeat-trial means.",
-            "**Individuals & Societies:** Income distribution skewness (median vs mean household income).",
-            "**Language & Literature:** Critiquing rhetorical manipulation via truncated graphs in media texts.",
-        ],
+    "mispractices": [
+        {"title": "Plotting `(x, y)` Vertically First (`(3, -2)` at `(-2, 3)`)!", "work": "Went `3` up and `2` left.", "prompt": "`x` is always **horizontal**, `y` is always **vertical**!", "fix": "Move `3` right along `x`, then `2` down along `y`."},
+        {"title": "Saying Rotational Symmetry Order Is `0`!", "work": "Scalene triangle has rotational symmetry `0`.", "prompt": "Every shape matches itself after a full `360\u00b0` turn!", "fix": "Minimum rotational symmetry order is **`1`**, never `0`."},
+        {"title": "Claiming a General Parallelogram Has `2` Mirror Lines!", "work": "Drew diagonals as lines of symmetry.", "prompt": "Fold a `4 cm \u00d7 8 cm` slanted parallelogram along its diagonal—corners miss!", "fix": "A general parallelogram has **`0` lines** of symmetry (order `2` rotation)."},
+        {"title": "Confusing Mirror Line `x = 2` With Horizontal Line `y = 2`!", "work": "Drew `x = 2` parallel to the `x`-axis.", "prompt": "Every point on `x = 2` has `x`-coordinate `2`: `(2,0), (2,3), (2,-4)`!", "fix": "`x = k` is **vertical**; `y = k` is **horizontal**."},
+        {"title": "Flipping the WRONG Sign When Reflecting in the `x`-Axis!", "work": "`(4, 3)` across `x`-axis `\u2192 (-4, 3)`.", "prompt": "Stepping across the horizontal `x`-axis changes height `y`, not `x`!", "fix": "Across `x`-axis: `(4, -3)`; across `y`-axis: `(-4, 3)`."},
+        {"title": "Translating Vertex-to-Corresponding-Vertex vs Closest Corner!", "work": "Measured shift from right corner of `A` to left corner of `A'`.", "prompt": "You must track the **same corresponding vertex** (`P \u2192 P'`)!", "fix": "Compute `(x_{P'} - x_P, y_{P'} - y_P)`."},
+        {"title": "Describing a Rotation Without Naming Its Centre `(a, b)`!", "work": "Wrote only 'Rotation `90\u00b0` clockwise'.", "prompt": "Different centres swing the shape to completely different locations!", "fix": "Always state **angle, direction, AND centre**."},
+        {"title": "Subtracting Coordinates Instead of Averaging for Midpoint!", "work": "Midpoint of `(-2, 4)` and `(6, 8)` is `(8, 4)`.", "prompt": "`(x_2 - x_1)` is length, not midpoint!", "fix": "Average: `((-2+6)/2, (4+8)/2) = (2, 6)`."},
+    ],
+    "challenge_spotlight": {
+        "title": "Double Reflection Surprise: Two Parallel Mirrors Equal a Translation!",
+        "problem": "Reflect point `P(1, 3)` across vertical line `x = 2` to get `P'`, then reflect `P'` across vertical line `x = 5` to get `P''`. What SINGLE transformation maps `P` directly to `P''`, and how is its distance related to the gap `5 - 2 = 3` between the mirrors?",
+        "hint": "`P(1, 3) \u2192 P'(3, 3) \u2192 P''(7, 3)`!",
+        "solution_outline": "A **translation of `6` units right** (`2 \u00d7 3`)! Reflecting twice restores original orientation and shifts every point by **twice the distance between the parallel mirrors**!",
     },
-    "atl_service": {
-        "atl_category": "Information & Media Literacy Skills",
-        "atl_title": "The Three-Point Honest-Graph Checklist",
-        "atl_text": "Before trusting or publishing any statistical chart, check: (1) Does a bar-chart magnitude axis start at **`0`**? (2) Are sample size **`n`** and units stated clearly? (3) Could an outlier be distorting the quoted mean relative to the median?",
-        "service_title": "Student Well-Being, Sleep & Active-Commute Anonymous Survey",
-        "service_text": "Design an ethical, anonymous MYP survey on sleep hours and active travel to school, summarise findings honestly using Venn diagrams, dot plots, and pie charts, and share actionable recommendations with student leadership.",
-    },
-    "close": {
-        "summary": [
-            "Key set symbols: `\u2208` (element of), `\u2205` (empty set), `n(A)` (cardinality), `\u2286` (subset), `A'` (complement), `A \u2229 B` (intersection), `A \u222a B` (union).",
-            "**Inclusion\u2013Exclusion:** `n(A \u222a B) = n(A) + n(B) - n(A \u2229 B)`; fill `A \u2229 B` first.",
-            "Mean `= (\u03a3fx)/(\u03a3f)`; Median = sorted middle value (robust to outliers); Mode = most frequent; Range `= max - min`.",
-            "Pie sector angle `= (f / N) \u00d7 360\u00b0`; bar charts require a `0` baseline to preserve visual proportion.",
-        ],
-        "glossary": [
-            ["Universal set (`U`)", "The set of all elements under consideration in a given problem."],
-            ["Intersection (`A \u2229 B`)", "The set of elements belonging to **both** `A` and `B`."],
-            ["Union (`A \u222a B`)", "The set of elements belonging to `A`, or `B`, or both."],
-            ["Complement (`A'`)", "The set of elements in `U` that do **not** belong to `A`."],
-            ["Discrete vs Continuous", "Counted values vs measured values on an unbroken scale."],
-            ["Mean / Median / Mode", "Arithmetic average / sorted middle value / most frequent value."],
-            ["Range", "`Maximum - Minimum`, measuring overall data spread."],
-            ["Outlier", "An extreme observation lying far from the main cluster of data."],
-        ],
-        "reflections": [
-            "**Factual:** Why is `n(\u2205) = 0` while `n({0}) = 1`?",
-            "**Conceptual:** Why does reporting *both* a measure of centre (median/mean) and a measure of spread (range) tell a far completer story than either one alone?",
-            "**Debatable:** Should newspapers be legally required to start bar-chart axes at zero, or are zoomed-in line graphs justified for tiny daily currency shifts?",
-        ],
-        "next_note": "In **Chapter 12 (*Chance and Introductory Probability*)**, we divide set cardinalities `n(A)/n(S)` to quantify uncertainty and connect experimental relative frequency to theoretical probability.",
-    },
+    "applications_title": "Maritime & Aviation Navigation, Kente & Islamic Frieze Patterns, Video-Game Sprites & Robotics",
+    "idu": ("Arts & Digital Design", "Generating repeating cultural textile borders and 2D game-sprite animations using coordinate translations, reflections, and rotations."),
+    "service": "Creating an accessible scale-and-compass campus orientation map for new MYP 1 families and visitors.",
+    "rubrics": default_rubrics(11, "Campus Scale Map & Cultural Frieze Transformation Design"),
+    "summary": [
+        "Opposite compass directions swap `N\u2194S` and `E\u2194W`; midpoint `M = ((x_1+x_2)/2, (y_1+y_2)/2)`.",
+        "Translation: `(x + a, y + b)`; Reflections: `x`-axis `(x, -y)`, `y`-axis `(-x, y)`, `x = k \u2192 (2k - x, y)`.",
+        "Rotations about `(0, 0)`: `90\u00b0` cw `(y, -x)`, `90\u00b0` acw `(-y, x)`, `180\u00b0` `(-x, -y)`; all isometries preserve congruence.",
+    ],
+    "glossary": [
+        ("Isometry", "Transformation preserving all distances, angles, and area (translation, reflection, rotation)."),
+        ("Congruent", "Identical in size and shape."),
+        ("Translation", "Sliding every point the same distance in the same direction."),
+        ("Rotational symmetry order", "Number of times (`\u2265 1`) a figure matches itself during one `360\u00b0` turn."),
+    ],
+    "reflections": [
+        "Conceptual: Why do TWO reflections restore clockwise vertex order while ONE reflection reverses it?",
+        "Debatable: Do GPS satellites make paper compass-and-scale reading obsolete, or essential for safety when batteries fail?",
+        "Look Ahead: In MYP 2 Chapter 11 we add **enlargements** (`scale factor k`) and `y = \u00b1x` diagonal reflections!",
+    ],
 }
 
-_QPACK = build_chapter_qpack(11)
-ANSWERS = build_answers_table(SPEC, _QPACK)
-GLOSSARY = SPEC["close"]["glossary"]
+QP = build_chapter_qpack(SPEC["num"], n_wes=len(SPEC["worked_examples"]))
+ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 
 def build(bk):
-    assemble_chapter(bk, SPEC, _QPACK)
+    assemble_chapter(bk, SPEC, QP)

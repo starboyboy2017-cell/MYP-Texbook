@@ -1,199 +1,225 @@
-"""MYP Mathematics 5 — Chapter 03: Polynomials, Remainder & Factor Theorems and Rational Functions [EXTENDED]."""
+"""MYP Mathematics 5 — Chapter 03: Exponentials, Logarithms and Continuous Models."""
 import diagrams as D
 from qgen_myp5 import build_chapter_qpack
 from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
 
-QP = build_chapter_qpack(3)
 
 SPEC = {
     "num": 3,
-    "branch": "Algebra",
-    "unit_title": "Higher-Degree Polynomial Structure, Division Theorems & Rational Asymptotes",
-    "title": "Polynomials, Remainder & Factor Theorems and Rational Functions [EXTENDED]",
-    "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  POLYNOMIALS & RATIONAL FUNCTIONS",
+    "branch": "Number",
+    "unit_title": "Continuous Exponential Processes, Logarithmic Algebra & Scientific Scales",
+    "title": "Exponential Functions, Growth Models and Logarithms [EXTENDED]",
+    "kicker": "NUMBER  \u00b7  STANDARD & [EXTENDED]  \u00b7  EXPONENTIAL CURVES, e^{kt} & LOGARITHMS",
     "key_concept": "Form",
-    "related_concepts": "Equivalence, Patterns, Representation",
-    "global_context": "Scientific and technical innovation",
-    "soi": "Factorised and quotient-remainder representations reveal the roots, multiplicities, and asymptotic boundaries of higher-degree and rational models.",
+    "related_concepts": "Equivalence, Change, Quantity",
+    "global_context": "Globalization and sustainability",
+    "soi": "Exponential curves and logarithmic inverses translate multiplicative growth into additive linear structure, enabling exact time solutions and human-readable scales across orders of magnitude.",
     "criteria": "A, B, C, D",
-    "atl_focus": "Critical-thinking (connecting algebraic Remainder Theorem `P(a)` to division identity) & Organisation",
+    "atl_focus": "Thinking (connecting horizontal asymptotes to exponential range & translating powers to additive logs) & Communication (domain `x > 0`)",
     "intro": (
-        "Quadratics have a neat closed formula—what about **cubics, quartics, and rational quotients `P(x)/Q(x)`**? "
-        "Chapter 3 links **Standard** graphical behaviour (end behaviour, root multiplicity—crossing vs touching!) "
-        "with the **`[EXTENDED]` Polynomial Division Algorithm, Remainder Theorem, Factor Theorem, complete cubic "
-        "factorisation, and linear-over-linear rational functions `f(x) = (ax + b)/(cx + d)`**."
+        "Chapter 3 builds **MYP 5 exponential and logarithmic mastery** from the ground up: first graphing general "
+        "**Standard exponential models `f(x) = k a^x + c`**, identifying horizontal asymptotes `y = c`, fitting parameters "
+        "from data points, and solving **common-base exponential equations** (`4^{2x-1} = 8^{x+2}`); then introducing "
+        "Euler's continuous base **`e \u2248 2.71828`** and **`[EXTENDED]` formal logarithms (`log_a x` and `ln x`)**—unlocking "
+        "exact time solutions, logarithm laws, change of base, and the **pH, Richter, and decibel (`dB`) scales**."
     ),
     "objectives": [
-        "Sketch cubic and quartic polynomials from factored form, distinguishing **odd multiplicity (crosses axis)** from **even multiplicity (tangent touch)**.",
-        "**`[EXTENDED]`** Divide a polynomial `P(x)` by `(x - a)` via long division or comparing coefficients: `P(x) \u2261 (x - a)Q(x) + R`.",
-        "**`[EXTENDED]`** Prove and apply the **Remainder Theorem (`R = P(a)`)** and **Factor Theorem (`(x - a)` divides `P(x) \u21d4 P(a) = 0`)** to factorise cubics completely.",
-        "**`[EXTENDED]`** Sketch rational functions `f(x) = (ax + b)/(cx + d)`, identifying vertical asymptote `x = -d/c`, horizontal asymptote `y = a/c`, and intercepts.",
+        "Sketch and fit **general exponential functions `f(x) = k a^x + c`**, state horizontal asymptotes `y = c`, domains & ranges, and solve common-base exponential equations.",
+        "Model continuous growth, cooling, and half-life decay using `P(t) = P_0 e^{kt}` and `P(t) = P_0 (1/2)^{t/T}`.",
+        "**`[EXTENDED]`** Convert fluently between `a^y = x` and `y = log_a(x)` (`a > 0, a \u2260 1, x > 0`).",
+        "**`[EXTENDED]`** Apply the product, quotient, power, and change-of-base (`log_b x = ln x / ln b`) laws of logarithms.",
+        "**`[EXTENDED]`** Solve exponential (`b^{f(x)} = c`) and domain-checked logarithmic equations, and interpret `pH` / `dB` scales.",
     ],
-    "prior": "MYP 4 Chapters 3, 4 & 6 (Algebraic fractions, quadratic factorisation & cubic/hyperbola curves)",
-    "warmup_diag": lambda c, x, y, w, h: D.curve_graph(c, x, y, w, h, kind="cubic", coeffs=(1, -1, -4, 4), xlim=(-3.2, 3.2), ylim=(-8, 10), label="P(x) = (x+2)(x-1)(x-2)"),
+    "prior": "MYP 4 Chapters 1, 2 & 6 (Index laws, compound growth/depreciation & exponential graphs)",
+    "warmup_diag": lambda c, x, y, w, h: D.curve_graph(c, x, y, w, h, kind="log", coeffs=(1.0, 0), xlim=(0.1, 8), ylim=(-3, 3), label="y = ln(x)"),
     "warmup_diag_h": 58,
     "explore": {
-        "title": "Why Does Dividing `P(x)` by `(x - 3)` Give the EXACT Same Remainder as Simply Plugging in `x = 3`?!",
-        "intro": "Write Euclid's Polynomial Division Identity for ANY polynomial `P(x)` divided by linear `(x - a)`:",
+        "title": "Compounding Every Month, Day, Second… Where Does `(1 + 1/n)^n` Converge?!",
+        "intro": "Deposit `$1` at `100%` nominal annual interest compounded `n` times per year: `A_n = (1 + 1/n)^n`.",
         "steps": [
-            "**`P(x) \u2261 (x - a) \u00b7 Q(x) + R`**, where remainder `R` is a constant (`degree < 1`)!",
-            "Now substitute **`x = a`** into BOTH sides—even without knowing `Q(x)` at all: **`P(a) = (a - a)Q(a) + R = 0 \u00b7 Q(a) + R = R`**!",
-            "And when `R = 0`, **`P(a) = 0 \u21d4 P(x) = (x - a)Q(x)`**: roots `x = a` and linear factors `(x - a)` are two faces of the same coin!",
+            "Evaluate `n = 1 \u2192 2.000`; `n = 12 \u2192 2.6130`; `n = 365 \u2192 2.7146`; `n = 100,000 \u2192 2.71827`!",
+            "Instead of exploding to infinity, `(1 + 1/n)^n` converges to **Euler's irrational constant `e = 2.718281828\u2026`**!",
+            "More generally, `lim_{n\u2192\u221e} (1 + r/n)^{nt} = e^{rt}`—the universal law of **continuous growth and decay**!",
         ],
-        "conjecture": "One two-line identity (`P(x) \u2261 (x - a)Q(x) + R`) proves both the **Remainder Theorem** and the **Factor Theorem** for polynomials of ANY degree `n`!",
+        "conjecture": "`e^{rt}` models every natural process where change happens continuously at every instant rather than once a year!",
     },
     "sections": [
         {
             "num": "3.1",
-            "title": "Polynomial Degree, End Behaviour & Root Multiplicity",
-            "Badge": "CRITERION A, C  \u2666  REPRESENTATION  \u2666  STANDARD",
+            "title": "Exponential Functions `f(x) = k a^x + c`, Asymptotes & Common-Base Equations",
+            "crit": "A, C, D",
             "paragraphs": [
-                "For `P(x) = a_n x^n + \u22ef + a_0` (`a_n \u2260 0`), the leading term **`a_n x^n`** governs end behaviour as `x \u2192 \u00b1\u221e` (`even n`: both ends up if `a_n > 0`, both down if `a_n < 0`; `odd n`: opposite ends). At a factored root `(x - r)^m`:\n"
-                "\u2022 **`m = 1` (simple root):** curve **cuts straight through** `(r, 0)`.\n"
-                "\u2022 **`m = 2` (double root):** curve **bounces tangentially** off `(r, 0)` without changing sign!\n"
-                "\u2022 **`m = 3` (triple inflection root):** curve flattens (`P'(r) = 0`) and **inflects across** `(r, 0)`.",
+                "For `a > 0, a \u2260 1` and `k \u2260 0`, the **general exponential function `f(x) = k a^x + c`** has domain `R`, **horizontal asymptote `y = c`** (`since a^x > 0` approaches `0` on one tail and never equals `0`!), `y`-intercept **`(0, k + c)`**, and range **`(c, \u221e)`** when `k > 0` (`or (-\u221e, c)` when `k < 0`).\n"
+                "\u2022 **Growth vs Decay (`k > 0`):** `a > 1` grows (`f(x) = k a^{-x} + c = k(1/a)^x + c` decays); `0 < a < 1` decays toward `y = c` (`e.g. Newton's Cooling T(t) = T_{env} + (T_0 - T_{env}) a^t`).\n"
+                "\u2022 **Common-Base Exponential Equations:** Because `y = a^x` is strictly one-to-one, **`a^{u(x)} = a^{v(x)} \u21d4 u(x) = v(x)`**! Rewrite composite bases (`4 = 2^2, 8 = 2^3, 1/27 = 3^{-3}`) to equate exponents algebraically!",
             ],
             "key_terms": [
-                ("Degree `n`", "Highest power of `x` with non-zero leading coefficient `a_n` (`at most n real roots`)."),
-                ("Multiplicity `m`", "Exponent of `(x - r)^m` in factored form: odd `m` crosses, even `m` touches."),
+                ("Horizontal asymptote `y = c`", "Line approached arbitrarily closely by `f(x) = k a^x + c` as `a^x \u2192 0`."),
+                ("One-to-one base property", "For `a > 0, a \u2260 1`, `a^u = a^v` implies `u = v` uniquely."),
             ],
         },
         {
             "num": "3.2",
-            "title": "`[EXTENDED]` Polynomial Division & Comparing Coefficients",
-            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  [EXTENDED]",
+            "title": "Euler's Base `e`, Continuous Growth/Decay `P_0 e^{kt}` & Half-Life",
+            "Badge": "CRITERION A, D  \u2666  CHANGE  \u2666  STANDARD & [EXTENDED]",
             "paragraphs": [
-                "To divide `P(x)` of degree `3` by `(x - a)`, use either **polynomial long division** (inserting `0x^2` or `0x` placeholders for missing powers!) or **coefficient matching**: write `a_3 x^3 + \u22ef + a_0 \u2261 (x - a)(a_3 x^2 + px + q) + R` and read off `p`, `q`, and `R` in `20` seconds!",
+                "A quantity changing continuously at instantaneous relative rate `k` obeys **`P(t) = P_0 e^{kt}`** (`k > 0` growth; `k < 0` decay). For radioactive isotopes and pharmacokinetics with **half-life `T_{1/2}`**, `P(T_{1/2}) = (1/2)P_0 \u21d2 e^{-k T_{1/2}} = 1/2`, linking the decay constant and half-life via **`k = ln(2) / T_{1/2} \u2248 0.6931 / T_{1/2}`**!",
+            ],
+            "key_terms": [
+                ("Euler's constant `e`", "`lim_{n\u2192\u221e}(1 + 1/n)^n \u2248 2.71828`, base of the natural logarithm `ln(x)`."),
+                ("Half-life `T_{1/2}`", "Constant time interval required for an exponentially decaying quantity to halve."),
             ],
         },
         {
             "num": "3.3",
-            "title": "`[EXTENDED]` Remainder Theorem, Factor Theorem & Cubic Equations",
-            "Badge": "CRITERION A, B, C  \u2666  PATTERNS  \u2666  [EXTENDED]",
+            "title": "`[EXTENDED]` Formal Definition & Graphs of `log_a(x)` and `ln(x)`",
+            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  [EXTENDED]",
             "paragraphs": [
-                "**Remainder Theorem:** When `P(x)` is divided by `(x - a)`, the remainder is **`R = P(a)`** (and when divided by `(px - q)`, **`R = P(q/p)`**!).\n"
-                "**Factor Theorem:** `(x - a)` is a factor of `P(x)` **if and only if `P(a) = 0`**. To solve a cubic `P(x) = 0`: test integer divisors of the constant term `a_0` to find one root `r_1`, divide out `(x - r_1)` to obtain a quadratic quotient `Q(x)`, and solve `Q(x) = 0` via factorising or the quadratic formula!",
+                "For `a > 0, a \u2260 1` and **`x > 0`**, the **logarithm** is the inverse exponent:\n"
+                "**`y = log_a(x)  \u21d4  a^y = x`**   (`log_{10} x` is written `log x`; `log_e x` is written **`ln x`**).\n"
+                "Anchor identities: **`log_a(1) = 0`**, **`log_a(a) = 1`**, **`log_a(a^r) = r`**, and **`a^{log_a(x)} = x`**. Because `y = log_a(x)` reflects `y = a^x` across `y = x`, its **domain is strictly `(0, \u221e)`**, its **vertical asymptote is `x = 0`**, and its `x`-intercept is `(1, 0)`!",
             ],
         },
         {
             "num": "3.4",
-            "title": "`[EXTENDED]` Rational Functions `f(x) = (ax + b) / (cx + d)`",
+            "title": "`[EXTENDED]` Laws of Logarithms & Change-of-Base Theorem",
             "Badge": "CRITERION A, C  \u2666  FORM  \u2666  [EXTENDED]",
             "paragraphs": [
-                "Every non-degenerate quotient `f(x) = (ax + b)/(cx + d)` (`c \u2260 0, ad - bc \u2260 0`) is a translated rectangular hyperbola (`y = k/(x - h) + q`) with four instant landmarks:\n"
-                "1. **Domain & Vertical Asymptote:** denominator `cx + d = 0 \u21d2 x = -d/c` (`domain x \u2260 -d/c`).\n"
-                "2. **Range & Horizontal Asymptote:** ratio of leading `x`-coefficients **`y = a/c`** as `x \u2192 \u00b1\u221e` (`range y \u2260 a/c`).\n"
-                "3. **`x`-intercept:** numerator `ax + b = 0 \u21d2 (-b/a, 0)`.\n"
-                "4. **`y`-intercept:** `(0, b/d)` (`d \u2260 0`).",
+                "Every index law translates into a matching logarithm law (`x, y > 0`):\n"
+                "1. **Product Law:** `log_a(xy) = log_a(x) + log_a(y)`\n"
+                "2. **Quotient Law:** `log_a(x / y) = log_a(x) - log_a(y)`\n"
+                "3. **Power Law:** `log_a(x^p) = p \u00b7 log_a(x)`\n"
+                "4. **Change of Base:** **`log_b(x) = ln(x) / ln(b) = log_{10}(x) / log_{10}(b)`**!",
             ],
             "diagram": {
-                "fn": lambda c, x, y, w, h: D.curve_graph(c, x, y, w, h, kind="recip", coeffs=(2,), xlim=(-5, 5), ylim=(-5, 5), label="Asymptotes VA & HA"),
-                "h": 58,
-                "cap": "[EXTENDED] Rectangular hyperbola branches approaching orthogonal vertical and horizontal asymptotes.",
+                "fn": lambda c, x, y, w, h: D.func_machine(c, x, y, w, h, op1="ln( \u00b7 )", op2="\u00f7 ln(b)", inp="x > 0", out="log_b(x)"),
+                "h": 54,
+                "cap": "[EXTENDED] Change-of-Base Pipeline: computing log_b(x) = ln(x) / ln(b) on any scientific calculator.",
             },
+        },
+        {
+            "num": "3.5",
+            "title": "`[EXTENDED]` Exponential/Logarithmic Equations & Scientific Scales",
+            "Badge": "CRITERION A, D  \u2666  QUANTITY  \u2666  [EXTENDED]",
+            "paragraphs": [
+                "When solving logarithmic equations such as `log_2(x) + log_2(x - 2) = 3`, **always test candidate roots in every original `log_a(\u22ef)` argument (`> 0`)**—extraneous negative roots arise routinely when condensing `log(u) + log(v) = log(uv)`!\n"
+                "On scientific scales (**`pH = -log_{10}[H^+]`**, **decibels `L = 10 log_{10}(I / I_0)`**, **Richter `M = log_{10}(A / A_0)`**), adding `1` unit on a base-`10` log scale (`+1` Richter or `+10 dB`) multiplies raw physical intensity **`10`-fold**!",
+            ],
         },
     ],
     "worked_examples": [
         {
-            "title": "`[EXTENDED]` Remainder Theorem With Linear Divisor `(2x - 1)`",
-            "problem": "Find the exact remainder when `P(x) = 4x^3 - 6x^2 + 2x + 5` is divided by `(2x - 1)`.",
+            "title": "Fitting `f(x) = k a^x + c` From Its Asymptote & Solving a Common-Base Equation",
+            "problem": "(a) Curve `f(x) = k(2^x) + c` has horizontal asymptote `y = -3` and passes through `(0, 1)` and `(3, 29)` — verify `k, c` and state its range. (b) Solve `4^{2x - 1} = (1/8)^{x - 3}`.",
             "steps": [
-                ("Set divisor `2x - 1 = 0 \u21d2 x = 1/2`", "`R = P(1/2) = 4(1/2)^3 - 6(1/2)^2 + 2(1/2) + 5`"),
-                ("Simplify exact fractions", "`R = 4/8 - 6/4 + 1 + 5 = 1/2 - 3/2 + 6 = 5`"),
+                ("(a) Read `c` from asymptote & `k` from `y`-intercept!", "`c = -3`; `f(0) = k(1) - 3 = 1 \u21d2 k = 4` (`check f(3) = 4(8) - 3 = 29 \u2713!`); since `k = 4 > 0`, range is `(-3, \u221e)`."),
+                ("(b) Rewrite both sides with common prime base `2`!", "`(2^2)^{2x - 1} = (2^{-3})^{x - 3} \u21d2 2^{4x - 2} = 2^{-3x + 9} \u21d2 4x - 2 = -3x + 9 \u21d2 7x = 11 \u21d2 x = 11/7`"),
             ],
-            "answer": "`R = 5`",
-            "check": "`4x^3 - 6x^2 + 2x + 5 = (2x - 1)(2x^2 - 2x) + 5` \u2713!",
+            "answer": "(a) `f(x) = 4(2^x) - 3`, range `y > -3`; (b) `x = 11/7`",
+            "check": "At `x = 11/7`: `4^{15/7} = 2^{30/7}` and `(1/8)^{-10/7} = 2^{30/7}` \u2713!",
         },
         {
-            "title": "`[EXTENDED]` Finding Two Unknown Coefficients via Remainder & Factor Theorems",
-            "problem": "Polynomial `P(x) = 2x^3 + ax^2 + bx - 6` has `(x - 2)` as a factor and leaves remainder `-12` when divided by `(x + 1)`. Find `a` and `b`.",
+            "title": "`[EXTENDED]` Exact Non-Calculator Logarithm Evaluation",
+            "problem": "Evaluate `log_2(1/32) + log_9(27) - ln(e^4)` as an exact fraction.",
             "steps": [
-                ("Apply `P(2) = 0` and `P(-1) = -12`", "`P(2) = 16 + 4a + 2b - 6 = 0 \u21d2 2a + b = -5`; `P(-1) = -2 + a - b - 6 = -12 \u21d2 a - b = -4`"),
-                ("Add simultaneous equations!", "`3a = -9 \u21d2 a = -3`, so `b = -5 - 2(-3) = 1`"),
+                ("Rewrite each argument as a power of its base", "`1/32 = 2^{-5} \u21d2 log_2(1/32) = -5`; `27 = 3^3 = (9^{1/2})^3 = 9^{3/2} \u21d2 log_9(27) = 3/2`; `ln(e^4) = 4`"),
+                ("Combine exact rationals", "`-5 + 3/2 - 4 = -9 + 3/2 = -15/2`"),
             ],
-            "answer": "`a = -3, b = 1`",
-            "check": "`P(x) = 2x^3 - 3x^2 + x - 6`: `P(2) = 16-12+2-6 = 0` and `P(-1) = -2-3-1-6 = -12` \u2713!",
+            "answer": "`-15/2` (`-7.5`)",
+            "check": "Change of base confirms `log_9(27) = ln(3^3)/ln(3^2) = 3/2` \u2713!",
         },
         {
-            "title": "`[EXTENDED]` Complete Factorisation & Roots of a Cubic",
-            "problem": "Solve `x^3 - 4x^2 + x + 6 = 0` completely without a graphing calculator.",
+            "title": "`[EXTENDED]` Solving Exponential Equations with Different Bases!",
+            "problem": "Solve `5^{2x - 1} = 3^{x + 2}` for `x`, giving both an exact `ln` quotient and a `3 s.f.` decimal.",
             "steps": [
-                ("Test divisors `\u00b11, \u00b12, \u00b13, \u00b16` of `+6`", "`P(-1) = -1 - 4 - 1 + 6 = 0`! So `(x + 1)` is a factor!"),
-                ("Match `x^3 - 4x^2 + x + 6 \u2261 (x + 1)(x^2 - 5x + 6)`", "Factor quadratic: `(x + 1)(x - 2)(x - 3) = 0 \u21d2 x = -1, 2, 3`"),
+                ("Take `ln` of both sides & bring exponents down", "`(2x - 1) ln 5 = (x + 2) ln 3`"),
+                ("Expand & collect `x` terms!", "`x(2 ln 5 - ln 3) = 2 ln 3 + ln 5 \u21d2 x = (2 ln 3 + ln 5) / (2 ln 5 - ln 3)`"),
             ],
-            "answer": "`x = -1, x = 2, x = 3`",
-            "check": "Sum of roots `-1 + 2 + 3 = 4` (`= -a_2/a_3`) and product `(-1)(2)(3) = -6` (`= -a_0/a_3`) \u2713!",
+            "answer": "`x = ln(45) / ln(25/3) \u2248 1.80` (`3 s.f.`)",
+            "check": "`5^{2(1.7959)-1} \u2248 64.95` and `3^{1.7959+2} \u2248 64.95` \u2713!",
         },
         {
-            "title": "Deductive Equation of a Cubic from Its Graph!",
-            "problem": "A cubic `y = P(x)` touches (is tangent to) the `x`-axis at `(-2, 0)`, crosses at `(3, 0)`, and passes through `(0, 12)`. Find `P(x)`.",
+            "title": "`[EXTENDED]` Domain-Checked Logarithmic Equation",
+            "problem": "Solve `log_3(x + 6) + log_3(x - 2) = 2`.",
             "steps": [
-                ("Translate multiplicity into factors!", "Touch at `-2` (`double root`) & cross at `3` (`simple root`) `\u21d2 P(x) = a(x + 2)^2(x - 3)`"),
-                ("Use `P(0) = 12` to find scale factor `a`!", "`a(2)^2(-3) = 12 \u21d2 -12a = 12 \u21d2 a = -1`"),
+                ("State domain FIRST: `x + 6 > 0` AND `x - 2 > 0 \u21d2 x > 2`!", "Condense: `log_3((x + 6)(x - 2)) = 2 \u21d2 (x + 6)(x - 2) = 3^2 = 9`"),
+                ("Solve quadratic & filter against `x > 2`", "`x^2 + 4x - 21 = 0 \u21d2 (x + 7)(x - 3) = 0 \u21d2 x = 3` (**reject `x = -7 \u2264 2`**!)"),
             ],
-            "answer": "`P(x) = -(x + 2)^2(x - 3) = -x^3 - x^2 + 8x + 12`",
-            "check": "Never assume leading coefficient `a = 1` without substituting the off-axis point!",
+            "answer": "`x = 3` only",
+            "check": "`log_3(9) + log_3(1) = 2 + 0 = 2` \u2713 (`x = -7` gives `log_3(-1)`, undefined!).",
         },
         {
-            "title": "`[EXTENDED]` Rewriting & Sketching `f(x) = (3x - 5)/(x - 2)`",
-            "problem": "Express `f(x) = (3x - 5)/(x - 2)` in the form `q + k/(x - h)` and state both asymptotes and both axis intercepts.",
+            "title": "Radiocarbon (`^{14}C`) Dating via Continuous Decay",
+            "problem": "Carbon-`14` decays according to `N(t) = N_0 e^{-kt}` with half-life `5730` years. An ancient timber beam retains `38%` of living `^{14}C`. Estimate its age (`nearest 10 years`).",
             "steps": [
-                ("Split numerator `3(x - 2) + 1`", "`f(x) = (3(x - 2) + 1)/(x - 2) = 3 + 1/(x - 2)`"),
-                ("Read off landmarks", "VA: `x = 2`; HA: `y = 3`; `x`-int: `(5/3, 0)`; `y`-int: `(0, 5/2)`"),
+                ("Find decay constant `k`", "`k = ln(2) / 5730 \u2248 1.2097 \u00d7 10^{-4} yr^{-1}`"),
+                ("Solve `0.38 = e^{-kt}`", "`-kt = ln(0.38) \u21d2 t = -ln(0.38) / (ln(2)/5730) \u2248 7998.5 \u2248 8000` years"),
             ],
-            "answer": "`f(x) = 3 + 1/(x - 2)`; VA `x = 2`, HA `y = 3`, `(5/3, 0)`, `(0, 2.5)`",
-            "check": "Translated `y = 1/x` right `2` and up `3` \u2713!",
+            "answer": "`8000` years (`nearest 10 years`)",
+            "check": "`38%` lies between `1` half-life (`50%`, `5730 yr`) and `2` half-lives (`25%`, `11,460 yr`) \u2713!",
         },
         {
-            "title": "`[EXTENDED]` Cubic With One Real & Two Non-Real Roots",
-            "problem": "Show that `x^3 - 2x^2 + 3x - 6 = 0` has **exactly one** real root.",
+            "title": "`[EXTENDED]` Quadratic Disguised in `e^x`!",
+            "problem": "Solve `e^{2x} - 5e^x + 6 = 0` for exact `x`.",
             "steps": [
-                ("Factor by grouping", "`x^2(x - 2) + 3(x - 2) = (x - 2)(x^2 + 3) = 0`"),
-                ("Check quadratic factor's discriminant", "For `x^2 + 3 = 0`, `\u0394 = 0^2 - 4(1)(3) = -12 < 0` (no real roots!), leaving `x = 2` alone"),
+                ("Substitute `u = e^x` (`u > 0`)", "`u^2 - 5u + 6 = 0 \u21d2 (u - 2)(u - 3) = 0 \u21d2 u = 2` or `u = 3`"),
+                ("Invert `e^x = u`", "`x = ln 2` or `x = ln 3` (both valid since `2 > 0` and `3 > 0`!)"),
             ],
-            "answer": "Unique real root `x = 2` (`x^2 + 3 \u2265 3 > 0` for all `x \u2208 \u211d`)",
-            "check": "Every odd-degree real polynomial has AT LEAST `1` real root (`1` or `3` for cubics)!",
+            "answer": "`x = ln 2` or `x = ln 3`",
+            "check": "If a root gave `u = -2`, `e^x = -2` would have NO real solution (`e^x > 0` always)!",
+        },
+        {
+            "title": "`[EXTENDED]` Acoustic Decibel Difference Comparison",
+            "problem": "Given `L = 10 log_{10}(I / I_0)`, by what exact factor is sound intensity `I` multiplied when volume rises from `65 dB` to `92 dB`?",
+            "steps": [
+                ("Subtract logarithmic equations", "`92 - 65 = 10 log_{10}(I_2 / I_1) \u21d2 log_{10}(I_2 / I_1) = 2.7`"),
+                ("Exponentiate base `10`", "`I_2 / I_1 = 10^{2.7} \u2248 501` (`3 s.f.`)"),
+            ],
+            "answer": "`10^{2.7} \u2248 501` times as intense!",
+            "check": "`+20 dB = \u00d7100` and `+30 dB = \u00d71000`, so `+27 dB \u2248 \u00d7501` \u2713!",
         },
     ],
     "mispractices": [
-        {"title": "Evaluating `P(+3)` When Dividing by `(x + 3)`!", "work": "Divisor `(x + 3) \u2192` substituted `x = +3`.", "prompt": "Set the divisor equal to ZERO: `x + 3 = 0 \u21d2 x = -3`!", "fix": "Remainder on division by `(x + 3)` is **`P(-3)`**!"},
-        {"title": "Forgetting Zero Placeholders (`0x^2` or `0x`) in Long Division!", "work": "Divided `x^3 - 7x + 6` without a `0x^2` column, misaligning like terms!", "prompt": "Write `x^3 + 0x^2 - 7x + 6`!", "fix": "Insert `0x^k` for every missing power before long division."},
-        {"title": "Assuming Leading Coefficient `a = 1` When Recovering `P(x)` From Roots!", "work": "Roots `-2, 1, 3 \u2192` wrote `P(x) = (x+2)(x-1)(x-3)` ignoring `(0, 12)`!", "fix": "Always include leading parameter `a`: `P(x) = a(x - r_1)(x - r_2)(x - r_3)`."},
-        {"title": "Drawing a Double Root `(x + 2)^2` Cutting Straight Through the `x`-Axis!", "work": "Crossed the axis at `x = -2`.", "prompt": "`(x + 2)^2 \u2265 0` on BOTH sides of `x = -2`!", "fix": "Even multiplicity = **tangent bounce**; odd multiplicity = **sign-change crossing**."},
-        {"title": "Confusing Vertical (`cx + d = 0`) and Horizontal (`y = a/c`) Asymptotes!", "work": "Swapped `x = a/c` and `y = -d/c`.", "prompt": "Division by zero occurs when the **denominator** `cx + d = 0`!", "fix": "VA is `x = -d/c`; HA is `y = a/c` (`limit as x \u2192 \u00b1\u221e`)."},
-        {"title": "Cancelling `(x - 2)/(x - 2)` Without Recording a Hole at `x = 2`!", "work": "`f(x) = (x^2 - 4)/(x - 2) = x + 2` for all `x \u2208 \u211d`.", "prompt": "`f(2) = 0/0` is undefined!", "fix": "`f(x) = x + 2` **for `x \u2260 2`** (open-circle removable discontinuity `(2, 4)`)."},
-        {"title": "Stopping After Finding `P(2) = 0` Without Writing the Factors!", "work": "Found `x = 2` and stopped when asked to *solve completely*.", "fix": "Divide by `(x - 2)` and solve the remaining quadratic for all three roots."},
-        {"title": "Saying Horizontal Asymptote `y = 0` for `(3x + 1)/(x - 4)`!", "work": "Memorised `y = 0` from `y = 1/x`.", "prompt": "Divide top and bottom by `x`: `(3 + 1/x)/(1 - 4/x) \u2192 3/1 = 3`!", "fix": "Same degree `1` over `1` gives horizontal asymptote `y = a/c = 3`."},
+        {"title": "Inventing False Distributivity `ln(x + y) = ln(x) + ln(y)`!", "work": "Expanded `ln(x + 6) = ln(x) + ln(6)`.", "prompt": "Test `x = 1, y = 1`: `ln(2) \u2260 0 + 0`!", "fix": "`ln(xy) = ln(x) + ln(y)`, whereas **`ln(x + y)` CANNOT be split**!"},
+        {"title": "Confusing `ln(x) / ln(y)` with `ln(x - y)` or `ln(x / y)`!", "work": "`ln(12) / ln(3) = ln(4)`.", "prompt": "`ln(12) / ln(3)` is the **change-of-base** formula `log_3(12)`!", "fix": "`ln(12) - ln(3) = ln(4)`, whereas `ln(12)/ln(3) = log_3(12) \u2248 2.26`."},
+        {"title": "Keeping Extraneous Negative Roots in Log Equations!", "work": "Reported `x = 3` AND `x = -7` for `log_3(x - 2) + \u2026`.", "prompt": "Is `log_3(-9)` defined in `\u211d`?!", "fix": "Always enforce `argument > 0` for every logarithm in the **original** equation."},
+        {"title": "Writing `e^x = 0 \u21d2 x = 0`!", "work": "Solved `e^x(x - 4) = 0 \u21d2 x = 0` or `x = 4`.", "prompt": "`e^0 = 1`, NOT `0`! `e^x > 0` for all `x \u2208 \u211d`!", "fix": "Since `e^x \u2260 0` everywhere, divide by `e^x` to get `x = 4` alone."},
+        {"title": "Pulling Exponents Outside `(ln x)^2` as `2 ln x`!", "work": "`(ln x)^2 = 2 ln x`.", "prompt": "`ln(x^2) = 2 ln x`, NOT `(ln x)^2 = (ln x)(ln x)`!", "fix": "Distinguish `ln(x^2)` (power inside argument) from `(ln x)^2` (whole log squared)."},
+        {"title": "Rounding `k` Prematurely to `1 s.f.` in Exponential Models!", "work": "Rounded `k = ln(2)/5730 = 0.00012097` to `0.0001`, creating a `20%` dating error!", "prompt": "Exponentials amplify rounding errors!", "fix": "Keep exact `ln(2)/5730` in calculator memory until the final step."},
+        {"title": "Dropping Signs in `pH = -log_{10}[H^+]`!", "work": "`[H^+] = 10^{-5} \u21d2 pH = -5`.", "prompt": "Notice the leading minus sign in `-log_{10}(10^{-5}) = -(-5) = +5`!", "fix": "Lower `pH` means **higher** `[H^+]` acidity (`pH 3` is `100\u00d7` more acidic than `pH 5`)."},
+        {"title": "Treating `ln` as Multiplication (`ln(x) / ln = x`)!", "work": "'Cancelled `ln`' like a variable!", "prompt": "`ln` is a **function**, not a number!", "fix": "Undo `ln(u) = c` by exponentiating base `e`: **`u = e^c`**."},
     ],
     "challenge_spotlight": {
-        "title": "`[EXTENDED]` Vieta's Cubic Root Relations Without Solving the Cubic!",
-        "problem": "Let `\u03b1, \u03b2, \u03b3` be the three roots of `x^3 - 6x^2 + 11x - 6 = 0`. Expand `(x - \u03b1)(x - \u03b2)(x - \u03b3)` to find `\u03b1 + \u03b2 + \u03b3`, `\u03b1\u03b2 + \u03b2\u03b3 + \u03b3\u03b1`, and `\u03b1\u03b2\u03b3`—then compute `\u03b1^2 + \u03b2^2 + \u03b3^2`!",
-        "hint": "Use `(\u03b1 + \u03b2 + \u03b3)^2 = (\u03b1^2 + \u03b2^2 + \u03b3^2) + 2(\u03b1\u03b2 + \u03b2\u03b3 + \u03b3\u03b1)`!",
-        "solution_outline": "`\u03b1+\u03b2+\u03b3 = 6`, `\u03b1\u03b2+\u03b2\u03b3+\u03b3\u03b1 = 11`, `\u03b1\u03b2\u03b3 = 6`; hence `\u03b1^2+\u03b2^2+\u03b3^2 = 6^2 - 2(11) = 14` (`1^2+2^2+3^2 = 14`!)!",
+        "title": "`[EXTENDED]` Telescoping Logarithm Sum: Evaluating `\u03a3_{k=1}^{99} log_{10}((k + 1)/k)`!",
+        "problem": "Without a calculator, find the exact integer value of `log_{10}(2/1) + log_{10}(3/2) + log_{10}(4/3) + \u22ef + log_{10}(100/99)`!",
+        "hint": "Condense the entire sum into ONE single logarithm via the Product Law (or expand via Quotient Law)!",
+        "solution_outline": "`log_{10}((2/1)(3/2)(4/3)\u22ef(100/99)) = log_{10}(100/1) = log_{10}(10^2) = 2`!",
     },
-    "applications_title": "Computer-Aided Design (`CAD`) Spline Cubics, Michaelis–Menten Enzyme Kinetics `v = V_{max}[S]/(K_m + [S])` & Thin-Lens Optics",
-    "idu": ("Sciences (Biochemistry — Michaelis–Menten Rational Saturation)", "Interpreting horizontal asymptote `V_{max}` as full enzyme active-site saturation when substrate `[S] \u2192 \u221e` in `v([S]) = V_{max}[S]/(K_m + [S])`!"),
-    "service": "Personal Project: Designing ergonomic curved furniture profiles using piecewise cubic polynomials.",
-    "rubrics": default_rubrics(3, "Polynomial Remainder/Factor Investigation & Rational Modelling"),
+    "applications_title": "Archaeological Radiocarbon Dating, Pharmacokinetic Half-Lives, Acoustic Engineering & Ocean Acidification (`pH`)",
+    "idu": ("Sciences (Chemistry — Ocean Acidification & `pH`)", "Showing why a drop in ocean `pH` from `8.2` to `8.1` actually represents a `10^{0.1} - 1 \u2248 +25.9%` surge in corrosive `[H^+]` ions!"),
+    "service": "Personal Project: Calibrating smartphone sound-meter apps (`dB`) to map safe auditory zones in school workshops.",
+    "rubrics": default_rubrics(2, "Continuous Cooling / Radiocarbon Model & Logarithmic Proof"),
     "summary": [
-        "Factored root `(x - r)^m`: odd `m` crosses `(r, 0)`; even `m` touches tangentially without sign change.",
-        "**`[EXTENDED]`** Division identity: `P(x) \u2261 (x - a)Q(x) + R` proves **Remainder Theorem `R = P(a)`** & **Factor Theorem `P(a) = 0`**.",
-        "**`[EXTENDED]`** Rational `f(x) = (ax + b)/(cx + d)`: VA `x = -d/c`, HA `y = a/c`, `x`-int `(-b/a, 0)`, `y`-int `(0, b/d)`.",
+        "Continuous change `P(t) = P_0 e^{kt}` links half-life `T_{1/2}` and decay constant `k` via `k = ln(2) / T_{1/2}`.",
+        "**`[EXTENDED]`** Equivalence: `y = log_a(x) \u21d4 a^y = x` (`a > 0, a \u2260 1, x > 0`; domain `(0, \u221e)`, asymptote `x = 0`).",
+        "**`[EXTENDED]`** Laws: `log_a(xy) = log_a x + log_a y`, `log_a(x/y) = log_a x - log_a y`, `log_a(x^p) = p log_a x`, `log_b x = ln x / ln b`.",
+        "**`[EXTENDED]`** Always reject extraneous solutions that make any original logarithm argument `\u2264 0`.",
     ],
     "glossary": [
-        ("Remainder Theorem", "Dividing polynomial `P(x)` by `(x - a)` leaves constant remainder `R = P(a)`."),
-        ("Factor Theorem", "`(x - a)` is a linear factor of `P(x)` if and only if `P(a) = 0`."),
-        ("Root multiplicity", "Power `m` of `(x - r)^m` in factored form governing crossing vs tangent touch."),
-        ("Horizontal asymptote", "Line `y = L` approached by `f(x)` as `x \u2192 +\u221e` or `x \u2192 -\u221e`."),
+        ("Natural logarithm (`ln x`)", "Logarithm to Euler's continuous base `e \u2248 2.71828`: `y = ln x \u21d4 e^y = x`."),
+        ("Change-of-base formula", "Identity `log_b(x) = ln(x) / ln(b)` allowing evaluation in any base."),
+        ("Extraneous root", "Algebraic solution violating the strict domain `argument > 0` of a logarithm."),
+        ("Logarithmic scale", "Base-`10` compressed scale (`pH`, `dB`, Richter) where `+1` unit represents a `10\u00d7` factor."),
     ],
     "reflections": [
-        "Why is `P(x) \u2261 (x - a)Q(x) + R` one of the most economical proofs in all of school algebra?",
-        "How does horizontal asymptote `V_{max}` in enzyme kinetics show why rational functions outperform unbounded polynomials in biology?",
-        "Notice how `f(x) = 3 + 1/(x - 2)` was just `1/x` shifted `(2, 3)`—ready to generalise that to EVERY function `y = a f(b(x - h)) + k`?",
-        "Next in Chapter 4: **Function Transformations, Composites `f(g(x))` & Inverses `f^{-1}(x)`**!",
+        "Why did John Napier's `1614` invention of logarithms double the working lifetime of astronomers overnight (`turning multiplication into addition`)?",
+        "Why does ocean `pH` dropping by `'just 0.1'` alarm marine chemists (`+26%` `[H^+]` increase!)?",
+        "How do `y = e^x` and `y = ln x` preview general inverse functions `f^{-1}(x)` in Chapter 4?",
+        "Next in Chapter 3: **`[EXTENDED]` Polynomial division, the Remainder & Factor Theorems, and Rational Functions**!",
     ],
 }
 
+QP = build_chapter_qpack(SPEC["num"], n_wes=len(SPEC["worked_examples"]))
 ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 

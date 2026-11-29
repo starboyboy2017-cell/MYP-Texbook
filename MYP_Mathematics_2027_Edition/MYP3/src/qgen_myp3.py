@@ -815,14 +815,44 @@ def _ch12_item(k, marks=None):
     return qd, f"`{_fmt_frac(pr_same)}`", f"`P(BB) + P(WW) = [{r}({r-1}) + {tot-r}({tot-r-1})] / ({tot}\u00d7{tot-1}) = {_fmt_frac(pr_same)}`."
 
 
+import qgen_myp3_enriched as _enr
+
+
+def _interleave(base_fn, extra_fn):
+    def _gen(idx, marks=None):
+        if idx % 3 == 0:
+            return extra_fn(idx, marks=marks)
+        return base_fn(idx, marks=marks)
+    return _gen
+
+
+NEW_TO_OLD = {
+    2: 1, 3: 2, 4: 3, 5: 4, 6: 7, 7: 5, 8: 6, 9: 8, 10: 9, 11: 10, 13: 11, 14: 12,
+}
+
 CH_GEN_MAP = {
-    1: _ch01_item, 2: _ch02_item, 3: _ch03_item, 4: _ch04_item,
-    5: _ch05_item, 6: _ch06_item, 7: _ch07_item, 8: _ch08_item,
-    9: _ch09_item, 10: _ch10_item, 11: _ch11_item, 12: _ch12_item,
+    1: _enr.gen_ch01,
+    2: _ch01_item,
+    3: _ch02_item,
+    4: _interleave(_ch03_item, _enr.gen_extra_ch04),
+    5: _interleave(_ch04_item, _enr.gen_extra_ch05),
+    6: _ch07_item,
+    7: _ch05_item,
+    8: _ch06_item,
+    9: _interleave(_ch08_item, _enr.gen_extra_ch09),
+    10: _ch09_item,
+    11: _ch10_item,
+    12: _enr.gen_ch12,
+    13: _interleave(_ch11_item, _enr.gen_extra_ch13),
+    14: _interleave(_ch12_item, _enr.gen_extra_ch14),
+    15: _enr.gen_ch15,
 }
 
 
 def _make_crit_b(ch):
+    if ch in (1, 12, 15):
+        return _enr.make_crit_b_new(ch)
+    ch = NEW_TO_OLD[ch]
     b_data = {
         1: [
             ("Why Fractional Exponents Must Obey `a^{1/n} = \u207f\u221aa`",
@@ -984,6 +1014,9 @@ def _make_crit_b(ch):
 
 
 def _make_crit_d(ch):
+    if ch in (1, 12, 15):
+        return _enr.make_crit_d_new(ch)
+    ch = NEW_TO_OLD[ch]
     d_data = {
         1: [
             ("Solar-System Light-Travel Time Audit",
@@ -1196,11 +1229,11 @@ def _make_exam_qs(ch, gen_fn):
     return out
 
 
-def build_chapter_qpack(ch):
+def build_chapter_qpack(ch, n_wes: int = 6):
     gen = CH_GEN_MAP[ch]
     base = ch * 1000
     warmup = [gen(base + 1 + i) for i in range(5)]
-    try_sets = [[gen(base + 20 + w * 10 + j) for j in range(4)] for w in range(6)]
+    try_sets = [[gen(base + 20 + w * 10 + j) for j in range(4)] for w in range(max(n_wes, 6))]
     core = [gen(base + 100 + i) for i in range(25)]
     developing = [gen(base + 200 + i) for i in range(20)]
     challenge = [gen(base + 300 + i) for i in range(15)]
@@ -1220,10 +1253,10 @@ def build_chapter_qpack(ch):
 
     spiral = []
     for i in range(10):
-        prev_ch = ((i % ch) + 1) if ch > 1 else 1
+        prev_ch = ((i % (ch - 1)) + 1) if ch > 1 else 1
         sq, s_sa, s_fs = CH_GEN_MAP[prev_ch](prev_ch * 1000 + 950 + ch * 13 + i)
         sq_copy = dict(sq)
-        tag = f"[Spiral \u2190 MYP 3 Ch {prev_ch}]" if ch > 1 else "[Spiral \u2190 MYP 2 Ch 3 Indices]"
+        tag = f"[Spiral \u2190 MYP 3 Ch {prev_ch}]" if ch > 1 else "[Spiral \u2190 MYP 2 Foundations]"
         sq_copy["q"] = f"**{tag}** {sq['q']}"
         spiral.append((sq_copy, s_sa, s_fs))
 

@@ -24,7 +24,7 @@ def _build_mock_exam(idx, title, duration_min, instructions, seed_offset):
     marks_list = [2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 3, 4]  # 50 marks
     items = []
     for j, mk in enumerate(marks_list):
-        ch = (j + (idx - 1) * 5) % 12 + 1
+        ch = (j + (idx - 1) * 5) % 13 + 1
         qd, sa, fs = CH_GEN_MAP[ch](ch * 20000 + seed_offset + j, marks=mk)
         qcopy = dict(qd)
         qcopy["q"] = f"**[Mock {idx} \u00b7 Q{j+1}]** {qd['q']}"
@@ -40,10 +40,10 @@ def _build_mock_exam(idx, title, duration_min, instructions, seed_offset):
 
 
 _CR = [
-    _build_cum_review(1, "Scale Drawings, Compound Measures, Direct/Inverse Variation & Reverse Percentages", "Chapters 1\u20133 Synthesis", "Number", [1, 2, 3]),
-    _build_cum_review(2, "HCF Factorisation, Algebraic Fractions, Inequalities & Straight-Line Graphs", "Chapters 4\u20136 Synthesis", "Algebra", [4, 5, 6]),
-    _build_cum_review(3, "Deductive Proofs, Bearings, Circles, Cylinders & Geometric Transformations", "Chapters 7\u201310 Synthesis", "Geometry and Trigonometry", [7, 8, 9, 10]),
-    _build_cum_review(4, "Grouped Data, Quartiles, Box Plots, Sample Grids & Tree Diagrams", "Chapters 10\u201312 Synthesis", "Statistics and Probability", [10, 11, 12]),
+    _build_cum_review(1, "Prime HCF/LCM, Signed Rationals, Scale Drawings, Travel Graphs & Reverse Percentages", "Chapters 1\u20134 Synthesis", "Number", [1, 2, 3, 4]),
+    _build_cum_review(2, "HCF Factorisation, Flowcharts, Inequalities, Linear Sequences & Straight-Line Graphs", "Chapters 5\u20137 Synthesis", "Algebra", [5, 6, 7]),
+    _build_cum_review(3, "Deductive Proofs, Compass Constructions, Bearings, Circles, Cylinders & Transformations", "Chapters 8\u201311 Synthesis", "Geometry and Trigonometry", [8, 9, 10, 11]),
+    _build_cum_review(4, "Sampling, Grouped Data, Quartiles, Box Plots, Venn Diagrams & Tree Diagrams", "Chapters 11\u201313 Synthesis", "Statistics and Probability", [11, 12, 13]),
 ]
 
 _MK = [
@@ -58,7 +58,7 @@ _MK = [
         2,
         "Paper 2 \u2014 Extended Modelling, Investigation & Statistical Reasoning Examination",
         90,
-        "**Scientific calculator permitted.** Answer all `16` questions (`50` marks total) integrating Criteria A, B, C, and D across all `12` MYP 2 chapters.",
+        "**Scientific calculator permitted.** Answer all `16` questions (`50` marks total) integrating Criteria A, B, C, and D across all `13` MYP 2 chapters.",
         300,
     ),
 ]
@@ -69,8 +69,9 @@ MOCK_EXAMS = [{k: v for k, v in m.items() if k != "_raw"} for m in _MK]
 FORMULA_BANK = [
     {
         "branch": "Number",
-        "title": "Scale Factors, Compound Measures, Variation & Financial Multipliers",
+        "title": "Prime HCF/LCM, Scale Factors, Compound Measures, Variation & Financial Multipliers",
         "rows": [
+            ["Prime `HCF` & `LCM`", "`HCF` = min prime powers; `LCM` = max prime powers; `HCF(a,b)\u00d7LCM(a,b) = ab`"],
             ["Map & Area/Volume Scale", "Linear `1 : n \u21d2` Area `1 : n^2 \u21d2` Volume `1 : n^3`"],
             ["Speed, Density, Pressure", "`v = d/t` (`1 m/s = 3.6 km/h`),   `\u03c1 = m/V`,   `P = F/A` (`Pa`)"],
             ["Direct & Inverse Variation", "Direct `y = kx` (`y/x = k`);   Inverse `xy = k` (`y = k/x`)"],
@@ -81,19 +82,21 @@ FORMULA_BANK = [
     },
     {
         "branch": "Algebra",
-        "title": "Factorisation, Linear Inequalities & Straight-Line Graphs",
+        "title": "Factorisation, Linear Inequalities, Arithmetic `nth` Term & Straight-Line Graphs",
         "rows": [
             ["Monomial Powers & HCF", "`(cx^m y^n)^p = c^p x^{mp} y^{np}`;   `ab + ac \u2261 a(b + c)`"],
             ["Inequality Sign Reversal", "If `a < b` and `c < 0`, then `ac > bc` and `a/c > b/c`"],
+            ["Arithmetic `n`-th Term", "Constant first difference `d \u21d2 u_n = dn + (u_1 - d)`"],
             ["Gradient & Straight Line", "`m = (y_2 - y_1)/(x_2 - x_1)`;   `y = mx + c`;   parallel `\u21d4 m_1 = m_2`"],
             ["Horizontal & Vertical", "Horizontal `y = k` (`m = 0`);   Vertical `x = h` (`m` undefined)"],
         ],
     },
     {
         "branch": "Geometry and Trigonometry",
-        "title": "Bearings, Circles, Cylinders, Euler's Theorem & Transformations",
+        "title": "Bearings, Constructions, Circles, Cylinders, Euler's Theorem & Transformations",
         "rows": [
             ["Bearings & Polygons", "Back-bearing `= \u03b8 \u00b1 180\u00b0`;   regular `n`-gon `\u03b8_e = 360\u00b0/n`, `\u03b8_i = 180\u00b0 - 360\u00b0/n`"],
+            ["Equidistant Loci", "From `A, B`: perpendicular bisector of `AB`;   From `OX, OY`: angle bisector"],
             ["Trapezium & Kite", "`A_{trapezium} = (1/2)(a + b)h`;   `A_{kite} = (1/2) d_1 d_2`"],
             ["Circle & Annulus", "`C = 2\u03c0r = \u03c0d`,   `A = \u03c0r^2`,   `A_{annulus} = \u03c0(R^2 - r^2)`"],
             ["Euler & Cylinder 3D", "`V - E + F = 2`;   `V_{cyl} = \u03c0r^2h`,   `TSA_{cyl} = 2\u03c0r^2 + 2\u03c0rh`"],
@@ -102,11 +105,11 @@ FORMULA_BANK = [
     },
     {
         "branch": "Statistics and Probability",
-        "title": "Grouped Mean, Quartiles, Box Plots & Compound Probability",
+        "title": "Pie Sectors, Grouped Mean, Quartiles, Box Plots, Venn Sets & Compound Probability",
         "rows": [
-            ["Grouped Estimated Mean", "`x\u0304 \u2248 (\u03a3 f \u00b7 midpoint) / (\u03a3 f)`"],
+            ["Pie-Chart Angle & Grouped Mean", "`\u03b8 = (f / N) \u00d7 360\u00b0`;   `x\u0304 \u2248 (\u03a3 f \u00b7 midpoint) / (\u03a3 f)`"],
             ["Quartiles & Outliers", "`IQR = Q_3 - Q_1`;   outlier fences `Q_1 - 1.5\u00b7IQR` and `Q_3 + 1.5\u00b7IQR`"],
-            ["Compound Probability", "Independent `P(A \u2229 B) = P(A)P(B)`;   `P(\u2265 1) = 1 - P(none)`"],
+            ["Venn & Compound Probability", "`P(A \u222a B) = P(A) + P(B) - P(A \u2229 B)`;   Independent `P(A \u2229 B) = P(A)P(B)`"],
         ],
     },
 ]

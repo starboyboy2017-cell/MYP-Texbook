@@ -1,196 +1,198 @@
-"""MYP Mathematics 4 — Chapter 07: Arithmetic, Quadratic and Geometric Sequences."""
+"""MYP Mathematics 4 — Chapter 07: Functions, Domain, Range and Piecewise/Modulus Models."""
 import diagrams as D
 from qgen_myp4 import build_chapter_qpack
 from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
 
-QP = build_chapter_qpack(7)
 
 SPEC = {
     "num": 7,
     "branch": "Algebra",
-    "unit_title": "Discrete Growth Laws, Difference Operators & Recurrence Systems",
-    "title": "Arithmetic, Quadratic and Geometric Sequences",
-    "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  ARITHMETIC, QUADRATIC, GEOMETRIC & RECURSIVE",
-    "key_concept": "Form",
-    "related_concepts": "Patterns, Generalization, Justification",
-    "global_context": "Globalization and sustainability",
-    "soi": "Discrete sequences encode constant addition, constant acceleration, or constant multiplication—revealing why exponential processes inevitably outstrip linear and polynomial resources.",
+    "unit_title": "Mappings, Maximal Domains, Restricted Ranges & Modulus Algebra",
+    "title": "Functions, Domain, Range and Piecewise/Modulus Models",
+    "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  f(x), DOMAIN, RANGE & |x|",
+    "key_concept": "Relationships",
+    "related_concepts": "Models, Representation, Systems",
+    "global_context": "Orientation in space and time",
+    "soi": "Formal function notation pairs every permissible input in a domain with a unique output in a range, allowing multi-rule tariffs and modulus symmetries to be modelled cleanly.",
     "criteria": "A, B, C, D",
-    "atl_focus": "Thinking (explicit `u_n` vs recursive `u_{n+1}` models) & Critical-thinking (Malthusian growth comparison)",
+    "atl_focus": "Communication (interval & set-builder notation) & Critical-thinking (range over restricted domains!)",
     "intro": (
-        "Sequences are functions whose domain is the positive integers `\u2124^+ = {1, 2, 3, \u2026}`! Building on MYP 3 "
-        "Chapter 6, Chapter 7 unifies **arithmetic (`u_n = u_1 + (n - 1)d`)**, **quadratic (`u_n = an^2 + bn + c`)**, "
-        "and **geometric (`u_n = u_1 r^{n - 1}`)** sequences—solving simultaneous/algebraic parameter puzzles, "
-        "introducing **`[EXTENDED]` affine recurrence relations (`u_{n+1} = p u_n + q` & equilibrium fixed points)**, "
-        "and proving **long-run growth dominance**."
+        "Functions are the backbone of IB Diploma Mathematics (`AA` and `AI` alike!). Moving beyond informal "
+        "input–output machines from MYP 2, Chapter 7 establishes **formal mapping notation (`f: D \u2192 \u211d, x \u21a6 f(x)`)**, "
+        "vertical-line vs **`[EXTENDED]`** horizontal-line tests, **maximal real domains** (`radicals & denominators`), "
+        "**ranges over restricted intervals** (watch interior turning points!), **piecewise utility/tax functions**, "
+        "and **`[EXTENDED]` absolute-value (`modulus |ax + b|`) graphs, equations, and inequalities**."
     ),
     "objectives": [
-        "Use `u_n = u_1 + (n - 1)d` and simultaneous equations to recover `u_1, d`, or term index `n` in arithmetic sequences.",
-        "Derive `u_n = an^2 + bn + c` via second differences (`2a`, `3a + b = u_2 - u_1`, `a + b + c = u_1`).",
-        "Use `u_n = u_1 r^{n - 1}` (including alternating `r < 0` and algebraic consecutive terms `x - a, x, x + b`) in geometric sequences.",
-        "**`[EXTENDED]`** Analyse **affine & coupled recurrences** `u_{n+1} = p u_n + q` (including fixed-point equilibrium `L = pL + q`) and compare growth orders.",
+        "Distinguish relations vs functions (vertical-line test) and **`[EXTENDED]`** one-to-one vs many-to-one functions (horizontal-line test).",
+        "Determine maximal real **domains** (`Q(x) \u2260 0`, `\u221a(g(x)) \u21d2 g(x) \u2265 0`) and **ranges** in interval & set-builder notation.",
+        "Evaluate, graph, and check continuity of **piecewise-defined functions** (shipping tiers, tax brackets, speed profiles).",
+        "**`[EXTENDED]`** Sketch `y = |f(x)|` and solve modulus equations `|ax + b| = c` and inequalities `|ax + b| \u2264 c` or `> c`.",
     ],
-    "prior": "MYP 3 Chapter 6 (Introductory second differences & geometric ratio) and MYP 4 Chapters 2 & 4 (Exponentials & quadratics)",
-    "warmup_diag": lambda c, x, y, w, h: D.tile_pattern(c, x, y, w, h, base=2, add=3, stages=4, title="Term n"),
-    "warmup_diag_h": 58,
+    "prior": "MYP 3 Chapters 1 & 6 (Interval notation & parabolas) and MYP 4 Chapters 3 & 4 (Excluded values & vertex form)",
+    "warmup_diag": lambda c, x, y, w, h: D.func_machine(c, x, y, w, h, op1="x \u2265 2", op2="\u221a(x - 2)", inp="Domain [2,\u221e)", out="Range [0,\u221e)"),
+    "warmup_diag_h": 56,
     "explore": {
-        "title": "Arithmetic Mean vs Geometric Mean: Why Does `u_2` Sit Halfway vs Square-Root?!",
-        "intro": "Suppose `u_1 = 4` and `u_3 = 36` (`both positive`). Find the middle term `u_2` if the sequence is `(a)` arithmetic vs `(b)` geometric!",
+        "title": "The Restricted-Domain Range Trap: Why Checking Endpoints Alone Fails!",
+        "intro": "Consider `f(x) = (x - 2)^2 + 1` on the closed interval `-1 \u2264 x \u2264 4`.",
         "steps": [
-            "**Arithmetic:** `u_2 - 4 = 36 - u_2 \u21d2 2u_2 = 40 \u21d2 u_2 = (4 + 36)/2 = 20` (**Arithmetic Mean**!).",
-            "**Geometric:** `u_2 / 4 = 36 / u_2 \u21d2 u_2^2 = 144 \u21d2 u_2 = \u00b112` (**Geometric Mean** `\u221a(4 \u00d7 36) = 12`, **OR `-12`** if `r = -3`!).",
-            "Notice `12 < 20`: prove `(a + b)/2 - \u221a(ab) = (\u221aa - \u221ab)^2 / 2 \u2265 0` (**AM–GM Inequality**!)!",
+            "Evaluate the two endpoints: `f(-1) = (-3)^2 + 1 = 10` and `f(4) = 2^2 + 1 = 5`.",
+            "If you carelessly wrote Range `= [5, 10]`, plug in `x = 2` (`which sits right inside [-1, 4]`!): `f(2) = 1 < 5`!!",
+            "Sketch the curve from `x = -1` down through vertex `(2, 1)` and back up to `(4, 5)`: what is the **true** range?",
         ],
-        "conjecture": "For any `a, b > 0`, **Arithmetic Mean `(a+b)/2 \u2265` Geometric Mean `\u221a(ab)`**, with equality iff `a = b`—and in a geometric sequence with even gap (`u_1` to `u_3`), **`r` can be positive OR negative**!",
+        "conjecture": "To find a function's range on `[a, b]`, **ALWAYS sketch the graph** and check **interior turning points** alongside both endpoints (`Range = [1, 10]`)!",
     },
     "sections": [
         {
             "num": "7.1",
-            "title": "Arithmetic Sequences (`u_n = u_1 + (n - 1)d`) & Simultaneous Recovery",
-            "Badge": "CRITERION A, C  \u2666  PATTERNS  \u2666  LINEAR DIFFERENCES",
+            "title": "Relations vs Functions, Mapping Notation & One-to-One Test",
+            "Badge": "CRITERION A, C  \u2666  REPRESENTATION  \u2666  STANDARD & [EXTENDED]",
             "paragraphs": [
-                "Jumping from `u_p` to `u_q` takes `(q - p)` steps of `d`: **`u_q - u_p = (q - p)d \u21d2 d = (u_q - u_p)/(q - p)`**—exact slope of a line! To test whether `K` is a term of `u_n`, solve `u_1 + (n - 1)d = K`: `K` belongs to the sequence **if and only if `n` is a positive integer (`n \u2208 \u2124^+`)**!",
+                "A **function** `f` assigns to **each** input `x` in its **domain `D`** **exactly one** output `y = f(x)` (geometrically: every vertical line `x = k` cuts the graph **at most once**—so `x^2 + y^2 = 25` is a relation, NOT a function!).",
+                "**`[EXTENDED]`** A function is **one-to-one (`injective`)** iff different inputs ALWAYS produce different outputs (`every horizontal line y = k cuts the graph at most once`)—the exact condition required for an inverse function `f^{-1}` in MYP 5!",
             ],
             "key_terms": [
-                ("Explicit (`deductive`) rule", "Formula `u_n = f(n)` computing the `n`-th term directly from `n`."),
-                ("Recursive (`inductive`) rule", "Relation `u_{n+1} = g(u_n)` + seed `u_1` generating terms step-by-step."),
+                ("Domain (`D_f`)", "Complete set of permissible input values `x`."),
+                ("Range (`R_f`)", "Complete set of actual output values `f(x)` achieved as `x` varies over `D_f`."),
             ],
         },
         {
             "num": "7.2",
-            "title": "Quadratic Sequences (`u_n = an^2 + bn + c`) — Two Fast Methods",
-            "Badge": "CRITERION A, B  \u2666  GENERALIZATION  \u2666  SECOND DIFFERENCES",
+            "title": "Maximal Real Domains & Restricted-Interval Ranges",
+            "Badge": "CRITERION A, C  \u2666  SYSTEMS  \u2666  INTERVAL NOTATION",
             "paragraphs": [
-                "Since `u_1 = a + b + c`, `u_2 = 4a + 2b + c`, `u_3 = 9a + 3b + c`, first differences begin **`3a + b, 5a + b, \u2026`** and constant second difference equals **`2a`**! Either:\n"
-                "\u2022 **Subtract `an^2`:** subtract `an^2` from each term to leave a simple linear sequence `bn + c`; OR\n"
-                "\u2022 **Anchor Trio:** solve `2a = \u0394^2` \u2192 `3a + b = u_2 - u_1` \u2192 `a + b + c = u_1` in `10` seconds!",
+                "Three natural domain guards over `\u211d`:\n"
+                "1. **Denominator:** `1 / g(x) \u21d2 g(x) \u2260 0`.\n"
+                "2. **Even root:** `\u221a(g(x)) \u21d2 g(x) \u2265 0`.\n"
+                "3. **Even root IN a denominator:** `1 / \u221a(g(x)) \u21d2 g(x) > 0` (**strictly positive**!).",
             ],
         },
         {
             "num": "7.3",
-            "title": "Geometric Sequences (`u_n = u_1 r^{n - 1}`) & Sign Parity",
-            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  CONSTANT RATIO",
+            "title": "Piecewise-Defined Functions & Continuity at Join Points",
+            "Badge": "CRITERION A, D  \u2666  MODELS  \u2666  REAL-WORLD TARIFFS",
             "paragraphs": [
-                "Jumping from `u_p` to `u_q` multiplies by `r^{q - p}`: **`u_q / u_p = r^{q - p}`**! Watch the exponent parity:\n"
-                "\u2022 **Odd power** (`u_5 / u_2 = r^3 = -8 \u21d2 r = -2`): **one** unique real ratio `r`.\n"
-                "\u2022 **Even power** (`u_5 / u_1 = r^4 = 81 \u21d2 r = \u00b13`): **TWO valid real ratios** (`+3` and `-3`) unless all terms are stated positive!",
+                "Piecewise functions apply different algebraic formulas on disjoint sub-intervals of `x` (e.g., progressive income tax, taxi flag-fall + per-km rate, velocity phases). Check which inequality `x` satisfies (`watch '<' open circle vs '\u2264' closed dot` at the boundary `x = c`!), and check whether left and right rules agree at `x = c` (**continuous** vs **jump discontinuity**, such as postal weight steps!).",
             ],
         },
         {
             "num": "7.4",
-            "title": "`[EXTENDED]` Affine Recurrences (`u_{n+1} = p u_n + q`) & Growth Dominance",
-            "Badge": "CRITERION B, D  \u2666  MODELS  \u2666  [EXTENDED]",
+            "title": "`[EXTENDED]` Absolute-Value (`Modulus |x|`) Graphs, Equations & Inequalities",
+            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  [EXTENDED]",
             "paragraphs": [
-                "Drug dosing (`50%` cleared daily `+ 100 mg` morning tablet: `u_{n+1} = 0.5 u_n + 100`), stocked fish lakes, and Chapter 2 loan balances all obey **`u_{n+1} = p u_n + q`**! When `|p| < 1`, the sequence converges to a **long-run steady-state equilibrium `L`** found by setting `u_{n+1} = u_n = L`: **`L = pL + q \u21d2 L = q / (1 - p)`** (`for 0.5L + 100 = L \u21d2 L = 200 mg`)!",
+                "Defined piecewise as `|u| = u` (`u \u2265 0`) and `|u| = -u` (`u < 0`), `|x - c|` measures **distance from `x` to `c` on the number line**! Consequently:\n"
+                "\u2022 Graph of `y = |f(x)|`: keep everything with `f(x) \u2265 0` unchanged and **reflect negative parts below the `x`-axis upward** into a sharp V-bounce!\n"
+                "\u2022 **`|u| \u2264 d`** (`d \u2265 0`) \u21d4 single **sandwich** `-d \u2264 u \u2264 d`; **`|u| \u2265 d`** \u21d4 **two outer rays** `u \u2264 -d` **or** `u \u2265 d`!",
             ],
             "diagram": {
-                "fn": lambda c, x, y, w, h: D.growth_curve(c, x, y, w, h, p0=10, rate=0.55, years=7, label="Geometric >> Quadratic >> Linear"),
-                "h": 58,
-                "cap": "[EXTENDED] Any geometric sequence with r > 1 eventually overtakes every polynomial an^k.",
+                "fn": lambda c, x, y, w, h: D.bounds_interval(c, x, y, w, h, center="c = 4", lo="1", hi="7", unit="|x-4| \u2264 3"),
+                "h": 54,
+                "cap": "[EXTENDED] Geometric meaning of |x - 4| \u2264 3: all points within distance 3 of 4, i.e. [1, 7].",
             },
         },
     ],
     "worked_examples": [
         {
-            "title": "Recovering an Arithmetic Sequence & First Negative Term",
-            "problem": "An arithmetic sequence has `u_5 = 43` and `u_{12} = 15`. Find `d`, `u_1`, and the index `n` of the **first negative term**.",
+            "title": "Maximal Domain of a Combined Radical–Fraction Function",
+            "problem": "Find the maximal real domain of `f(x) = \u221a(x + 4) / (x - 2)` in interval notation.",
             "steps": [
-                ("`7d = 15 - 43 = -28 \u21d2 d = -4`", "`u_1 = 43 - 4(-4) = 59 \u21d2 u_n = 59 - 4(n - 1) = 63 - 4n`"),
-                ("Solve `63 - 4n < 0` (`n \u2208 \u2124^+`!)", "`4n > 63 \u21d2 n > 15.75 \u21d2` **`n = 16`** (`u_{16} = -1`)"),
+                ("Even root requires `x + 4 \u2265 0`", "`x \u2265 -4`"),
+                ("Denominator requires `x - 2 \u2260 0`", "Punch out `x = 2` from `[-4, \u221e)` \u2192 `[-4, 2) \u222a (2, \u221e)`!"),
             ],
-            "answer": "`d = -4, u_1 = 59`; `16`th term (`u_{16} = -1`)",
-            "check": "`u_{15} = +3 > 0`, `u_{16} = -1 < 0` \u2713!",
+            "answer": "`[-4, 2) \u222a (2, \u221e)` (`x \u2265 -4, x \u2260 2`)",
+            "check": "At `x = -4`, `f(-4) = 0 / (-6) = 0` (`valid!`); at `x = 2`, `\u221a6 / 0` (`undefined`) \u2713.",
         },
         {
-            "title": "Quadratic `n`-th Term via the Anchor Trio (`2a, 3a+b, a+b+c`)",
-            "problem": "Find the `n`-th term of `5, 12, 25, 44, 69, \u2026`.",
+            "title": "Exact Range of a Quadratic on a Restricted Domain",
+            "problem": "Find the range of `g(x) = -x^2 + 6x - 4` for `1 \u2264 x \u2264 6`.",
             "steps": [
-                ("First diffs: `7, 13, 19, 25`; Second diff: `6`", "`2a = 6 \u21d2 a = 3`"),
-                ("Solve `3a + b = 7` & `a + b + c = 5`", "`9 + b = 7 \u21d2 b = -2`; `3 - 2 + c = 5 \u21d2 c = 4`"),
+                ("Complete the square (`Ch 4`!)", "`g(x) = -(x - 3)^2 + 5` \u2192 vertex `(3, 5)` lies **inside `[1, 6]`**!"),
+                ("Evaluate vertex & endpoints", "`g(3) = 5` (`max`), `g(1) = 1`, `g(6) = -4` (`min`)"),
             ],
-            "answer": "`u_n = 3n^2 - 2n + 4`",
-            "check": "Test `n = 4`: `3(16) - 8 + 4 = 44` \u2713; `n = 5`: `75 - 10 + 4 = 69` \u2713!",
+            "answer": "`[-4, 5]` (`-4 \u2264 g(x) \u2264 5`)",
+            "check": "Endpoint-only check would have given `[-4, 1]`, missing `[1, 5]` completely!",
         },
         {
-            "title": "Geometric Sequence With TWO Possible Common Ratios (`\u00b1r`!)",
-            "problem": "In a real geometric sequence, `u_2 = 6` and `u_4 = 54`. Find **both** possible values of `r` and the corresponding `u_5`.",
+            "title": "Algebraic Evaluation `f(a + 1) - f(a)`",
+            "problem": "Given `f(x) = x^2 - 3x + 2`, simplify `f(a + 1) - f(a)`.",
             "steps": [
-                ("`u_4 / u_2 = r^2 = 54 / 6 = 9`", "`r = +3` **or** `r = -3`!"),
-                ("Compute `u_5 = u_4 \u00d7 r` for each case", "If `r = 3`, `u_5 = 162`; if `r = -3`, `u_5 = -162`"),
+                ("Substitute `(a + 1)` for every `x`", "`f(a + 1) = (a + 1)^2 - 3(a + 1) + 2 = a^2 + 2a + 1 - 3a - 3 + 2 = a^2 - a`"),
+                ("Subtract `f(a) = a^2 - 3a + 2`", "`(a^2 - a) - (a^2 - 3a + 2) = 2a - 2`"),
             ],
-            "answer": "`r = 3 \u21d2 u_5 = 162`; OR `r = -3 \u21d2 u_5 = -162`",
-            "check": "Sequences `2, 6, 18, 54, 162` and `-2, 6, -18, 54, -162` both satisfy `u_2=6, u_4=54` \u2713!",
+            "answer": "`2a - 2`",
+            "check": "Notice first differences of `x^2 - 3x + 2` are linear `2a - 2` (`Ch 7`!) \u2713.",
         },
         {
-            "title": "Algebraic Consecutive Terms in a Geometric Sequence",
-            "problem": "`k - 1`, `2k`, and `5k + 3` are consecutive terms of a geometric sequence. Find both possible values of `k`.",
+            "title": "Piecewise Continuity Parameter `k`",
+            "problem": "Find `k` so that `f(x) = { 2x + 5 for x < 3 ; x^2 - kx for x \u2265 3 }` is **continuous** at `x = 3`.",
             "steps": [
-                ("Equate ratios `(2k)/(k - 1) = (5k + 3)/(2k)`", "`(2k)^2 = (k - 1)(5k + 3) \u21d2 4k^2 = 5k^2 - 2k - 3`"),
-                ("Solve quadratic `k^2 - 2k - 3 = 0`", "`(k - 3)(k + 1) = 0 \u21d2 k = 3` (`terms 2, 6, 18`) or `k = -1` (`terms -2, -2, -2, r = 1`!)"),
+                ("Match left-hand limit at `x = 3` with `f(3)`", "`2(3) + 5 = 3^2 - 3k \u21d2 11 = 9 - 3k \u21d2 k = -2/3`"),
             ],
-            "answer": "`k = 3` (`r = 3`) or `k = -1` (`r = 1`)",
-            "check": "Check neither makes a term `0` (`0, 0, 0` has undefined ratio `0/0`)—both valid \u2713!",
+            "answer": "`k = -2/3`",
+            "check": "Both branches meet seamlessly at `(3, 11)` with no jump \u2713.",
         },
         {
-            "title": "`[EXTENDED]` Medicine Steady-State Equilibrium (`u_{n+1} = p u_n + q`)",
-            "problem": "Each `24` hours a patient's kidneys eliminate `40%` of a medication (`60%` remains), after which a `120 mg` maintenance dose is taken: `M_{n+1} = 0.6 M_n + 120` with `M_1 = 120 mg`. Find `M_2, M_3`, and the **long-run steady-state ceiling `L`**!",
+            "title": "`[EXTENDED]` Modulus Equation With Variable RHS (`Check Extraneous!`)",
+            "problem": "Solve `|2x - 6| = x + 3`.",
             "steps": [
-                ("Iterate `M_2` and `M_3`", "`M_2 = 0.6(120) + 120 = 192 mg`; `M_3 = 0.6(192) + 120 = 235.2 mg`"),
-                ("Steady state `L = 0.6 L + 120`", "`0.4 L = 120 \u21d2 L = 300 mg` (`daily clearance 40% of 300 = 120 mg = dose`!)"),
+                ("Note `RHS = x + 3 \u2265 0 \u21d2 x \u2265 -3`; split `\u00b1`", "`2x - 6 = x + 3 \u21d2 x = 9`; OR `2x - 6 = -(x + 3) \u21d2 3x = 3 \u21d2 x = 1`"),
+                ("Verify both in original equation!", "`|18 - 6| = 12 = 9 + 3` \u2713; `|2 - 6| = 4 = 1 + 3` \u2713!"),
             ],
-            "answer": "`M_2 = 192 mg, M_3 = 235.2 mg`; steady-state limit `L = 300 mg`",
-            "check": "Physical intuition: steady state occurs right when `40%` cleared equals the `120 mg` added \u2713!",
+            "answer": "`x = 1` or `x = 9`",
+            "check": "Whenever the RHS contains `x`, checking `RHS \u2265 0` catches fake roots where `|\u22ef|` was equated to a negative!",
         },
         {
-            "title": "`[EXTENDED]` Proving Exponential Overtakes Quadratic (`2^n` vs `10n^2`)",
-            "problem": "At `n = 5`, `2^5 = 32` looks tiny next to `10(5^2) = 250`. Find the smallest integer `n \ge 5` where `2^n > 10n^2`!",
+            "title": "`[EXTENDED]` Outer-Ray Modulus Inequality `|3x + 2| > 7`",
+            "problem": "Solve `|3x + 2| > 7` in interval notation.",
             "steps": [
-                ("Test `n = 9, 10, 11`", "`n = 9: 512 < 810`; `n = 10: 1024 > 1000`!!"),
+                ("Split into two disjoint outer rays (`NOT` a sandwich!)", "`3x + 2 < -7` **or** `3x + 2 > 7`"),
+                ("Solve each linear inequality", "`x < -3` **or** `x > 5/3`"),
             ],
-            "answer": "`n = 10` (`2^{10} = 1024 > 10(10^2) = 1000`)",
-            "check": "By `n = 20`, `2^{20} = 1,048,576` vs `4,000` (`262\u00d7` larger!) \u2713.",
+            "answer": "`(-\u221e, -3) \u222a (5/3, \u221e)`",
+            "check": "Test `x = 0` (`excluded`): `|2| = 2 \u226f 7` \u2713; `x = -4`: `|-10| = 10 > 7` \u2713.",
         },
     ],
     "mispractices": [
-        {"title": "Forgetting the Negative Ratio `r = -3` When `r^2 = 9` (or `r^4 = 81`)!", "work": "`r^2 = 9 \u21d2 r = 3` only.", "prompt": "Unless the question states 'all terms are positive', `(-3)^2 = +9` too!", "fix": "Give **both `\u00b13`** on even-index jumps!"},
-        {"title": "Writing `u_n = u_1 r^n` Instead of `u_1 r^{n - 1}`!", "work": "Plugged `n = 5` into `u_1 r^5` (`1` extra factor of `r`!).", "prompt": "At `n = 1`, `u_1 r^{1 - 1} = u_1 r^0 = u_1`!", "fix": "`n`-th term uses **`n - 1`** jumps from `u_1`."},
-        {"title": "Using `a = 6` Instead of `2a = 6 \u21d2 a = 3` on Second Differences!", "work": "Forgot to halve the second difference.", "prompt": "`(n+2)^2 - 2(n+1)^2 + n^2 = 2`, so `an^2` has second difference **`2a`**!", "fix": "Always divide `\u0394^2` by `2`."},
-        {"title": "Accepting `n = 14.5` as a Term Position!", "work": "'Yes, `100` is the `14.5`-th term!'", "prompt": "Sequence positions are `1, 2, 3, \u2026` (`\u2124^+` only)!", "fix": "Non-integer `n` proves the number is **NOT** in the sequence."},
-        {"title": "Solving `L = pL + q` When `|p| \u2265 1` (`Divergent Sequence`!)", "work": "Claimed `u_{n+1} = 2u_n + 6` converges to `L = -6` from `u_1 = 5`!", "prompt": "`5, 16, 38, 82 \u2192 +\u221e`!", "fix": "Equilibrium `L = q/(1 - p)` is **attracting/convergent ONLY when `|p| < 1`**!"},
-        {"title": "Keeping `k` Value That Makes `u_1 = u_2 = u_3 = 0` in a Geometric Sequence!", "work": "`0, 0, 0` accepted with undefined `0/0` ratio.", "prompt": "Check every candidate `k` produces **non-zero** terms!", "fix": "Reject degenerate `0` terms where `u_2/u_1` divides by `0`."},
-        {"title": "Computing `u_{12} - u_5 = 8d` (`Fencepost Off-by-One`!)", "work": "Counted inclusive terms `12 - 5 + 1 = 8`.", "prompt": "Jumps between `5` and `12` equal `12 - 5 = 7`!", "fix": "`u_q - u_p = (q - p)d`."},
-        {"title": "Confusing Term `u_n` With Partial Sum `S_n`", "work": "Added `u_1 + \u22ef + u_n` when asked for the `n`-th term `u_n`.", "prompt": "`u_n` is the single `n`-th entry; **`S_n`** (`MYP 5 Ch 5`) is the sum!", "fix": "Read carefully: *`n`-th term* vs *sum of first `n` terms*."},
+        {"title": "Treating `f(a + 1)` as `f(a) + 1` or `f \u00d7 (a + 1)`!", "work": "`f(x) = x^2 \u21d2 f(a + 1) = a^2 + 1`!", "prompt": "`f(\u25a1) = (\u25a1)^2` replaces **every `x`** with `(a + 1)` in brackets!", "fix": "`f(a + 1) = (a + 1)^2 = a^2 + 2a + 1`."},
+        {"title": "Evaluating Only `f(a)` and `f(b)` for the Range on `[a, b]`!", "work": "Missed the vertex of `-(x-3)^2 + 5` inside `[1, 6]`.", "prompt": "Always check if any turning point lies inside `[a, b]`!", "fix": "Include interior extrema along with `f(a)` and `f(b)`."},
+        {"title": "Allowing `g(x) = 0` Inside `1 / \u221a(g(x))`!", "work": "Domain of `1 / \u221a(x - 5)` written as `x \u2265 5`.", "prompt": "At `x = 5`, `1 / \u221a0 = 1 / 0`!", "fix": "Root in denominator demands **strict** `x > 5` (`(5, \u221e)`)."},
+        {"title": "Writing Nonsense Sandwich `7 < 3x + 2 < -7` for `|3x + 2| > 7`!", "work": "Wrote `7 < u < -7` (implies `7 < -7`, impossible!).", "prompt": "`|u| > 7` means **far** from `0` (`two separate rays`)!", "fix": "Use **`OR`**: `u < -7` **or** `u > 7`."},
+        {"title": "Solving `|2x - 1| = -5` Into Two Answers!", "work": "`2x - 1 = -5` or `+5`.", "prompt": "Can an absolute value `|\u22ef|` EVER equal `-5`?!", "fix": "`|u| \u2265 0` always, so `|2x - 1| = -5` has **no real solutions (`\u2205`)** in `1` second!"},
+        {"title": "Evaluating BOTH Piecewise Branches at `x = 3`!", "work": "Gave two answers for `f(3)`.", "prompt": "A function has **one** output at `x = 3`!", "fix": "Use ONLY the branch whose inequality includes `= 3` (`x \u2265 3`)."},
+        {"title": "Confusing Domain (`x` values) With Range (`y` values)", "work": "Stated range as `x \u2265 0`.", "prompt": "`x` labels domain; **`f(x)` (`y`)** labels range!", "fix": "Write Range: `f(x) \u2265 0` (or `[0, \u221e)`)."},
+        {"title": "Using `[-\u221e, 4]` With Square Bracket on `\u221e`!", "work": "Closed bracket on infinity.", "prompt": "`\u00b1\u221e` is not a real number you can reach!", "fix": "Always use round parentheses `(-\u221e, 4]`."},
     ],
     "challenge_spotlight": {
-        "title": "`[EXTENDED]` Explicit Formula for Any Affine Recurrence `u_{n+1} = p u_n + q`!",
-        "problem": "How can we jump straight to `M_{30}` of `M_{n+1} = 0.6 M_n + 120` (`M_1 = 120, L = 300`) WITHOUT pressing `=` thirty times?!",
-        "hint": "Subtract equilibrium `L = 300` from both sides: `M_{n+1} - 300 = 0.6(M_n - 300)`—so **`d_n = M_n - 300` is a pure geometric sequence** with ratio `0.6`!!",
-        "solution_outline": "`M_n - 300 = (M_1 - 300)(0.6)^{n-1} = -180(0.6)^{n-1} \u21d2` **`M_n = 300 - 180(0.6)^{n-1}`**! Every affine recurrence is simply a shifted geometric sequence!",
+        "title": "`[EXTENDED]` Restricting a Parabola's Domain to Make It One-to-One!",
+        "problem": "On all of `\u211d`, `f(x) = (x - 3)^2 + 2` fails the horizontal line test (`not one-to-one`). Find the **largest domain of the form `[k, \u221e)`** on which `f` IS one-to-one, and state its range!",
+        "hint": "Slice the parabola right down its axis of symmetry `x = 3` so only the right-hand rising half remains!",
+        "solution_outline": "**`k = 3`** (`Domain [3, \u221e)`), where `f` increases strictly from `2` to `\u221e` (`Range [2, \u221e)`). In MYP 5 Chapter 4, this exact slice unlocks `f^{-1}(x) = 3 + \u221a(x - 2)`!",
     },
-    "applications_title": "Pharmacokinetic Dosing Ceilings, Sustainable Fishery Quotas, Moore's Law & Malthusian Food–Population Models",
-    "idu": ("Sciences (Environmental Systems & Societies) & Medicine", "Using `P_{n+1} = (1 + r)P_n - H` to find the maximum sustainable fish harvest `H` that preserves lake stocks (`P = L`)."),
-    "service": "Community Project: Modelling cumulative tree-planting carbon sequestration across multi-year cohorts.",
-    "rubrics": default_rubrics(7, "Sustainable Fishery Quota & Antibiotic Steady-State Dosing"),
+    "applications_title": "Tiered Electricity Smart-Meters, Progressive Tax Continuity, Tolerance Specs `|x - \u03bc| \u2264 \u03b4` & Laser Reflection",
+    "idu": ("Individuals & Societies (Economics — Marginal vs Effective Tax Continuity)", "Proving why well-designed progressive tax functions are piecewise continuous (earning `$1` extra never lowers take-home pay!)."),
+    "service": "Community Project: Designing fair sliding-scale workshop registration fees using piecewise functions.",
+    "rubrics": default_rubrics(5, "Progressive Water-Tariff Design & Quality-Control |x - \u03bc| Specs"),
     "summary": [
-        "Arithmetic: `u_n = u_1 + (n - 1)d` (`d = (u_q - u_p)/(q - p)`).",
-        "Quadratic: `u_n = an^2 + bn + c` (`2a = \u0394^2`, `3a + b = u_2 - u_1`, `a + b + c = u_1`).",
-        "Geometric: `u_n = u_1 r^{n - 1}` (`u_q / u_p = r^{q - p}`; watch `\u00b1r` when `q - p` is even!).",
-        "**`[EXTENDED]`** Affine recurrence `u_{n+1} = p u_n + q` converges for `|p| < 1` to steady state `L = q / (1 - p)`.",
+        "Vertical-line test checks **function** (`\u2264 1` cut); **`[EXTENDED]`** horizontal-line test checks **one-to-one** (`\u2264 1` cut).",
+        "Maximal real domain: denominators `\u2260 0`, even radicands `\u2265 0` (`> 0` if in denominator).",
+        "Range on `[a, b]`: evaluate `f(a)`, `f(b)`, **and any interior turning points**.",
+        "**`[EXTENDED]`** `|u| \u2264 d \u21d4 -d \u2264 u \u2264 d` (`d \u2265 0`); `|u| > d \u21d4 u < -d` or `u > d`.",
     ],
     "glossary": [
-        ("Arithmetic sequence", "Sequence with constant first difference `d = u_{n+1} - u_n`."),
-        ("Geometric sequence", "Sequence with constant non-zero common ratio `r = u_{n+1} / u_n`."),
-        ("Affine recurrence", "First-order linear difference equation `u_{n+1} = p u_n + q`."),
-        ("Steady-state equilibrium (`L`)", "Fixed point `L = q/(1 - p)` approached when `|p| < 1`."),
+        ("Function", "Rule assigning each `x` in domain `D` to a unique output `f(x)`."),
+        ("One-to-one (`injective`)", "Function where `f(x_1) = f(x_2) \u21d2 x_1 = x_2` (passes horizontal-line test)."),
+        ("Piecewise function", "Function defined by different expressions across disjoint domain intervals."),
+        ("Modulus (`|x|`)", "Non-negative magnitude `|x| = \u221a(x^2)`, equal to distance from `0`."),
     ],
     "reflections": [
-        "How did shifting `M_n - L` turn a complicated recurrence `M_{n+1} = 0.6 M_n + 120` into a simple geometric sequence?",
-        "Why did Thomas Malthus warn about geometric population growth (`r^n`) vs arithmetic resource growth (`dn`)?",
-        "How do we **sum** `u_1 + u_2 + \u22ef + u_n` (and even infinite series `n \u2192 \u221e`!) in MYP 5 Chapter 5?",
-        "Halfway through *MYP Mathematics 4*! Next up: Geometry & Trigonometry in Chapters 8–10!",
+        "Why did slicing `f(x) = (x - 3)^2 + 2` at `x \u2265 3` rescue one-to-one invertibility?",
+        "Why do progressive income tax functions have a **corner** (change of gradient) at each bracket, yet NO vertical jump?",
+        "How does `|x - \u03bc| \u2264 \u03b4` unify Chapter 1 error bounds with Chapter 7 modulus inequalities?!",
+        "Next in Chapter 6: a visual gallery of **Quadratic, Cubic, Reciprocal, and Exponential Functions & Non-Linear Systems**!",
     ],
 }
 
+QP = build_chapter_qpack(SPEC["num"], n_wes=len(SPEC["worked_examples"]))
 ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 

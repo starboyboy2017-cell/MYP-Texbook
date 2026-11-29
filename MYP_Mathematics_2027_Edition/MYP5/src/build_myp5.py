@@ -1,4 +1,4 @@
-"""Build & QA Entry Point for MYP Mathematics 5 (2027 Flagship Edition · Standard & [EXTENDED]) by Sadikou Moukoddim."""
+"""Build & QA Entry Point for MYP Mathematics 5 (2027 Flagship Edition · 17 Chapters · Standard & [EXTENDED]) by Sadikou Moukoddim."""
 import os
 import sys
 import json
@@ -11,19 +11,23 @@ import runner
 import qa_check
 
 CHAPTERS = [
-    ("ch01", "Direct and Inverse Variation, Power Models and Dimensional Analysis", "Number"),
-    ("ch02", "Exponentials, Logarithms and Continuous Models", "Number"),
-    ("ch03", "Polynomials, Remainder & Factor Theorems and Rational Functions [EXTENDED]", "Algebra"),
-    ("ch04", "Function Transformations, Composites f(g(x)) and Inverses f^{-1}(x)", "Algebra"),
-    ("ch05", "Arithmetic and Geometric Series, Sigma Notation and Annuities", "Algebra"),
-    ("ch06", "Systems of Inequalities and Linear / Non-Linear Optimization", "Algebra"),
-    ("ch07", "Circle Theorems and Formal Deductive Geometric Proof", "Geometry and Trigonometry"),
-    ("ch08", "Non-Right Trigonometry (Sine & Cosine Rules) and Periodic Functions", "Geometry and Trigonometry"),
-    ("ch09", "Vectors in 2D/3D and 2x2 Transformation Matrices", "Geometry and Trigonometry"),
-    ("ch10", "Standard Deviation, Correlation, Linear Regression and Data Validity", "Statistics and Probability"),
-    ("ch11", "Conditional Probability, Bayes Trees, Permutations and Combinations", "Statistics and Probability"),
-    ("ch12", "Rates of Change, Gradients of Curves and Pre-Calculus Foundations [EXTENDED]", "Algebra"),
-    ("ch13", "The MYP Personal Project & On-Screen eAssessment Mastery", "Statistics and Probability"),
+    ("ch01", "Number Systems, Exponents, Surds, Bounds, Sets and Venn Diagrams", "Number"),
+    ("ch02", "Direct & Inverse Variation, Power Models and Dimensional Analysis", "Number"),
+    ("ch03", "Exponential Functions, Growth Models and Logarithms [EXTENDED]", "Number"),
+    ("ch04", "Algebraic Fractions, Quadratic Equations, Parabola Models and Non-Linear Systems", "Algebra"),
+    ("ch05", "Polynomials, Remainder & Factor Theorems and Rational Functions [EXTENDED]", "Algebra"),
+    ("ch06", "Relations, Functions, Domain & Range, Transformations, Composites and Inverses", "Algebra"),
+    ("ch07", "Number Sequences: Arithmetic, Quadratic, Geometric and Financial Recurrences", "Algebra"),
+    ("ch08", "Arithmetic & Geometric Series, Sigma Notation [EXTENDED] and Annuities", "Algebra"),
+    ("ch09", "Linear Inequalities, Linear Programming [EXTENDED] and Non-Linear Inequalities", "Algebra"),
+    ("ch10", "Coordinate Geometry, Similarity Scale Factors, 3D Mensuration and 3D Trigonometry", "Geometry and Trigonometry"),
+    ("ch11", "Circle Theorems: Formal Proofs and Intersecting Chords [EXTENDED]", "Geometry and Trigonometry"),
+    ("ch12", "Sine & Cosine Rules, Bearings, Unit Circle, Radians and Trigonometric Identities [EXTENDED]", "Geometry and Trigonometry"),
+    ("ch13", "Vectors in 2D & 3D and Transformation Matrices [EXTENDED]", "Geometry and Trigonometry"),
+    ("ch14", "Univariate Continuous Data, Box Plots, Cumulative Frequency, Standard Deviation and Regression", "Statistics and Probability"),
+    ("ch15", "Compound Probability, Venn & Tree Diagrams, Conditional Events and Combinatorics", "Statistics and Probability"),
+    ("ch16", "Rates of Change, Gradients of Curves and Introductory Calculus [EXTENDED]", "Algebra"),
+    ("ch17", "The MYP Personal Project & On-Screen eAssessment Mastery", "Statistics and Probability"),
 ]
 
 
@@ -42,7 +46,7 @@ def main():
     )
     rep = qa_check.audit_book(
         level=5,
-        min_pages=400,
+        min_pages=480,
         pdf_path=out_pdf,
         docx_path=out_docx,
         chapter_modules=CHAPTERS,

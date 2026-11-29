@@ -10,8 +10,8 @@ SPEC = {
         "chapter_no": 7,
         "branch": "Algebra",
         "kicker": "Branch \u00b7 Algebra \u00b7 Pattern to Formula",
-        "title": "Patterns, Sequences and Generalisation",
-        "title_lines": ["Patterns, Sequences", "and Generalisation"],
+        "title": "Patterns, Flowcharts, Sequences and Generalisation",
+        "title_lines": ["Patterns, Flowcharts,", "Sequences and Generalisation"],
         "lead": "From Islamic geometric tilings and West African Kente rhythms to function machines and arithmetic rules `u_n = an + b` that leap directly to the thousandth stage.",
         "soi": "Generalising patterns into algebraic rules reveals relationships that connect visual geometry, tables, and predictive models.",
         "key_concept": "Relationships",
@@ -165,6 +165,29 @@ SPEC = {
                 },
             ],
         },
+        {
+            "num": "7.5",
+            "title": "Algorithmic Flowcharts & Iterative Loop Tracing",
+            "crit": "A, B, C",
+            "rel": ["Patterns", "Representation"],
+            "paragraphs": [
+                "An **algorithmic flowchart** turns a rule into visual instructions: **ovals** mark *Start / Stop*, **rectangles** execute calculations (`n \u2190 2n + 1`), and **diamonds** ask a `Yes / No` decision question that can loop back to generate a sequence automatically!",
+            ],
+            "worked_examples": [
+                {
+                    "title": "Tracing a Looping Sequence Flowchart",
+                    "problem": "A flowchart starts with `x = 3`, repeats the step `x \u2190 2x - 1`, and stops as soon as `x > 20`. List every value of `x` generated and state the final output.",
+                    "steps": [
+                        ("Pass 1 (x = 3 \u2264 20)", "x \u2190 2(3) - 1 = 5 (5 \u2264 20 \u2192 loop)", "Record trace table"),
+                        ("Passes 2 & 3", "x \u2190 2(5) - 1 = 9 (loop);   x \u2190 2(9) - 1 = 17 (loop);   x \u2190 2(17) - 1 = 33 > 20 \u2192 STOP!", "4 iterations"),
+                    ],
+                    "answer": "Trace `3 \u2192 5 \u2192 9 \u2192 17 \u2192 33`; final output `33`",
+                    "diag_fn": D.flowchart_diagram,
+                    "diag_h": 58,
+                    "diag_kwargs": {"start_lbl": "Start x = 3", "step1": "x \u2190 2x - 1", "decision": "x > 20?", "yes_lbl": "Stop (33)", "no_lbl": "Repeat"},
+                },
+            ],
+        },
     ],
     "challenge_spotlight": (
         "Gauss's Pairing Trick for `1 + 2 + 3 + \u2026 + n`",
@@ -227,7 +250,7 @@ SPEC = {
     },
 }
 
-_QPACK = build_chapter_qpack(7)
+_QPACK = build_chapter_qpack(7, n_wes=7)
 ANSWERS = build_answers_table(SPEC, _QPACK)
 GLOSSARY = SPEC["close"]["glossary"]
 

@@ -1,197 +1,222 @@
-"""MYP Mathematics 3 — Chapter 09: Pythagoras' Theorem in 2D and 3D."""
+"""MYP Mathematics 3 — Chapter 09: Congruence (SSS, SAS, ASA, RHS), Similarity and Deductive Proofs."""
 import diagrams as D
 from qgen_myp3 import build_chapter_qpack
 from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
 
-QP = build_chapter_qpack(9)
 
 SPEC = {
     "num": 9,
     "branch": "Geometry and Trigonometry",
-    "unit_title": "Right-Triangle Invariants Across Two & Three Dimensions",
-    "title": "Pythagoras' Theorem in 2D and 3D",
-    "kicker": "GEOMETRY  \u00b7  PYTHAGORAS a\u00b2+b\u00b2=c\u00b2, CONVERSE & 3D DIAGONALS",
-    "key_concept": "Relationships",
-    "related_concepts": "Space, Justification, Generalization",
-    "global_context": "Orientation in space and time",
-    "soi": "The Pythagorean area invariant `a^2 + b^2 = c^2` bridges orthogonal lengths across two and three dimensions, powering structural carpentry, 3D architecture, and navigation.",
+    "unit_title": "Rigidity, Proportional Scaling & Euclidean Proof",
+    "title": "Congruence, Similarity, Deductive Proofs and Tessellations",
+    "kicker": "GEOMETRY  \u00b7  SSS/SAS/ASA/RHS CONGRUENCE & k, k\u00b2, k\u00b3 SIMILARITY",
+    "key_concept": "Logic",
+    "related_concepts": "Equivalence, Justification, Space",
+    "global_context": "Scientific and technical innovation",
+    "soi": "Four minimal congruence conditions lock triangle rigidity, while angle-preserving similarity extends linear scale `k` into `k^2` area and `k^3` volume laws.",
     "criteria": "A, B, C, D",
-    "atl_focus": "Thinking (spotting 2D right-triangle slices inside 3D solids) & Communication (exact surds)",
+    "atl_focus": "Critical-thinking (why `ASS` fails!) & Communication (vertex-correspondence order `\u25b3ABC \u2245 \u25b3DEF`)",
     "intro": (
-        "Known to Babylonian clay-tablet scribes (`Plimpton 322`, c. 1800 BCE), ancient Indian *Sulba Sutra* "
-        "altar builders, Chinese *Gougu* geometers, and proved deductively by Pythagoras and Euclid, **`a^2 + b^2 = c^2`** "
-        "is the most celebrated theorem in mathematics (`370+` distinct proofs!). Chapter 9 proves both the theorem "
-        "and its **converse**, masters `2D` composite polygons/chords, and extends into **3D space diagonals (`l^2 + w^2 + h^2`)** "
-        "and **pyramid slant heights**."
+        "Why does a triangular steel bridge truss stay completely rigid while a four-bar rectangle collapses into a "
+        "parallelogram? Because three side lengths (`SSS`) uniquely lock a triangle! Chapter 9 masters the four "
+        "**triangle congruence theorems (`SSS, SAS, ASA/AAS, RHS`)**, exposes why `AAA` and `ASS` fail congruence, "
+        "proves quadrilateral theorems deductively, and extends **similarity (`\u223c`)** across `k, k^2,` and `k^3`."
     ),
     "objectives": [
-        "Prove `a^2 + b^2 = c^2` visually (Bhaskara/Chou Pei dissection) and algebraically, and find missing hypotenuses or legs.",
-        "Apply the **converse of Pythagoras' theorem** to test right (`=`), acute (`>`), and obtuse (`<`) triangles.",
-        "Calculate altitudes and areas of isosceles/equilateral triangles, circle chords, and tangent segments.",
-        "Solve **3D Pythagoras** problems: cuboid space diagonals `d = \u221a(l^2 + w^2 + h^2)` and cone/pyramid vertical vs slant heights.",
+        "Prove triangles congruent (`\u2245`) using `SSS`, `SAS` (included angle!), `ASA`/`AAS`, and `RHS`, respecting exact vertex order.",
+        "Explain with counterexamples why `AAA` gives similarity only and why `SSA`/`ASS` is ambiguous.",
+        "Prove triangle similarity (`AA`, `SAS` ratio, `SSS` ratio) including parallel-line (`Thales`) and bowtie configurations.",
+        "Apply linear (`k`), area (`k^2`), and volume/mass (`k^3`) ratios to 2D and 3D similar solids and frustums.",
     ],
-    "prior": "MYP 3 Chapters 2, 7 & 8 (Surds, 2D distance formula & similar triangles)",
-    "warmup_diag": lambda c, x, y, w, h: D.right_triangle_trig(c, x, y, w, h, a="5 cm", b="12 cm", hyp="c = 13 cm", mode="pythag"),
-    "warmup_diag_h": 64,
+    "prior": "MYP 2 Chapters 1, 7 & 10 (Scale `k^2`, angle proofs & isometric/enlargement transformations)",
+    "warmup_diag": lambda c, x, y, w, h: D.non_right_trig(c, x, y, w, h, mode="triangle", sides=("6 cm", "8 cm", "10 cm"), angles=("A", "B", "C")),
+    "warmup_diag_h": 62,
     "explore": {
-        "title": "Four Congruent Right Triangles Inside an `(a + b) \u00d7 (a + b)` Square!",
-        "intro": "Arrange `4` identical right triangles (legs `a, b`, hypotenuse `c`) inside a big square of side `(a + b)` so their hypotenuses frame a tilted inner square of side `c`.",
+        "title": "The Swinging-Arm Trap: Why `SSA` (`Angle-Side-Side`) Creates TWO Different Triangles!",
+        "intro": "Draw ray `AX` horizontally and ray `AY` at `30\u00b0` above `AX`. Mark `B` on `AY` at `AB = 10 cm`. Now set your compass to `BC = 6 cm` (`< 10`, `> 10 sin 30\u00b0 = 5`) and swing an arc from `B` across `AX`!",
         "steps": [
-            "Why is each interior angle of the tilted inner quadrilateral `180\u00b0 - (\u03b1 + \u03b2) = 180\u00b0 - 90\u00b0 = 90\u00b0` (confirming it is a genuine square of area `c^2`)?",
-            "Express the big square's area two ways: `(a + b)^2` vs `c^2 + 4 \u00d7 ((1/2)ab)`.",
-            "Expand `a^2 + 2ab + b^2 = c^2 + 2ab` and subtract `2ab` from both sides!",
+            "How many distinct points `C_1` and `C_2` does the `6 cm` compass arc cut along `AX`?",
+            "Check `\u25b3ABC_1` (obtuse at `C_1`) and `\u25b3ABC_2` (acute at `C_2`): both have `\u2220A = 30\u00b0, AB = 10 cm, BC = 6 cm`, yet they are **NOT congruent**!",
+            "Why does making `\u2220A = 90\u00b0` (`RHS`) eliminate the second swing point on the same ray?",
         ],
-        "conjecture": "Cancelling `2ab` proves **`a^2 + b^2 = c^2`** for **every** right-angled triangle!",
+        "conjecture": "`SAS` requires the angle **included between** the two sides; non-included `SSA` is ambiguous unless the angle is `90\u00b0` (`RHS`) or the opposite side `\u2265` adjacent side!",
     },
     "sections": [
         {
             "num": "9.1",
-            "title": "Pythagoras' Theorem (`c^2 = a^2 + b^2` vs `a^2 = c^2 - b^2`) & Triples",
-            "Badge": "CRITERION A, C  \u2666  SPACE  \u2666  PROOF",
+            "title": "The Four Congruence Criteria (`SSS, SAS, ASA/AAS, RHS`) & Proofs",
+            "Badge": "CRITERION A, C  \u2666  LOGIC  \u2666  JUSTIFICATION",
             "paragraphs": [
-                "The **hypotenuse `c`** is **always** the longest side, directly opposite the `90\u00b0` angle:\n"
-                "\u2022 Finding the **hypotenuse**: **add** squares \u2192 `c = \u221a(a^2 + b^2)`.\n"
-                "\u2022 Finding a **shorter leg**: **subtract** squares \u2192 `a = \u221a(c^2 - b^2)`.\n"
-                "Recognising primitive **Pythagorean triples** (`(3,4,5), (5,12,13), (8,15,17), (7,24,25)`) and their multiples (`(6,8,10), (9,12,15)`) lets you spot answers in `1` second!",
+                "Writing `\u25b3ABC \u2245 \u25b3PQR` asserts **six** simultaneous equalities in exact slot order (`A\u2194P, B\u2194Q, C\u2194R`). To prove congruence, establish **three** valid matching facts (`(S)`, `(A)`, `(R)`/`(H)`), cite the reason for each fact (*given*, *common side*, *alternate interior angles*, *radii of same circle*), and conclude with **`\u2234 \u25b3ABC \u2245 \u25b3PQR` (`SAS`)** + *CPCTC* (*corresponding parts of congruent triangles are equal*).",
             ],
             "key_terms": [
-                ("Hypotenuse", "Longest side of a right-angled triangle, opposite the `90\u00b0` angle."),
-                ("Pythagorean triple", "Three positive integers `(a, b, c)` satisfying `a^2 + b^2 = c^2`."),
+                ("Congruent (`\u2245`)", "Identical in all corresponding side lengths and angles (`k = 1`)."),
+                ("Similar (`\u223c`)", "Equal corresponding angles and constant ratio `k` of corresponding sides."),
             ],
         },
         {
             "num": "9.2",
-            "title": "The Converse of Pythagoras: Acute, Right or Obtuse?",
-            "Badge": "CRITERION A, C  \u2666  LOGIC  \u2666  CLASSIFICATION",
+            "title": "Proving Triangle Similarity (`AA, SAS-Ratio, SSS-Ratio`)",
+            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  PROPORTION",
             "paragraphs": [
-                "Sort a triangle's three sides so `a \u2264 b \u2264 c` (first checking `a + b > c` so a triangle exists!): if **`a^2 + b^2 = c^2`**, the angle opposite `c` is **exactly `90\u00b0`** (builders use a `3\u20134\u20135` knotted rope to square foundations!); if **`a^2 + b^2 > c^2`**, the triangle is **acute**; if **`a^2 + b^2 < c^2`**, the angle opposite `c` opened wider than `90\u00b0` (**obtuse**).",
+                "Because triangle angles sum to `180\u00b0`, **two equal angle pairs (`AA`)** automatically force the third pair equal, proving `\u25b3ABC \u223c \u25b3DEF`! Watch the two classic exam configurations:\n"
+                "1. **Nested Parallel (`Thales`):** `DE \u2225 BC` inside `\u25b3ABC` (`\u2220A` shared + corresponding angles) — **always use full side `AB = AD + DB`**, never `DB` alone when comparing `DE` to `BC`!\n"
+                "2. **Bowtie / Hourglass Parallel:** `AB \u2225 DC` with diagonals crossing at `X` (vertically opposite at `X` + alternate interior `Z` pairs\u2014notice vertex reversal `\u25b3AXB \u223c \u25b3CXD`!).",
             ],
+            "diagram": {
+                "fn": lambda c, x, y, w, h: D.angle_figure(c, x, y, w, h, mode="parallel", labels=("DE \u2225 BC", "AA")),
+                "h": 62,
+                "cap": "Parallel transversals create equal corresponding and alternate angles for AA similarity.",
+            },
         },
         {
             "num": "9.3",
-            "title": "2D Applications: Isosceles Altitudes, Equilateral `(\u221a3/4)s^2` & Chords",
-            "Badge": "CRITERION A, B  \u2666  GENERALIZATION  \u2666  SURDS",
+            "title": "Similar 2D Areas (`k^2`) & Similar 3D Volumes/Masses (`k^3`)",
+            "Badge": "CRITERION A, B  \u2666  SPACE  \u2666  SCALING",
             "paragraphs": [
-                "Dropping a perpendicular from the apex of an **equilateral triangle** of side `s` bisects the base into `s/2`, giving exact altitude **`h = \u221a(s^2 - (s/2)^2) = (\u221a3 / 2)s`** and exact area **`A = (\u221a3 / 4)s^2`**!",
+                "If similar solids `S_1 \u223c S_2` have linear ratio `L_1 : L_2 = p : q` (scale factor `k = q/p`), then:\n"
+                "\u2022 **Any corresponding Areas** (`surface, base, paint`) are in ratio **`p^2 : q^2`** (`\u00d7 k^2`).\n"
+                "\u2022 **Volumes, Capacities & Same-Material Masses** are in ratio **`p^3 : q^3`** (`\u00d7 k^3`).\n"
+                "Going backwards? Take **`\u221a(A_2/A_1) = k`** FIRST, then cube `k^3` to reach volume!",
             ],
         },
         {
             "num": "9.4",
-            "title": "Pythagoras in 3D: Cuboid Space Diagonals & Pyramid Heights",
-            "Badge": "CRITERION A, D  \u2666  SPACE  \u2666  3D SLICES",
+            "title": "Deductive Quadrilateral & Circle-Chord Proofs",
+            "Badge": "CRITERION A, C  \u2666  PROOF  \u2666  DEDUCTION",
             "paragraphs": [
-                "In a cuboid `l \u00d7 w \u00d7 h`, floor diagonal `AC` satisfies `AC^2 = l^2 + w^2`. Since vertical edge `CG = h` stands perpendicular to the **entire floor** (`\u2220ACG = 90\u00b0`!), applying Pythagoras a second time in `\u25b3ACG` gives **`AG^2 = AC^2 + h^2 = l^2 + w^2 + h^2 \u21d2 d = \u221a(l^2 + w^2 + h^2)`**! Do **NOT** round `AC` in the middle\u2014keep `AC^2` exact!",
+                "Congruence proves every familiar property you met informally in MYP 1: e.g., in parallelogram `ABCD`, diagonal `AC` creates `\u25b3ABC \u2245 \u25b3CDA` (`ASA`: two alternate interior pairs + common `AC`), proving opposite sides `AB = CD` and `BC = DA`!",
             ],
-            "diagram": {
-                "fn": lambda c, x, y, w, h: D.mensuration_shape(c, x, y, w, h, kind="cuboid", dims=("12 cm", "4 cm", "3 cm")),
-                "h": 66,
-                "cap": "3D cuboid space diagonal d = \u221a(12\u00b2 + 4\u00b2 + 3\u00b2) = \u221a169 = 13 cm.",
-            },
+        },
+        {
+            "num": "9.5",
+            "title": "Regular & Semi-Regular Tessellations (`The 360\u00b0 Vertex Proof`)",
+            "Badge": "CRITERION A, B  \u2666  SPACE  \u2666  TESSELLATIONS",
+            "paragraphs": [
+                "A **tessellation (tiling)** covers the plane with congruent polygons with **zero gaps and zero overlaps**, meaning the interior angles meeting at every vertex MUST sum to **exactly `360\u00b0`**!\n"
+                "\u2022 **Regular Tessellations (`single regular n-gon`):** interior angle `(n-2)\u00d7180\u00b0/n` must divide `360\u00b0` (`k` copies at each vertex), which holds ONLY for **`n = 3` (`6 \u00d7 60\u00b0`)**, **`n = 4` (`4 \u00d7 90\u00b0`)**, and **`n = 6` (`3 \u00d7 120\u00b0`)**! Regular pentagons (`108\u00b0`: `3\u00d7108\u00b0 = 324\u00b0 < 360\u00b0 < 432\u00b0`) NEVER tessellate alone!\n"
+                "\u2022 **Semi-Regular Tessellations (`e.g. 4.8.8`):** combine two or more regular polygons identically at every vertex (`90\u00b0 + 135\u00b0 + 135\u00b0 = 360\u00b0` for a square and two regular octagons!).",
+            ],
+            "key_terms": [
+                ("Tessellation", "Gapless, non-overlapping tiling of the plane where vertex angles sum to `360\u00b0`."),
+            ],
         },
     ],
     "worked_examples": [
         {
-            "title": "Finding a Shorter Leg in Exact Surd Form",
-            "problem": "A `7 m` ladder leans against a vertical wall with its foot `2 m` from the wall. Find the exact height reached up the wall (`a\u221ab` form) and to `2` d.p.",
+            "title": "Formal Congruence Proof (Perpendicular From Circle Centre Bisects Chord)",
+            "problem": "`O` is the centre of a circle, `AB` is a chord, and `OM \u22a5 AB` at `M`. Prove `AM = MB`.",
             "steps": [
-                ("Subtract from hypotenuse `7^2`", "`h^2 = 7^2 - 2^2 = 49 - 4 = 45`"),
-                ("Simplify `\u221a45`", "`h = \u221a(9 \u00d7 5) = 3\u221a5 \u2248 6.71 m`"),
+                ("In right triangles `\u25b3OMA` and `\u25b3OMB`", "`\u2220OMA = \u2220OMB = 90\u00b0` (`given OM \u22a5 AB`) `(R)`"),
+                ("Radii & shared leg", "`OA = OB` (`radii of same circle`) `(H)`; `OM = OM` (`common side`) `(S)`"),
+                ("Conclude by `RHS`", "`\u2234 \u25b3OMA \u2245 \u25b3OMB` (`RHS`) `\u21d2 AM = MB` (`corresponding sides`)"),
             ],
-            "answer": "`3\u221a5 m \u2248 6.71 m`",
-            "check": "`(3\u221a5)^2 + 2^2 = 45 + 4 = 49 = 7^2` \u2713.",
+            "answer": "`AM = MB` proved by `RHS` congruence",
+            "check": "Previews MYP 4 Circle Theorems deductively \u2713!",
         },
         {
-            "title": "Algebraic Quadratic Pythagoras (`(x), (x+7), (x+8)`)",
-            "problem": "A right-angled triangle has sides `x cm`, `(x + 7) cm`, and hypotenuse `(x + 8) cm`. Find `x` and its area.",
+            "title": "Nested Parallel Triangle Trap (`AB = AD + DB`!)",
+            "problem": "In `\u25b3ABC`, `DE \u2225 BC` (`D` on `AB`, `E` on `AC`). `AD = 6 cm, DB = 4 cm, DE = 9 cm`. Find `BC`.",
             "steps": [
-                ("Expand `x^2 + (x + 7)^2 = (x + 8)^2`", "`x^2 + x^2 + 14x + 49 = x^2 + 16x + 64`"),
-                ("Rearrange & factorise", "`x^2 - 2x - 15 = 0 \u21d2 (x - 5)(x + 3) = 0 \u21d2 x = 5` (reject `-3`)"),
-                ("Sides `5, 12, 13` \u2192 Area", "`(1/2) \u00d7 5 \u00d7 12 = 30 cm^2`"),
+                ("Prove `\u25b3ADE \u223c \u25b3ABC` (`AA`)", "Full side `AB = 6 + 4 = 10 cm`!"),
+                ("Equate ratios `BC / DE = AB / AD`", "`BC / 9 = 10 / 6 \u21d2 BC = 90 / 6 = 15 cm`"),
             ],
-            "answer": "`x = 5 cm`; Area `= 30 cm^2`",
-            "check": "`5^2 + 12^2 = 169 = 13^2` \u2713.",
+            "answer": "`BC = 15 cm`",
+            "check": "Using `DB = 4` (`9 \u00d7 4/6 = 6 cm < 9 cm`!) fails common sense immediately!",
         },
         {
-            "title": "Chord Distance From Circle Centre",
-            "problem": "A chord `AB` of length `16 cm` lies inside a circle of radius `10 cm`. Find the perpendicular distance from centre `O` to chord `AB`.",
+            "title": "Hourglass / Bowtie Parallel Similarity",
+            "problem": "`AB \u2225 CD` with `AC` and `BD` intersecting at `X`. `AB = 8 cm, CD = 12 cm, AX = 5 cm`. Find `XC` and `AC`.",
             "steps": [
-                ("Perpendicular from `O` bisects `AB` (`AM = 8 cm`, Ch 8!)", "In right `\u25b3OMA`: `OA = 10`, `AM = 8`"),
-                ("Solve `OM = \u221a(10^2 - 8^2)`", "`OM = \u221a36 = 6 cm`"),
+                ("Match alternate vertices (`A \u2194 C, B \u2194 D`)", "`\u25b3AXB \u223c \u25b3CXD` (`AA`)"),
+                ("Solve `XC / AX = CD / AB`", "`XC / 5 = 12 / 8 = 1.5 \u21d2 XC = 7.5 cm`; `AC = 5 + 7.5 = 12.5 cm`"),
             ],
-            "answer": "`6 cm`",
-            "check": "`6\u20138\u201310` right triangle \u2713.",
+            "answer": "`XC = 7.5 cm`, `AC = 12.5 cm`",
+            "check": "Ratio `7.5 : 5 = 3 : 2 = 12 : 8` \u2713.",
         },
         {
-            "title": "3D Space Diagonal of a Pencil Box",
-            "problem": "Can a `29 cm` knitting needle fit completely inside a closed rectangular box measuring `20 cm \u00d7 15 cm \u00d7 16 cm`?",
+            "title": "Bridging Area Ratio (`k^2`) to Volume Ratio (`k^3`)!",
+            "problem": "Two similar perfume bottles have surface areas `54 cm^2` and `96 cm^2`. The smaller holds `135 mL`. Find the capacity of the larger bottle!",
             "steps": [
-                ("Compute 3D space diagonal `d`", "`d = \u221a(20^2 + 15^2 + 16^2) = \u221a(400 + 225 + 256) = \u221a881 \u2248 29.68 cm`"),
-                ("Compare with `29 cm`", "Since `29.68 cm > 29 cm`, **yes** (thin needle fits from bottom-front-left to top-back-right)!"),
+                ("Simplify area ratio `p^2 : q^2`", "`54 : 96 = 9 : 16` (`\u00f7 6`)"),
+                ("Square-root for linear ratio `p : q`!", "`\u221a9 : \u221a16 = 3 : 4`"),
+                ("Cube for volume ratio `p^3 : q^3 = 27 : 64`", "`V_{large} = 135 \u00d7 (64 / 27) = 5 \u00d7 64 = 320 mL`"),
             ],
-            "answer": "Yes (`d = \u221a881 \u2248 29.7 cm > 29 cm`)",
-            "check": "Any single 2D face diagonal (`25 cm` max) would be too short\u20143D corner-to-corner unlocks the extra `4.7 cm`!",
+            "answer": "`320 mL`",
+            "check": "Two-step bridge `Area \u2192 \u221a(Linear) \u2192 ^3(Volume)` (`k^{3/2}`) works every time!",
         },
         {
-            "title": "Square-Based Pyramid: Slant Edge vs Vertical Height!",
-            "problem": "A square-based pyramid `VABCD` has square base side `10 m` and sloping corner edges `VA = VB = VC = VD = 13 m`. Find its **vertical height `VO`** (where `O` is the centre of `ABCD`).",
+            "title": "Volume of a Cone Frustum via Similarity!",
+            "problem": "A right cone of height `12 cm` and volume `320 cm^3` has its top `6 cm` sliced off parallel to the base. Find the volume of the remaining **frustum**.",
             "steps": [
-                ("Base diagonal `AC` & half-diagonal `AO`!", "`AC = \u221a(10^2 + 10^2) = \u221a200 \u21d2 AO = \u221a200 / 2 = \u221a50` (`AO^2 = 50`!)"),
-                ("Right `\u25b3VOA` (`VO^2 + AO^2 = VA^2`)", "`VO = \u221a(13^2 - 50) = \u221a119 \u2248 10.91 m`"),
+                ("Linear ratio small cone : whole cone", "`6 : 12 = 1 : 2 \u21d2` volume ratio `1^3 : 2^3 = 1 : 8`!"),
+                ("Subtract top cone (`1/8`) from whole (`8/8`)", "`V_{top} = 320 / 8 = 40 cm^3 \u21d2 V_{frustum} = 320 - 40 = 280 cm^3` (`7/8` of the cone!)"),
             ],
-            "answer": "`VO = \u221a119 \u2248 10.9 m`",
-            "check": "Keeping `AO^2 = 50` exact avoided rounding `\u221a50 \u2248 7.07` early!",
+            "answer": "`280 cm^3`",
+            "check": "Half-height cone holds only **`1/8`** of the volume, NOT `1/2`!",
         },
         {
-            "title": "Shortest Spider Crawl on the Outside of a Cuboid (`Unfold the Net`!)",
-            "problem": "A spider sits at corner `A(0,0,0)` of a `6 m \u00d7 5 m \u00d7 3 m` room and crawls along walls/floor to opposite ceiling corner `G(6,5,3)`. Find the shortest crawl distance!",
+            "title": "Testing Similarity by `SAS-Ratio`",
+            "problem": "Triangle `P` has sides `4 cm` and `6 cm` enclosing `55\u00b0`. Triangle `Q` has sides `9 cm` and `6 cm` enclosing `55\u00b0`. Are `P` and `Q` similar?",
             "steps": [
-                ("Unfold two adjacent faces flat (`3` candidate nets!)", "`\u221a((6+5)^2 + 3^2) = \u221a130`; `\u221a((6+3)^2 + 5^2) = \u221a106`; `\u221a((5+3)^2 + 6^2) = \u221a100 = 10 m`!"),
-                ("Pick minimum (`pair` the two smaller edges `5+3`!)", "`10 m`"),
+                ("Sort legs (`short/short` vs `long/long`!)", "`4 / 6 = 2/3` and `6 / 9 = 2/3` (`equal` ratio!) + included angle `55\u00b0 = 55\u00b0`"),
             ],
-            "answer": "`10 m` (pairing `5 + 3 = 8` against `6`)",
-            "check": "General theorem: pair the two smaller dimensions `(w + h)^2 + l^2` to minimise `(l+w+h)^2 - 2\u00b7\u2026`!",
+            "answer": "Yes, similar by `SAS` proportionality (`k = 1.5`)",
+            "check": "Always match shortest-to-shortest and longest-to-longest when testing ratios \u2713!",
+        },
+        {
+            "title": "Semi-Regular Tessellation Deduction (`Regular Dodecagons + ?`)",
+            "problem": "Two congruent regular `12`-gons (`dodecagons`) meet edge-to-edge at a vertex in a semi-regular tessellation. Which regular `m`-gon fills the remaining gap seamlessly?",
+            "steps": [
+                ("Interior angle of regular `12`-gon", "`(12 - 2) \u00d7 180\u00b0 / 12 = 150\u00b0`"),
+                ("Subtract two `150\u00b0` angles from `360\u00b0`", "`360\u00b0 - 2(150\u00b0) = 60\u00b0 \u21d2` an **equilateral triangle (`m = 3`)** (`3.12.12` tiling)!"),
+            ],
+            "answer": "Equilateral triangle (`60\u00b0 + 150\u00b0 + 150\u00b0 = 360\u00b0`)",
+            "check": "All shared edges match cleanly around every vertex \u2713!",
         },
     ],
     "mispractices": [
-        {"title": "Adding Squares When Hypotenuse Was ALREADY Given!", "work": "Hypotenuse `13`, leg `5 \u21d2 x = \u221a(13^2 + 5^2) = \u221a194 \u2248 13.9`!", "prompt": "Can a leg be *longer* than the hypotenuse `13`?!", "fix": "**Subtract**: `\u221a(13^2 - 5^2) = 12`!"},
-        {"title": "Forgetting to Square-Root `c^2` at the End!", "work": "`c^2 = 3^2 + 4^2 = 25`, boxed `c = 25 cm`!", "prompt": "Can a triangle with sides `3` and `4` have third side `25`?!", "fix": "`c = \u221a25 = 5 cm`."},
-        {"title": "Confusing Pyramid Slant Face Height (`VM`) With Slant Corner Edge (`VA`)!", "work": "Used `AO = 5` (`half-side`) with corner edge `VA = 13`!", "prompt": "`5 m` reaches midpoint `M` of an edge; `AO` goes to the **corner** `A`!", "fix": "`OM = 5 m` pairs with face-apothem `VM`, whereas `OA = 5\u221a2 m` pairs with corner-edge `VA`!"},
-        {"title": "Testing Converse Against Non-Longest Side!", "work": "Sides `5, 13, 12`: checked `5^2 + 13^2 \u2260 12^2 \u21d2` not right-angled!", "prompt": "Which side MUST be candidate hypotenuse `c`?", "fix": "Always sort **`a \u2264 b \u2264 c` FIRST** (`c = 13`, the longest side)!"},
-        {"title": "Using Full Isosceles Base `b` Instead of `b/2`!", "work": "Isosceles `10, 10, 12`: `h = \u221a(10^2 - 12^2)` (negative!).", "prompt": "Altitude bisects the base `12` into **`6` and `6`**!", "fix": "`h = \u221a(10^2 - 6^2) = 8`."},
-        {"title": "Prematurely Rounding Floor Diagonal `AC` in 3D Pythagoras", "work": "`AC = \u221a50 \u2248 7.1 \u21d2 AC^2 = 50.41` (drift!).", "prompt": "You need `AC^2`, NOT `AC`!", "fix": "Keep **`AC^2 = l^2 + w^2 = 50` exact** (`d = \u221a(l^2+w^2+h^2)`)."},
-        {"title": "Applying `a^2 + b^2 = c^2` to a Non-Right Triangle!", "work": "Triangle has `65\u00b0` angle, used `a^2 + b^2 = c^2`.", "prompt": "Pythagoras holds ONLY at `90\u00b0`!", "fix": "Non-right triangles require the **Cosine Rule** `c^2 = a^2 + b^2 - 2ab cos C` (MYP 4)!"},
-        {"title": "Cancelling Squares `a^2 + b^2 = c^2 \u21d2 a + b = c`!", "work": "Square-rooted each term separately.", "prompt": "If `a + b = c`, the triangle flattens into a straight stick!", "fix": "`c = \u221a(a^2 + b^2) < a + b`."},
+        {"title": "Using `DB` Instead of Full Side `AB = AD + DB` in Nested Triangles!", "work": "`DE / BC = AD / DB` (`9/BC = 6/4`).", "prompt": "Is `DB` a side of `\u25b3ABC`?!", "fix": "`DB` is a trapezium leg! Use **`AD / AB = 6 / 10`**!"},
+        {"title": "Using `ASS` (`SSA`) as a Congruence Proof!", "work": "Matched `2` sides and a non-included `40\u00b0` angle `\u21d2 SAS`.", "prompt": "Where must the angle sit for `SAS`?", "fix": "**Strictly included** at the vertex where the two known sides meet!"},
+        {"title": "Multiplying Volume by Area Ratio (`96/54`) Instead of `(4/3)^3`!", "work": "`135 \u00d7 (16/9) = 240 mL`.", "prompt": "Go down to linear `k` first (`\u221a`), THEN cube (`k^3`)!", "fix": "`135 \u00d7 (4/3)^3 = 320 mL`."},
+        {"title": "Saying Half-Height Drink Cone Is 'Half Full' (`50%`)!", "work": "Filled conical cup to half its height `\u21d2 1/2` volume.", "prompt": "Cube `(1/2)^3`!", "fix": "Half-height cone holds only **`1/8 = 12.5%`** of full capacity (`87.5%` lies in the top half)!"},
+        {"title": "Scrambled Vertex Order `\u25b3AXB \u223c \u25b3DXC` on Bowtie", "work": "Paired `AX` with `DX` instead of `CX`.", "prompt": "Trace alternate interior angles along the straight diagonal `AC`!", "fix": "`A` matches `C` (`\u25b3AXB \u223c \u25b3CXD`)."},
+        {"title": "Claiming `AAA` Proves Congruence", "work": "Two equilateral triangles have `60\u00b0, 60\u00b0, 60\u00b0`, so they are congruent.", "prompt": "Can one have side `2 cm` and the other `2 km`?", "fix": "`AAA` (`AA`) proves **similarity**, never congruence."},
+        {"title": "Circular Proof (Assuming What You Were Asked to Prove!)", "work": "Used `AM = MB` as Step 2 while proving `AM = MB`.", "prompt": "Use only *given* hypotheses + independent theorems!", "fix": "Cite radii `OA = OB`, `90\u00b0`, and shared `OM`."},
+        {"title": "Assuming All Rectangles Are Similar!", "work": "`2 \u00d7 10` rectangle `\u223c 5 \u00d7 6` rectangle because all angles are `90\u00b0`.", "prompt": "In polygons with `n \u2265 4` sides, equal angles alone do NOT force proportional sides!", "fix": "`2/5 \u2260 10/6`; polygons (`n \u2265 4`) require BOTH equal angles AND proportional sides!"},
     ],
     "challenge_spotlight": {
-        "title": "Two Poles & the Crossed-Wires Height Surprise!",
-        "problem": "First warm-up classic: Two vertical poles of heights `9 m` and `15 m` stand `8 m` apart on flat ground. Find the straight-line length of a cable stretched taut from the **top of one pole to the top of the other**!",
-        "hint": "Slide a horizontal line across from the `9 m` top to cut the `15 m` pole into `9 m + 6 m`!",
-        "solution_outline": "Horizontal leg `= 8 m`, vertical height difference `= 15 - 9 = 6 m` \u2192 cable `= \u221a(8^2 + 6^2) = 10 m`!",
+        "title": "Galileo's Square–Cube Law: Why Can't an Ant Be Scaled Up `100\u00d7` to Elephant Size?",
+        "problem": "If a creature is scaled up isometrically in every dimension by factor `k = 100`, by what factor does the **cross-sectional strength of its leg bones** (`area`) increase, and by what factor does its **body weight** (`volume`) increase?",
+        "hint": "Compare `k^2` (`bone cross-section`) against `k^3` (`mass`)!",
+        "solution_outline": "Leg strength grows by `100^2 = 10,000\u00d7`, whereas body weight grows by `100^3 = 1,000,000\u00d7`! Every square centimetre of bone would carry **`100\u00d7` greater stress** and snap instantly—which is why elephants evolved thick pillar legs while ants have spindly legs!",
     },
-    "applications_title": "Wheelchair Ramp Codes, 3D Drone Corridors, Roof Carpentry (`3-4-5`) & Pyramid Surveying",
-    "idu": ("Design & Architecture", "Squaring timber frames with `3\u20134\u20135` diagonals and calculating hip-rafter corner lengths `\u221a(l^2+w^2+h^2)`."),
-    "service": "Community Project: Auditing step rises and designing `1 : 12` wheelchair accessibility ramps for community buildings.",
-    "rubrics": default_rubrics(9, "Accessibility Ramp & 3D Drone Corridor Design"),
+    "applications_title": "Structural Bridge Trusses, Photogrammetry, Biomechanics Square–Cube Law & Scale Hydrodynamics",
+    "idu": ("Sciences (Biology — Galileo's Square–Cube Allometry & Heat Loss)", "Explaining why tiny shrews lose body heat rapidly (`high SA/V \u221d 1/k`) while whales retain heat (`low SA/V`)."),
+    "service": "Community Project: Using Thales' shadow/mirror similarity to survey shade-tree heights around school courtyards without climbing.",
+    "rubrics": default_rubrics(8, "Thales Shadow Surveying & Dam Scale-Model Ratios"),
     "summary": [
-        "Right triangle (`\u2220C = 90\u00b0`): `c = \u221a(a^2 + b^2)` and `a = \u221a(c^2 - b^2)`.",
-        "Converse (`a \u2264 b \u2264 c`): `a^2+b^2 = c^2` (right), `> c^2` (acute), `< c^2` (obtuse).",
-        "Equilateral triangle of side `s`: `h = (\u221a3/2)s`, `A = (\u221a3/4)s^2`.",
-        "3D cuboid space diagonal: `d = \u221a(l^2 + w^2 + h^2)`.",
+        "Four valid congruence criteria: **`SSS`, `SAS` (included!), `ASA`/`AAS`, `RHS`** (`AAA` and `SSA` are NOT valid).",
+        "Triangle similarity: `AA`, `SAS-ratio`, or `SSS-ratio` (polygons `n \u2265 4` need both angles AND side ratios).",
+        "In nested `\u25b3ADE \u223c \u25b3ABC` (`DE \u2225 BC`), always use full side `AB = AD + DB`.",
+        "Similar solids (`linear ratio p : q`): **Areas `p^2 : q^2`**, **Volumes & Masses `p^3 : q^3`**.",
     ],
     "glossary": [
-        ("Pythagoras' theorem", "In any right-angled triangle, `a^2 + b^2 = c^2`."),
-        ("Converse of Pythagoras", "If `a^2 + b^2 = c^2`, then the angle opposite `c` is `90\u00b0`."),
-        ("Space diagonal", "3D segment joining opposite interior corners across the volume of a solid."),
-        ("Slant height vs slant edge", "Perpendicular face apothem `VM` vs corner ridge `VA` of a pyramid."),
+        ("Congruence (`\u2245`)", "Exact equality of shape and size (`SSS, SAS, ASA/AAS, RHS`)."),
+        ("Included angle", "Angle formed directly between two specified sides (`SAS`)."),
+        ("Hypotenuse (`RHS`)", "Side opposite the `90\u00b0` angle in a right-angled triangle."),
+        ("Frustum", "Portion of a cone or pyramid remaining after slicing off the apex parallel to the base."),
+        ("Square–Cube Law", "Scaling by `k` multiplies area by `k^2` and volume/mass by `k^3`, so `SA/V` scales by `1/k`."),
     ],
     "reflections": [
-        "Why did Henry Perigal and Bhaskara's dissection proofs convince you visually in seconds?",
-        "How does `d = \u221a(l^2 + w^2 + h^2)` generalise seamlessly to `n` dimensions in data science?!",
-        "Pythagoras links **three sides** of a right triangle—what if you know **one side and one acute angle `\u03b8`**? Welcome to **Trigonometry** in Chapter 10!",
-        "Notice how Chapter 8 similarity (`AA`) is the exact reason `sin \u03b8, cos \u03b8, tan \u03b8` depend only on `\u03b8`!",
+        "How does Galileo's Square–Cube Law connect geometry directly to biology, architecture, and cooking times?",
+        "Why do triangles uniquely enjoy `AA \u21d2` similarity while rectangles (`90\u00b0` everywhere) do not?",
+        "How does `AA` similarity inside a right triangle with an altitude prove **Pythagoras' Theorem** in Chapter 9?!",
+        "Check that proof out on the very next page!",
     ],
 }
 
+QP = build_chapter_qpack(SPEC["num"], n_wes=len(SPEC["worked_examples"]))
 ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 

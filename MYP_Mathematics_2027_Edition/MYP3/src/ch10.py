@@ -1,195 +1,197 @@
-"""MYP Mathematics 3 — Chapter 10: Right-Angled Trigonometry (sin, cos, tan) and Angles of Elevation/Depression."""
+"""MYP Mathematics 3 — Chapter 10: Pythagoras' Theorem in 2D and 3D."""
 import diagrams as D
 from qgen_myp3 import build_chapter_qpack
 from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
 
-QP = build_chapter_qpack(10)
 
 SPEC = {
     "num": 10,
     "branch": "Geometry and Trigonometry",
-    "unit_title": "Angle–Side Ratios, Special Surds & Surveying",
-    "title": "Right-Angled Trigonometry (sin, cos, tan) and Angles of Elevation/Depression",
-    "kicker": "TRIGONOMETRY  \u00b7  SOH-CAH-TOA, EXACT SURDS & ELEVATION",
+    "unit_title": "Right-Triangle Invariants Across Two & Three Dimensions",
+    "title": "Pythagoras' Theorem in 2D and 3D",
+    "kicker": "GEOMETRY  \u00b7  PYTHAGORAS a\u00b2+b\u00b2=c\u00b2, CONVERSE & 3D DIAGONALS",
     "key_concept": "Relationships",
-    "related_concepts": "Equivalence, Measurement, Space",
-    "global_context": "Scientific and technical innovation",
-    "soi": "Because all right triangles sharing an acute angle `\u03b8` are similar, their side ratios (`sin \u03b8, cos \u03b8, tan \u03b8`) are universal functions of `\u03b8` alone—unlocking inaccessible heights and distances.",
+    "related_concepts": "Space, Justification, Generalization",
+    "global_context": "Orientation in space and time",
+    "soi": "The Pythagorean area invariant `a^2 + b^2 = c^2` bridges orthogonal lengths across two and three dimensions, powering structural carpentry, 3D architecture, and navigation.",
     "criteria": "A, B, C, D",
-    "atl_focus": "Thinking (labelling `Opp, Adj, Hyp` relative to `\u03b8`) & Self-management (DEGREE mode verification!)",
+    "atl_focus": "Thinking (spotting 2D right-triangle slices inside 3D solids) & Communication (exact surds)",
     "intro": (
-        "Chapter 8 proved that all right triangles with acute angle `\u03b8` are `AA`-similar! Therefore the ratios "
-        "`Opposite/Hypotenuse`, `Adjacent/Hypotenuse`, and `Opposite/Adjacent` depend **purely on `\u03b8`**, never on "
-        "triangle size! Chapter 10 defines **`sin \u03b8`, `cos \u03b8`, and `tan \u03b8`**, derives exact surd values at "
-        "**`30\u00b0, 45\u00b0, 60\u00b0`**, finds unknown sides and angles (`sin^{-1}, cos^{-1}, tan^{-1}`), and solves **2D/3D "
-        "elevation, depression, and bearing** surveying problems."
+        "Known to Babylonian clay-tablet scribes (`Plimpton 322`, c. 1800 BCE), ancient Indian *Sulba Sutra* "
+        "altar builders, Chinese *Gougu* geometers, and proved deductively by Pythagoras and Euclid, **`a^2 + b^2 = c^2`** "
+        "is the most celebrated theorem in mathematics (`370+` distinct proofs!). Chapter 10 proves both the theorem "
+        "and its **converse**, masters `2D` composite polygons/chords, and extends into **3D space diagonals (`l^2 + w^2 + h^2`)** "
+        "and **pyramid slant heights**."
     ),
     "objectives": [
-        "Label `Hypotenuse`, `Opposite`, and `Adjacent` relative to `\u03b8` and apply `sin \u03b8 = O/H`, `cos \u03b8 = A/H`, `tan \u03b8 = O/A`.",
-        "Calculate unknown sides (`x` in numerator or denominator) and unknown acute angles via inverse functions (`sin^{-1}, cos^{-1}, tan^{-1}`).",
-        "Derive and use **exact trigonometric values** for `0\u00b0, 30\u00b0, 45\u00b0, 60\u00b0, 90\u00b0` without a calculator.",
-        "Model real-world **angles of elevation**, **angles of depression**, bearings, and 3D right-triangle inclinations.",
+        "Prove `a^2 + b^2 = c^2` visually (Bhaskara/Chou Pei dissection) and algebraically, and find missing hypotenuses or legs.",
+        "Apply the **converse of Pythagoras' theorem** to test right (`=`), acute (`>`), and obtuse (`<`) triangles.",
+        "Calculate altitudes and areas of isosceles/equilateral triangles, circle chords, and tangent segments.",
+        "Solve **3D Pythagoras** problems: cuboid space diagonals `d = \u221a(l^2 + w^2 + h^2)` and cone/pyramid vertical vs slant heights.",
     ],
-    "prior": "MYP 3 Chapters 2, 8 & 9 (Surds, `AA` similar triangles & Pythagoras' theorem)",
-    "warmup_diag": lambda c, x, y, w, h: D.right_triangle_trig(c, x, y, w, h, a="Adj", b="Opp", hyp="Hyp", angle_lbl="\u03b8", mode="trig"),
+    "prior": "MYP 3 Chapters 2, 7 & 8 (Surds, 2D distance formula & similar triangles)",
+    "warmup_diag": lambda c, x, y, w, h: D.right_triangle_trig(c, x, y, w, h, a="5 cm", b="12 cm", hyp="c = 13 cm", mode="pythag"),
     "warmup_diag_h": 64,
     "explore": {
-        "title": "Two Classic Triangles Give Every Exact Value at `30\u00b0, 45\u00b0, 60\u00b0` Forever!",
-        "intro": "Never memorise a blind table when you can sketch two miniature triangles in `4` seconds!",
+        "title": "Four Congruent Right Triangles Inside an `(a + b) \u00d7 (a + b)` Square!",
+        "intro": "Arrange `4` identical right triangles (legs `a, b`, hypotenuse `c`) inside a big square of side `(a + b)` so their hypotenuses frame a tilted inner square of side `c`.",
         "steps": [
-            "**`45\u00b0\u201345\u00b0\u201390\u00b0` Isosceles Right Triangle:** set legs `1, 1` \u2192 hypotenuse `\u221a2`. Read off `sin 45\u00b0 = cos 45\u00b0 = 1/\u221a2 = \u221a2/2` and `tan 45\u00b0 = 1`!",
-            "**`30\u00b0\u201360\u00b0\u201390\u00b0` Half-Equilateral Triangle:** bisect an equilateral triangle of side `2` into base `1`, hypotenuse `2`, and altitude `\u221a(2^2 - 1^2) = \u221a3`!",
-            "Read off `sin 30\u00b0 = 1/2`, `cos 30\u00b0 = \u221a3/2`, `tan 30\u00b0 = 1/\u221a3 = \u221a3/3`, and `sin 60\u00b0 = \u221a3/2`, `cos 60\u00b0 = 1/2`, `tan 60\u00b0 = \u221a3`!",
+            "Why is each interior angle of the tilted inner quadrilateral `180\u00b0 - (\u03b1 + \u03b2) = 180\u00b0 - 90\u00b0 = 90\u00b0` (confirming it is a genuine square of area `c^2`)?",
+            "Express the big square's area two ways: `(a + b)^2` vs `c^2 + 4 \u00d7 ((1/2)ab)`.",
+            "Expand `a^2 + 2ab + b^2 = c^2 + 2ab` and subtract `2ab` from both sides!",
         ],
-        "conjecture": "Every exact Paper 1 non-calculator trig value flows directly from `(1, 1, \u221a2)` and `(1, \u221a3, 2)`!",
+        "conjecture": "Cancelling `2ab` proves **`a^2 + b^2 = c^2`** for **every** right-angled triangle!",
     },
     "sections": [
         {
             "num": "10.1",
-            "title": "Defining `sin \u03b8`, `cos \u03b8`, `tan \u03b8` (`SOH-CAH-TOA`) & Finding Sides",
-            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  SIMILARITY",
+            "title": "Pythagoras' Theorem (`c^2 = a^2 + b^2` vs `a^2 = c^2 - b^2`) & Triples",
+            "Badge": "CRITERION A, C  \u2666  SPACE  \u2666  PROOF",
             "paragraphs": [
-                "**Step 1 on every triangle:** label **`H`** (opposite `90\u00b0`), **`O`** (directly across from chosen angle `\u03b8`), and **`A`** (next to `\u03b8`). Notice that switching from `\u03b8` to `(90\u00b0 - \u03b8)` **swaps `O` and `A`** (`sin \u03b8 = cos(90\u00b0 - \u03b8)`) while `H` never moves!",
-                "Watch the two equation types: `sin 38\u00b0 = x / 12 \u21d2 x = 12 sin 38\u00b0` (**multiply**), whereas `sin 38\u00b0 = 12 / x \u21d2 x = 12 / sin 38\u00b0` (**divide**)! Since `0 < sin \u03b8, cos \u03b8 < 1` for acute `\u03b8`, hypotenuse `H` must always come out **larger** than either leg.",
+                "The **hypotenuse `c`** is **always** the longest side, directly opposite the `90\u00b0` angle:\n"
+                "\u2022 Finding the **hypotenuse**: **add** squares \u2192 `c = \u221a(a^2 + b^2)`.\n"
+                "\u2022 Finding a **shorter leg**: **subtract** squares \u2192 `a = \u221a(c^2 - b^2)`.\n"
+                "Recognising primitive **Pythagorean triples** (`(3,4,5), (5,12,13), (8,15,17), (7,24,25)`) and their multiples (`(6,8,10), (9,12,15)`) lets you spot answers in `1` second!",
             ],
             "key_terms": [
-                ("Sine / Cosine / Tangent", "`sin \u03b8 = O/H`, `cos \u03b8 = A/H`, `tan \u03b8 = O/A` (`tan \u03b8 \u2261 sin \u03b8 / cos \u03b8`)."),
-                ("Inverse trig (`sin^{-1}`)", "`arcsin(O/H)` recovers the angle `\u03b8` (**NOT** `1 / sin \u03b8`!)."),
+                ("Hypotenuse", "Longest side of a right-angled triangle, opposite the `90\u00b0` angle."),
+                ("Pythagorean triple", "Three positive integers `(a, b, c)` satisfying `a^2 + b^2 = c^2`."),
             ],
         },
         {
             "num": "10.2",
-            "title": "Inverse Trigonometry (`sin^{-1}, cos^{-1}, tan^{-1}`) & Exact Values",
-            "Badge": "CRITERION A, C  \u2666  REPRESENTATION  \u2666  INVERSES",
+            "title": "The Converse of Pythagoras: Acute, Right or Obtuse?",
+            "Badge": "CRITERION A, C  \u2666  LOGIC  \u2666  CLASSIFICATION",
             "paragraphs": [
-                "When two sides are known, apply the inverse function: `cos \u03b8 = 7/11 \u21d2 \u03b8 = cos^{-1}(7/11) \u2248 50.5\u00b0`. Note the crucial notation warning: **`sin^{-1}(x)` means `arcsin(x)`** (inverse function), whereas `(sin x)^{-1} = 1 / sin x` is the reciprocal! Also verify your calculator displays **`DEG` (`D`)**, never `RAD`, when working in degrees!",
+                "Sort a triangle's three sides so `a \u2264 b \u2264 c` (first checking `a + b > c` so a triangle exists!): if **`a^2 + b^2 = c^2`**, the angle opposite `c` is **exactly `90\u00b0`** (builders use a `3\u20134\u20135` knotted rope to square foundations!); if **`a^2 + b^2 > c^2`**, the triangle is **acute**; if **`a^2 + b^2 < c^2`**, the angle opposite `c` opened wider than `90\u00b0` (**obtuse**).",
             ],
         },
         {
             "num": "10.3",
-            "title": "Angles of Elevation, Depression & Bearing-Trigonometry",
-            "Badge": "CRITERION A, D  \u2666  SPACE  \u2666  SURVEYING",
+            "title": "2D Applications: Isosceles Altitudes, Equilateral `(\u221a3/4)s^2` & Chords",
+            "Badge": "CRITERION A, B  \u2666  GENERALIZATION  \u2666  SURDS",
             "paragraphs": [
-                "Both the **angle of elevation** (looking **up** from horizontal) and the **angle of depression** (looking **down** from horizontal!) are **ALWAYS measured from the HORIZONTAL**, NEVER from the vertical cliff/wall! Because the observer's horizontal eyeline at the cliff top is parallel to the horizontal sea below, **alternate interior angles prove `Angle of Depression from Top = Angle of Elevation from Bottom`**!",
+                "Dropping a perpendicular from the apex of an **equilateral triangle** of side `s` bisects the base into `s/2`, giving exact altitude **`h = \u221a(s^2 - (s/2)^2) = (\u221a3 / 2)s`** and exact area **`A = (\u221a3 / 4)s^2`**!",
             ],
-            "diagram": {
-                "fn": lambda c, x, y, w, h: D.right_triangle_trig(c, x, y, w, h, a="85 m (Sea)", b="42 m (Cliff)", hyp="Line of Sight", angle_lbl="\u03b8", mode="trig"),
-                "h": 66,
-                "cap": "Angle of depression from cliff top equals interior angle \u03b8 at the boat by alternate angles.",
-            },
         },
         {
             "num": "10.4",
-            "title": "3D Right-Angled Trigonometry: Line–Plane Inclination Angles",
-            "Badge": "CRITERION A, D  \u2666  SPACE  \u2666  3D PROJECTION",
+            "title": "Pythagoras in 3D: Cuboid Space Diagonals & Pyramid Heights",
+            "Badge": "CRITERION A, D  \u2666  SPACE  \u2666  3D SLICES",
             "paragraphs": [
-                "The angle between a 3D sloping rod `AG` and a flat floor `ABCD` is the angle between **`AG` and its orthogonal shadow `AC` directly beneath `G` on the floor**: `tan \u03b8 = CG / AC`!",
+                "In a cuboid `l \u00d7 w \u00d7 h`, floor diagonal `AC` satisfies `AC^2 = l^2 + w^2`. Since vertical edge `CG = h` stands perpendicular to the **entire floor** (`\u2220ACG = 90\u00b0`!), applying Pythagoras a second time in `\u25b3ACG` gives **`AG^2 = AC^2 + h^2 = l^2 + w^2 + h^2 \u21d2 d = \u221a(l^2 + w^2 + h^2)`**! Do **NOT** round `AC` in the middle\u2014keep `AC^2` exact!",
             ],
+            "diagram": {
+                "fn": lambda c, x, y, w, h: D.mensuration_shape(c, x, y, w, h, kind="cuboid", dims=("12 cm", "4 cm", "3 cm")),
+                "h": 66,
+                "cap": "3D cuboid space diagonal d = \u221a(12\u00b2 + 4\u00b2 + 3\u00b2) = \u221a169 = 13 cm.",
+            },
         },
     ],
     "worked_examples": [
         {
-            "title": "Unknown in the Denominator (`Finding Hypotenuse`)",
-            "problem": "In right `\u25b3PQR` (`\u2220Q = 90\u00b0`), `\u2220P = 52\u00b0` and `PQ = 9.4 cm`. Find hypotenuse `PR` (`2` d.p.).",
+            "title": "Finding a Shorter Leg in Exact Surd Form",
+            "problem": "A `7 m` ladder leans against a vertical wall with its foot `2 m` from the wall. Find the exact height reached up the wall (`a\u221ab` form) and to `2` d.p.",
             "steps": [
-                ("`PQ` is Adjacent to `52\u00b0`, `PR` is Hypotenuse (`CAH`)", "`cos 52\u00b0 = 9.4 / PR`"),
-                ("Rearrange (`PR` up, `cos 52\u00b0` down)", "`PR = 9.4 / cos 52\u00b0 \u2248 9.4 / 0.61566 \u2248 15.27 cm`"),
+                ("Subtract from hypotenuse `7^2`", "`h^2 = 7^2 - 2^2 = 49 - 4 = 45`"),
+                ("Simplify `\u221a45`", "`h = \u221a(9 \u00d7 5) = 3\u221a5 \u2248 6.71 m`"),
             ],
-            "answer": "`PR \u2248 15.27 cm`",
-            "check": "`15.27 > 9.4` (hypotenuse MUST exceed leg!) \u2713.",
+            "answer": "`3\u221a5 m \u2248 6.71 m`",
+            "check": "`(3\u221a5)^2 + 2^2 = 45 + 4 = 49 = 7^2` \u2713.",
         },
         {
-            "title": "Finding an Acute Angle via Inverse Sine",
-            "problem": "A `6.5 m` loading ramp rises `1.4 m` vertically. Find the angle `\u03b8` the ramp makes with horizontal ground (`1` d.p.).",
+            "title": "Algebraic Quadratic Pythagoras (`(x), (x+7), (x+8)`)",
+            "problem": "A right-angled triangle has sides `x cm`, `(x + 7) cm`, and hypotenuse `(x + 8) cm`. Find `x` and its area.",
             "steps": [
-                ("`1.4 m` is Opposite, `6.5 m` is Hypotenuse (`SOH`)", "`sin \u03b8 = 1.4 / 6.5`"),
-                ("Apply `sin^{-1}`", "`\u03b8 = sin^{-1}(1.4 / 6.5) \u2248 12.4\u00b0`"),
+                ("Expand `x^2 + (x + 7)^2 = (x + 8)^2`", "`x^2 + x^2 + 14x + 49 = x^2 + 16x + 64`"),
+                ("Rearrange & factorise", "`x^2 - 2x - 15 = 0 \u21d2 (x - 5)(x + 3) = 0 \u21d2 x = 5` (reject `-3`)"),
+                ("Sides `5, 12, 13` \u2192 Area", "`(1/2) \u00d7 5 \u00d7 12 = 30 cm^2`"),
             ],
-            "answer": "`12.4\u00b0`",
-            "check": "Small ratio `~0.215` matches gentle `12.4\u00b0` incline \u2713.",
+            "answer": "`x = 5 cm`; Area `= 30 cm^2`",
+            "check": "`5^2 + 12^2 = 169 = 13^2` \u2713.",
         },
         {
-            "title": "Exact Surd Trigonometry Without a Calculator",
-            "problem": "In `\u25b3ABC` (`\u2220B = 90\u00b0`), `\u2220A = 30\u00b0` and `AC = 12\u221a3 cm`. Find exact integer/surd lengths `BC` and `AB`.",
+            "title": "Chord Distance From Circle Centre",
+            "problem": "A chord `AB` of length `16 cm` lies inside a circle of radius `10 cm`. Find the perpendicular distance from centre `O` to chord `AB`.",
             "steps": [
-                ("`BC = AC sin 30\u00b0` (`sin 30\u00b0 = 1/2`)", "`BC = 12\u221a3 \u00d7 (1/2) = 6\u221a3 cm`"),
-                ("`AB = AC cos 30\u00b0` (`cos 30\u00b0 = \u221a3/2`)", "`AB = 12\u221a3 \u00d7 (\u221a3 / 2) = 6 \u00d7 3 = 18 cm`"),
+                ("Perpendicular from `O` bisects `AB` (`AM = 8 cm`, Ch 8!)", "In right `\u25b3OMA`: `OA = 10`, `AM = 8`"),
+                ("Solve `OM = \u221a(10^2 - 8^2)`", "`OM = \u221a36 = 6 cm`"),
             ],
-            "answer": "`BC = 6\u221a3 cm`, `AB = 18 cm`",
-            "check": "`18^2 + (6\u221a3)^2 = 324 + 108 = 432 = (12\u221a3)^2` \u2713!",
+            "answer": "`6 cm`",
+            "check": "`6\u20138\u201310` right triangle \u2713.",
         },
         {
-            "title": "Angle of Depression From a Lighthouse",
-            "problem": "A lighthouse lantern sits `48 m` above sea level. Two kayaks lie due East in line at angles of depression `32\u00b0` and `19\u00b0`. Find the distance **between** the two kayaks (`1` d.p.).",
+            "title": "3D Space Diagonal of a Pencil Box",
+            "problem": "Can a `29 cm` knitting needle fit completely inside a closed rectangular box measuring `20 cm \u00d7 15 cm \u00d7 16 cm`?",
             "steps": [
-                ("Horizontal distances `d_1` and `d_2` from cliff base", "`d_1 = 48 / tan 32\u00b0 \u2248 76.816 m`; `d_2 = 48 / tan 19\u00b0 \u2248 139.402 m`"),
-                ("Subtract", "`d_2 - d_1 \u2248 62.6 m`"),
+                ("Compute 3D space diagonal `d`", "`d = \u221a(20^2 + 15^2 + 16^2) = \u221a(400 + 225 + 256) = \u221a881 \u2248 29.68 cm`"),
+                ("Compare with `29 cm`", "Since `29.68 cm > 29 cm`, **yes** (thin needle fits from bottom-front-left to top-back-right)!"),
             ],
-            "answer": "`62.6 m`",
-            "check": "Steeper depression (`32\u00b0`) is the closer kayak (`76.8 m`) \u2713.",
+            "answer": "Yes (`d = \u221a881 \u2248 29.7 cm > 29 cm`)",
+            "check": "Any single 2D face diagonal (`25 cm` max) would be too short\u20143D corner-to-corner unlocks the extra `4.7 cm`!",
         },
         {
-            "title": "Bearings Combined With Right-Angled Trigonometry",
-            "problem": "A patrol vessel sails `18 km` due North from `P` to `Q`, then `25 km` due East from `Q` to `R`. Find the **three-figure bearing** of `R` from `P` (`nearest degree`).",
+            "title": "Square-Based Pyramid: Slant Edge vs Vertical Height!",
+            "problem": "A square-based pyramid `VABCD` has square base side `10 m` and sloping corner edges `VA = VB = VC = VD = 13 m`. Find its **vertical height `VO`** (where `O` is the centre of `ABCD`).",
             "steps": [
-                ("In right `\u25b3PQR` (`\u2220Q = 90\u00b0`), `\u2220QPR` is clockwise from North!", "`tan(\u2220QPR) = 25 / 18 \u21d2 \u2220QPR = tan^{-1}(25/18) \u2248 54.2\u00b0`"),
-                ("Format as `3`-figure bearing", "`054\u00b0`"),
+                ("Base diagonal `AC` & half-diagonal `AO`!", "`AC = \u221a(10^2 + 10^2) = \u221a200 \u21d2 AO = \u221a200 / 2 = \u221a50` (`AO^2 = 50`!)"),
+                ("Right `\u25b3VOA` (`VO^2 + AO^2 = VA^2`)", "`VO = \u221a(13^2 - 50) = \u221a119 \u2248 10.91 m`"),
             ],
-            "answer": "`054\u00b0`",
-            "check": "Since `25 > 18`, bearing East of North exceeds `045\u00b0` \u2713.",
+            "answer": "`VO = \u221a119 \u2248 10.9 m`",
+            "check": "Keeping `AO^2 = 50` exact avoided rounding `\u221a50 \u2248 7.07` early!",
         },
         {
-            "title": "3D Inclination of a Cuboid Space Diagonal",
-            "problem": "Room `ABCDEFGH` has floor `AB = 8 m, BC = 6 m` and height `CG = 5 m`. Find the angle that space diagonal `AG` makes with the horizontal floor `ABCD` (`1` d.p.).",
+            "title": "Shortest Spider Crawl on the Outside of a Cuboid (`Unfold the Net`!)",
+            "problem": "A spider sits at corner `A(0,0,0)` of a `6 m \u00d7 5 m \u00d7 3 m` room and crawls along walls/floor to opposite ceiling corner `G(6,5,3)`. Find the shortest crawl distance!",
             "steps": [
-                ("Floor shadow `AC`", "`AC = \u221a(8^2 + 6^2) = 10 m`"),
-                ("In vertical right `\u25b3ACG` (`CG = 5, AC = 10`)", "`tan \u03b8 = 5 / 10 = 0.5 \u21d2 \u03b8 = tan^{-1}(0.5) \u2248 26.6\u00b0`"),
+                ("Unfold two adjacent faces flat (`3` candidate nets!)", "`\u221a((6+5)^2 + 3^2) = \u221a130`; `\u221a((6+3)^2 + 5^2) = \u221a106`; `\u221a((5+3)^2 + 6^2) = \u221a100 = 10 m`!"),
+                ("Pick minimum (`pair` the two smaller edges `5+3`!)", "`10 m`"),
             ],
-            "answer": "`26.6\u00b0`",
-            "check": "Combines Ch 9 floor diagonal + Ch 10 inverse tangent seamlessly \u2713.",
+            "answer": "`10 m` (pairing `5 + 3 = 8` against `6`)",
+            "check": "General theorem: pair the two smaller dimensions `(w + h)^2 + l^2` to minimise `(l+w+h)^2 - 2\u00b7\u2026`!",
         },
     ],
     "mispractices": [
-        {"title": "Putting Angle of Depression Against the VERTICAL Cliff!", "work": "Marked `32\u00b0` between the vertical lighthouse wall and the line of sight!", "prompt": "Depression is measured down from the **HORIZONTAL** eyeline!", "fix": "Against the vertical wall the angle is `90\u00b0 - 32\u00b0 = 58\u00b0`, while at the boat it is `32\u00b0`!"},
-        {"title": "Calculator Accidentally Left in RADIAN Mode!", "work": "`10 sin 30 = -9.88`!", "prompt": "Can a side length be `-9.88 cm`?!", "fix": "Check **`DEG`** indicator (`sin 30\u00b0 = +0.5` quick sanity test before every exam!)."},
-        {"title": "Multiplying Instead of Dividing When `x` Is in the Denominator", "work": "`cos 52\u00b0 = 9.4 / x \u21d2 x = 9.4 cos 52\u00b0 = 5.79 cm < 9.4`!", "prompt": "Can hypotenuse `x` be *shorter* than leg `9.4 cm`?!", "fix": "`x = 9.4 / cos 52\u00b0 = 15.27 cm`."},
-        {"title": "Trying `sin^{-1}(1.45)` (Swapped `H` and `O`!)", "work": "Calculator displayed `MATH ERROR` on `sin^{-1}(13 / 9)`.", "prompt": "Can `Opposite` exceed `Hypotenuse`?!", "fix": "`|sin \u03b8| \u2264 1` and `|cos \u03b8| \u2264 1` always (`9 / 13`, never `13 / 9`)!"},
-        {"title": "Forgetting Observer's `1.6 m` Clinometer Eye Height!", "work": "Reported `d tan \u03b8` as total tree height from ground.", "prompt": "Where was the horizontal `0\u00b0` line of the clinometer?", "fix": "Add observer's eye height `+ h_{eye}` at the end!"},
-        {"title": "Confusing `sin^{-1}(x)` With `1 / sin(x)`", "work": "Typed `1 / sin(0.5)` to find `\u03b8` when `sin \u03b8 = 0.5`.", "prompt": "Use `SHIFT + SIN` (`arcsin`)!", "fix": "`sin^{-1}(0.5) = 30\u00b0`."},
-        {"title": "Applying `SOH-CAH-TOA` Directly to an Obtuse/Scalene Triangle!", "work": "Used `tan` on a `70\u00b0\u201350\u00b0\u201360\u00b0` triangle with no `90\u00b0` corner.", "prompt": "Drop a perpendicular altitude first (or wait for Sine/Cosine Rule in MYP 4)!", "fix": "`SOH-CAH-TOA` applies strictly inside **right-angled** triangles."},
-        {"title": "Subtracting Angles Instead of Distances (`tan(32\u00b0 - 19\u00b0)`!)", "work": "Found kayak separation as `48 / tan(13\u00b0)`!", "prompt": "`tan(A - B) \u2260 tan A - tan B`!", "fix": "Calculate `d_1` and `d_2` separately, THEN subtract `d_2 - d_1`!"},
+        {"title": "Adding Squares When Hypotenuse Was ALREADY Given!", "work": "Hypotenuse `13`, leg `5 \u21d2 x = \u221a(13^2 + 5^2) = \u221a194 \u2248 13.9`!", "prompt": "Can a leg be *longer* than the hypotenuse `13`?!", "fix": "**Subtract**: `\u221a(13^2 - 5^2) = 12`!"},
+        {"title": "Forgetting to Square-Root `c^2` at the End!", "work": "`c^2 = 3^2 + 4^2 = 25`, boxed `c = 25 cm`!", "prompt": "Can a triangle with sides `3` and `4` have third side `25`?!", "fix": "`c = \u221a25 = 5 cm`."},
+        {"title": "Confusing Pyramid Slant Face Height (`VM`) With Slant Corner Edge (`VA`)!", "work": "Used `AO = 5` (`half-side`) with corner edge `VA = 13`!", "prompt": "`5 m` reaches midpoint `M` of an edge; `AO` goes to the **corner** `A`!", "fix": "`OM = 5 m` pairs with face-apothem `VM`, whereas `OA = 5\u221a2 m` pairs with corner-edge `VA`!"},
+        {"title": "Testing Converse Against Non-Longest Side!", "work": "Sides `5, 13, 12`: checked `5^2 + 13^2 \u2260 12^2 \u21d2` not right-angled!", "prompt": "Which side MUST be candidate hypotenuse `c`?", "fix": "Always sort **`a \u2264 b \u2264 c` FIRST** (`c = 13`, the longest side)!"},
+        {"title": "Using Full Isosceles Base `b` Instead of `b/2`!", "work": "Isosceles `10, 10, 12`: `h = \u221a(10^2 - 12^2)` (negative!).", "prompt": "Altitude bisects the base `12` into **`6` and `6`**!", "fix": "`h = \u221a(10^2 - 6^2) = 8`."},
+        {"title": "Prematurely Rounding Floor Diagonal `AC` in 3D Pythagoras", "work": "`AC = \u221a50 \u2248 7.1 \u21d2 AC^2 = 50.41` (drift!).", "prompt": "You need `AC^2`, NOT `AC`!", "fix": "Keep **`AC^2 = l^2 + w^2 = 50` exact** (`d = \u221a(l^2+w^2+h^2)`)."},
+        {"title": "Applying `a^2 + b^2 = c^2` to a Non-Right Triangle!", "work": "Triangle has `65\u00b0` angle, used `a^2 + b^2 = c^2`.", "prompt": "Pythagoras holds ONLY at `90\u00b0`!", "fix": "Non-right triangles require the **Cosine Rule** `c^2 = a^2 + b^2 - 2ab cos C` (MYP 4)!"},
+        {"title": "Cancelling Squares `a^2 + b^2 = c^2 \u21d2 a + b = c`!", "work": "Square-rooted each term separately.", "prompt": "If `a + b = c`, the triangle flattens into a straight stick!", "fix": "`c = \u221a(a^2 + b^2) < a + b`."},
     ],
     "challenge_spotlight": {
-        "title": "Ancient Eratosthenes & Aristarchus Solar Surveying",
-        "problem": "An explorer stands at `A` seeing a mountain peak at `30\u00b0` elevation, walks `200 m` straight toward the mountain on flat ground to `B`, and now measures `45\u00b0` elevation. Prove the peak's exact height above eye level is `100(\u221a3 + 1) m`!",
-        "hint": "At `45\u00b0`, horizontal remaining distance `x = H`! At `30\u00b0`, `tan 30\u00b0 = H / (H + 200) = 1/\u221a3`.",
-        "solution_outline": "`\u221a3 H = H + 200 \u21d2 H(\u221a3 - 1) = 200 \u21d2 H = 200 / (\u221a3 - 1) = 200(\u221a3 + 1) / 2 = 100(\u221a3 + 1) \u2248 273.2 m`!",
+        "title": "Two Poles & the Crossed-Wires Height Surprise!",
+        "problem": "First warm-up classic: Two vertical poles of heights `9 m` and `15 m` stand `8 m` apart on flat ground. Find the straight-line length of a cable stretched taut from the **top of one pole to the top of the other**!",
+        "hint": "Slide a horizontal line across from the `9 m` top to cut the `15 m` pole into `9 m + 6 m`!",
+        "solution_outline": "Horizontal leg `= 8 m`, vertical height difference `= 15 - 9 = 6 m` \u2192 cable `= \u221a(8^2 + 6^2) = 10 m`!",
     },
-    "applications_title": "Solar-Array Latitude Tilt, Coastal Lighthouse Navigation, Clinometer Forestry & 3D Roof Pitch",
-    "idu": ("Sciences (Physics — Vector Force Components `F cos \u03b8, F sin \u03b8`)", "Resolving inclined-plane gravity and wind forces into perpendicular components."),
-    "service": "Community Project: Building straw-and-plumbline clinometers to map rooftop solar-tilt suitability and shade angles across community buildings.",
-    "rubrics": default_rubrics(10, "Solar-Array Shadow Pitch & Two-Point Cliff Clinometry"),
+    "applications_title": "Wheelchair Ramp Codes, 3D Drone Corridors, Roof Carpentry (`3-4-5`) & Pyramid Surveying",
+    "idu": ("Design & Architecture", "Squaring timber frames with `3\u20134\u20135` diagonals and calculating hip-rafter corner lengths `\u221a(l^2+w^2+h^2)`."),
+    "service": "Community Project: Auditing step rises and designing `1 : 12` wheelchair accessibility ramps for community buildings.",
+    "rubrics": default_rubrics(9, "Accessibility Ramp & 3D Drone Corridor Design"),
     "summary": [
-        "`sin \u03b8 = Opp/Hyp`,  `cos \u03b8 = Adj/Hyp`,  `tan \u03b8 = Opp/Adj` (`tan \u03b8 = sin \u03b8 / cos \u03b8`, `sin^2\u03b8 + cos^2\u03b8 = 1`).",
-        "Exact triangles: `(1, 1, \u221a2)` for `45\u00b0`; `(1, \u221a3, 2)` for `30\u00b0` and `60\u00b0`.",
-        "Angles of elevation and depression are **both measured from the horizontal** (equal by alternate interior angles).",
-        "Line-to-plane angle in 3D is measured between the 3D segment and its orthogonal projection shadow on the plane.",
+        "Right triangle (`\u2220C = 90\u00b0`): `c = \u221a(a^2 + b^2)` and `a = \u221a(c^2 - b^2)`.",
+        "Converse (`a \u2264 b \u2264 c`): `a^2+b^2 = c^2` (right), `> c^2` (acute), `< c^2` (obtuse).",
+        "Equilateral triangle of side `s`: `h = (\u221a3/2)s`, `A = (\u221a3/4)s^2`.",
+        "3D cuboid space diagonal: `d = \u221a(l^2 + w^2 + h^2)`.",
     ],
     "glossary": [
-        ("Sine (`sin \u03b8`)", "Ratio `Opposite / Hypotenuse` in a right-angled triangle."),
-        ("Cosine (`cos \u03b8`)", "Ratio `Adjacent / Hypotenuse` in a right-angled triangle."),
-        ("Tangent (`tan \u03b8`)", "Ratio `Opposite / Adjacent` (`gradient` of hypotenuse relative to adjacent leg)."),
-        ("Angle of elevation / depression", "Upward / downward acute angle between horizontal line of sight and target ray."),
-        ("Clinometer", "Inclinometer instrument measuring angles of elevation or depression."),
+        ("Pythagoras' theorem", "In any right-angled triangle, `a^2 + b^2 = c^2`."),
+        ("Converse of Pythagoras", "If `a^2 + b^2 = c^2`, then the angle opposite `c` is `90\u00b0`."),
+        ("Space diagonal", "3D segment joining opposite interior corners across the volume of a solid."),
+        ("Slant height vs slant edge", "Perpendicular face apothem `VM` vs corner ridge `VA` of a pyramid."),
     ],
     "reflections": [
-        "Why does typing `sin(30)` at the start of every calculator test (`= 0.5`) save students from Radian-mode disasters?",
-        "How did two tiny triangles `(1,1,\u221a2)` and `(1,\u221a3,2)` replace memorising `9` surd fractions?",
-        "How will we find sides and angles in **non-right** scalene triangles in *MYP Mathematics 4*? (`Sine Rule` & `Cosine Rule`!)",
-        "Now into Statistics & Probability: cumulative frequency, frequency-density histograms, and bivariate correlation in Chapter 11!",
+        "Why did Henry Perigal and Bhaskara's dissection proofs convince you visually in seconds?",
+        "How does `d = \u221a(l^2 + w^2 + h^2)` generalise seamlessly to `n` dimensions in data science?!",
+        "Pythagoras links **three sides** of a right triangle—what if you know **one side and one acute angle `\u03b8`**? Welcome to **Trigonometry** in Chapter 10!",
+        "Notice how Chapter 8 similarity (`AA`) is the exact reason `sin \u03b8, cos \u03b8, tan \u03b8` depend only on `\u03b8`!",
     ],
 }
 
+QP = build_chapter_qpack(SPEC["num"], n_wes=len(SPEC["worked_examples"]))
 ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 

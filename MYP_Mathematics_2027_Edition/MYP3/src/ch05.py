@@ -1,195 +1,219 @@
-"""MYP Mathematics 3 — Chapter 05: Simultaneous Linear Equations and Linear Regions."""
+"""MYP Mathematics 3 — Chapter 05: Expanding Binomials and Factorising Quadratics."""
 import diagrams as D
 from qgen_myp3 import build_chapter_qpack
 from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
 
-QP = build_chapter_qpack(5)
 
 SPEC = {
     "num": 5,
     "branch": "Algebra",
-    "unit_title": "Intersecting Constraints & Feasible Polygons",
-    "title": "Simultaneous Linear Equations and Linear Regions",
-    "kicker": "ALGEBRA  \u00b7  SUBSTITUTION, ELIMINATION & 2D FEASIBLE REGIONS",
-    "key_concept": "Relationships",
-    "related_concepts": "Systems, Equivalence, Representation",
-    "global_context": "Fairness and development",
-    "soi": "Coupled linear equations and inequalities model competing resource constraints, locating exact equilibrium intersections and feasible decision regions.",
+    "unit_title": "Quadratic Equivalence & Polynomial Structure",
+    "title": "Linear Equations, Formulae, Algebraic Fractions, Binomials and Factorising",
+    "kicker": "ALGEBRA  \u00b7  BINOMIALS, TRINOMIALS, DOTS & AC-SPLITTING",
+    "key_concept": "Form",
+    "related_concepts": "Equivalence, Pattern, Simplification",
+    "global_context": "Scientific and technical innovation",
+    "soi": "Rewriting quadratic expressions between expanded trinomials and factorised binomial products reveals roots, symmetries, and cancellation factors invisible in standard form.",
     "criteria": "A, B, C, D",
-    "atl_focus": "Critical-thinking (choosing substitution vs elimination) & Communication (solid/dashed shading)",
+    "atl_focus": "Thinking (sum-and-product search & AC-splitting) & Self-management (re-expansion checking)",
     "intro": (
-        "One equation in two unknowns (`3x + 2y = 16`) has infinitely many points along a straight line. "
-        "Add a **second** independent linear constraint (`2x - y = 6`), and the two lines cross at a **single unique "
-        "equilibrium `(x, y)`**! Chapter 5 solves `2 \u00d7 2` simultaneous systems graphically, by **substitution**, and "
-        "by **elimination**, classifies parallel/coincident edge cases, and graphs **2D linear inequality regions**."
+        "Extending MYP 2 Chapter 4's single-bracket `HCF` factorisation, Chapter 5 unlocks **products of two "
+        "binomials** `(ax + b)(cx + d)`, the three **special quadratic identities** (`(a \u00b1 b)^2` and `a^2 - b^2`), "
+        "factorising monic trinomials `x^2 + bx + c`, **non-monic quadratics `ax^2 + bx + c`** by splitting the middle "
+        "term (`ac`-method), and simplifying quadratic algebraic fractions."
     ),
     "objectives": [
-        "Solve simultaneous linear equations graphically and classify systems with **`1`**, **`0`** (parallel), or **`\u221e`** (coincident) solutions.",
-        "Solve `2 \u00d7 2` linear systems algebraically by **substitution** and by **elimination**.",
-        "Formulate and solve simultaneous equations from real-world break-even, mixture, and kinematics problems.",
-        "Graph systems of two-variable linear inequalities (`ax + by \u2264 c`) and test corner points of feasible regions.",
+        "Expand products of two or three binomials and apply `(a \u00b1 b)^2 = a^2 \u00b1 2ab + b^2` and `(a - b)(a + b) = a^2 - b^2`.",
+        "Factorise monic quadratics `x^2 + bx + c` into `(x + p)(x + q)` where `p + q = b` and `pq = c`.",
+        "Factorise differences of two squares (`a^2 x^2 - b^2`) and two-stage `HCF + quadratic` expressions (`3x^2 - 27`).",
+        "Factorise non-monic quadratics `ax^2 + bx + c` by splitting `bx` using factor pairs of `ac`, and cancel quadratic rational fractions.",
     ],
-    "prior": "MYP 2 Chapters 5 & 6 (Linear inequalities & `y = mx + c` straight-line graphs)",
-    "warmup_diag": lambda c, x, y, w, h: D.linear_graph(c, x, y, w, h, xlim=(-2, 5), ylim=(-2, 6), lines=((1, 1, "y = x + 1"), (-1, 5, "y = -x + 5")), points=[(2, 3, "(2, 3)")]),
+    "prior": "MYP 2 Chapter 5 (HCF factorisation & area brackets)",
+    "warmup_diag": lambda c, x, y, w, h: D.area_brackets(c, x, y, w, h, top_terms=("x", "+ 5"), side_terms=("x", "+ 3"), cells=(("x\u00b2", "+5x"), ("+3x", "+15"))),
     "warmup_diag_h": 64,
     "explore": {
-        "title": "Three Ways Two Straight Lines Can Meet in a Plane!",
-        "intro": "Plot `(1) y = 2x - 1` alongside `(2a) y = -x + 5`, `(2b) 2y = 4x + 6`, and `(2c) 2y - 4x = -2`.",
+        "title": "Inside the `2 \u00d7 2` Area Grid of `(x + p)(x + q)`!",
+        "intro": "Draw a square of side `(x + p)` by `(x + q)` partitioned into `4` sub-rectangles: `x^2`, `px`, `qx`, and `pq`.",
         "steps": [
-            "Where do `(1)` and `(2a)` intersect (`1` unique point `(2, 3)`)?",
-            "Try solving `(1)` and `(2b)` algebraically: you get `-2 = 6` (contradiction!)—what do the two lines look like on the grid?",
-            "Try solving `(1)` and `(2c)`: you get `-2 = -2` (always true!)—why are there infinitely many solutions `(x, 2x - 1)`?",
+            "Combine the two diagonal `x`-rectangles: why is the middle coefficient `b` always the **sum** `p + q` while the corner constant `c` is always the **product** `p \u00d7 q`?",
+            "What happens when `q = -p` (`(x + p)(x - p)`): why do the two `x`-rectangles annihilate each other to `0x`?",
+            "Now inspect `(2x + 3)(x + 4)` (`cells: 2x^2, 8x, 3x, 12`): compare the product of **both** diagonals `(2x^2)(12)` and `(8x)(3x)` (`24x^2 = 24x^2`!)—why does `ac`-splitting work?!",
         ],
-        "conjecture": "Distinct gradients (`m_1 \u2260 m_2`) give **`1` unique solution**; equal gradients with `c_1 \u2260 c_2` give **`0` solutions** (parallel); identical scaled equations (`m_1 = m_2, c_1 = c_2`) give **infinitely many solutions** (same line).",
+        "conjecture": "In every `2 \u00d7 2` multiplication grid, the two diagonal products are identically equal (`(ax^2)(c) = (m_1 x)(m_2 x)`), explaining both `p+q=b, pq=c` (`a=1`) and `m_1+m_2=b, m_1 m_2 = ac` (`a \u2260 1`)!",
     },
     "sections": [
         {
             "num": "5.1",
-            "title": "Graphical Solution & Geometry of `1`, `0`, or `\u221e` Solutions",
-            "Badge": "CRITERION A, C  \u2666  REPRESENTATION  \u2666  SYSTEMS",
+            "title": "Expanding Two Binomials & the Three Special Identities",
+            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  IDENTITIES",
             "paragraphs": [
-                "Every point `(x, y)` on Line 1 satisfies Equation 1; every point on Line 2 satisfies Equation 2. Therefore their **intersection point** is the unique pair satisfying **both** simultaneously! Because reading coordinates off graph paper is limited by pixel/grid resolution when roots are fractions like `(13/7, -4/7)`, we pair graphs with exact algebra.",
+                "Distributing `(x + a)(x + b) = x(x + b) + a(x + b) = x^2 + (a + b)x + ab`. Commit the three **Special Quadratic Identities** to instant visual memory:\n"
+                "\u2022 **Perfect Squares:** `(a + b)^2 \u2261 a^2 + 2ab + b^2`  and  `(a - b)^2 \u2261 a^2 - 2ab + b^2` (NEVER forget `\u00b1 2ab`!)\n"
+                "\u2022 **Difference of Two Squares (`DOTS`):** `(a - b)(a + b) \u2261 a^2 - b^2`.",
             ],
             "key_terms": [
-                ("Simultaneous equations", "System of two or more equations solved together for shared unknowns."),
-                ("Consistent vs inconsistent", "Having at least one solution (`1` or `\u221e`) vs having `0` solutions (parallel)."),
+                ("Quadratic trinomial", "Degree-`2` polynomial `ax^2 + bx + c` (`a \u2260 0`)."),
+                ("Difference of two squares", "`A^2 - B^2 \u2261 (A - B)(A + B)` (note `A^2 + B^2` does NOT factorise over `\u211d`!)."),
             ],
         },
         {
             "num": "5.2",
-            "title": "Algebraic Mastery: Substitution & Elimination",
-            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  STRATEGY",
+            "title": "Factorising Monic Quadratics (`x^2 + bx + c`) & Two-Stage `HCF` First!",
+            "Badge": "CRITERION A, B  \u2666  PATTERN  \u2666  FACTORISATION",
             "paragraphs": [
-                "**Substitution** shines when one variable is already isolated (`y = 3x - 4` or `x = 7 - 2y`): replace that variable inside the other equation using brackets! **Elimination** shines when both equations are in standard form `ax + by = c`: scale one or both equations so the coefficients of `x` (or `y`) have equal magnitudes, then **add** if signs are opposite (`+6y` and `-6y`) or **subtract** if signs are identical!",
+                "**Step 0 of EVERY factorisation:** always check for a **common factor (`HCF`) FIRST**! For `2x^2 - 10x + 12`, extracting `2` gives `2(x^2 - 5x + 6) = 2(x - 2)(x - 3)`.",
+                "Sign guide for `x^2 + bx + c = (x + p)(x + q)`: if `c > 0`, `p` and `q` have the **same sign** (matching `b`); if `c < 0`, `p` and `q` have **opposite signs** (larger magnitude matches `b`).",
             ],
-            "why_title": "Memory Aid: `SSS` (Same Signs Subtract) vs `OSA` (Opposite Signs Add)!",
-            "why_body": "Adding `+4y` and `-4y` cancels immediately to `0`, whereas subtracting `3x - (-3x)` would give `6x`! Whenever possible, match opposite signs so you can **add** Equations `(1') + (2')` error-free.",
         },
         {
             "num": "5.3",
-            "title": "Formulating Simultaneous Models From Context",
-            "Badge": "CRITERION A, D  \u2666  MODEL  \u2666  TRANSLATION",
+            "title": "Factorising Non-Monic Quadratics (`ax^2 + bx + c`) by `ac`-Splitting",
+            "Badge": "CRITERION A, C  \u2666  FORM  \u2666  GROUPING",
             "paragraphs": [
-                "Begin every word problem by **defining your variables with units** (*Let `a` be the price in `$` of one adult ticket, NOT 'Let `a =` adults'!*). Always verify your final pair `(x, y)` in **BOTH** original equations—checking only the equation you used to back-substitute will never catch an elimination error!",
+                "To factorise `6x^2 + 11x - 10`: (1) multiply `a \u00d7 c = 6 \u00d7 (-10) = -60`; (2) find two integers summing to `+11` with product `-60` (`+15` and `-4`); (3) split `11x` and factor by grouping: `6x^2 + 15x - 4x - 10 = 3x(2x + 5) - 2(2x + 5) = (3x - 2)(2x + 5)`!",
             ],
+            "diagram": {
+                "fn": lambda c, x, y, w, h: D.area_brackets(c, x, y, w, h, top_terms=("2x", "+ 5"), side_terms=("3x", "- 2"), cells=(("6x\u00b2", "+15x"), ("-4x", "-10"))),
+                "h": 64,
+                "cap": "2x2 area grid showing diagonal balance (6x\u00b2)(-10) = (15x)(-4x) = -60x\u00b2.",
+            },
         },
         {
             "num": "5.4",
-            "title": "Two-Variable Linear Inequalities & Feasible Polygon Regions",
-            "Badge": "CRITERION A, D  \u2666  SYSTEMS  \u2666  OPTIMISATION",
+            "title": "Factorising to Simplify Quadratic Algebraic Fractions",
+            "Badge": "CRITERION A, C  \u2666  SIMPLIFICATION  \u2666  DOMAINS",
             "paragraphs": [
-                "A boundary line `ax + by = c` splits the plane into two half-planes: draw a **solid line** for `\u2264, \u2265` and a **dashed line** for `<, >`. Substitute a clean **test point** not on the line—usually `(0, 0)`—to decide which side satisfies the inequality! Intersecting several constraints carves out a convex **feasible polygon** `R`.",
+                "To simplify `(x^2 - 9) / (x^2 + x - 6)`, factorise numerator AND denominator **completely** first: `((x - 3)(x + 3)) / ((x + 3)(x - 2)) = (x - 3) / (x - 2)` (`x \u2260 -3, 2`).",
             ],
-            "diagram": {
-                "fn": lambda c, x, y, w, h: D.linear_graph(c, x, y, w, h, xlim=(-1, 6), ylim=(-1, 6), lines=((-1, 4, "x + y = 4"),), shade_region=[(0, 0), (4, 0), (0, 4)]),
-                "h": 68,
-                "cap": "Feasible triangular region R satisfying x \u2265 0, y \u2265 0, and x + y \u2264 4.",
-            },
+        },
+        {
+            "num": "5.5",
+            "title": "Fractional Linear Equations, Inequalities & Changing the Subject of a Formula",
+            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  REARRANGEMENT",
+            "paragraphs": [
+                "\u2022 **Clearing Algebraic Denominators:** multiply every term on both sides by the **`LCM` of denominators**, wrapping multi-term numerators in brackets so `-` distributes across every term (`(2x+1)/3 - (x-4)/2 = 5 \u21d2 2(2x+1) - 3(x-4) = 30`)!\n"
+                "\u2022 **Multi-Step Linear Inequalities:** remember that multiplying or dividing by a **negative** number **reverses `< \u2194 >`**.\n"
+                "\u2022 **Rearranging Formulae (`Subject Appearing Twice`):** expand, collect **all terms containing target `x` on one side**, **factor `x` out** (`x(\u22ef) = \u22ef`), and divide!",
+            ],
+            "key_terms": [
+                ("Subject of a formula", "Single isolated variable expressed in terms of all remaining variables."),
+            ],
         },
     ],
     "worked_examples": [
         {
-            "title": "Solving by Substitution",
-            "problem": "Solve simultaneously: `y = 3x - 7` and `4x + 3y = 18`.",
+            "title": "Perfect Squares & Difference of Squares Mental Arithmetic",
+            "problem": "Without a calculator, use algebraic identities to evaluate `(a) 103^2` and `(b) 74^2 - 26^2`.",
             "steps": [
-                ("Substitute `(3x - 7)` for `y`", "`4x + 3(3x - 7) = 18 \u21d2 4x + 9x - 21 = 18`"),
-                ("Solve for `x`, then `y`", "`13x = 39 \u21d2 x = 3`; `y = 3(3) - 7 = 2`"),
+                ("Part (a) `(100 + 3)^2`", "`100^2 + 2(100)(3) + 3^2 = 10,000 + 600 + 9 = 10,609`"),
+                ("Part (b) `(74 - 26)(74 + 26)`", "`48 \u00d7 100 = 4,800`"),
             ],
-            "answer": "`x = 3, y = 2`",
-            "check": "Check in Eq 2: `4(3) + 3(2) = 12 + 6 = 18` \u2713.",
+            "answer": "`(a) 10,609`, `(b) 4,800`",
+            "check": "Zero long multiplication needed \u2713!",
         },
         {
-            "title": "Solving by Elimination (Scaling Both Equations)",
-            "problem": "Solve `5x + 3y = 11` and `3x - 4y = 18`.",
+            "title": "Expanding Three Brackets `(x + 2)(x - 3)(2x + 1)`",
+            "problem": "Expand and simplify `(x + 2)(x - 3)(2x + 1)`.",
             "steps": [
-                ("Eliminate `y` (`\u00d74` and `\u00d73`, opposite signs!)", "`20x + 12y = 44` and `9x - 12y = 54`"),
-                ("Add & back-substitute", "`29x = 98`? Wait: check `5(4)+3(-3)=11` and `3(4)-4(-3)=24`; here `29x = 98 \u21d2 x = 98/29, y = -57/29`!"),
+                ("Expand first pair `(x + 2)(x - 3)`", "`x^2 - x - 6`"),
+                ("Multiply by `(2x + 1)`", "`2x(x^2 - x - 6) + 1(x^2 - x - 6) = 2x^3 - 2x^2 - 12x + x^2 - x - 6 = 2x^3 - x^2 - 13x - 6`"),
             ],
-            "answer": "`x = 98/29`, `y = -57/29`",
-            "check": "`5(98/29) + 3(-57/29) = (490 - 171)/29 = 319/29 = 11` \u2713 (exact fractions beat graph guessing!).",
+            "answer": "`2x^3 - x^2 - 13x - 6`",
+            "check": "Test `x = 1`: `(3)(-2)(3) = -18`, and `2 - 1 - 13 - 6 = -18` \u2713.",
         },
         {
-            "title": "Clean Integer Elimination Check",
-            "problem": "Solve `4x - 3y = 26` and `2x + 5y = -13`.",
+            "title": "Two-Stage `HCF` + `DOTS` Factorisation",
+            "problem": "Factorise `3x^3 - 48x` completely.",
             "steps": [
-                ("Double Eq 2 (`4x + 10y = -26`) & subtract from Eq 1", "`-13y = 52 \u21d2 y = -4`"),
-                ("Substitute `y = -4` into Eq 2", "`2x + 5(-4) = -13 \u21d2 2x = 7 \u21d2 x = 3.5`"),
+                ("Extract common factor `3x` FIRST!", "`3x(x^2 - 16)`"),
+                ("Apply `DOTS` to `x^2 - 4^2`", "`3x(x - 4)(x + 4)`"),
             ],
-            "answer": "`x = 3.5` (`7/2`), `y = -4`",
-            "check": "Eq 1: `4(3.5) - 3(-4) = 14 + 12 = 26` \u2713.",
+            "answer": "`3x(x - 4)(x + 4)`",
+            "check": "Stopping at `3x(x^2 - 16)` loses half the marks for 'factorise completely'!",
         },
         {
-            "title": "Alloy Mixture Word Problem",
-            "problem": "Jeweller A mixes `x` grams of `75%` gold with `y` grams of `40%` gold to cast a `140 g` bracelet that is `60%` pure gold. Find `x` and `y`.",
+            "title": "Monic Quadratic With Negative Constant",
+            "problem": "Factorise `x^2 - 5x - 24`.",
             "steps": [
-                ("Total mass & pure-gold equations", "`(1) x + y = 140`  and  `(2) 0.75x + 0.40y = 0.60(140) = 84`"),
-                ("Substitute `y = 140 - x`", "`0.75x + 56 - 0.40x = 84 \u21d2 0.35x = 28 \u21d2 x = 80 g`, `y = 60 g`"),
+                ("Seek `pq = -24` and `p + q = -5`", "Factors of `-24`: `(-8)(+3) = -24` and `-8 + 3 = -5`"),
+                ("Write binomials", "`(x - 8)(x + 3)`"),
             ],
-            "answer": "`80 g` of `75%` gold and `60 g` of `40%` gold",
-            "check": "`0.75(80) + 0.40(60) = 60 + 24 = 84 g` pure gold \u2713.",
+            "answer": "`(x - 8)(x + 3)`",
+            "check": "`x^2 + 3x - 8x - 24 = x^2 - 5x - 24` \u2713.",
         },
         {
-            "title": "Identifying Inequalities of a Shaded Triangle",
-            "problem": "Triangle `R` has vertices `(1, 1)`, `(5, 1)`, and `(1, 3)` with solid edges `x = 1`, `y = 1`, and a dashed hypotenuse through `(5, 1)` and `(1, 3)`. Write the `3` inequalities defining `R`.",
+            "title": "Non-Monic Quadratic via `ac`-Splitting",
+            "problem": "Factorise `4x^2 - 8x - 5`.",
             "steps": [
-                ("Hypotenuse equation (`m = (3-1)/(1-5) = -1/2`)", "`y = -0.5x + 3.5 \u21d4 x + 2y = 7` (dashed `<` since `(1,1)` gives `3 < 7`)"),
-                ("Combine all 3", "`x \u2265 1`, `y \u2265 1`, and `x + 2y < 7`"),
+                ("Compute `ac = 4 \u00d7 (-5) = -20`", "Pair with sum `-8`: `-10` and `+2`"),
+                ("Split `-8x` & group", "`4x^2 - 10x + 2x - 5 = 2x(2x - 5) + 1(2x - 5) = (2x + 1)(2x - 5)`"),
             ],
-            "answer": "`x \u2265 1`, `y \u2265 1`, `x + 2y < 7`",
-            "check": "Test interior point `(2, 1.5)`: `2 \u2265 1`, `1.5 \u2265 1`, `2 + 3 = 5 < 7` \u2713.",
+            "answer": "`(2x + 1)(2x - 5)`",
+            "check": "`4x^2 - 10x + 2x - 5 = 4x^2 - 8x - 5` \u2713.",
         },
         {
-            "title": "Maximising Objective Function Over Integer Points in `R`",
-            "problem": "Find the maximum value of `P = 3x + 4y` for **integer** coordinates `(x, y)` satisfying `x \u2265 0, y \u2265 0, 2x + y \u2264 8`, and `x + 2y \u2264 7`.",
+            "title": "Simplifying a Rational Quadratic Expression",
+            "problem": "Simplify `(2x^2 + 7x + 3) / (4x^2 - 1)`.",
             "steps": [
-                ("Intersect `2x + y = 8` and `x + 2y = 7`", "`3x = 9 \u21d2 (3, 2)` (an integer vertex!)"),
-                ("Compare corners `(0,0)\u21920`, `(4,0)\u219212`, `(0,3)\u219212`, `(3,2)\u219217`", "Maximum `P = 3(3) + 4(2) = 17` at `(3, 2)`!"),
+                ("Factorise numerator (`ac=6 \u2192 6,1`) & `DOTS` denominator", "`[(2x + 1)(x + 3)] / [(2x - 1)(2x + 1)]`"),
+                ("Cancel `(2x + 1)` (`x \u2260 -1/2`)", "`(x + 3) / (2x - 1)`"),
             ],
-            "answer": "Maximum `P = 17` at `(3, 2)`",
-            "check": "`2(3)+2 = 8 \u2264 8` and `3 + 2(2) = 7 \u2264 7` \u2713.",
+            "answer": "`(x + 3) / (2x - 1)`",
+            "check": "At `x = 2`: `25 / 15 = 5/3`, and `5 / 3 = 5/3` \u2713.",
+        },
+        {
+            "title": "Making `x` the Subject When `x` Appears Twice",
+            "problem": "Make `x` the subject of `y = (3x - 2) / (x + 4)`.",
+            "steps": [
+                ("Multiply by `(x + 4)` and expand", "`y(x + 4) = 3x - 2 \u21d2 xy + 4y = 3x - 2`"),
+                ("Collect `x`-terms on one side & factorise `x`!", "`4y + 2 = 3x - xy = x(3 - y) \u21d2 x = (4y + 2) / (3 - y)`"),
+            ],
+            "answer": "`x = (4y + 2) / (3 - y)` (`y \u2260 3`)",
+            "check": "Test `x = 2 \u2192 y = 4/6 = 2/3`; formula gives `(8/3 + 2)/(7/3) = (14/3)/(7/3) = 2` \u2713!",
         },
     ],
     "mispractices": [
-        {"title": "Subtracting Negative Coefficient Incorrectly (`3y - (-3y) = 0`!)", "work": "Subtracted `(2x + 3y = 12) - (2x - 3y = 6) \u21d2 0 = 6`?!", "prompt": "Compute `3y - (-3y)`!", "fix": "`3y - (-3y) = 6y = 6 \u21d2 y = 1`!"},
-        {"title": "Scaling LHS Without Scaling RHS (`\u00d7 3`)", "work": "Multiplied `2x + y = 5` by `3` to get `6x + 3y = 5`.", "prompt": "Keep both sides balanced!", "fix": "`6x + 3y = 15`."},
-        {"title": "Stopping After Finding `x` and Forgetting `y`!", "work": "Solved simultaneous system and boxed `x = 4` only.", "prompt": "How many unknowns are in a simultaneous pair?", "fix": "Always find **both `x` AND `y`**!"},
-        {"title": "Checking `(x, y)` Only in the Back-Substitution Equation!", "work": "Used `y = 2x + 1` to get `y` from wrong `x`, then checked `y = 2x + 1`!", "prompt": "Why does that check *always* pass even when `x` is wrong?", "fix": "Always check `(x, y)` in the **OTHER** original equation!"},
-        {"title": "Using `(0, 0)` as Test Point for `y < 2x`!", "work": "Tested `(0, 0)` on `y < 2x`: `0 < 0`!", "prompt": "`(0, 0)` lies **ON** the boundary `y = 2x`!", "fix": "Pick a point **off** the line, such as `(1, 0)` (`0 < 2`, True)!"},
-        {"title": "Drawing Solid Line for Strict `<` or `>`", "work": "Used solid line for `x + y < 5`.", "prompt": "Are points on `x + y = 5` included?", "fix": "Strict `<, >` require a **dashed** boundary line."},
-        {"title": "Substituted Expression Into the SAME Equation It Came From!", "work": "Rearranged Eq 1 to `y = 5 - x`, plugged into Eq 1: `x + (5 - x) = 5 \u21d2 5 = 5`!", "prompt": "Why did `x` disappear?", "fix": "Substitute Eq 1's rearrangement into **Equation 2**!"},
-        {"title": "Defining Variables Ambiguously ('Let `a =` apples')", "work": "Mixed number of apples with price of an apple.", "prompt": "State exact quantity + unit!", "fix": "*Let `a` be the mass (`g`) / cost (`$`) of one apple*."},
+        {"title": "'Freshman's Dream': `(x + 4)^2 = x^2 + 16`!", "work": "Squared each term separately and dropped `+ 8x`.", "prompt": "Draw the `(x+4) \u00d7 (x+4)` square: where did the two `4x` strips go?!", "fix": "`(x + 4)^2 = x^2 + 8x + 16`!"},
+        {"title": "Cancelling `x^2` Across `+` and `-`!", "work": "`(x^2 - 9) / (x^2 - 3x) = -9 / (-3x) = 3/x`.", "prompt": "Factorise BEFORE cancelling!", "fix": "`(x - 3)(x + 3) / [x(x - 3)] = (x + 3) / x`."},
+        {"title": "Trying to Factorise a **Sum** of Two Squares `x^2 + 9`!", "work": "`x^2 + 9 = (x + 3)(x + 3)` (or `(x-3)(x+3)`).", "prompt": "Expand both guesses!", "fix": "`x^2 + 9` is **irreducible** over the real numbers!"},
+        {"title": "Swapping Signs in `x^2 - 5x - 24 \u2192 (x + 8)(x - 3)`", "work": "Got `+5x` instead of `-5x`.", "prompt": "Always FOIL/check middle term!", "fix": "Larger magnitude takes the `-` sign: `(x - 8)(x + 3)`."},
+        {"title": "Forgetting `2` in `(4x^2 - 9) = (4x - 3)(4x + 3)`!", "work": "Didn't square-root `4`!", "prompt": "`(4x)(4x) = 16x^2 \u2260 4x^2`!", "fix": "`(2x)^2 - 3^2 = (2x - 3)(2x + 3)`."},
+        {"title": "Sign Error Grouping Negative Second Pair (`-4x - 10`)", "work": "`6x^2 + 15x - 4x - 10 = 3x(2x+5) - 2(2x-5)` (brackets don't match!).", "prompt": "Check `-2 \u00d7 (+5) = -10`!", "fix": "`-2(2x + 5)` makes both brackets `(2x + 5)`."},
+        {"title": "Dropping Extracted `HCF` `2` After Factorising!", "work": "`2x^2 - 8 = x^2 - 4 = (x - 2)(x + 2)`.", "prompt": "Is this an equation `= 0` or an **expression**?", "fix": "You CANNOT divide an expression by `2`! Keep `2`: **`2(x - 2)(x + 2)`**."},
+        {"title": "Putting `ac`-Split Numbers Straight Into `(x + 15)(x - 4)` When `a = 6`!", "work": "`6x^2 + 11x - 10 = (x + 15)(x - 4)`.", "prompt": "`(x)(x) = x^2 \u2260 6x^2`!", "fix": "Use `15` and `-4` to **split `11x`**, then group into `(3x - 2)(2x + 5)`."},
     ],
     "challenge_spotlight": {
-        "title": "Three-Variable Cyclic System (`x + y, y + z, z + x`)!",
-        "problem": "Three bags weighed in pairs give `x + y = 17 kg`, `y + z = 21 kg`, and `z + x = 14 kg`. Find `x, y,` and `z` in **10 seconds** without tedious substitution!",
-        "hint": "Add all three equations together first: `2(x + y + z) = ?`!",
-        "solution_outline": "`2(x + y + z) = 17 + 21 + 14 = 52 \u21d2 x + y + z = 26`! Subtracting each pair gives `z = 26 - 17 = 9 kg`, `x = 26 - 21 = 5 kg`, `y = 26 - 14 = 12 kg`!",
+        "title": "Sophie Germain's Clever Factorisation of `n^4 + 4`!",
+        "problem": "Prove that `n^4 + 4` is **composite** (never prime!) for **every integer `n > 1`** by completing the square `+ 4n^2 - 4n^2`!",
+        "hint": "Rewrite `n^4 + 4 = (n^4 + 4n^2 + 4) - 4n^2 = (n^2 + 2)^2 - (2n)^2` and apply `DOTS`!",
+        "solution_outline": "`(n^2 + 2 - 2n)(n^2 + 2 + 2n) = ((n - 1)^2 + 1)((n + 1)^2 + 1)`. For every `n > 1`, both factors are integers `> 1`, so `n^4 + 4` is composite! (`n=1` gives `1^4+4 = 5`, the sole prime!)",
     },
-    "applications_title": "Relief-Supply Linear Programming, River-Current Navigation, Alloy Mixing & Break-Even Markets",
-    "idu": ("Individuals & Societies (Economics — Supply & Demand Equilibrium)", "Solving linear supply `Q_S = ap - b` and demand `Q_D = c - dp` simultaneously for market-clearing price and quantity."),
-    "service": "Community Project: Using two-variable budget and van-weight linear inequalities to optimise food-bank nutrition parcels.",
-    "rubrics": default_rubrics(5, "Relief-Pack Feasible Region & River-Current Calibration"),
+    "applications_title": "Garden Walkway Borders, Sheet-Metal Fabrication, Cryptography & Area Identities",
+    "idu": ("Design & Computer Science", "Optimising rectangular packaging layouts and understanding RSA prime-factorisation asymmetry."),
+    "service": "Community Project: Designing uniform-border raised vegetable beds and paving budgets for a neighbourhood garden.",
+    "rubrics": default_rubrics(4, "Garden Border & Sheet-Metal Tray Quadratic Design"),
     "summary": [
-        "`2 \u00d7 2` linear systems have `1` solution (`m_1 \u2260 m_2`), `0` solutions (parallel), or `\u221e` solutions (coincident).",
-        "Use **substitution** when a variable has coefficient `\u00b1 1`; use **elimination** when in `ax + by = c` form.",
-        "Always check `(x, y)` in **both** original equations.",
-        "For 2D inequalities: solid (`\u2264, \u2265`) vs dashed (`<, >`) boundary + off-line test point.",
+        "`(a \u00b1 b)^2 \u2261 a^2 \u00b1 2ab + b^2`;  `a^2 - b^2 \u2261 (a - b)(a + b)`.",
+        "**Always extract `HCF` first** before looking for `DOTS` or trinomial factorisation.",
+        "Monic `x^2 + bx + c = (x + p)(x + q)` where `p + q = b` and `pq = c`.",
+        "Non-monic `ax^2 + bx + c`: find `m_1 + m_2 = b` with `m_1 m_2 = ac`, split `bx`, and group.",
     ],
     "glossary": [
-        ("Simultaneous linear system", "Set of linear equations satisfied by a shared tuple `(x, y)`."),
-        ("Elimination method", "Adding or subtracting scaled equations to cancel one variable."),
-        ("Substitution method", "Isolating one variable in one equation and replacing it inside the other."),
-        ("Half-plane", "Region on one side of a straight boundary line satisfying `ax + by < c` or `> c`."),
-        ("Feasible region (`R`)", "Intersection of all constraint half-planes containing valid solutions."),
+        ("Binomial", "Two-term algebraic expression such as `2x - 5`."),
+        ("Monic quadratic", "Quadratic `x^2 + bx + c` with leading `x^2` coefficient `a = 1`."),
+        ("Non-monic quadratic", "Quadratic `ax^2 + bx + c` with leading coefficient `a \u2260 1`."),
+        ("Difference of two squares (`DOTS`)", "Identity `A^2 - B^2 \u2261 (A - B)(A + B)`."),
+        ("Irreducible over `\u211d`", "Cannot be factored into lower-degree polynomials with real coefficients (`x^2 + 4`)."),
     ],
     "reflections": [
-        "Why did adding all three cyclic equations `x+y, y+z, z+x` reveal symmetry that brute-force substitution hides?",
-        "How does graphically seeing parallel lines explain why algebra produces `0 = 8`?",
-        "Why do optimal solutions of linear resource problems occur at **corner vertices** of the feasible polygon?",
-        "What happens when an equation has `x^2` so its graph bends into a parabola with *two* roots? Onward to Chapter 6!",
+        "Why does substituting `x = 2` or `x = 3` into both your original expression and factored answer guarantee `99.9%` self-checking accuracy?",
+        "How did Sophie Germain turn a sum `n^4 + 4` into a *difference* of two squares?",
+        "Why can you divide an *equation* `2x^2 - 8 = 0` by `2`, yet NEVER drop `2` from the *expression* `2x^2 - 8`?",
+        "Before we set quadratics equal to `0` in Chapter 6, let's master intersecting linear systems and 2D regions in Chapter 5!",
     ],
 }
 
+QP = build_chapter_qpack(SPEC["num"], n_wes=len(SPEC["worked_examples"]))
 ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 

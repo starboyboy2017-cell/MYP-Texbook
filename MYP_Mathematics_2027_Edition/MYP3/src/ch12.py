@@ -1,199 +1,212 @@
-"""MYP Mathematics 3 — Chapter 12: Conditional Probability, Dependent Tree Diagrams and Three-Set Venn Diagrams."""
+"""MYP Mathematics 3 — Chapter 12: Circles, Arcs, Sectors and 3D Mensuration: Prisms, Cylinders, Cones, Pyramids and Spheres."""
 import diagrams as D
 from qgen_myp3 import build_chapter_qpack
 from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
 
-QP = build_chapter_qpack(12)
 
 SPEC = {
     "num": 12,
-    "branch": "Statistics and Probability",
-    "unit_title": "Updating Belief When Evidence Arrives",
-    "title": "Conditional Probability, Dependent Tree Diagrams and Three-Set Venn Diagrams",
-    "kicker": "PROBABILITY  \u00b7  CONDITIONAL P(A|B), DEPENDENT TREES & 3-SET VENNS",
-    "key_concept": "Logic",
-    "related_concepts": "Systems, Equivalence, Validity",
-    "global_context": "Identities and relationships",
-    "soi": "Conditioning on observed evidence restricts the sample space (`P(A \u2223 B) = P(A \u2229 B)/P(B)`), enabling accurate reasoning across dependent multi-stage systems and overlapping three-set populations.",
+    "branch": "Geometry and Trigonometry",
+    "unit_title": "Circular Sectors, Curved 3D Solids & Capacity",
+    "title": "Circles, Arcs, Sectors and 3D Mensuration: Prisms, Cylinders, Cones, Pyramids and Spheres",
+    "kicker": "GEOMETRY  \u00b7  YEAR 3  \u00b7  ARCS, SECTORS, CONES, PYRAMIDS & SPHERES",
+    "key_concept": "Form",
+    "related_concepts": "Measurement, Space, Generalization",
+    "global_context": "Scientific and technical innovation",
+    "soi": "Proportional fractions of circles and Archimedes' `1 : 2 : 3` cone–sphere–cylinder volume harmony enable exact material and capacity engineering across 2D and 3D forms.",
     "criteria": "A, B, C, D",
-    "atl_focus": "Critical-thinking (restricting denominators to the given condition `B`!) & Communication (`3`-set Venn filling)",
+    "atl_focus": "Thinking (connecting slant height `l` via Pythagoras to curved nets) & Self-management (exact `\u03c0` vs `3` s.f.)",
     "intro": (
-        "Culminating *MYP Mathematics 3* and bridging directly to the MYP 4–5 Standard/Extended pathways, "
-        "Chapter 12 formalises **conditional probability `P(A \u2223 B) = P(A \u2229 B) / P(B)`**, solves **dependent "
-        "without-replacement tree diagrams** (including algebraic probability equations!), and masters **three-set "
-        "Venn diagrams** (`8` disjoint regions, always filling the innermost triple intersection `A \u2229 B \u2229 C` outward!)."
+        "Advancing from MYP 2's full circles and prisms/cylinders—and armed with Chapter 10's 2D/3D Pythagoras—Chapter 12 "
+        "unlocks **circular arc length and sector area (`\u03b8 / 360\u00b0`)**, **compound circular perimeters and "
+        "shaded regions**, **surface area and volume of pyramids (`V = (1/3)Ah`), cones (`V = (1/3)\u03c0r^2 h`, "
+        "`CSA = \u03c0rl`), spheres (`V = (4/3)\u03c0r^3`, `SA = 4\u03c0r^2`), and hemispheres**, plus **metric "
+        "area/volume/capacity conversions** (`1 m^2 = 10^4 cm^2`, `1 m^3 = 1000 L`, `1 cm^3 = 1 mL`)."
     ),
     "objectives": [
-        "Populate and analyse **three-set Venn diagrams** from inside out (`n(A\u2229B\u2229C)` first) and apply three-set inclusion–exclusion.",
-        "Calculate **conditional probabilities** `P(A \u2223 B) = n(A \u2229 B)/n(B) = P(A \u2229 B)/P(B)` from Venns, two-way tables, and formulas.",
-        "Test formal statistical **independence** via `P(A \u2223 B) = P(A)` \u21d4 `P(A \u2229 B) = P(A)P(B)`.",
-        "Solve **dependent (without-replacement) tree diagrams**, including reverse conditional `'given second outcome'` problems.",
+        "Calculate **arc length `L = (\u03b8/360) \u00d7 2\u03c0r`**, **sector area `A = (\u03b8/360) \u00d7 \u03c0r^2`**, and **sector perimeter `L + 2r`** (working both forwards and backwards to find `\u03b8` or `r`).",
+        "Compute **surface area and volume of prisms and cylinders**, and convert metric area/volume/capacity units (`cm^2 \u2194 m^2`, `cm^3 \u2194 m^3 \u2194 L`).",
+        "Use Pythagoras (`l^2 = r^2 + h^2`) to find **slant height `l`** and compute **volume and total surface area of pyramids and cones**.",
+        "Calculate **volume and surface area of spheres, solid hemispheres (`3\u03c0r^2`), and composite 3D solids** (`grain silos, capsules, Rocket cones`).",
     ],
-    "prior": "MYP 1 Chapter 11 (2-set Venns) and MYP 2 Chapter 12 (Independent tree diagrams)",
-    "warmup_diag": lambda c, x, y, w, h: D.venn3(c, x, y, w, h, labels=("A", "B", "C"), counts=("6", "5", "7", "3", "4", "2", "3", "5")),
-    "warmup_diag_h": 70,
+    "prior": "MYP 2 Chapters 8 & 9 (`C = 2\u03c0r, A = \u03c0r^2` & cylinders) and MYP 3 Chapter 10 (Pythagoras)",
+    "warmup_diag": lambda c, x, y, w, h: D.mensuration_shape(c, x, y, w, h, kind="cone", dims=("r = 5 cm", "h = 12 cm", "l = 13 cm")),
+    "warmup_diag_h": 62,
     "explore": {
-        "title": "Why Fill a Three-Set Venn Diagram From the Very Centre Outward?",
-        "intro": "In a survey of `50` students: `n(A)=24, n(B)=22, n(C)=20, n(A\u2229B)=10, n(B\u2229C)=9, n(A\u2229C)=8`, and **`n(A\u2229B\u2229C) = 4`**.",
+        "title": "Archimedes' Tombstone Masterpiece: The `1 : 2 : 3` Cone : Sphere : Cylinder Miracle!",
+        "intro": "Place a **cone** (`radius r, height 2r`) and a **sphere** (`radius r`) inside a snug **cylinder** (`radius r, height 2r`). Compare all three volumes!",
         "steps": [
-            "Write `4` in the central overlap `A \u2229 B \u2229 C` FIRST! Why would writing `10` in the `A \u2229 B` petal double-count those `4` students?",
-            "Subtract `4` from each pairwise lens: `A\u2229B only = 10 - 4 = 6`, `B\u2229C only = 5`, `A\u2229C only = 4`.",
-            "Now subtract the `3` overlapping pieces inside `A` from `24`: `A only = 24 - (6 + 4 + 4) = 10`! Complete `B only`, `C only`, and `outside` (`50 - 43 = 7`).",
+            "**Cone:** `V_{cone} = (1/3)\u03c0 r^2 (2r) = (2/3)\u03c0 r^3`.",
+            "**Sphere:** `V_{sphere} = (4/3)\u03c0 r^3` (`exactly 2\u00d7 the cone`!).",
+            "**Cylinder:** `V_{cyl} = \u03c0 r^2 (2r) = 2\u03c0 r^3 = (6/3)\u03c0 r^3` (`cone + sphere = cylinder`!!).",
         ],
-        "conjecture": "Filling `A \u2229 B \u2229 C` outward (`centre \u2192 3 lenses \u2192 3 crescents \u2192 outside`) partitions `U` into `8` mutually exclusive regions with zero double-counting!",
+        "conjecture": "`V_{cone} : V_{sphere} : V_{cylinder} = (2/3)\u03c0r^3 : (4/3)\u03c0r^3 : (6/3)\u03c0r^3 =` **`1 : 2 : 3`**—Archimedes was so proud of this discovery he had it carved onto his tombstone in Syracuse!",
     },
     "sections": [
         {
             "num": "12.1",
-            "title": "Three-Set Venn Diagrams (`8` Regions) & Algebraic Unknowns",
-            "Badge": "CRITERION A, C  \u2666  SYSTEMS  \u2666  INCLUSION–EXCLUSION",
+            "title": "Circular Arcs, Sectors & Compound Circular Shapes",
+            "Badge": "CRITERION A, C  \u2666  PROPORTION  \u2666  CIRCLES",
             "paragraphs": [
-                "Three sets `A, B, C` inside `U` partition `U` into `2^3 = 8` disjoint regions. Even when the central count is unknown, label the centre **`x`**, express every petal and crescent in terms of `x`, and equate the sum of all `8` regions to `n(U)`!",
+                "A sector with central angle `\u03b8` (`in degrees`) is simply the fraction **`\u03b8 / 360`** of a full circle:\n"
+                "\u2022 **Arc Length:** **`L = (\u03b8 / 360) \u00d7 2\u03c0r`**     \u2022 **Sector Area:** **`A = (\u03b8 / 360) \u00d7 \u03c0r^2`**\n"
+                "\u2022 **Total Sector Perimeter:** **`P = (\u03b8 / 360) \u00d7 2\u03c0r + 2r`** (**NEVER forget the two straight radii `+ 2r`**!).",
             ],
             "diagram": {
-                "fn": lambda c, x, y, w, h: D.venn3(c, x, y, w, h, labels=("Drama", "Music", "Art"), counts=("8", "7", "9", "4", "3", "2", "5", "6")),
-                "h": 72,
-                "cap": "Three-set Venn diagram partitioning n(U) = 44 into 8 mutually exclusive regions.",
+                "fn": lambda c, x, y, w, h: D.mensuration_shape(c, x, y, w, h, kind="sector", dims=("r = 9 cm", "\u03b8 = 120\u00b0")),
+                "h": 62,
+                "cap": "Circular sector: curved arc (\u03b8/360)\u00b72\u03c0r bounded by two straight radii (+2r).",
             },
+            "key_terms": [
+                ("Sector vs Arc", "A **sector** is a 2D 'pizza-slice' region; an **arc** is its 1D curved boundary portion."),
+                ("Slant height (`l`)", "Distance from apex along the sloping surface (`l = \u221a(r^2 + h^2)` on a right cone)."),
+            ],
         },
         {
             "num": "12.2",
-            "title": "Conditional Probability (`P(A \u2223 B) = P(A \u2229 B) / P(B)`)",
-            "Badge": "CRITERION A, C  \u2666  LOGIC  \u2666  CONDITIONING",
+            "title": "Prisms, Cylinders & Metric Area / Volume / Capacity Conversions",
+            "Badge": "CRITERION A, D  \u2666  MEASUREMENT  \u2666  CAPACITY",
             "paragraphs": [
-                "Read the vertical bar `A \u2223 B` as **'`A` given that `B` has occurred'**. Knowing `B` occurred throws away everything outside `B`: `B` becomes our **new restricted sample space**, and only the part of `A` lying **inside `B`** (`A \u2229 B`) can succeed:\n"
-                "**`P(A \u2223 B) = n(A \u2229 B) / n(B) = P(A \u2229 B) / P(B)`** (`P(B) > 0`).",
-                "Cross-multiplying yields the **General Multiplication Law**: **`P(A \u2229 B) = P(A) \u00d7 P(B \u2223 A)`**—valid for *all* events, independent or dependent!",
-            ],
-            "key_terms": [
-                ("Conditional probability `P(A \u2223 B)`", "Probability of `A` within the restricted sample space where `B` is known to hold."),
-                ("Dependent events", "Events where `P(B \u2223 A) \u2260 P(B)` (occurrence of `A` alters `P(B)`)."),
+                "Every uniform-cross-section **prism** (and **cylinder** `A = \u03c0r^2`) obeys **`V = A_{cross} \u00d7 L`**, with cylinder **`TSA = 2\u03c0r^2 + 2\u03c0rh`** (`unrolling the curved wall into a 2\u03c0r \u00d7 h rectangle`!).\n"
+                "**Unit-Conversion Power Trap:** since `1 m = 100 cm`, **`1 m^2 = 100^2 = 10,000 cm^2`** and **`1 m^3 = 100^3 = 1,000,000 cm^3`**! Anchor capacity with **`1 cm^3 = 1 mL`**, **`1,000 cm^3 = 1 L`**, and **`1 m^3 = 1,000 L`**.",
             ],
         },
         {
             "num": "12.3",
-            "title": "Dependent Tree Diagrams (`Without Replacement`) & Reverse Conditioning",
-            "Badge": "CRITERION A, B  \u2666  SYSTEMS  \u2666  BAYES PREVIEW",
+            "title": "Pyramids & Cones: Apex `(1/3)` Law and Slant Height `l`",
+            "Badge": "CRITERION A, C  \u2666  SPACE  \u2666  TAPERED SOLIDS",
             "paragraphs": [
-                "In a **without-replacement** tree, every Stage-2 branch is already a conditional probability `P(B_2 \u2223 A_1)`! Even better, trees answer **reverse-time questions** (*'Given the 2nd sweet was Red, find the probability the 1st was Blue'*): simply compute `P(B_1 \u2229 R_2) / P(R_2)` where `P(R_2) = P(R_1 \u2229 R_2) + P(B_1 \u2229 R_2)`!",
+                "Every solid tapering linearly to a single **apex** has **one-third** the volume of its enclosing prism/cylinder:\n"
+                "\u2022 **Any Pyramid:** **`V = (1/3) A_{base} \u00d7 h_\u22a5`** (`perpendicular vertical height h_\u22a5`, NOT slant height!).\n"
+                "\u2022 **Right Cone (`l = \u221a(r^2 + h^2)`):** **`V = (1/3)\u03c0 r^2 h`**, **Curved Surface Area `CSA = \u03c0 r l`** (`unrolls into a sector of radius l!`), and **Solid Cone `TSA = \u03c0 r^2 + \u03c0 r l`**.",
             ],
-            "diagram": {
-                "fn": lambda c, x, y, w, h: D.tree_diagram(c, x, y, w, h, s1=(("R", "4/7"), ("B", "3/7")), s2_top=(("R", "3/6"), ("B", "3/6")), s2_bot=(("R", "4/6"), ("B", "2/6"))),
-                "h": 72,
-                "cap": "Dependent tree diagram without replacement: Stage-2 denominators drop from 7 to 6.",
-            },
         },
         {
             "num": "12.4",
-            "title": "Testing Statistical Independence & Algebraic Probability",
-            "Badge": "CRITERION A, D  \u2666  VALIDITY  \u2666  ALGEBRA",
+            "title": "Spheres, Solid Hemispheres & Composite 3D Solids",
+            "Badge": "CRITERION A, D  \u2666  GENERALIZATION  \u2666  COMPOSITE SOLIDS",
             "paragraphs": [
-                "Never guess independence by 'vibes': test the exact mathematical equation **`P(A \u2229 B) \u225f P(A) \u00d7 P(B)`** (or **`P(A \u2223 B) \u225f P(A)`**). If they match, `A` and `B` are independent; if they differ by even `0.001`, they are dependent!",
+                "\u2022 **Sphere of radius `r`:** **`V = (4/3)\u03c0 r^3`** and **`SA = 4\u03c0 r^2`** (`exact area of 4 flat circles`!).\n"
+                "\u2022 **Hemisphere:** **`V = (2/3)\u03c0 r^3`**; **hollow bowl `CSA = 2\u03c0 r^2`**, whereas a **SOLID hemisphere** adds the flat circular rim: **`TSA = 2\u03c0 r^2 + \u03c0 r^2 = 3\u03c0 r^2`**!\n"
+                "\u2022 **Composite Solids (`e.g. cylinder + cone silo`):** **add** component volumes, but for **external surface area**, **NEVER count hidden glued internal interfaces**!",
             ],
+            "diagram": {
+                "fn": lambda c, x, y, w, h: D.mensuration_shape(c, x, y, w, h, kind="sphere", dims=("r = 6 cm", "SA = 4\u03c0r\u00b2")),
+                "h": 62,
+                "cap": "Sphere (SA = 4\u03c0r\u00b2, V = (4/3)\u03c0r\u00b3) and solid hemisphere (TSA = 3\u03c0r\u00b2).",
+            },
         },
     ],
     "worked_examples": [
         {
-            "title": "Solving an Unknown Triple Overlap `x` in a 3-Set Venn",
-            "problem": "`40` athletes all play Football (`22`), Basketball (`20`), or Track (`18`). `9` play `F & B`, `8` play `B & T`, `7` play `F & T`, and `0` play none. Find `x = n(F \u2229 B \u2229 T)`.",
+            "title": "Exact & Rounded Sector Area and Total Perimeter",
+            "problem": "A sector has radius `12 cm` and central angle `150\u00b0`. Find `(a)` exact sector area in terms of `\u03c0` and `(b)` total perimeter (`1` d.p.).",
             "steps": [
-                ("Apply 3-set inclusion–exclusion", "`40 = 22 + 20 + 18 - (9 + 8 + 7) + x = 60 - 24 + x = 36 + x`"),
-                ("Solve for `x`", "`x = 40 - 36 = 4` athletes play all three sports!"),
+                ("Fraction `150 / 360 = 5 / 12`", "`Area = (5/12) \u00d7 \u03c0(12^2) = 60\u03c0 cm^2`"),
+                ("Arc `+ 2r` (`don't forget + 24`!)", "`Arc = (5/12) \u00d7 2\u03c0(12) = 10\u03c0 \u21d2 P = 10\u03c0 + 24 \u2248 55.4 cm`"),
             ],
-            "answer": "`n(F \u2229 B \u2229 T) = 4`",
-            "check": "Petals `5, 4, 3`; onlys `10, 7, 7`: `4 + 12 + 24 = 40` \u2713!",
+            "answer": "`(a) 60\u03c0 cm^2`, `(b) 55.4 cm`",
+            "check": "`10\u03c0 \u2248 31.4 cm` is only the curved arc; `+ 2(12) = 55.4 cm` closes the boundary \u2713!",
         },
         {
-            "title": "Conditional Probability From Venn Regions (`P(A \u2223 B)` vs `P(B \u2223 A)`!)",
-            "problem": "Using the `40` athletes above (`n(F)=22, n(B)=20, n(F\u2229B)=9`), find `(a) P(F \u2223 B)` and `(b) P(B \u2223 F)`.",
+            "title": "Working Backwards to Find Sector Angle `\u03b8`",
+            "problem": "A windscreen wiper blade of length `45 cm` sweeps out an area of `2,250 cm^2` (`single solid sector from pivot`). Find the sweep angle `\u03b8` (`1` d.p.).",
             "steps": [
-                ("Part (a) restrict denominator to `n(B) = 20`", "`P(F \u2223 B) = 9 / 20 = 0.45`"),
-                ("Part (b) restrict denominator to `n(F) = 22`", "`P(B \u2223 F) = 9 / 22 \u2248 0.409` (`notice P(F\u2223B) \u2260 P(B\u2223F)`!)"),
+                ("Substitute into `(\u03b8 / 360) \u03c0 (45^2) = 2250`", "`\u03b8 = (2250 \u00d7 360) / (2025\u03c0) = 400 / \u03c0 \u2248 127.3\u00b0`"),
             ],
-            "answer": "`(a) 9/20`, `(b) 9/22`",
-            "check": "The letter **after `|`** ALWAYS sets the denominator!",
+            "answer": "`127.3\u00b0`",
+            "check": "`(127.32/360) \u00d7 \u03c0 \u00d7 2025 \u2248 2,250 cm^2` \u2713.",
         },
         {
-            "title": "Reverse Conditional Probability on a Dependent Tree",
-            "problem": "A bag holds `5` Red and `3` Green sweets (`8` total). Two are eaten at random. Given that the **second** sweet eaten was Red, find the probability the **first** was Green!",
+            "title": "Right Cone Volume & Total Surface Area (`Pythagoras First!`)",
+            "problem": "A solid wooden cone has base diameter `16 cm` and vertical height `15 cm`. Find its exact volume and total surface area in terms of `\u03c0`.",
             "steps": [
-                ("Total `P(R_2) = P(R_1 R_2) + P(G_1 R_2)`", "`(5/8)(4/7) + (3/8)(5/7) = 20/56 + 15/56 = 35/56 = 5/8`"),
-                ("Divide `P(G_1 \u2229 R_2)` by `P(R_2)`", "`(15/56) \u00f7 (35/56) = 15 / 35 = 3/7`"),
+                ("Halve diameter (`r = 8 cm`) & find slant height `l`!", "`l = \u221a(8^2 + 15^2) = \u221a289 = 17 cm`"),
+                ("Volume `(1/3)\u03c0r^2h` & `TSA = \u03c0r^2 + \u03c0rl`", "`V = (1/3)\u03c0(64)(15) = 320\u03c0 cm^3`; `TSA = 64\u03c0 + \u03c0(8)(17) = 64\u03c0 + 136\u03c0 = 200\u03c0 cm^2`"),
             ],
-            "answer": "`3/7`",
-            "check": "Notice marginal `P(R_2) = 5/8 = P(R_1)` by symmetry \u2713!",
+            "answer": "`V = 320\u03c0 cm^3`, `TSA = 200\u03c0 cm^2`",
+            "check": "Using `h = 15` instead of `l = 17` in `\u03c0rl` is the #1 cone trap—avoided \u2713!",
         },
         {
-            "title": "Formal Independence Test With Union Formula",
-            "problem": "Given `P(A) = 0.4`, `P(B) = 0.5`, and `P(A \u222a B) = 0.7`, determine whether `A` and `B` are independent.",
+            "title": "Square-Based Pyramid Volume & Slant-Face `TSA`",
+            "problem": "A square-based pyramid has base side `12 m` and vertical height `8 m`. Find its `(a)` volume and `(b)` total surface area.",
             "steps": [
-                ("Recover `P(A \u2229 B)` from addition rule", "`P(A \u2229 B) = 0.4 + 0.5 - 0.7 = 0.20`"),
-                ("Compare with `P(A) \u00d7 P(B)`", "`0.4 \u00d7 0.5 = 0.20 = P(A \u2229 B) \u21d2` **Yes, independent!**"),
+                ("Volume `(1/3) s^2 h`", "`(1/3)(144)(8) = 384 m^3`"),
+                ("Face apothem `l_f` (`half-base = 6 m`, height `8 m`)", "`l_f = \u221a(6^2 + 8^2) = 10 m \u21d2 TSA = 144 + 4 \u00d7 (1/2 \u00d7 12 \u00d7 10) = 144 + 240 = 384 m^2`"),
             ],
-            "answer": "Independent (`P(A \u2229 B) = 0.20 = P(A)P(B)`)",
-            "check": "Also `P(A \u2223 B) = 0.20 / 0.50 = 0.40 = P(A)` \u2713.",
+            "answer": "`(a) 384 m^3`, `(b) 384 m^2`",
+            "check": "Four congruent isosceles triangular faces each have height `10 m` \u2713!",
         },
         {
-            "title": "Hannah's Sweets! (Algebraic Quadratic Tree Equation)",
-            "problem": "A jar contains `n` sweets, of which `6` are orange. Two sweets are taken without replacement, and `P(both orange) = 1/3`. Form a quadratic equation to find `n`!",
+            "title": "Melting a Solid Sphere Into Mini Cones (`Conservation of Volume`)",
+            "problem": "A solid lead sphere of radius `6 cm` is melted down and recast into identical small cones of radius `3 cm` and height `4 cm`. How many cones are formed?",
             "steps": [
-                ("Write dependent product `= 1/3`", "`(6 / n) \u00d7 (5 / (n - 1)) = 1/3 \u21d2 30 / (n(n - 1)) = 1/3`"),
-                ("Cross-multiply & factorise (Ch 6!)", "`n^2 - n = 90 \u21d2 n^2 - n - 90 = 0 \u21d2 (n - 10)(n + 9) = 0 \u21d2 n = 10` (`reject -9`)"),
+                ("Keep `\u03c0` unrounded so it cancels cleanly!!", "`V_{sphere} = (4/3)\u03c0(6^3) = 288\u03c0 cm^3`; `V_{cone} = (1/3)\u03c0(3^2)(4) = 12\u03c0 cm^3`"),
+                ("Divide `288\u03c0 / 12\u03c0`", "`24` cones"),
             ],
-            "answer": "`n = 10` sweets",
-            "check": "`(6/10) \u00d7 (5/9) = 30/90 = 1/3` \u2713 (famous exam synthesis of Probability + Quadratics!).",
+            "answer": "`24` cones",
+            "check": "Leaving `\u03c0` symbolic avoided every rounding error (`23.99` vs `24`)!",
         },
         {
-            "title": "Three Draws Without Replacement",
-            "problem": "From a deck of `4` Aces and `8` Kings (`12` cards), `3` cards are dealt without replacement. Find `P(at least one Ace)`.",
+            "title": "Composite Grain Silo (`Cylinder + Hemisphere Roof`) Capacity in Litres",
+            "problem": "A grain silo consists of a cylinder of radius `3 m` and height `8 m` topped by a hemispherical dome of radius `3 m`. Find `(a)` its capacity in **litres** (`3` s.f.) and `(b)` external area to paint (`excluding floor`, `1` d.p.).",
             "steps": [
-                ("Use complement `1 - P(no Aces = all 3 Kings)`!", "`P(KKK) = (8/12) \u00d7 (7/11) \u00d7 (6/10) = 14/55`"),
-                ("Subtract from `1`", "`1 - 14/55 = 41/55`"),
+                ("Volume `= \u03c0r^2 h + (2/3)\u03c0r^3`", "`\u03c0(9)(8) + (2/3)\u03c0(27) = 72\u03c0 + 18\u03c0 = 90\u03c0 m^3 \u2248 282.74 m^3 \u2192 283,000` litres (`\u00d7 1000`)"),
+                ("External paint `= cylinder wall 2\u03c0rh + dome 2\u03c0r^2` (`internal circle is hidden!`)", "`2\u03c0(3)(8) + 2\u03c0(9) = 48\u03c0 + 18\u03c0 = 66\u03c0 \u2248 207.3 m^2`"),
             ],
-            "answer": "`41/55`",
-            "check": "Avoids calculating `7` separate `3`-card branches!",
+            "answer": "`(a) 283,000 L` (`90\u03c0 m^3`), `(b) 207.3 m^2` (`66\u03c0 m^2`)",
+            "check": "Internal ceiling circle between cylinder and dome is NOT exposed to paint \u2713!",
+        },
+        {
+            "title": "Solid Hemisphere Total Surface Area (`3\u03c0r^2`!)",
+            "problem": "A solid glass paperweight is a hemisphere of diameter `10 cm`. Find its exact total surface area.",
+            "steps": [
+                ("Radius `r = 5 cm`; sum curved dome `2\u03c0r^2` + flat base `\u03c0r^2`", "`TSA = 3\u03c0(5^2) = 75\u03c0 cm^2`"),
+            ],
+            "answer": "`75\u03c0 cm^2` (`\u2248 235.6 cm^2`)",
+            "check": "Half of `4\u03c0r^2` is only the curved bowl `2\u03c0r^2`; slicing creates a fresh `\u03c0r^2` flat face!",
         },
     ],
     "mispractices": [
-        {"title": "Dividing by `n(U)` Instead of `n(B)` in `P(A \u2223 B)`!", "work": "Found `P(A \u2229 B) = 9/40` when asked for `P(A \u2223 B)`.", "prompt": "`P(A \u2229 B)` is out of `U`; `P(A \u2223 B)` is out of **`B`**!", "fix": "Denominator MUST be `n(B)` (`9/20`, NOT `9/40`)!"},
-        {"title": "Confusing `P(A \u2223 B)` With `P(B \u2223 A)` ('Prosecutor's Fallacy'!)", "work": "`P(Positive Test \u2223 Disease) = 99%`, so `P(Disease \u2223 Positive Test) = 99%`!", "prompt": "Compare `P(Pope \u2223 Catholic)` vs `P(Catholic \u2223 Pope)`!", "fix": "`P(A \u2223 B) \u2260 P(B \u2223 A)` unless `P(A) = P(B)`!"},
-        {"title": "Writing Pairwise Total `10` Straight Into `A \u2229 B` Petal Without Subtracting `A \u2229 B \u2229 C`!", "work": "Put `10` in petal AND `4` in centre (`total A \u2229 B = 14 \u2260 10`!).", "prompt": "Start at the **centre** and subtract!", "fix": "Petal `A \u2229 B` only `= 10 - 4 = 6`."},
-        {"title": "Forgetting to Reduce Stage-2 Denominator Without Replacement!", "work": "`(6/n) \u00d7 (5/n) = 1/3`.", "prompt": "One sweet was eaten, so how many remain?", "fix": "`n - 1` sweets remain: `(6/n)(5/(n-1))`!"},
-        {"title": "Subtracting Pairwise Overlaps Without Adding Back `+ n(A \u2229 B \u2229 C)`!", "work": "`n(A\u222aB\u222aC) = n(A)+n(B)+n(C) - n(A\u2229B) - n(B\u2229C) - n(A\u2229C)`.", "prompt": "`3` additions minus `3` subtractions left the centre counted `0` times!", "fix": "Add **`+ n(A \u2229 B \u2229 C)`** at the end."},
-        {"title": "Using `P(A \u2229 B) = P(A)P(B)` on Dependent Events!", "work": "Multiplied marginal probabilities without checking independence.", "prompt": "Use the **general** law `P(A) P(B \u2223 A)`!", "fix": "`P(A \u2229 B) = P(A)P(B)` holds **only** when independent."},
-        {"title": "Forgetting the Outside Region `(A \u222a B \u222a C)'` in `n(U)`", "work": "Equated `7` circle regions to `n(U)` when `6` students chose none.", "prompt": "Count all **`8`** regions!", "fix": "Include `(A \u222a B \u222a C)'` in the rectangle."},
-        {"title": "Keeping `n = -9` Sweets in Algebraic Probability", "work": "`n = 10` or `-9`.", "prompt": "Can a jar hold `-9` sweets?", "fix": "`n \u2208 \u2124^+` with `n \u2265 6 \u21d2 n = 10`."},
+        {"title": "Forgetting `+ 2r` in Sector Perimeter!", "work": "Perimeter of `150\u00b0` sector (`r=12`) `= 10\u03c0 = 31.4 cm`.", "prompt": "Walk all the way around the pizza slice—how do you get back to the centre?!", "fix": "Add **two radii `+ 2r`** (`10\u03c0 + 24 = 55.4 cm`)."},
+        {"title": "Using Vertical Height `h` Instead of Slant Height `l` in `\u03c0 r l`!", "work": "`CSA = \u03c0(8)(15) = 120\u03c0`.", "prompt": "The paper wrapper lies along the **slanted** slope `l = \u221a(r^2+h^2)`!", "fix": "Find `l = 17` first: `CSA = \u03c0(8)(17) = 136\u03c0`."},
+        {"title": "Writing Solid Hemisphere `TSA = 2\u03c0r^2` (`Missing Flat Base \u03c0r^2`!)", "work": "Halved `4\u03c0r^2 \u2192 2\u03c0r^2`.", "prompt": "Touch the flat circular bottom of a solid hemisphere!", "fix": "Solid hemisphere **`TSA = 3\u03c0r^2`**."},
+        {"title": "Using Diameter `d` Instead of Radius `r = d / 2` in `(4/3)\u03c0r^3`!", "work": "Plugged `d = 10` into `(4/3)\u03c0(10^3)` (**`8\u00d7` too big!**).", "prompt": "Cubing `2r` multiplies by `2^3 = 8`!", "fix": "Circle and underline `r = d / 2` before touching any formula."},
+        {"title": "Converting `2.5 m^3 = 250 cm^3` (`Instead of 2,500,000 cm^3`!)", "work": "Multiplied `m^3` by `100`.", "prompt": "`1 m \u00d7 1 m \u00d7 1 m = 100 cm \u00d7 100 cm \u00d7 100 cm`!", "fix": "Multiply by **`100^3 = 1,000,000`** (`and 1 m^3 = 1,000 L`)."},
+        {"title": "Adding Glued Internal Discs to Composite Surface Area!", "work": "Added cylinder top `\u03c0r^2` AND hemisphere base `\u03c0r^2` inside the silo.", "prompt": "Can rain or paint reach an internal glued joint?!", "fix": "Sum **exposed exterior faces only**."},
+        {"title": "Forgetting `(1/3)` in Pyramid or Cone Volume!", "work": "`V_{pyramid} = 144 \u00d7 8 = 1,152 m^3`.", "prompt": "Tapered apex solids hold **`1/3`** of their bounding prism!", "fix": "Multiply by **`1/3`** (`384 m^3`)."},
+        {"title": "Rounding `\u03c0` to `3.14` Halfway Through a Recasting Ratio Problem!", "work": "Got `23.98` cones instead of exact `24`.", "prompt": "Keep `\u03c0` as a symbol until the final line!", "fix": "`288\u03c0 / 12\u03c0 = 24` exact."},
     ],
     "challenge_spotlight": {
-        "title": "The Monty Hall Three-Door Puzzle!",
-        "problem": "Behind `3` closed doors sit `1` Car and `2` Goats. You pick Door 1 (`P(Car) = 1/3`). The host—who **knows** where the Car is—opens one of the other doors (say Door 3) to reveal a Goat, and offers you the chance to **switch** to Door 2. Does switching keep `1/2`, or jump to **`2/3`**?!",
-        "hint": "Draw the Stage-1 tree: `Car at D1 (1/3)` vs `Car NOT at D1 (2/3)`. Whenever the Car is NOT at D1 (`2/3` of the time!), the host's Goat reveal **forces** the remaining closed door to hold the Car!",
-        "solution_outline": "Staying wins iff your initial pick was right (**`1/3`**); **switching** wins whenever your initial pick was a Goat (**`2/3`**)—switching **doubles** your winning probability!",
+        "title": "Rolling a Paper Sector Into a Cone: What Height Cone Does a Semicircle Make?!",
+        "problem": "Cut a paper **semicircle** of radius `R = 10 cm` (`\u03b8 = 180\u00b0`) and tape its two straight radii together to form a hollow cone! Find the **base radius `r`**, **slant height `l`**, and **exact vertical height `h`** of the cone!",
+        "hint": "The sector's radius `10 cm` becomes the cone's **slant height `l = 10 cm`**, and the semicircle's arc `\u03c0(10)` wraps around the cone's base circumference `2\u03c0r`!",
+        "solution_outline": "`2\u03c0r = 10\u03c0 \u21d2 r = 5 cm`, `l = 10 cm`, and Pythagoras gives **`h = \u221a(10^2 - 5^2) = \u221a75 = 5\u221a3 \u2248 8.66 cm`**!",
     },
-    "applications_title": "Forensic DNA Evidence (`Prosecutor's Fallacy`), Batch Quality Control & Multilingual Surveys",
-    "idu": ("Individuals & Societies (Law & Public Policy) & Sciences", "Avoiding the Prosecutor's Fallacy (`P(Match \u2223 Innocent)` vs `P(Innocent \u2223 Match)`) in courtroom DNA testimony and medical diagnostics."),
-    "service": "Community Project: Using `3`-set Venn surveys to schedule school club/tutoring timetables that minimise student clashes.",
-    "rubrics": default_rubrics(12, "Batch Acceptance Sampling & Multilingual Venn Survey"),
+    "applications_title": "Rainwater Harvesting Tanks (`m^3 \u2192 Litres`), Pharmaceutical Capsules, Grain Silos & Geodesic Domes",
+    "idu": ("Design (Product Packaging & Sheet-Metal Net Layout)", "Minimising tinplate surface area for a fixed `500 mL` beverage container (`sphere vs cylinder`)."),
+    "service": "Community Project: Sizing cylindrical rainwater-harvesting tanks (`Chapter 15`) from school roof catchment area (`m^2 \u00d7 mm rainfall = Litres`!).",
+    "rubrics": default_rubrics(12, "School Rainwater Tank Sizing & Paper-Sector Cone Net"),
     "summary": [
-        "Fill `3`-set Venns from **`A \u2229 B \u2229 C` outward**; `n(A\u222aB\u222aC) = \u03a3n(A) - \u03a3n(A\u2229B) + n(A\u2229B\u2229C)`.",
-        "Conditional probability: **`P(A \u2223 B) = P(A \u2229 B) / P(B) = n(A \u2229 B) / n(B)`**.",
-        "General multiplication law: `P(A \u2229 B) = P(A) \u00d7 P(B \u2223 A)`; independent `\u21d4 P(A \u2223 B) = P(A)`.",
-        "Without replacement reduces both total denominator and selected count on subsequent branches.",
+        "Arc `L = (\u03b8/360)2\u03c0r`, Sector `A = (\u03b8/360)\u03c0r^2`, Sector Perimeter `= L + 2r`.",
+        "Pyramid `V = (1/3)A_{base} h`; Cone `V = (1/3)\u03c0r^2 h`, `CSA = \u03c0rl`, `TSA = \u03c0r^2 + \u03c0rl` (`l = \u221a(r^2+h^2)`).",
+        "Sphere `V = (4/3)\u03c0r^3, SA = 4\u03c0r^2`; Solid Hemisphere `V = (2/3)\u03c0r^3, TSA = 3\u03c0r^2`.",
+        "Capacity: `1 cm^3 = 1 mL`, `1,000 cm^3 = 1 L`, `1 m^3 = 1,000 L`, `1 m^2 = 10,000 cm^2`.",
     ],
     "glossary": [
-        ("Conditional probability `P(A \u2223 B)`", "Probability of `A` given that event `B` has occurred (`P(A\u2229B)/P(B)`)."),
-        ("Dependent events", "Events where occurrence of one changes the probability of the other."),
-        ("Inclusion–exclusion (`3` sets)", "`n(A\u222aB\u222aC) = n(A)+n(B)+n(C)-n(A\u2229B)-n(A\u2229C)-n(B\u2229C)+n(A\u2229B\u2229C)`."),
-        ("Prosecutor's fallacy", "Fallaciously equating `P(Evidence \u2223 Innocent)` with `P(Innocent \u2223 Evidence)`."),
+        ("Circular sector", "Region of a disc bounded by two radii and their intercepted arc."),
+        ("Apex", "Single vertex toward which all lateral faces/generators of a pyramid or cone converge."),
+        ("Hemisphere", "Half of a sphere; if solid, its total surface area is `3\u03c0r^2`."),
+        ("Capacity", "Internal fluid volume measured in millilitres (`mL`) or litres (`L`)."),
     ],
     "reflections": [
-        "Why did Monty Hall baffle even seasoned mathematicians until conditional trees made `1/3` vs `2/3` undeniable?",
-        "How did 'Hannah's Sweets' unite Chapter 12 conditional trees with Chapter 6 quadratic equations?",
-        "Why is knowing the difference between `P(Positive \u2223 Sick)` and `P(Sick \u2223 Positive)` life-changing for doctors and patients?",
-        "Congratulations on completing *MYP Mathematics 3*! You are now ready for **MYP 4 & 5 Standard and `[EXTENDED]` Mathematics**!",
+        "Conceptual: Why does `1 mm` of rain falling on `1 m^2` of roof equal **exactly `1` litre** of water (`0.001 m \u00d7 1 m^2 = 0.001 m^3 = 1 L`)?",
+        "Debatable: Why are tin cans cylindrical rather than spherical even though a sphere uses less metal for the same volume?",
+        "Look Ahead: MYP 4 Chapter 12 extends sectors and cones to **chord segments and conical frustums**!",
     ],
 }
 
+QP = build_chapter_qpack(SPEC["num"], n_wes=len(SPEC["worked_examples"]))
 ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 

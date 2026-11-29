@@ -1,197 +1,220 @@
-"""MYP Mathematics 5 — Chapter 06: Systems of Inequalities and Linear / Non-Linear Optimization."""
+"""MYP Mathematics 5 — Chapter 06: Function Transformations, Composites f(g(x)) and Inverses f^{-1}(x)."""
 import diagrams as D
 from qgen_myp5 import build_chapter_qpack
 from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
 
-QP = build_chapter_qpack(6)
 
 SPEC = {
     "num": 6,
     "branch": "Algebra",
-    "unit_title": "Feasible Regions, Linear Programming & Non-Linear Sign-Chart Inequalities",
-    "title": "Systems of Inequalities and Linear / Non-Linear Optimization",
-    "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  INEQUALITIES & OPTIMIZATION",
-    "key_concept": "Systems",
-    "related_concepts": "Models, Validity, Representation",
-    "global_context": "Fairness and development",
-    "soi": "Systems of inequalities carve out feasible decision regions whose extreme boundary vertices and sign-change roots determine optimal real-world allocations.",
+    "unit_title": "Functional Transformations, Composition Pipelines & Invertibility",
+    "title": "Relations, Functions, Domain & Range, Transformations, Composites and Inverses",
+    "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  FUNCTIONS, TRANSFORMATIONS, COMPOSITES & INVERSES",
+    "key_concept": "Relationships",
+    "related_concepts": "Change, Representation, Equivalence",
+    "global_context": "Identities and relationships",
+    "soi": "Transformations, compositions, and inverses organise whole families of functions through geometric symmetries and reversible mappings.",
     "criteria": "A, B, C, D",
-    "atl_focus": "Critical-thinking (never cross-multiplying rational inequalities by expressions of unknown sign!) & Organisation",
+    "atl_focus": "Critical-thinking (inside-x inverse horizontal operations vs outside-y direct operations) & Communication",
     "intro": (
-        "Real engineering, humanitarian logistics, and hospital scheduling rarely solve a single equation—they optimise "
-        "an **objective (`profit, cost, lives reached`)** under **scarcity constraints (`\u2264 budget, \u2264 hours, \u2265 demand`)**! "
-        "Chapter 6 develops **2D Linear Programming (Corner-Point Theorem & Integer Lattice Optimization)** alongside "
-        "**`[EXTENDED]` quadratic, polynomial, and rational sign-chart inequalities**."
+        "Every graph in IB Mathematics—parabola, hyperbola, exponential, logarithm, or sine wave—moves by the **same "
+        "four geometric rules**! Chapter 6 unifies **translations, reflections, and vertical/horizontal stretches** "
+        "`y = a f(b(x - h)) + k`, and builds the **`[EXTENDED]` algebra of composite functions `(f \u2218 g)(x)`**, "
+        "**one-to-one domain restrictions**, and **inverse functions `f^{-1}(x)`**."
     ),
     "objectives": [
-        "Graph systems of linear inequalities in `\u211d^2` (solid `\u2264, \u2265` vs dashed `<, >` boundaries) and find exact polygon vertices.",
-        "Formulate and solve **Linear Programming** problems by evaluating `P = ax + by` at every feasible corner—and testing nearby integer lattice points when `x, y \u2208 \u2124`.",
-        "**`[EXTENDED]`** Solve quadratic and factored polynomial inequalities via roots, parabola sketches, and sign tables.",
-        "**`[EXTENDED]`** Solve rational inequalities `P(x)/Q(x) \u2264 k` by bringing ALL terms to one side over a common denominator (`Q(x) \u2260 0`).",
+        "Map coordinates, domains, ranges, and asymptotes under `y = a f(b(x - h)) + k` (`translations, reflections & stretches`).",
+        "**`[EXTENDED]`** Form and evaluate composite functions `(f \u2218 g)(x) = f(g(x))`, state composite domains, and show `f \u2218 g \u2260 g \u2218 f`.",
+        "**`[EXTENDED]`** Apply the **Horizontal Line Test** to determine one-to-one invertibility and restrict domains of quadratics (`x \u2265 h`).",
+        "**`[EXTENDED]`** Derive `f^{-1}(x)` for linear, rational, exponential/logarithmic, and domain-restricted quadratic functions, using `Dom(f^{-1}) = Ran(f)` and reflection in `y = x`.",
     ],
-    "prior": "MYP 3 Chapter 6 (1D linear inequalities & simultaneous lines) & MYP 4 Chapters 4–5 (Quadratics & modulus inequalities)",
-    "warmup_diag": lambda c, x, y, w, h: D.linear_graph(c, x, y, w, h, xlim=(0, 10), ylim=(0, 12), lines=((-1, 8, "x + y = 8"), (-2, 12, "2x + y = 12")), shade_region=[(0, 0), (6, 0), (4, 4), (0, 8)]),
+    "prior": "MYP 4 Chapter 5 (Function notation, domain, range & modulus) & MYP 5 Chapter 2 (`e^x` and `ln x` as inverses)",
+    "warmup_diag": lambda c, x, y, w, h: D.linear_graph(c, x, y, w, h, xlim=(-5, 6), ylim=(-5, 6), lines=((2.0, -2.0, "y = f(x)"), (0.5, 1.0, "y = f^-1(x)"), (1.0, 0.0, "y = x"))),
     "warmup_diag_h": 58,
     "explore": {
-        "title": "Why Must the Maximum Profit of `P = ax + by` ALWAYS Sit at a Corner of a Convex Polygon?!",
-        "intro": "Slide the parallel family of **objective lines** `ax + by = C` across a convex feasible polygon `R` as `C` increases:",
+        "title": "Why Does `f(x - 3)` Shift RIGHT `+3` and `f(2x)` Compress by `1/2` (`Everything Inside x Acts Backwards!`)?",
+        "intro": "Suppose `f(u)` hits its peak when its input bracket `u = 0`.",
         "steps": [
-            "Every level set `ax + by = C` is a straight line with fixed gradient `-a/b`; increasing `C` translates that line steadily in one direction!",
-            "Can the **last moment** the moving line touches convex polygon `R` occur in the middle of the interior? No—pushing slightly further would still stay inside `R`!",
-            "Therefore, the last contact MUST be either a **single extreme vertex** (unique optimum) or an **entire boundary edge** connecting two optimal vertices!",
+            "In `g(x) = f(x - 3)`, when does the bracket `x - 3` equal `0`? At **`x = +3`** (`shifted RIGHT 3`)!",
+            "In `h(x) = f(2x)`, when does `2x` reach `10`? Already at **`x = 5`** (`compressed horizontally by scale factor 1/2`)!",
+            "Meanwhile **outside** operations act directly on `y`: `3f(x) + 4` multiplies `y` by `3` and adds `4` (`(x, y) \u2192 (x/b + h,  ay + k)`)!",
         ],
-        "conjecture": "Dantzig's **Corner-Point Theorem** reduces checking infinitely many feasible points `(x, y) \u2208 R` to testing just `3\u20135` polygon vertices!",
+        "conjecture": "Every `x`-change inside `f(\u22ef)` solves for the new `x` that reproduces the old input—explaining why horizontal operations invert!",
     },
     "sections": [
         {
             "num": "6.1",
-            "title": "Systems of Linear Inequalities & Convex Feasible Polygons",
-            "Badge": "CRITERION A, C  \u2666  REPRESENTATION  \u2666  STANDARD",
+            "title": "Relations vs Functions, Function Notation `f(x)`, `[EXTENDED]` Domain, Range & Modulus `|f(x)|`",
+            "crit": "A, C",
             "paragraphs": [
-                "To graph a system of linear constraints: (1) draw each boundary line `ax + by = c` (**solid** for `\u2264, \u2265`; **dashed** for `<, >`); (2) test `(0, 0)` (or `(1, 0)` if the line passes through the origin) to identify the true half-plane; (3) label the intersection **`R` (Feasible Region)** clearly and solve pairs of boundary lines simultaneously to get **exact vertex coordinates**!",
+                "A **relation** is any set of ordered pairs `(x, y)`; it is a **function** iff every input `x` maps to **at most one** output `y` (**Vertical Line Test** — e.g., circle `x^2 + y^2 = 9` fails, whereas `y = x^2` passes as a many-to-one function!).\n"
+                "\u2022 **`[EXTENDED]` Natural Domain & Range:** Unless restricted, `Dom(f)` excludes division by zero (`Q(x) \u2260 0`), negative even radicands (`g(x) \u2265 0` inside `\u221ag(x)`), and non-positive logarithm arguments (`h(x) > 0` inside `log h(x)`). A **sign diagram** marks zeros (`0`) and vertical asymptotes (`undefined` dashed ticks) along a number line to display `+` and `-` intervals at a glance.\n"
+                "\u2022 **`[EXTENDED]` Modulus Transformations:** **`y = |f(x)|`** keeps points where `f(x) \u2265 0` unchanged and **reflects negative dips below the `x`-axis upward** across `y = 0`; **`y = f(|x|)`** erases `x < 0` and mirrors the right half (`x \u2265 0`) symmetrically across the `y`-axis!",
             ],
             "key_terms": [
-                ("Feasible region `R`", "Convex set of all `(x, y)` satisfying every inequality constraint simultaneously."),
-                ("Binding constraint", "Inequality satisfied with exact equality (`=`) at the optimal solution."),
+                ("Vertical Line Test", "Graph represents a function iff no vertical line `x = c` intersects it more than once."),
+                ("Sign diagram", "Number-line summary showing roots, undefined points, and positive/negative intervals of `f(x)`."),
             ],
         },
         {
             "num": "6.2",
-            "title": "Linear Programming, Objective Lines & Integer Lattice Care",
-            "Badge": "CRITERION A, D  \u2666  MODELS  \u2666  OPTIMIZATION",
+            "title": "`[EXTENDED]` Master Transformation Law: Translations, Reflections & Stretches",
+            "Badge": "CRITERION A, C  \u2666  REPRESENTATION  \u2666  STANDARD",
             "paragraphs": [
-                "Given linear objective **`P = ax + by`** over a bounded convex polygon `R`: list all corner vertices `(x_i, y_i)` in a table, compute `P` at each vertex, and select `P_{max}` or `P_{min}`.\n"
-                "**Criterion D Integer Trap:** If `x` and `y` count indivisible items (buses, surgeries, solar inverters) and the real optimal vertex `(4.5, 3.5)` is non-integer, **do NOT blindly round `(5, 4)`** (which may violate constraints!). Test the feasible integer lattice points `(x, y) \u2208 \u2124^2` nearest that vertex!",
+                "Starting from parent point `P(x_0, y_0)` on `y = f(x)`:\n"
+                "\u2022 **Translation `(h, k)`:** `y = f(x - h) + k \u2192 (x_0 + h, y_0 + k)`.\n"
+                "\u2022 **Reflections:** `y = -f(x)` reflects in the **`x`-axis** `(x_0, -y_0)`; `y = f(-x)` reflects in the **`y`-axis** `(-x_0, y_0)`.\n"
+                "\u2022 **Stretches:** `y = a f(x)` stretches **vertically** by factor `|a|` (`(x_0, a y_0)`); `y = f(bx)` stretches **horizontally** parallel to the `x`-axis by factor **`1/|b|`** (`(x_0 / b, y_0)`)!",
+            ],
+            "key_terms": [
+                ("Horizontal scale factor", "`y = f(bx)` scales all `x`-coordinates by `1/b` (NOT `b`!)."),
+                ("Invariant point", "Point unchanged by a transformation (e.g., `x`-intercepts under `y = a f(x)`)."),
             ],
         },
         {
             "num": "6.3",
-            "title": "`[EXTENDED]` Quadratic & Factored Polynomial Sign-Chart Inequalities",
-            "Badge": "CRITERION A, C  \u2666  SYSTEMS  \u2666  [EXTENDED]",
+            "title": "`[EXTENDED]` Composite Functions `(f \u2218 g)(x) = f(g(x))`",
+            "Badge": "CRITERION A, C  \u2666  RELATIONSHIPS  \u2666  [EXTENDED]",
             "paragraphs": [
-                "To solve `ax^2 + bx + c > 0` (`a > 0`) with real roots `r_1 < r_2`: a `+x^2` parabola dips below zero **between** the roots (`r_1 < x < r_2`) and rises above zero **outside** the roots (`x < r_1` or `x > r_2`)!\n"
-                "For higher-degree factored inequalities `(x - r_1)(x - r_2)^2(x - r_3) \u2264 0`, place all critical roots on a number line and build a **sign chart** (remembering even powers `(x - r_2)^2 \u2265 0` do NOT flip sign, though `x = r_2` satisfies `\u2264 0`!).",
+                "The composite **`(f \u2218 g)(x) = f(g(x))`** feeds `x` into **`g` FIRST**, then feeds output `g(x)` into **`f` SECOND**! Composition is **NOT commutative** (`f(g(x)) \u2260 g(f(x))` in general), and `x` belongs to `Dom(f \u2218 g)` if and only if **`x \u2208 Dom(g)` AND `g(x) \u2208 Dom(f)`**!",
             ],
             "diagram": {
-                "fn": lambda c, x, y, w, h: D.curve_graph(c, x, y, w, h, kind="parabola", coeffs=(1, -1, -6), xlim=(-4, 5), ylim=(-8, 10), label="(x+2)(x-3): <0 inside, >0 outside"),
-                "h": 58,
-                "cap": "[EXTENDED] Parabola sign geometry: x^2 - x - 6 < 0 on (-2, 3) and >= 0 on (-inf, -2] U [3, inf).",
+                "fn": lambda c, x, y, w, h: D.func_machine(c, x, y, w, h, op1="g (first!)", op2="f (second!)", inp="x", out="f(g(x))"),
+                "h": 54,
+                "cap": "[EXTENDED] Inside-out execution order of (f o g)(x) = f(g(x)): g acts first, then f.",
             },
         },
         {
             "num": "6.4",
-            "title": "`[EXTENDED]` Rational Inequalities `P(x) / Q(x) \u2264 k` (`Never Multiply by x - b!`)",
-            "Badge": "CRITERION A, C  \u2666  VALIDITY  \u2666  [EXTENDED]",
+            "title": "`[EXTENDED]` One-to-One Functions & Inverse Algebra `f^{-1}(x)`",
+            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  [EXTENDED]",
             "paragraphs": [
-                "**Cardinal Rule of Rational Inequalities:** NEVER multiply `(2x + 1)/(x - 3) \u2264 4` across by `(x - 3)`! Because `x - 3` is positive for `x > 3` and **negative** for `x < 3`, cross-multiplying destroys the `< 3` branch! Instead:\n"
-                "1. Subtract `k` to make RHS **`0`**: `P(x)/Q(x) - k \u2264 0`.\n"
-                "2. Combine into a **single simplified fraction** `N(x)/Q(x) \u2264 0`.\n"
-                "3. Mark zeros of `N(x)` (`included` for `\u2264, \u2265`) and zeros of `Q(x)` (**ALWAYS excluded open circles `\u2260 0`**!) on a sign chart!",
+                "A function `f` possesses an inverse function **`f^{-1}`** (`f(f^{-1}(x)) = x` and `f^{-1}(f(x)) = x`) **if and only if `f` is one-to-one**—meaning every horizontal line cuts `y = f(x)` **at most once** (**Horizontal Line Test**).\n"
+                "**Four-Step Inverse Algorithm:** (1) Write `y = f(x)`; (2) interchange `x \u2194 y`; (3) solve algebraically for `y = f^{-1}(x)`; (4) record **`Dom(f^{-1}) = Ran(f)`** and **`Ran(f^{-1}) = Dom(f)`**! Geometrically, `y = f^{-1}(x)` is the **exact reflection of `y = f(x)` in the mirror line `y = x`**.",
+            ],
+        },
+        {
+            "num": "6.5",
+            "title": "`[EXTENDED]` Domain Restriction & Self-Inverse Functions",
+            "Badge": "CRITERION B, C  \u2666  CHANGE  \u2666  [EXTENDED]",
+            "paragraphs": [
+                "Many-to-one quadratics `f(x) = a(x - h)^2 + k` become invertible once we **restrict the domain at the vertex `x = h`**: choosing **`x \u2265 h`** selects the right branch `f^{-1}(x) = h + \u221a((x - k)/a)`, whereas **`x \u2264 h`** selects `h - \u221a((x - k)/a)`!\n"
+                "A function satisfying **`f^{-1}(x) \u2261 f(x)`** (so `f(f(x)) = x`, graph symmetric across `y = x`, e.g., `f(x) = k/x` or `(ax + b)/(cx - a)`) is called **self-inverse**!",
             ],
         },
     ],
     "worked_examples": [
         {
-            "title": "Full Humanitarian Aid Linear Programming Optimization",
-            "problem": "A relief flight carries `x` water kits (`20 kg`, `2 m^3`, serves `12` people) and `y` medical kits (`10 kg`, `3 m^3`, serves `9` people) with caps `800 kg` and `120 m^3`. Maximise `S = 12x + 9y`.",
+            "title": "`[EXTENDED]` Natural Domain, Range & Sign Diagram of a Radical–Rational Function",
+            "problem": "Find the natural real domain of `f(x) = \u221a(x + 4) / (x - 2)` and construct the sign diagram of `g(x) = (x + 3)(x - 1) / (x - 4)`.",
             "steps": [
-                ("Simplify constraints (`x \u2265 0, y \u2265 0`)", "Mass: `20x + 10y \u2264 800 \u21d4 2x + y \u2264 80`; Volume: `2x + 3y \u2264 120`"),
-                ("Find vertices & evaluate `S = 12x + 9y`", "`(0, 0) \u2192 0`; `(40, 0) \u2192 480`; `(0, 40) \u2192 360`; intersect `2x+y=80` & `2x+3y=120 \u21d2 2y=40 \u21d2 (30, 20) \u2192 12(30)+9(20) = 540`!"),
+                ("Combine radical (`\u2265 0`) and denominator (`\u2260 0`) constraints for `f`", "`x + 4 \u2265 0 \u21d2 x \u2265 -4` AND `x - 2 \u2260 0 \u21d2 x \u2260 2`, giving `Dom(f) = [-4, 2) \u222a (2, \u221e)`!"),
+                ("Mark zeros `-3, 1` and undefined VA `4` on `g`'s sign line", "Testing `x = -4 (-), 0 (+), 2 (-), 5 (+)` gives `g(x) > 0` on `(-3, 1) \u222a (4, \u221e)` and `g(x) < 0` on `(-\u221e, -3) \u222a (1, 4)`!"),
             ],
-            "answer": "`30` water kits & `20` medical kits, serving `S_{max} = 540` people",
-            "check": "Both mass (`600 + 200 = 800 kg`) and volume (`60 + 60 = 120 m^3`) are `100%` utilised (`both binding`)!",
+            "answer": "`Dom(f) = [-4, 2) \u222a (2, \u221e)`; `g` has zeros `-3, 1`, VA `x = 4`, signs `- | + | - | +`",
+            "check": "Sign diagrams prevent every algebraic sign slip before graphing or solving Chapter 9 inequalities!",
         },
         {
-            "title": "Integer Lattice Optimization When the Real Vertex Is Fractional!",
-            "problem": "Maximise `P = 8x + 11y` for `x, y \u2208 \u2124_{\u2265 0}` subject to `2x + 3y \u2264 17` and `3x + 2y \u2264 18`.",
+            "title": "Tracking a Turning Point Through Combined Transformations",
+            "problem": "Curve `y = f(x)` has a local maximum at `M(-4, 6)`. Find the image of `M` on `y = -2 f((1/2)x - 1) + 5` (first rewrite inside as `f((1/2)(x - 2))`!).",
             "steps": [
-                ("Find real intersection first", "`6x + 9y = 51` & `6x + 4y = 36 \u21d2 5y = 15 \u21d2 y = 3, x = 4`—check `(4, 3)`: `2(4)+3(3)=17 \u2264 17`, `3(4)+2(3)=18 \u2264 18` (`exact integer!`). What if cap `1` were `16` (`(4.4, 2.4)`)? Test `(4, 2) \u2192 54`, `(3, 3) \u2192 57`, `(2, 4) \u2192 60` (`2(2)+3(4)=16 \u2713`)!"),
-                ("Compare all feasible integer candidates", "For cap `17`: `(0, 5) \u2192 55`, `(6, 0) \u2192 48`, `(4, 3) \u2192 32 + 33 = 65`"),
+                ("Factor `b = 1/2` inside `f`!", "`(1/2)x - 1 = (1/2)(x - 2)`: horizontal stretch `\u00d7 2` then shift `+2` `\u21d2 x' = 2(-4) + 2 = -6` (check: `(1/2)(-6) - 1 = -4` \u2713!)"),
+                ("Apply vertical `-2y + 5`", "`y' = -2(6) + 5 = -7` (reflection turns max into a **local minimum**!)"),
             ],
-            "answer": "`(x, y) = (4, 3)` giving `P_{max} = 65`",
-            "check": "Always verify `x, y \u2208 \u2124` explicitly when variables represent discrete units!",
+            "answer": "Local minimum at `M'(-6, -7)`",
+            "check": "Setting `(1/2)x' - 1 = -4 \u21d2 x' = -6` never misses horizontal order of operations!",
         },
         {
-            "title": "`[EXTENDED]` Solving a Non-Monic Quadratic Inequality",
-            "problem": "Solve `6 + x - 2x^2 \u2264 0` and write the solution in interval notation.",
+            "title": "`[EXTENDED]` Solving a Composite Equation `(f \u2218 g)(x) = k`",
+            "problem": "Given `f(x) = 2x - 5` and `g(x) = x^2 - 3x`, solve `(f \u2218 g)(x) = 3`.",
             "steps": [
-                ("Multiply by `-1` (FLIP `\u2264` to `\u2265`!) so leading term is `+`", "`2x^2 - x - 6 \u2265 0 \u21d2 (2x + 3)(x - 2) \u2265 0`"),
-                ("Read roots `-3/2` and `2` (`\u2265 0` = outside roots!)", "`x \u2264 -3/2` or `x \u2265 2`"),
+                ("Form `f(g(x))`", "`f(x^2 - 3x) = 2(x^2 - 3x) - 5 = 2x^2 - 6x - 5`"),
+                ("Set equal to `3` & factorise", "`2x^2 - 6x - 8 = 0 \u21d2 x^2 - 3x - 4 = 0 \u21d2 (x - 4)(x + 1) = 0 \u21d2 x = 4` or `x = -1`"),
             ],
-            "answer": "`(-\u221e, -3/2] \u222a [2, \u221e)`",
-            "check": "Test `x = 0`: `6 + 0 - 0 = 6 \u2270 0` (`0` excluded \u2713!); test `x = 3`: `6 + 3 - 18 = -9 \u2264 0` \u2713!",
+            "answer": "`x = 4` or `x = -1`",
+            "check": "`g(4) = 4 \u2192 f(4) = 3` \u2713; `g(-1) = 4 \u2192 f(4) = 3` \u2713!",
         },
         {
-            "title": "`[EXTENDED]` Rational Inequality Over a Common Denominator!",
-            "problem": "Solve `(x + 5) / (x - 1) \u2265 3`.",
+            "title": "`[EXTENDED]` Inverse of a Rational Function `(ax + b)/(cx + d)`",
+            "problem": "For `f(x) = (4x + 3)/(x - 2)` (`x \u2260 2`), find `f^{-1}(x)` and state its domain and range.",
             "steps": [
-                ("Subtract `3` (`DO NOT multiply by x - 1`!)", "`(x + 5)/(x - 1) - 3(x - 1)/(x - 1) \u2265 0 \u21d2 (-2x + 8)/(x - 1) \u2265 0`"),
-                ("Divide by `-2` (flip `\u2265` to `\u2264`!) & build sign chart", "`(x - 4)/(x - 1) \u2264 0`: critical points `x = 1` (**open, denom!**) and `x = 4` (**closed**); negative between `1` and `4`!"),
+                ("Swap `x \u2194 y` and cross-multiply", "`x = (4y + 3)/(y - 2) \u21d2 xy - 2x = 4y + 3`"),
+                ("Collect `y` on LHS & factor!", "`y(x - 4) = 2x + 3 \u21d2 f^{-1}(x) = (2x + 3)/(x - 4)`"),
             ],
-            "answer": "`1 < x \u2264 4`, i.e. `(1, 4]`",
-            "check": "Had you multiplied by `(x - 1)` carelessly, `x + 5 \u2265 3x - 3 \u21d2 x \u2264 4` would falsely include `x = 0` (`-5 \u2265 3`, FALSE!)!",
+            "answer": "`f^{-1}(x) = (2x + 3)/(x - 4)`, domain `x \u2260 4`, range `y \u2260 2`",
+            "check": "Notice `Dom(f^{-1}): x \u2260 4` matches `HA(f): y = 4`, and `Ran(f^{-1}): y \u2260 2` matches `Dom(f): x \u2260 2` \u2713!",
         },
         {
-            "title": "`[EXTENDED]` Discriminant Parameter Inequality ('Always Positive')",
-            "problem": "Find the range of values of `k` for which `x^2 + (k - 2)x + (k + 1) > 0` for **all** real `x`.",
+            "title": "`[EXTENDED]` Inverse of a Domain-Restricted Quadratic",
+            "problem": "Let `f(x) = x^2 - 6x + 11` for `x \u2264 3`. Express `f` in vertex form, state its range, and find `f^{-1}(x)` with its domain.",
             "steps": [
-                ("Upward parabola (`a = 1 > 0`) stays strictly above `x`-axis iff `\u0394 < 0`!", "`\u0394 = (k - 2)^2 - 4(1)(k + 1) < 0`"),
-                ("Expand & factor quadratic in `k`", "`k^2 - 4k + 4 - 4k - 4 = k^2 - 8k = k(k - 8) < 0 \u21d2 0 < k < 8`"),
+                ("Complete the square", "`f(x) = (x - 3)^2 + 2`; since `(x - 3)^2 \u2265 0`, `Ran(f)` is `y \u2265 2`"),
+                ("Solve `x = (y - 3)^2 + 2` choosing the `y \u2264 3` branch!", "`(y - 3)^2 = x - 2 \u21d2 y - 3 = -\u221a(x - 2)` (**minus sign** because `y \u2264 3`!) `\u21d2 f^{-1}(x) = 3 - \u221a(x - 2)`"),
             ],
-            "answer": "`0 < k < 8`",
-            "check": "Test `k = 4`: `x^2 + 2x + 5 = (x + 1)^2 + 4 \u2265 4 > 0` for all `x \u2208 \u211d` \u2713!",
+            "answer": "`f^{-1}(x) = 3 - \u221a(x - 2)` for `x \u2265 2`",
+            "check": "Test `x = 1` in `f`: `f(1) = 6`, and `f^{-1}(6) = 3 - \u221a4 = 1` \u2713 (`+` sign would give `5 \u2269 3`!).",
         },
         {
-            "title": "`[EXTENDED]` Higher-Degree Repeated-Root Sign Chart",
-            "problem": "Solve `(x + 3)(x - 1)^2(x - 4) \u2264 0`.",
+            "title": "`[EXTENDED]` Intersection of `y = f(x)` and `y = f^{-1}(x)` Shortcut!",
+            "problem": "For `f(x) = x^2 - 2x + 4` (`x \u2265 1`), find the coordinates where `y = f(x)` intersects `y = f^{-1}(x)`.",
             "steps": [
-                ("Locate zeros & multiplicities", "`x = -3` (`odd`), `x = 1` (`even—no sign flip, but equals 0!`), `x = 4` (`odd`)"),
-                ("Track signs across `(-\u221e,-3), (-3,1), (1,4), (4,\u221e)`", "`+  |  -  |  -  |  +` \u21d2 `\u2264 0` holds across the entire closed interval `[-3, 4]`!"),
+                ("Use symmetry across `y = x` (`f` strictly increasing on `x \u2265 1`)!", "Instead of squaring ugly radicals in `f(x) = f^{-1}(x)`, solve **`f(x) = x`** on `x \u2265 1`!"),
+                ("Solve `x^2 - 2x + 4 = x`", "`x^2 - 3x + 4 = 0 \u21d2 \u0394 = 9 - 16 = -7 < 0` \u21d2 **no intersection points**!"),
             ],
-            "answer": "`[-3, 4]` (note: for strict `< 0`, `x = 1` MUST be punctured out: `(-3, 1) \u222a (1, 4)`!)",
-            "check": "At `x = 1`, product equals `0` (`\u2264 0` true, `< 0` false)!",
+            "answer": "The graphs of `f` and `f^{-1}` do NOT intersect (`f(x) > x` for all `x \u2265 1`)",
+            "check": "Vertex `(1, 3)` lies strictly above `y = x`, and its reflection `(3, 1)` lies strictly below `y = x`!",
+        },
+        {
+            "title": "`[EXTENDED]` Finding Composite Domain Restrictions",
+            "problem": "Given `f(x) = \u221a(x - 4)` and `g(x) = 10 - 2x`, find `(f \u2218 g)(x)` and its largest real domain.",
+            "steps": [
+                ("Form `f(g(x))`", "`f(10 - 2x) = \u221a((10 - 2x) - 4) = \u221a(6 - 2x)`"),
+                ("Require `g(x) \u2208 Dom(f)` (`g(x) \u2265 4`)", "`6 - 2x \u2265 0 \u21d2 2x \u2264 6 \u21d2 x \u2264 3`"),
+            ],
+            "answer": "`(f \u2218 g)(x) = \u221a(6 - 2x)` with domain `(-\u221e, 3]`",
+            "check": "At `x = 4`, `g(4) = 2`, and `f(2) = \u221a(-2)` is not real \u2713!",
         },
     ],
     "mispractices": [
-        {"title": "Cross-Multiplying `(x + 5)/(x - 1) \u2265 3` by `(x - 1)`!", "work": "Wrote `x + 5 \u2265 3(x - 1) \u21d2 x \u2264 4`.", "prompt": "When `x < 1`, `x - 1` is **negative**!", "fix": "ALWAYS move everything to LHS `(\u22ef)/(x - 1) \u2265 0` and use a sign chart (or multiply by `(x - 1)^2 > 0` for `x \u2260 1`!)."},
-        {"title": "Including the Denominator Zero `[1, 4]` Instead of `(1, 4]`!", "work": "Used closed bracket `[1` because the inequality symbol was `\u2264`.", "prompt": "`x = 1` divides by ZERO!", "fix": "Denominator roots are **strictly open `( )`** regardless of `\u2264` or `\u2265`."},
-        {"title": "Writing `x^2 > 9 \u21d2 x > \u00b13` (Meaningless Notation)!", "work": "Wrote `x > \u00b13` or `-3 < x < 3`.", "prompt": "`(-4)^2 = 16 > 9`, whereas `0^2 = 0 \u226f 9`!", "fix": "Factor `(x - 3)(x + 3) > 0 \u21d2 x < -3` **or** `x > 3`."},
-        {"title": "Forgetting Non-Negativity Constraints `x \u2265 0, y \u2265 0` in Real-World LP!", "work": "Omitted `x \u2265 0, y \u2265 0`, allowing negative factory output!", "fix": "State `x \u2265 0, y \u2265 0` whenever variables represent physical quantities."},
-        {"title": "Rounding a Fractional LP Vertex Without Re-Testing Constraints!", "work": "Rounded `(4.4, 2.4)` to `(4, 3)`, which violated `2x + 3y \u2264 16` (`17 > 16`)!", "fix": "Substitute candidate integer points back into EVERY constraint inequality."},
-        {"title": "Using Solid Lines for Strict `<` or `>` Boundaries!", "work": "Drew solid line for `y < 2x + 1`.", "fix": "Dashed line = boundary excluded (`<, >`); solid line = boundary included (`\u2264, \u2265`)."},
-        {"title": "Forgetting to Flip `<` to `>` When Dividing by `-2`!", "work": "`-2x \u2264 -8 \u21d2 x \u2264 4`.", "fix": "Dividing or multiplying by a negative reverses inequality direction (`x \u2265 4`)."},
-        {"title": "Including `x = 1` in Strict `(x + 3)(x - 1)^2(x - 4) < 0`!", "work": "Reported `(-3, 4)` without removing `x = 1`.", "prompt": "At `x = 1`, `(1 - 1)^2 = 0`, and `0 < 0` is FALSE!", "fix": "Puncture even-multiplicity zeros out of strict `<` or `>` intervals."},
+        {"title": "Confusing `f^{-1}(x)` (Inverse Function) With `1 / f(x)` (Reciprocal)!", "work": "`f(x) = 3x + 2 \u21d2 f^{-1}(x) = 1/(3x + 2)`.", "prompt": "In function notation `-1` means **functional inverse**, NOT exponent `-1`!", "fix": "`f^{-1}(x) = (x - 2)/3`, whereas `(f(x))^{-1} = 1/(3x + 2)`."},
+        {"title": "Evaluating `fg(x)` Left-to-Right Instead of Inside-Out!", "work": "Computed `g(f(x))` when asked for `(f \u2218 g)(x)`.", "prompt": "`(f \u2218 g)(x)` means **`f(g(x))`**—`g` is closest to `x`!", "fix": "Always write parentheses `f(g(x))` first."},
+        {"title": "Multiplying `x` by `b` Instead of `1/b` in `y = f(bx)`!", "work": "`y = f(3x)` stretched `x`-coordinates `\u00d7 3`.", "prompt": "Solve `3x_{new} = x_{old} \u21d2 x_{new} = x_{old} / 3`!", "fix": "`y = f(bx)` has horizontal scale factor **`1/b`**."},
+        {"title": "Forgetting to Factor `b` in `f(bx - c) = f(b(x - c/b))`!", "work": "Said `f(2x - 6)` shifts right `6`.", "prompt": "`2x - 6 = 2(x - 3)`—when `x = 3`, bracket is `0`!", "fix": "Factor `b` first: stretch `1/2` then shift `+3`."},
+        {"title": "Picking `+` Automatically on `y - h = \u00b1\u221a(\u22ef)` When `Dom(f)` Was `x \u2264 h`!", "work": "Wrote `f^{-1}(x) = 3 + \u221a(x - 2)` when `Dom(f)` was `x \u2264 3`.", "prompt": "`Ran(f^{-1})` MUST equal `Dom(f)` (`\u2264 3`)!", "fix": "Match `\u00b1` to the restricted domain branch (`x \u2264 h \u2192 -`, `x \u2265 h \u2192 +`)."},
+        {"title": "Leaving `y` on BOTH Sides of Rational Inverse!", "work": "`x = (4y+3)/(y-2) \u21d2 y = x(y-2)/4 - 3/4`.", "prompt": "`f^{-1}(x)` must depend ONLY on `x`!", "fix": "Expand `xy - 2x = 4y + 3` and factor `y(x - 4) = 2x + 3`."},
+        {"title": "Writing `f^2(x) = (f(x))^2` When IB Notation Defines `f^2(x) = f(f(x))`!", "work": "Squared `f(x)` instead of composing `f` with itself.", "fix": "Check problem notation carefully: in function iteration `f^2(x) = (f \u2218 f)(x)`."},
+        {"title": "Omitting the Domain of `f^{-1}(x)`!", "work": "Wrote `f^{-1}(x) = 3 - \u221a(x - 2)` with no domain.", "fix": "Always state `Dom(f^{-1}) = Ran(f)` (`x \u2265 2`)."},
     ],
     "challenge_spotlight": {
-        "title": "`[EXTENDED]` Multiplying by the SQUARE `(x - 1)^2` Shortcut for Rational Inequalities!",
-        "problem": "Why IS it `100%` legal (for `x \u2260 1`) to multiply `(x + 5)/(x - 1) \u2265 3` by **`(x - 1)^2`**—and show it yields `(1, 4]` in two lines!",
-        "hint": "For every `x \u2260 1`, `(x - 1)^2 > 0` is **strictly positive**!",
-        "solution_outline": "For `x \u2260 1`: `(x + 5)(x - 1) \u2265 3(x - 1)^2 \u21d4 (x - 1)[(x + 5) - 3(x - 1)] \u2265 0 \u21d4 (x - 1)(8 - 2x) \u2265 0 \u21d4 (x - 1)(x - 4) \u2264 0` with `x \u2260 1 \u21d2 (1, 4]`!",
+        "title": "`[EXTENDED]` When Does `f(x) = (ax + b)/(cx + d)` Become Its Own Inverse (`f^{-1} \u2261 f`)?!",
+        "problem": "Prove that `f(x) = (ax + b)/(cx + d)` (`ad - bc \u2260 0, c \u2260 0`) is **self-inverse** if and only if **`d = -a`**!",
+        "hint": "Compare `f^{-1}(x) = (-dx + b)/(cx - a) = (dx - b)/(-cx + a)` or compute `f(f(x)) = x`!",
+        "solution_outline": "Swapping `x \u2194 y` gives `f^{-1}(x) = (-dx + b)/(cx - a) = (dx - b)/(-cx + a)`; matching `f^{-1}(x) \u2261 (ax + b)/(cx + d)` with `c \u2260 0` forces `-d = a`, i.e. **`d = -a`** (e.g., `(3x + 5)/(x - 3)`)!",
     },
-    "applications_title": "Hospital Operating-Room Scheduling, Humanitarian Cargo Routing, Diet Nutrition LP & Structural Safety Envelopes",
-    "idu": ("Individuals and Societies (Global Development — World Food Programme Nutritious Basket LP)", "Minimising daily ration cost `C = \u03a3 p_i x_i` subject to WHO minimum protein, iron, and kilocalorie constraints."),
-    "service": "Personal Project: Optimising timber cut-sheets and budget allocations for a student makerspace build.",
-    "rubrics": default_rubrics(6, "Multi-Constraint Linear Programming & Rational Sign Analysis"),
+    "applications_title": "Public-Key Cryptography (`Encryption E` & `Decryption E^{-1}`), Currency/Tax Pipelines & Signal Processing",
+    "idu": ("Design (Digital Cryptography & Reversible Ciphers)", "Modelling encryption–decryption protocols as one-to-one bijections `D = E^{-1}` so `D(E(m)) = m` recovers every plaintext message uniquely."),
+    "service": "Personal Project: Building a multi-currency + shipping + VAT composite cost calculator for a student fair-trade cooperative.",
+    "rubrics": default_rubrics(4, "Self-Inverse Rational Families & Transformation Geometry"),
     "summary": [
-        "Corner-Point Theorem: linear `P = ax + by` on a bounded convex polygon attains its extrema at polygon vertices.",
-        "Integer LP (`x, y \u2208 \u2124_{\u2265 0}`): test feasible integer lattice points near the real optimum.",
-        "**`[EXTENDED]`** Quadratic `(x - r_1)(x - r_2)`: `< 0` inside `(r_1, r_2)`, `> 0` outside `(-\u221e, r_1) \u222a (r_2, \u221e)`.",
-        "**`[EXTENDED]`** Rational inequalities: rewrite as `N(x)/Q(x) \u2276 0` (`never cross-multiply by unknown sign; exclude Q(x) = 0`).",
+        "Master mapping: `P(x_0, y_0)` on `y = f(x)` maps to `(x_0 / b + h,  a y_0 + k)` on `y = a f(b(x - h)) + k`.",
+        "**`[EXTENDED]`** Composite `(f \u2218 g)(x) = f(g(x))` executes `g` first, then `f` (`f \u2218 g \u2260 g \u2218 f`).",
+        "**`[EXTENDED]`** `f^{-1}` exists iff `f` is one-to-one (Horizontal Line Test); `Dom(f^{-1}) = Ran(f)`, `Ran(f^{-1}) = Dom(f)`, and `y = f^{-1}(x)` reflects `y = f(x)` in `y = x`.",
     ],
     "glossary": [
-        ("Linear Programming", "Optimising a linear objective `P = ax + by` subject to linear inequality constraints."),
-        ("Corner-Point Theorem", "Principle that extrema of a linear objective on a convex polygon occur at vertices."),
-        ("Sign chart", "Number-line table tracking `+ / -` signs of factors across critical zeros and poles."),
-        ("Shadow price", "Increase in `P_{max}` gained by relaxing a binding resource cap by `1` unit."),
+        ("Composite function", "`(f \u2218 g)(x) = f(g(x))`, applying `g` first and `f` to its output."),
+        ("One-to-one (injective)", "Function where `f(x_1) = f(x_2) \u21d2 x_1 = x_2` (passes Horizontal Line Test)."),
+        ("Inverse function `f^{-1}`", "Unique function satisfying `f^{-1}(f(x)) = x` and `f(f^{-1}(y)) = y`."),
+        ("Self-inverse function", "Function identical to its own inverse (`f^{-1}(x) \u2261 f(x)`, symmetric in `y = x`)."),
     ],
     "reflections": [
-        "Why did George Dantzig's `1947` Linear Programming revolution transform airlines, supply chains, and food aid worldwide?",
-        "Why is `(x + 5)/(x - 1) \u2265 3` the ultimate litmus test of algebraic discipline (`never multiplying by unknown sign`)?",
-        "How does `\u0394 < 0` connect Chapter 6 inequalities back to Chapter 3–4 polynomial geometry?",
-        "Next in Chapter 7: entering Euclidean elegance—**Circle Theorems & Formal Deductive Geometric Proof**!",
+        "Why does setting the input bracket `b(x - h)` equal to the old `x_0` clarify every horizontal transformation instantly?",
+        "Why must encryption functions in cybersecurity ALWAYS be one-to-one (`bijective`) on their message domain?",
+        "How did `Dom(f^{-1}) = Ran(f)` rescue the minus sign in `3 - \u221a(x - 2)`?",
+        "Next in Chapter 5: summing finite and **infinite** sequences—**Series, Sigma `\u03a3` Notation, `S_\u221e`, and Annuities**!",
     ],
 }
 
+QP = build_chapter_qpack(SPEC["num"], n_wes=len(SPEC["worked_examples"]))
 ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 

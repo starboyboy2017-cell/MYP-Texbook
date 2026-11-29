@@ -1,200 +1,242 @@
-"""MYP Mathematics 5 — Chapter 07: Circle Theorems and Formal Deductive Geometric Proof."""
+"""MYP Mathematics 5 — Chapter 07: Number Sequences: Arithmetic, Quadratic, Geometric and Financial Recurrences."""
 import diagrams as D
 from qgen_myp5 import build_chapter_qpack
-from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
-
-QP = build_chapter_qpack(7)
+from chapter_builder import assemble_chapter, build_answers_table
 
 SPEC = {
     "num": 7,
-    "branch": "Geometry and Trigonometry",
-    "unit_title": "Euclidean Circle Geometry, Cyclic Invariants & Deductive Proof",
-    "title": "Circle Theorems and Formal Deductive Geometric Proof",
-    "kicker": "GEOMETRY & TRIGONOMETRY  \u00b7  STANDARD & [EXTENDED]  \u00b7  CIRCLE THEOREMS & PROOF",
-    "key_concept": "Logic",
-    "related_concepts": "Justification, Space, Equivalence",
-    "global_context": "Orientation in space and time",
-    "soi": "From the single defining symmetry that all radii of a circle are equal, deductive logic constructs an interlocking cathedral of angle and chord invariants.",
+    "branch": "Algebra",
+    "unit_title": "Explicit & Recursive Generalisation, Difference/Ratio Proofs & Sequences in Finance",
+    "title": "Number Sequences: Arithmetic, Quadratic, Geometric and Financial Recurrences",
+    "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  SEQUENCES, RECURRENCES & FINANCE",
+    "key_concept": "Relationships",
+    "related_concepts": "Patterns, Generalization, Change, Models",
+    "global_context": "Fairness and development",
+    "soi": "Generalising discrete patterns through explicit formulae and recursive laws empowers us to predict long-term change, prove structural invariants, and compare additive vs compounding financial growth.",
     "criteria": "A, B, C, D",
-    "atl_focus": "Critical-thinking (proving every circle theorem from isosceles radii `\u25b3OAP`) & Communication (exact theorem citations)",
+    "atl_focus": "Critical-thinking (Criterion B progression: Predict \u2192 Generalise \u2192 Verify \u2192 Prove/Justify!) & Self-management",
     "intro": (
-        "Why does an angle inscribed in a semicircle ALWAYS equal `90\u00b0`—and why do opposite angles of ANY cyclic "
-        "quadrilateral sum to `180\u00b0`? Chapter 7 proves every **Standard** circle theorem deductively from isosceles "
-        "radius triangles, then extends to the **`[EXTENDED]` Alternate Segment Theorem** and **Intersecting Chords / "
-        "Secant–Tangent Power of a Point (`PA \u00b7 PB = PC \u00b7 PD = PT^2`)**."
+        "Before summing infinite series in Chapter 8, how do we **predict, generalise, verify, and deductively prove** "
+        "the `n`th-term law `u_n` of **any** structured sequence—the heart of **Task 2 (`Criterion B: Investigating Patterns`)** "
+        "on the MYP 5 eAssessment?! Chapter 7 develops **explicit vs recursive sequence definitions**, **linear/arithmetic "
+        "sequences (`u_n = u_1 + (n-1)d`)**, **quadratic sequences (`u_n = an^2 + bn + c` via constant second differences `2a`)**, "
+        "**geometric sequences (`u_n = u_1 r^{n-1}`)**, and **sequences in finance** (simple interest, compound growth, "
+        "real-terms inflation, and reducing-balance depreciation)."
     ),
     "objectives": [
-        "Prove and apply the **Central Angle (`\u2220AOB = 2\u2220APB`)**, **Thales' Semicircle (`90\u00b0`)**, **Same-Segment**, and **Cyclic Quadrilateral (`\u03b1 + \u03b2 = 180\u00b0`)** theorems.",
-        "Apply **Perpendicular Bisector of a Chord**, **Tangent `\u22a5` Radius (`90\u00b0`)**, and **Two Equal Tangents from an External Point (`PA = PB`)**.",
-        "**`[EXTENDED]`** Prove and apply the **Alternate Segment Theorem** (`angle between tangent and chord = inscribed angle in alternate segment`).",
-        "**`[EXTENDED]`** Prove via `AA` similarity and apply **Intersecting Chords & Secant–Tangent Power of a Point (`PA \u00b7 PB = PC \u00b7 PD = PT^2`)**.",
+        "Distinguish **explicit (`position-to-term`)** formulae `u_n = f(n)` (`n \u2208 Z^+`) from **recursive (`term-to-term`)** relations `u_{n+1} = g(u_n)` with initial seed `u_1`.",
+        "Derive, apply, and **prove** general rules for **arithmetic (linear) sequences** `u_n = u_1 + (n - 1)d` (`constant first difference d`).",
+        "Identify, derive, verify, and **justify** `u_n = an^2 + bn + c` for **quadratic sequences** (`constant second difference \u0394^2 = 2a`).",
+        "Derive and solve **geometric sequence** models `u_n = u_1 r^{n-1}` (`using logarithms [EXTENDED] or technology for threshold index n`).",
+        "Model **financial sequences**: simple-interest arithmetic growth vs compound-interest, inflation, and depreciation geometric sequences (`[EXTENDED]` affine loan recurrences `u_{n+1} = r u_n - M`).",
     ],
-    "prior": "MYP 4 Chapter 8 (Congruence `RHS/SAS/ASA`, `AA` similarity proofs & triangle/polygon angle theorems)",
-    "warmup_diag": lambda c, x, y, w, h: D.circle_theorem(c, x, y, w, h, mode="central", labels=("128\u00b0", "64\u00b0")),
-    "warmup_diag_h": 60,
+    "prior": "MYP 4 Chapter 9 (Introductory sequence rules) & MYP 5 Chapter 3 (Exponential equations & `[EXTENDED]` logarithms)",
+    "warmup_diag": lambda c, x, y, w, h: D.tile_pattern(c, x, y, w, h, base=2, add=4, stages=3, title="Stage"),
+    "warmup_diag_h": 56,
     "explore": {
-        "title": "One Auxiliary Radius `OP` Unlocks Every Circle Theorem in Euclid Book III!",
-        "intro": "Draw a circle with centre `O` and points `A, B, P` on the circumference. Draw the auxiliary line `OP` extended to `Q`:",
+        "title": "Why Does Every Quadratic `an^2 + bn + c` Have Constant SECOND Difference Equal to `2a`?!",
+        "intro": "Compute `u_1, u_2, u_3, u_4` symbolically for ANY quadratic `u_n = an^2 + bn + c`:",
         "steps": [
-            "Because **`OA = OP = OB = r`** (`radii`), `\u25b3OAP` is isosceles (`\u2220OAP = \u2220OPA = \u03b1`) and `\u25b3OBP` is isosceles (`\u2220OBP = \u2220OPB = \u03b2`)!",
-            "By the exterior angle theorem, `\u2220AOQ = 2\u03b1` and `\u2220BOQ = 2\u03b2`!",
-            "Adding gives **`\u2220AOB = 2(\u03b1 + \u03b2) = 2\u2220APB`**—and from THIS single result follow Thales' `90\u00b0` (`180\u00b0/2`), same-segment equality, and cyclic quadrilateral `360\u00b0/2 = 180\u00b0`!",
+            "`u_1 = a + b + c`;   `u_2 = 4a + 2b + c`;   `u_3 = 9a + 3b + c`;   `u_4 = 16a + 4b + c`.",
+            "Take **first differences `\u0394_n = u_{n+1} - u_n`**: `\u0394_1 = 3a + b`, `\u0394_2 = 5a + b`, `\u0394_3 = 7a + b` (`c` vanished, and `\u0394_n` is arithmetic!).",
+            "Take **second differences `\u0394^2 = \u0394_{n+1} - \u0394_n`**: `(5a + b) - (3a + b) = 2a`, and `(7a + b) - (5a + b) = 2a` (`b` vanished too—leaving **constant `2a`** for ALL `n`!)!",
         ],
-        "conjecture": "Memorising `8` disconnected rules is fragile; seeing how ALL `8` flow from `OA = OB = OP = r` makes you unstoppable in proof questions!",
+        "conjecture": "Three anchor equations read `a, b, c` straight off the difference table: **`2a = \u0394^2`**, **`3a + b = u_2 - u_1`**, and **`a + b + c = u_1`**!",
     },
     "sections": [
         {
             "num": "7.1",
-            "title": "Arc & Inscribed-Angle Theorems (`Central, Semicircle, Same Segment, Cyclic`)",
-            "Badge": "CRITERION A, B, C  \u2666  LOGIC  \u2666  STANDARD",
+            "title": "Explicit vs Recursive Sequences & The Criterion B Proof Ladder",
+            "crit": "B, C",
             "paragraphs": [
-                "Four foundational angle theorems (always cite the bracketed reason in Criterion C proofs!):\n"
-                "1. **Angle at Centre = `2 \u00d7` Angle at Circumference** on the same arc (`\u2220AOB = 2\u2220APB`).\n"
-                "2. **Angle in a Semicircle = `90\u00b0`** (`AB` diameter `\u21d2 \u2220APB = 90\u00b0`).\n"
-                "3. **Angles in the Same Segment Are Equal** (`\u2220APB = \u2220AQB` subtended by chord `AB`).\n"
-                "4. **Opposite Angles of a Cyclic Quadrilateral Sum to `180\u00b0`** (`\u2220A + \u2220C = 180\u00b0`; hence exterior angle at `C` equals interior opposite `\u2220A`!).",
+                "A **sequence** is a function whose domain is the positive integers `Z^+ = {1, 2, 3, \u2026}`, mapping position `n` to term `u_n`:\n"
+                "\u2022 **Explicit (`closed-form`) formula:** computes any term directly from `n` (e.g., `u_n = 3n^2 - 1 \u21d2 u_{50} = 7499` in one step).\n"
+                "\u2022 **Recursive (`inductive`) relation:** specifies seed(s) `u_1` (or `u_1, u_2`) and transition law `u_{n+1} = g(u_n)` (e.g., Fibonacci `F_1 = 1, F_2 = 1, F_{n+2} = F_{n+1} + F_n`).\n"
+                "**MYP 5 Criterion B Proof Standard:** Testing `n = 1, 2, 3, 4` **verifies** a rule on examples (`Level 5–6`), whereas **proving/justifying** (`Level 7–8`) requires an algebraic or geometric structure argument showing why `u_{n+1} - u_n` (or the diagram's `n`th construction) obeys your formula for **every integer `n \u2265 1`**!",
             ],
             "key_terms": [
-                ("Cyclic quadrilateral", "Four-sided polygon with ALL four vertices lying on the circumference of one circle."),
-                ("Subtended angle", "Angle formed at `O` or `P` by rays drawn from the endpoints of chord/arc `AB`."),
+                ("Explicit rule `u_n`", "Direct position-to-term formula expressing `u_n` as a function of `n`."),
+                ("Recurrence relation", "Step-by-step rule linking `u_{n+1}` to preceding terms plus at least one initial condition."),
             ],
         },
         {
             "num": "7.2",
-            "title": "Chords, Radii & Tangent Kite Geometry (`RHS` Congruence)",
-            "Badge": "CRITERION A, C  \u2666  SPACE  \u2666  STANDARD",
+            "title": "Arithmetic (Linear) Sequences `u_n = u_1 + (n - 1)d` & Arithmetic Means",
+            "crit": "A, B, C",
             "paragraphs": [
-                "5. **Perpendicular from Centre to a Chord Bisects the Chord** (`OM \u22a5 AB \u21d4 AM = MB`, by `RHS` in `\u25b3OMA \u2245 \u25b3OMB`).\n"
-                "6. **Tangent `\u22a5` Radius at Point of Contact** (`\u2220OAT = 90\u00b0`).\n"
-                "7. **Equal Tangents from an External Point `P`:** `PA = PB`, `OP` bisects `\u2220APB` and `\u2220AOB`, and `\u2220AOB + \u2220APB = 180\u00b0` (`kite OAPB` via `RHS` congruence `\u25b3OAP \u2245 \u25b3OBP`!).",
+                "A sequence is **arithmetic** iff `u_{n+1} - u_n = d` is **constant** (`d > 0` increasing, `d < 0` decreasing). Stepping `(n - 1)` jumps of `d` from `u_1` proves:\n"
+                "**`u_n = u_1 + (n - 1)d = dn + (u_1 - d)`** (`a discrete straight line of gradient d`!).\n"
+                "Three consecutive terms `x, y, z` are in arithmetic progression iff `y - x = z - y \u21d4` **`y = (x + z) / 2`** (**arithmetic mean**). More generally, if `u_p` and `u_q` are known (`p \u2260 q`), **`d = (u_q - u_p) / (q - p)`** immediately!",
             ],
-            "diagram": {
-                "fn": lambda c, x, y, w, h: D.circle_theorem(c, x, y, w, h, mode="tangent", labels=("OAT = 90\u00b0",)),
-                "h": 58,
-                "cap": "Tangent perpendicular to radius at point of contact, forming right-angled triangle OAP.",
-            },
         },
         {
             "num": "7.3",
-            "title": "`[EXTENDED]` The Alternate Segment Theorem (Proof & Recognition)",
-            "Badge": "CRITERION B, C  \u2666  JUSTIFICATION  \u2666  [EXTENDED]",
+            "title": "Quadratic Sequences `u_n = an^2 + bn + c` & Second-Difference Proofs",
+            "crit": "A, B, C",
             "paragraphs": [
-                "**Alternate Segment Theorem:** If line `TAQ` is tangent to a circle at `A` and `AB` is a chord, then the angle **`\u2220BAQ`** between tangent and chord equals ANY inscribed angle **`\u2220ACB`** subtended by `AB` in the **alternate segment**!\n"
-                "*Three-line Proof:* Draw diameter `AD` and join `BD`. Then `\u2220ABD = 90\u00b0` (`semicircle`) and `\u2220DAQ = 90\u00b0` (`tangent \u22a5 radius`). Let `\u2220BAQ = \u03b8`: then `\u2220DAB = 90\u00b0 - \u03b8`, so in right `\u25b3ABD`, `\u2220ADB = \u03b8`—and `\u2220ACB = \u2220ADB = \u03b8` (`angles in same segment`) \u25a0!",
+                "When first differences `\u0394_1, \u0394_2, \u0394_3` are linear and **second differences `\u0394^2` are constant (`\u2260 0`)**, the sequence is **quadratic `u_n = an^2 + bn + c`**:\n"
+                "1. Solve **`2a = \u0394^2`** for `a`.\n"
+                "2. Either subtract `an^2` from `u_n` (`leaving linear residual bn + c`!) OR solve **`3a + b = u_2 - u_1`** and **`a + b + c = u_1`**.\n"
+                "3. **Always verify** on `u_4` (or `u_5`) — a `n`-value not used in the `3` equations!\n"
+                "Classic benchmark: **triangular numbers** `T_n = 1, 3, 6, 10, 15, \u2026` have `\u0394^2 = 1 \u21d2 a = 1/2`, giving **`T_n = n(n + 1) / 2 = (1/2)n^2 + (1/2)n`**!",
             ],
+            "table": {
+                "head": ["Index `n`", "`1`", "`2`", "`3`", "`4`", "Symbolic Anchor"],
+                "rows": [
+                    ["Term `u_n`", "`a + b + c`", "`4a + 2b + c`", "`9a + 3b + c`", "`16a + 4b + c`", "`a + b + c = u_1`"],
+                    ["1st Diff `\u0394`", "`3a + b`", "`5a + b`", "`7a + b`", "—", "`3a + b = u_2 - u_1`"],
+                    ["2nd Diff `\u0394^2`", "`2a`", "`2a`", "—", "—", "`2a = \u0394^2`"],
+                ],
+                "caption": "Symbolic difference table proving the three anchor formulas for u_n = an^2 + bn + c.",
+            },
         },
         {
             "num": "7.4",
-            "title": "`[EXTENDED]` Intersecting Chords & Secant–Tangent Power of a Point",
-            "Badge": "CRITERION A, B, C  \u2666  EQUIVALENCE  \u2666  [EXTENDED]",
+            "title": "Geometric Sequences `u_n = u_1 r^{n-1}` & Multiplicative Thresholds",
+            "crit": "A, B, C",
             "paragraphs": [
-                "Join `AC` and `BD` where chords `AB` and `CD` meet at `P`: `\u2220CAP = \u2220DBP` (`same segment`) and `\u2220APC = \u2220DPB` (`vertically opposite`), so **`\u25b3PAC \u223c \u25b3PDB` (`AA`)**, giving `PA / PD = PC / PB \u21d4` **`PA \u00b7 PB = PC \u00b7 PD`**!\n"
-                "For external secants `PAB`, `PCD` and tangent `PT` from outside point `P`, `AA` similarity (`via cyclic quad & alternate segment!`) gives the unified **Power of a Point Theorem**: **`PA \u00b7 PB = PC \u00b7 PD = PT^2`** (always multiply `whole external secant PB \u00d7 outside piece PA`!)!",
+                "A sequence with non-zero terms is **geometric** iff `u_{n+1} / u_n = r` (`r \u2260 0`) is **constant**:\n"
+                "**`u_n = u_1 r^{n-1}`**.\n"
+                "\u2022 `r > 1`: unbounded exponential growth (`if u_1 > 0`).     \u2022 `0 < r < 1`: monotonic decay toward `0`.\n"
+                "\u2022 `r < 0`: **alternating signs** (`+, -, +, -`, oscillating!).\n"
+                "Three positive terms `x, y, z` are in geometric progression iff `y / x = z / y \u21d4 y^2 = xz \u21d4` **`y = \u00b1\u221a(xz)`** (**geometric mean** — watch BOTH `+` and `-` signs if `r` can be negative!).",
+            ],
+            "diagram": {
+                "fn": lambda c, x, y, w, h: D.growth_curve(c, x, y, w, h, p0=100, rate=0.45, years=6, label="Geometric u_n vs Arithmetic"),
+                "h": 56,
+                "cap": "Multiplicative geometric sequences u_1 r^(n-1) overtake any additive arithmetic sequence u_1 + (n-1)d.",
+            },
+        },
+        {
+            "num": "7.5",
+            "title": "Sequences in Finance: Compound Interest, Depreciation & `[EXTENDED]` Loan Recurrences",
+            "crit": "A, D",
+            "paragraphs": [
+                "**Index Off-by-One Alert in Finance!** If `V_0 = P` is the initial deposit at **time `0` years (`before Year 1 finishes`)**, then after **`t` full years**:\n"
+                "\u2022 **Simple interest (`arithmetic`):** `V_t = P + t(P r) = P(1 + rt)` (`adds constant d = Pr each year`).\n"
+                "\u2022 **Compound interest (`geometric`):** **`V_t = P(1 + i / (100k))^{kt}`** (`i%` nominal rate compounded `k` times/yr; notice `V_t` is the **`(t + 1)`th** term `u_{t+1}` if `u_1 = V_0`!).\n"
+                "\u2022 **Reducing-balance depreciation:** **`V_t = P(1 - i / 100)^t`**.\n"
+                "\u2022 **`[EXTENDED]` Coupled Affine Recurrence (`Loans / Harvesting`):** `B_{t+1} = R \u00b7 B_t - M` (`R = 1 + i`, repayment `M`) has equilibrium fixed point `B_{eq} = M / (R - 1)` and closed form **`B_t = B_{eq} + (B_0 - B_{eq}) R^t`**!",
             ],
         },
     ],
     "worked_examples": [
         {
-            "title": "Multi-Step Central, Isosceles & Cyclic Quadrilateral Chase",
-            "problem": "Points `A, B, C, D` lie on a circle with centre `O` (`B` and `D` on opposite sides of chord `AC`). Given `\u2220OAC = 32\u00b0`, find (a) `\u2220AOC`, (b) `\u2220ABC` (major arc), and (c) `\u2220ADC` (minor arc), citing every geometric reason.",
+            "title": "Finding `u_1, d` & Membership From Two Distant Arithmetic Terms",
+            "problem": "In an arithmetic sequence, `u_5 = 23` and `u_{12} = 65`. Find (a) `d` and `u_1`, (b) `u_{30}`, and (c) whether `200` is a term of the sequence.",
             "steps": [
-                ("Use isosceles `\u25b3OAC` (`OA = OC = r`!)", "`\u2220OCA = 32\u00b0 \u21d2 \u2220AOC = 180\u00b0 - 64\u00b0 = 116\u00b0` (`isosceles triangle, equal radii`)"),
-                ("Apply Central Angle & Cyclic Quad", "(b) `\u2220ABC = 116\u00b0 / 2 = 58\u00b0` (`angle at centre = 2 \u00d7 circumference`); (c) `\u2220ADC = 180\u00b0 - 58\u00b0 = 122\u00b0` (`cyclic quadrilateral ABCD`)"),
+                ("Use `7` steps from `u_5` to `u_{12}`", "(a) `d = (65 - 23) / (12 - 5) = 42 / 7 = 6`; `u_1 = 23 - 4(6) = -1` (`so u_n = 6n - 7`)"),
+                ("Evaluate `u_{30}` & test `6n - 7 = 200` for `n \u2208 Z^+`!", "(b) `u_{30} = 6(30) - 7 = 173`; (c) `6n = 207 \u21d2 n = 34.5 \u2209 Z^+` — **NO, `200` is not in the sequence** (`u_{34} = 197, u_{35} = 203`)!"),
             ],
-            "answer": "(a) `116\u00b0`; (b) `58\u00b0`; (c) `122\u00b0`",
-            "check": "Notice reflex `\u2220AOC = 360\u00b0 - 116\u00b0 = 244\u00b0`, and `244\u00b0 / 2 = 122\u00b0 = \u2220ADC` \u2713!",
+            "answer": "(a) `d = 6, u_1 = -1`; (b) `u_{30} = 173`; (c) No (`n = 34.5 \u2209 Z^+`)",
+            "check": "Membership ALWAYS requires `n` to be a **positive integer `n \u2208 {1, 2, 3, \u2026}`**!",
         },
         {
-            "title": "Chord Length & Distance from Centre (`OM \u22a5 AB`)",
-            "problem": "A circle of radius `13 cm` contains a chord `AB` of length `24 cm`. Find the perpendicular distance `OM` from centre `O` to `AB`.",
+            "title": "Deriving, Verifying & Structurally Proving a Quadratic Sequence (`Criterion B`)",
+            "problem": "Hexagonal truss stage `n` uses `u_1 = 6, u_2 = 15, u_3 = 28, u_4 = 45` steel rods (`composed of 2n^2 diagonal struts + (3n + 1) perimeter chords`). Derive `u_n`, verify on `n = 4`, and justify structurally.",
             "steps": [
-                ("Bisect the chord (`OM \u22a5 AB \u21d2 AM = MB`)", "`AM = 24 / 2 = 12 cm`"),
-                ("Apply Pythagoras in right `\u25b3OMA`", "`OM = \u221a(13^2 - 12^2) = \u221a(169 - 144) = \u221a25 = 5 cm`"),
+                ("Compute 1st & 2nd differences", "`\u0394: 9, 13, 17` `\u2192 \u0394^2 = 4` (`constant!`) `\u21d2 2a = 4 \u21d2 a = 2`; `3(2) + b = 9 \u21d2 b = 3`; `2 + 3 + c = 6 \u21d2 c = 1 \u21d2 u_n = 2n^2 + 3n + 1`"),
+                ("Verify on `n = 4` & justify structurally", "`u_4 = 2(16) + 3(4) + 1 = 45` (`matches given 45 \u2713!`); structurally, stage `n` builds two `n \u00d7 n` rhombi (`2n^2` struts) framed by `3` rails of length `n` plus `1` end-cap (`3n + 1`), summing to `2n^2 + 3n + 1` for all `n \u2208 Z^+`!"),
             ],
-            "answer": "`OM = 5 cm`",
-            "check": "Classic `5\u201312\u201313` right triangle inside circle geometry!",
+            "answer": "`u_n = 2n^2 + 3n + 1 = (2n + 1)(n + 1)`",
+            "check": "Notice `u_1 = 3\u00d72 = 6, u_2 = 5\u00d73 = 15, u_3 = 7\u00d74 = 28, u_4 = 9\u00d75 = 45` \u2713!",
         },
         {
-            "title": "External Tangent Kite Geometry",
-            "problem": "Tangents `PA` and `PB` from `P` touch circle centre `O` (`r = 9 cm`) at `A` and `B` with `\u2220APB = 56\u00b0`. Find (a) `\u2220AOB`, (b) `\u2220OAB`, and (c) `PA` (`3 s.f.`).",
+            "title": "Geometric Sequence With Two Possible Signs for `r`!",
+            "problem": "In a geometric sequence of real numbers, `u_2 = 12` and `u_4 = 108`. Find ALL possible values of `r` and `u_7`.",
             "steps": [
-                ("Use `90\u00b0` at `A` and `B` in kite `OAPB`", "(a) `\u2220AOB = 360\u00b0 - 90\u00b0 - 90\u00b0 - 56\u00b0 = 124\u00b0`; (b) in isosceles `\u25b3OAB`, `\u2220OAB = (180\u00b0 - 124\u00b0)/2 = 28\u00b0`"),
-                ("Use right `\u25b3OAP` (`\u2220OPA = 28\u00b0`)", "(c) `tan 28\u00b0 = OA / PA = 9 / PA \u21d2 PA = 9 / tan 28\u00b0 \u2248 16.9 cm`"),
+                ("Divide `u_4 / u_2 = r^2`!", "`r^2 = 108 / 12 = 9 \u21d2 r = +3` OR **`r = -3`** (`even power admits BOTH signs!`)"),
+                ("Evaluate `u_7 = u_4 \u00b7 r^3` for each branch", "If `r = +3`: `u_7 = 108(27) = 2916`; if `r = -3`: `u_7 = 108(-27) = -2916`!"),
             ],
-            "answer": "(a) `124\u00b0`; (b) `28\u00b0`; (c) `16.9 cm`",
-            "check": "Notice `\u2220OAB = (1/2)\u2220APB = 28\u00b0` ALWAYS holds in a tangent kite!",
+            "answer": "`r = 3 \u21d2 u_7 = 2916`, OR `r = -3 \u21d2 u_7 = -2916`",
+            "check": "Sequence 1: `4, 12, 36, 108, \u2026`; Sequence 2: `-4, 12, -36, 108, \u2026` — both satisfy `u_2 = 12, u_4 = 108`!",
         },
         {
-            "title": "`[EXTENDED]` Alternate Segment & Isosceles Chord Synthesis",
-            "problem": "Line `TAQ` is tangent at `A`. Chord `AB = AC` (`isosceles \u25b3ABC` inscribed in the circle) and `\u2220BAQ = 68\u00b0`. Find all three interior angles of `\u25b3ABC`.",
+            "title": "Algebraic Parameter `k` For Consecutive Geometric Terms",
+            "problem": "The expressions `k - 1`, `2k + 2`, and `7k + 1` are consecutive terms of a geometric sequence with `r > 0`. Find `k` and common ratio `r`.",
             "steps": [
-                ("Apply Alternate Segment Theorem", "`\u2220ACB = \u2220BAQ = 68\u00b0` (`angle in alternate segment`)"),
-                ("Use `AB = AC \u21d2 \u2220ABC = \u2220ACB`", "`\u2220ABC = 68\u00b0`, so `\u2220BAC = 180\u00b0 - 2(68\u00b0) = 44\u00b0`"),
+                ("Set equal ratios `(2k + 2)/(k - 1) = (7k + 1)/(2k + 2)`", "`(2k + 2)^2 = (k - 1)(7k + 1) \u21d2 4k^2 + 8k + 4 = 7k^2 - 6k - 1`"),
+                ("Solve quadratic & check `r > 0`", "`3k^2 - 14k - 5 = (3k + 1)(k - 5) = 0 \u21d2 k = 5` (`terms 4, 12, 36 \u21d2 r = 3 > 0 \u2713`; whereas `k = -1/3` gives `-4/3, 4/3, -4/3 \u21d2 r = -1 < 0`, rejected!)."),
             ],
-            "answer": "`\u2220ACB = 68\u00b0, \u2220ABC = 68\u00b0, \u2220BAC = 44\u00b0`",
-            "check": "Also `\u2220TAP = 68\u00b0` on the other side, and `68\u00b0 + 44\u00b0 + 68\u00b0 = 180\u00b0` along straight tangent `TAQ` \u2713!",
+            "answer": "`k = 5`, `r = 3`",
+            "check": "Testing `r > 0` eliminated the alternating `r = -1` root cleanly!",
         },
         {
-            "title": "`[EXTENDED]` Secant–Tangent Power of a Point (`PT^2 = PA \u00b7 PB`)",
-            "problem": "From external point `P`, tangent `PT` has length `12 cm`, and secant `PAB` cuts the circle at `A` then `B` with `PA = 8 cm`. Find chord length `AB`.",
+            "title": "`[EXTENDED]` First Term Crossing a Threshold via Logarithms",
+            "problem": "For geometric sequence `u_n = 5 \u00d7 (1.25)^{n-1}`, find the smallest integer `n` for which `u_n > 1000`.",
             "steps": [
-                ("Apply `PT^2 = PA \u00b7 PB` (**PB is the WHOLE secant `8 + AB`, NOT `AB`!**)", "`12^2 = 8 \u00b7 PB \u21d2 144 = 8 PB \u21d2 PB = 18 cm`"),
-                ("Subtract `PA` to isolate chord `AB`", "`AB = PB - PA = 18 - 8 = 10 cm`"),
+                ("Isolate `(1.25)^{n-1} > 200` & apply `ln`", "`(n - 1) ln(1.25) > ln(200) \u21d2 n - 1 > ln(200) / ln(1.25) \u2248 23.74`"),
+                ("Add `1` & round UP to next integer", "`n > 24.74 \u21d2 n = 25`"),
             ],
-            "answer": "`AB = 10 cm`",
-            "check": "`PA \u00b7 PB = 8 \u00d7 (8 + 10) = 144 = 12^2` \u2713!",
+            "answer": "`n = 25` (`u_{24} \u2248 847.0`, `u_{25} \u2248 1058.8 > 1000`)",
+            "check": "Watch `n - 1` vs `n`: forgetting `+1` gives `n = 24` (`847 < 1000`)!",
         },
         {
-            "title": "Formal Two-Triangle Deductive Proof (`Equal Tangents PA = PB`)",
-            "problem": "Write a complete Euclidean proof that tangents `PA` and `PB` from external point `P` to circle centre `O` have equal length.",
+            "title": "Compound Depreciation & Real-Terms Purchasing Power",
+            "problem": "A CNC delivery van costs `$48,000` new (`t = 0`) and depreciates by `15%` per year (`V_t = 48000(0.85)^t`). Find (a) its value after `5` years (`nearest $10`) and (b) after how many complete years its value first falls below `$15,000`.",
             "steps": [
-                ("Construct radii `OA, OB` and line `OP`", "`\u2220OAP = \u2220OBP = 90\u00b0` (`tangent \u22a5 radius`)"),
-                ("Prove `\u25b3OAP \u2245 \u25b3OBP` (`RHS`)", "Hypotenuse `OP = OP` (`common`), right angles `90\u00b0`, and `OA = OB` (`radii`). Hence `\u25b3OAP \u2245 \u25b3OBP` (`RHS`), so corresponding sides `PA = PB` \u25a0"),
+                ("Evaluate `V_5` (`multiplier r = 1 - 0.15 = 0.85`)", "(a) `V_5 = 48000 \u00d7 0.85^5 \u2248 $21,297.86 \u2248 $21,300` (`nearest $10`)"),
+                ("Solve `48000(0.85)^t < 15000` (`ln 0.85 < 0 flips < to >`!)", "(b) `0.85^t < 5/16 \u21d2 t > ln(5/16) / ln(0.85) \u2248 7.16 \u21d2 t = 8` complete years!"),
             ],
-            "answer": "Proved via `RHS` congruence of `\u25b3OAP` and `\u25b3OBP`",
-            "check": "State all `3` conditions (`R, H, S`) explicitly for full Criterion C marks!",
+            "answer": "(a) `$21,300`; (b) `8` years (`V_7 \u2248 $15,388 > $15,000`, `V_8 \u2248 $13,080 < $15,000`)",
+            "check": "Notice `V_5` uses power `5` (`NOT 4`!) because `$48,000` is `V_0` at `t = 0`!",
         },
-    ],
-    "mispractices": [
-        {"title": "Treating `OABCD` (One Vertex at Centre `O`!) as a Cyclic Quadrilateral!", "work": "Claimed `\u2220AOC + \u2220ABC = 180\u00b0` when `O` is the **centre**!", "prompt": "A cyclic quadrilateral requires **ALL FOUR** vertices on the circumference!", "fix": "Here `\u2220AOC = 2\u2220ABC` (`central angle theorem`), NOT `180\u00b0 - \u2220ABC`!"},
-        {"title": "Writing `PT^2 = PA \u00b7 AB` Instead of `PT^2 = PA \u00b7 PB` (`Outside \u00d7 Whole`)!", "work": "`12^2 = 8 \u00b7 AB \u21d2 AB = 18`.", "prompt": "Similar triangles `\u25b3PAT \u223c \u25b3PTB` use full side **`PB = PA + AB`**!", "fix": "`PT^2 = PA(PA + AB)` (**outside piece `\u00d7` whole secant**)."},
-        {"title": "Assuming a Chord Passing Near `O` Is a Diameter (`90\u00b0`) Without Proof!", "work": "Used `\u2220APB = 90\u00b0` when `AB` was not given as passing through `O`.", "fix": "Only invoke Thales' Semicircle Theorem when `AB` is explicitly a diameter (or converse when `\u2220APB = 90\u00b0`)."},
-        {"title": "Confusing Opposite Angles Sum to `180\u00b0` With 'Opposite Angles Are Equal'!", "work": "Set `\u2220A = \u2220C` in a cyclic quadrilateral (confused with parallelogram!).", "fix": "Cyclic quad: `\u2220A + \u2220C = 180\u00b0`; parallelogram: `\u2220A = \u2220C`."},
-        {"title": "Matching Alternate Segment Angle With the ADJACENT Angle Instead of the Opposite Inscribed Angle!", "work": "Equated `\u2220BAQ` to `\u2220ABC` instead of `\u2220ACB`.", "prompt": "`\u2220BAQ` is formed with chord `AB`—look across to the angle **subtended by `AB`** (`\u2220ACB`)!", "fix": "Trace the two endpoints `A, B` of the chord to the third vertex `C`: `\u2220BAQ = \u2220ACB`."},
-        {"title": "Overlooking Hidden Isosceles Radius Triangles (`OA = OB = r`)!", "work": "Got stuck because only ONE base angle `\u2220OAB` was marked.", "fix": "Mark tick-marks on EVERY radius immediately (`OA = OB = OC = r`)."},
-        {"title": "Writing Vague Reasons Like 'Circle Rule' in Criterion C Proofs!", "work": "Wrote `\u2220APB = 58\u00b0` (circle theorem).", "fix": "Name the specific theorem (`angle at centre = 2 \u00d7 angle at circumference`)."},
-        {"title": "Using Minor `\u2220AOB` Instead of Reflex `\u2220AOB` for Major-Arc Angles!", "work": "Halved `116\u00b0` instead of `244\u00b0` for an obtuse inscribed angle.", "fix": "Both angles must face the **same direction** toward the same arc!"},
+        {
+            "title": "`[EXTENDED]` Coupled Affine Loan Recurrence `B_{t+1} = 1.05 B_t - 1200`",
+            "problem": "A `$10,000` micro-enterprise loan accrues `5%` annual interest and deducts `$1200` at the end of each year: `B_0 = 10000`, `B_{t+1} = 1.05 B_t - 1200`. Find `B_1, B_2, B_3` (`nearest cent`) and the equilibrium fixed point `B_{eq}`.",
+            "steps": [
+                ("Iterate year by year", "`B_1 = 10500 - 1200 = $9300.00`; `B_2 = 1.05(9300) - 1200 = $8565.00`; `B_3 = 1.05(8565) - 1200 = $7793.25`"),
+                ("Solve `B_{eq} = 1.05 B_{eq} - 1200`", "`0.05 B_{eq} = 1200 \u21d2 B_{eq} = $24,000` (`since B_0 = 10,000 < 24,000, repayments exceed interest and pay the loan down!`)"),
+            ],
+            "answer": "`B_1 = $9300.00, B_2 = $8565.00, B_3 = $7793.25`; `B_{eq} = $24,000`",
+            "check": "Closed form `24000 + (10000 - 24000)(1.05)^3 = 24000 - 14000(1.157625) = $7793.25` \u2713!",
+        },
     ],
     "challenge_spotlight": {
-        "title": "`[EXTENDED]` Earth's Horizon Distance `d = \u221a(2Rh + h^2)` From Secant–Tangent Power of a Point!",
-        "problem": "Stand atop a lighthouse at height `h` above sea level on spherical Earth (`radius R`). Your line of sight `PT` is tangent to Earth at the horizon `T`, and secant `PAB` passes straight through Earth's centre (`PA = h`, `PB = h + 2R`)! Derive the exact horizon formula!",
-        "hint": "Apply `PT^2 = PA \u00b7 PB` directly!",
-        "solution_outline": "`d^2 = PT^2 = h(h + 2R) = 2Rh + h^2 \u21d2 d = \u221a(2Rh + h^2) \u2248 \u221a(2Rh)` for `h \u226a R` (at `R = 6371 km`, `h = 0.05 km` gives `d \u2248 25.2 km`!)!",
+        "title": "Simultaneous Arithmetic & Geometric Triples!",
+        "problem": "Three distinct numbers `a, b, c` form an **arithmetic** sequence in the order `a, b, c` (`sum = 18`), while `a, b, c + 3` form a **geometric** sequence! Find all possible triples `(a, b, c)`.",
+        "hint": "From `a + b + c = 18` and `a + c = 2b`, you know `3b = 18 \u21d2 b = 6` immediately! Write `a = 6 - d, c = 6 + d`!",
+        "solution_outline": "With `b = 6`, geometric `(6 - d), 6, (9 + d)` satisfies `6^2 = (6 - d)(9 + d) \u21d2 36 = 54 - 3d - d^2 \u21d2 d^2 + 3d - 18 = (d + 6)(d - 3) = 0`. Since `d \u2260 0`, `d = 3 \u21d2 (3, 6, 9)` (`GP: 3, 6, 12`) or `d = -6 \u21d2 (12, 6, 0)` (`GP: 12, 6, 3`)!",
     },
-    "applications_title": "Satellite Horizon Coverage, Maritime Danger-Angle Navigation (`Same-Segment Arc!`), Arch Bridges & Optical Lenses",
-    "idu": ("Individuals and Societies (History of Navigation — Horizontal Danger Angle)", "Showing how `18`th-century mariners steered safely past submerged reefs without GPS by keeping sextant angle `\u2220APB < \u03b8_{crit}` outside the reef's circumscribed danger circle!"),
-    "service": "Personal Project: Designing an amphitheatre seating arc where every seat enjoys an equal viewing angle (`same-segment theorem`) of the stage.",
-    "rubrics": default_rubrics(7, "Deductive Circle-Theorem Proofs & Horizon Geometry"),
+    "mispractices": [
+        {"title": "Using `u_1 + nd` Instead of `u_1 + (n - 1)d`!", "work": "Computed `u_{10} = 4 + 10(3) = 34` when `u_1 = 4, d = 3`.", "prompt": "Test `n = 1`: `4 + 1(3) = 7 \u2260 4`!", "fix": "Reaching `u_n` from `u_1` takes `(n - 1)` jumps: `u_{10} = 4 + 9(3) = 31`."},
+        {"title": "Setting `a = \u0394^2` Instead of `2a = \u0394^2` in Quadratic Sequences!", "work": "Found second difference `6`, wrote `u_n = 6n^2 + \u22ef`.", "prompt": "Second difference of `an^2` is **`2a`**, NOT `a`!", "fix": "`2a = 6 \u21d2 a = 3` (`so u_n = 3n^2 + bn + c`)."},
+        {"title": "Forgetting the Negative Common Ratio When `r^{even} = k`!", "work": "From `u_2 = 12, u_4 = 108`, wrote `r^2 = 9 \u21d2 r = 3` only.", "prompt": "`(-3)^2 = +9` too!", "fix": "Always keep `r = \u00b13` unless the problem explicitly restricts `r > 0` or specifies odd-indexed signs."},
+        {"title": "Off-by-One Finance Trap (`V_5 = P r^4` vs `P r^5`)!", "work": "After `5` years from `V_0 = P`, computed `P(1.04)^4`.", "prompt": "At `t = 1` year, you already multiplied by `1.04^1`!", "fix": "Initial principal at `t = 0` is `V_0 = u_1`, so after `t` full years `V_t = u_{t+1} = P r^t` (`exponent t, not t - 1`!)."},
+        {"title": "Claiming `4` Examples 'Prove' a Criterion B Formula!", "work": "'Since `u_n` works for `n = 1, 2, 3, 4`, the formula is proved for all `n`.'", "prompt": "`(n-1)(n-2)(n-3)(n-4) + 2n` matches `2n` at `n = 1..4` then jumps to `34` at `n = 5`!", "fix": "Examples **verify**; **proof** requires an algebraic/geometric derivation valid for general `n`."},
+        {"title": "Forgetting to Flip `<` When Dividing by `ln(0.85) < 0`!", "work": "`t \u00b7 ln(0.85) < ln(5/16) \u21d2 t < 7.16`.", "prompt": "For `0 < b < 1`, `ln(b)` is **negative**!", "fix": "Dividing an inequality by negative `ln(0.85)` reverses `<` to `>`: `t > 7.16 \u21d2 t = 8`."},
+        {"title": "Accepting Fractional `n = 34.5` as a Valid Sequence Term!", "work": "Concluded `200` is the `34.5`th term.", "prompt": "Sequence indices belong strictly to `Z^+ = {1, 2, 3, \u2026}`!", "fix": "`n \u2209 Z^+` proves `200` does NOT appear in the sequence."},
+        {"title": "Subtracting `15%` Five Times (`1 - 5 \u00d7 0.15 = 0.25`) for Compound Depreciation!", "work": "Computed `$48,000 \u00d7 (1 - 0.75) = $12,000`.", "prompt": "After `7` years that linear formula would make the van worth **negative** money!", "fix": "Reducing-balance depreciation multiplies by `(1 - 0.15)^5 = 0.85^5 \u2248 0.4437`."},
+    ],
+    "idu": ("Economics & Public Policy", "Thomas Malthus compared linear arithmetic agricultural growth against geometric population growth; modern central banks model wage-price inflation spirals and pension sustainability via coupled recurrences."),
+    "service": "Build a youth financial-literacy calculator comparing high-APR payday/credit-card debt (`geometric r = 1.24`) against cooperative savings (`r = 1.05`) for a school Personal or Community workshop.",
     "summary": [
-        "Arc/angle invariants: `\u2220AOB = 2\u2220APB`, semicircle `= 90\u00b0`, same-segment angles equal, cyclic quad opposite angles sum to `180\u00b0`.",
-        "Chord & tangent invariants: `OM \u22a5 AB \u21d4 AM = MB`, `tangent \u22a5 radius`, external tangents `PA = PB` (`RHS`).",
-        "**`[EXTENDED]`** Alternate Segment: tangent–chord angle `\u2220BAQ` equals inscribed angle `\u2220ACB` in alternate segment.",
-        "**`[EXTENDED]`** Power of a Point: `PA \u00b7 PB = PC \u00b7 PD` (`internal/external`) and `PT^2 = PA \u00b7 PB` (`outside \u00d7 whole`).",
+        "**Explicit vs recursive:** `u_n = f(n)` (`n \u2208 Z^+`) jumps directly to term `n`; `u_{n+1} = g(u_n)` steps iteratively from `u_1`.",
+        "**Arithmetic (linear):** Constant 1st difference `d`; **`u_n = u_1 + (n - 1)d`**; arithmetic mean `y = (x + z)/2`.",
+        "**Quadratic:** Constant 2nd difference `\u0394^2`; **`u_n = an^2 + bn + c`** with **`2a = \u0394^2`**, **`3a + b = u_2 - u_1`**, **`a + b + c = u_1`**.",
+        "**Geometric:** Constant ratio `r \u2260 0`; **`u_n = u_1 r^{n-1}`**; geometric mean `y = \u00b1\u221a(xz)`.",
+        "**Sequences in finance:** Simple interest `V_t = P(1 + rt)` (`arithmetic`); compound growth/depreciation `V_t = P(1 \u00b1 i)^t` (`geometric`, exponent `t` after `t` full years!).",
     ],
     "glossary": [
-        ("Alternate segment", "Region of the circle on the side of chord `AB` opposite to the tangent–chord acute/obtuse angle."),
-        ("Power of a point", "Invariant product `PA \u00b7 PB` (`= PT^2` externally) for secants/chords through `P`."),
-        ("Concyclic points", "Set of points that all lie on a single common circle."),
-        ("Thales' Theorem", "An angle inscribed in a semicircle is always a right angle (`90\u00b0`)."),
+        ("Sequence", "Ordered list of numbers defined as a function `u : Z^+ \u2192 R`."),
+        ("Explicit formula", "Closed-form expression giving `u_n` directly in terms of index `n`."),
+        ("Recurrence relation", "Equation defining `u_{n+1}` from one or more preceding terms plus initial condition(s)."),
+        ("Arithmetic sequence", "Linear sequence with constant common difference `d = u_{n+1} - u_n`."),
+        ("Quadratic sequence", "Polynomial degree-2 sequence `an^2 + bn + c` with constant non-zero second difference `2a`."),
+        ("Geometric sequence", "Multiplicative sequence with constant non-zero common ratio `r = u_{n+1} / u_n`."),
+        ("Arithmetic mean", "Middle value `(x + z)/2` of three terms in arithmetic progression."),
+        ("Geometric mean", "Proportional middle value `\u00b1\u221a(xz)` satisfying `y^2 = xz`."),
+        ("Reducing-balance depreciation", "Geometric asset decay `V_t = P(1 - i/100)^t`."),
+        ("Fixed point (`equilibrium`)", "Steady-state value `B_{eq}` satisfying `B_{eq} = g(B_{eq})` so `B_{t+1} = B_t`."),
     ],
     "reflections": [
-        "How did drawing ONE auxiliary line `OP` reveal that four seemingly separate circle theorems are really one theorem?",
-        "Why did `18`th-century navigators trust the Same-Segment Theorem with their ships' lives?",
-        "How does `PT^2 = h(2R + h)` compute Earth's horizon in one line without Pythagoras expansion?",
-        "Next in Chapter 8: breaking free of `90\u00b0`—**Sine Rule, Cosine Rule, Radians & Periodic Trigonometric Waves**!",
+        "Conceptual: Why does taking first differences of a polynomial sequence act like a discrete derivative (`reducing degree by 1`)?",
+        "Debatable: Should predatory high-interest consumer loans be required by law to display geometric sequence tables over `5` and `10` years?",
+        "Look Ahead: Chapter 8 sums these exact arithmetic and geometric sequences into finite series `S_n`, sigma notation `\u03a3`, and infinite convergent sums `S_\u221e`!",
     ],
 }
 
+QP = build_chapter_qpack(7, n_wes=len(SPEC["worked_examples"]))
 ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 

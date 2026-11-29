@@ -1,196 +1,242 @@
-"""MYP Mathematics 4 — Chapter 01: Fractional Indices, Surds, Bounds and Algebraic Number Proof."""
+"""MYP Mathematics 4 — Chapter 01: Number Systems, Sets, Interval Notation and Venn Diagrams."""
 import diagrams as D
 from qgen_myp4 import build_chapter_qpack
 from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
 
-QP = build_chapter_qpack(1)
 
 SPEC = {
     "num": 1,
     "branch": "Number",
-    "unit_title": "Exact Real Structure, Error Propagation & Deductive Number Proof",
-    "title": "Fractional Indices, Surds, Bounds and Algebraic Number Proof",
-    "kicker": "NUMBER  \u00b7  STANDARD & [EXTENDED]  \u00b7  INDICES, SURDS, BOUNDS & PROOF",
+    "unit_title": "Real Number Sets, Intervals & Venn Logic",
+    "title": "Number Systems, Sets, Interval Notation and Venn Diagrams",
+    "kicker": "NUMBER  \u00b7  STANDARD & [EXTENDED]  \u00b7  SETS, INTERVALS & VENN DIAGRAMS",
     "key_concept": "Form",
-    "related_concepts": "Equivalence, Approximation, Justification",
+    "related_concepts": "Representation, Equivalence, Systems",
     "global_context": "Scientific and technical innovation",
-    "soi": "Equivalent radical, exponential, and interval forms preserve mathematical precision while deductive algebraic proof establishes universal truths across all integers.",
+    "soi": "Classifying real numbers into structured sets, intervals, and Venn partitions gives every branch of Year 4 mathematics a precise, unambiguous symbolic grammar.",
     "criteria": "A, B, C, D",
-    "atl_focus": "Critical-thinking (deductive proof vs finite examples) & Communication (`[EXTENDED]` bound accuracy)",
+    "atl_focus": "Communication (precise set-builder & interval notation) & Critical-thinking (3-set Venn deduction)",
     "intro": (
-        "Opening the **MYP 4\u20135 Standard & `[EXTENDED]` pathway**, Chapter 1 elevates Year 3 indices, surds, and "
-        "error intervals to pre-Diploma rigour: solving **common-base exponential equations (`a^{f(x)} = a^{g(x)}`)**, "
-        "**`[EXTENDED]` binomial-conjugate surd rationalisation**, **multi-step upper/lower bound propagation** to a "
-        "**suitable degree of accuracy**, and **deductive parity & divisibility proofs** over `\u2124`."
+        "Welcome to the **MYP 4\u20135 Standard and `[EXTENDED]` pathway**! Before tackling surds, functions, "
+        "inequalities, and conditional probability, every mathematician needs crystal-clear fluency in the "
+        "**hierarchy of real numbers (`\u2115 \u2282 \u2124 \u2282 \u211a \u2282 \u211d` and irrationals `\u211a'`)**, "
+        "**converting recurring decimals to exact fractions**, **set-builder and interval notation (`[a, b)`, `(-\u221e, c]`)**, "
+        "**set operations & De Morgan's laws**, and **two- and three-set Venn diagram problem solving**."
     ),
     "objectives": [
-        "Solve exponential equations by rewriting powers to a common prime base (`8^{x-1} = 4^{x+2} \u21d2 2^{3x-3} = 2^{2x+4}`).",
-        "Expand surd binomials `(a + b\u221ac)(d + e\u221ac)` and **`[EXTENDED]`** rationalise `p / (q \u00b1 r\u221as)` via difference-of-squares conjugates.",
-        "Prove parity, consecutive-integer, and divisibility theorems algebraically using `2n`, `2n + 1`, and factorised forms.",
-        "**`[EXTENDED]`** Propagate upper and lower bounds through non-linear formulas (`P = V^2/R`, `T = 2\u03c0\u221a(L/g)`) and state answers to the **most accurate agreed precision**.",
+        "Classify numbers across `\u2115, \u2124, \u211a, \u211a', \u211d` and prove algebraically that recurring decimals belong to `\u211a`.",
+        "Translate fluently between **inequalities**, **set-builder notation `{x \u2208 \u211d \u2223 \u2026}`**, **interval notation `[a, b)`**, and **number-line rays/segments**.",
+        "Evaluate **subsets (`\u2286, \u2282`)**, **complements (`A'`)**, **intersections (`A \u2229 B`)**, **unions (`A \u222a B`)**, and **De Morgan's identities**.",
+        "Solve **two-set** and **three-set Venn diagram** cardinality and algebraic region problems (`n(A \u222a B) = n(A) + n(B) - n(A \u2229 B)`).",
     ],
-    "prior": "MYP 3 Chapters 1 & 2 (Fractional indices `a^{m/n}`, surd rules & single-step rounding intervals)",
-    "warmup_diag": lambda c, x, y, w, h: D.bounds_interval(c, x, y, w, h, center="12.0 V", lo="11.5 V", hi="12.5 V", unit=""),
-    "warmup_diag_h": 58,
+    "prior": "MYP 3 Chapters 1 & 12 (Prime factorisation, integer/fraction fluency & introductory Venn diagrams)",
+    "opener_art": lambda c, x, y, w, h: D.chapter_opener_split(
+        c, x, y, w, h,
+        lambda c2, x2, y2, w2, h2: D.venn3(c2, x2, y2, w2, h2, labels=("A", "B", "C"), regions={"A": 8, "B": 6, "C": 5, "AB": 3, "BC": 2, "AC": 4, "ABC": 2, "out": 5}),
+        lambda c2, x2, y2, w2, h2: D.inequality_ray(c2, x2, y2, w2, h2, val=-1, op=">=", vmin=-5, vmax=5, label="x \u2208 [-1, \u221e)"),
+        left_title="THREE-SET VENN PARTITION",
+        right_title="INTERVAL CONTINUUM [-1, \u221e)",
+    ),
+    "warmup_diag": lambda c, x, y, w, h: D.venn2(c, x, y, w, h, label_a="A", label_b="B", only_a="11", both="7", only_b="9", outside="5"),
+    "warmup_diag_h": 60,
     "explore": {
-        "title": "Why `1,000,000` Examples Never Prove a Theorem—Yet Two Lines of Algebra Do!",
-        "intro": "Square five consecutive odd numbers (`1^2, 3^2, 5^2, 7^2, 9^2`) and divide each by `8`.",
+        "title": "Is `0.999999\u2026` Slightly Less Than `1`—Or **EXACTLY Equal to `1`**?!",
+        "intro": "Every student remembers `1/3 = 0.333\u2026`. Multiply both sides by `3`—or use algebra (`x = 0.999\u2026`)!",
         "steps": [
-            "Check `1, 9, 25, 49, 81` modulo `8`: every single remainder is **`1`**!",
-            "Write *any* odd integer as `2n + 1` (`n \u2208 \u2124`) and expand `(2n + 1)^2 = 4n^2 + 4n + 1 = 4n(n + 1) + 1`!",
-            "Why MUST one of the two consecutive integers `n` or `n + 1` be **even** (`2k`), making `4n(n + 1) = 8k`?!",
+            "Let `x = 0.9999\u2026`. Multiply by `10`: `10x = 9.9999\u2026`.",
+            "Subtract `x` from `10x`: every infinite tail digit cancels cleanly (`9.999\u2026 - 0.999\u2026 = 9`), giving `9x = 9 \u21d2 x = 1`!",
+            "Generalise: why MUST **every** repeating decimal (`like 0.272727\u2026`) simplify to a fraction `p/q \u2208 \u211a`, whereas `\u221a2` and `\u03c0` never repeat?",
         ],
-        "conjecture": "Every odd square `(2n + 1)^2 = 8k + 1` leaves remainder `1` on division by `8` for **all infinitely many** odd integers!",
+        "conjecture": "A real decimal is **rational (`\u2208 \u211a`)** if and only if its decimal expansion **terminates or eventually repeats**; non-terminating, non-repeating decimals form the **irrationals (`\u211a'`)**!",
     },
     "sections": [
         {
             "num": "1.1",
-            "title": "Common-Base Exponential Equations & Rational Index Algebra",
-            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  STANDARD",
+            "title": "The Real Number Hierarchy (`\u2115, \u2124, \u211a, \u211a', \u211d`) & Recurring Decimals",
+            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  REAL SYSTEM",
             "paragraphs": [
-                "Because `f(x) = a^x` (`a > 0, a \u2260 1`) is strictly one-to-one, **`a^{u} = a^{v} \u21d4 u = v`**! Whenever an equation mixes powers of `4, 8, 16, 1/32` (or `9, 27, 1/81`), rewrite every factor as a power of the **same prime base** (`2` or `3`), combine exponents using index laws, and equate exponents!",
+                "Every real number belongs to nested sets:\n"
+                "\u2022 **Natural numbers `\u2115 = {0, 1, 2, 3, \u2026}`** (with positive integers `\u2124^+ = {1, 2, 3, \u2026}`).\n"
+                "\u2022 **Integers `\u2124 = {\u2026, -2, -1, 0, 1, 2, \u2026}`**.\n"
+                "\u2022 **Rational numbers `\u211a = {p/q \u2223 p, q \u2208 \u2124, q \u2260 0}`**: all integers, fractions, terminating decimals, and **recurring decimals**!\n"
+                "\u2022 **Irrational numbers `\u211a'`**: non-square surds (`\u221a2, \u221a5, 1 + \u221a3`), `\u03c0`, `e`.\n"
+                "\u2022 **Real numbers `\u211d = \u211a \u222a \u211a'`** (`with \u211a \u2229 \u211a' = \u2205`).\n"
+                "**Converting recurring decimals to `p/q`:** if `k` digits repeat, multiply `x` by `10^k` so the repeating tails align, subtract `10^k x - x`, and simplify!",
             ],
             "key_terms": [
-                ("Prime-base reduction", "Rewriting `4^x, 8^y, (1/2)^z` as `2^{2x}, 2^{3y}, 2^{-z}` to equate exponents."),
-                ("Agreed accuracy", "Finest decimal/s.f. precision to which `LB` and `UB` both round identically."),
+                ("Rational vs Irrational", "`\u211a` = ratios `p/q` (`terminating/recurring`); `\u211a'` = non-repeating decimals (`\u221a3, \u03c0`)."),
+                ("Universal & Empty sets", "`U` contains all elements under consideration; `\u2205 = {}` contains `0` elements (`n(\u2205) = 0`)."),
             ],
         },
         {
             "num": "1.2",
-            "title": "Surd Algebra & `[EXTENDED]` Binomial Conjugate Rationalisation",
-            "Badge": "CRITERION A, C  \u2666  FORM  \u2666  [EXTENDED]",
+            "title": "Set-Builder Notation, Interval Notation & Number-Line Representations",
+            "Badge": "CRITERION A, C  \u2666  REPRESENTATION  \u2666  INTERVALS",
             "paragraphs": [
-                "In **`[EXTENDED]`** Mathematics, denominators of the form `p \u00b1 q\u221ar` or `\u221aa \u00b1 \u221ab` are cleared by multiplying numerator and denominator by the **conjugate** (`p \u2213 q\u221ar`), exploiting `(p - q\u221ar)(p + q\u221ar) = p^2 - q^2 r \u2208 \u211a`!",
+                "In MYP 4\u20135 Functions (Chapter 7) and Inequalities (Chapter 5), domains and ranges are written in **set-builder** (`{x \u2208 \u211d \u2223 -2 \u2264 x < 5}`) or **interval notation**:\n"
+                "\u2022 **Square bracket `[` or `]`** = endpoint **included** (`\u2264` or `\u2265`, **filled dot `\u25cf`**).\n"
+                "\u2022 **Round parenthesis `(` or `)`** = endpoint **excluded** (`<` or `>`, **open circle `\u25cb`**).\n"
+                "\u2022 **`\u00b1\u221e` ALWAYS takes a round parenthesis**: `x \u2265 3 \u2194 [3, \u221e)`, `x < -1 \u2194 (-\u221e, -1)`, `\u211d = (-\u221e, \u221e)`.\n"
+                "\u2022 **Disjoint intervals** join with union `\u222a`: `{x \u2208 \u211d \u2223 x \u2260 4} = (-\u221e, 4) \u222a (4, \u221e)`.",
             ],
             "diagram": {
-                "fn": lambda c, x, y, w, h: D.area_brackets(c, x, y, w, h, top_terms=("3", "+\u221a5"), side_terms=("3", "-\u221a5"), cells=(("9", "+3\u221a5"), ("-3\u221a5", "-5"))),
-                "h": 58,
-                "cap": "[EXTENDED] Conjugate product (3 + \u221a5)(3 - \u221a5) = 9 - 5 = 4: cross-surds cancel identically.",
+                "fn": lambda c, x, y, w, h: D.inequality_ray(c, x, y, w, h, val=2, op="<", vmin=-3, vmax=6, label="x \u2208 (-\u221e, 2)"),
+                "h": 54,
+                "cap": "Open circle at x = 2 marks strict exclusion x < 2, written (-\u221e, 2).",
             },
         },
         {
             "num": "1.3",
-            "title": "Deductive Algebraic Number Proofs (Parity, Consecutive & Multiples)",
-            "Badge": "CRITERION B, C  \u2666  JUSTIFICATION  \u2666  PROOF",
+            "title": "Subsets, Complements, Union, Intersection & De Morgan's Laws",
+            "Badge": "CRITERION A, B  \u2666  LOGIC  \u2666  SET ALGEBRA",
             "paragraphs": [
-                "Standard proof representations over `n \u2208 \u2124`:\n"
-                "\u2022 **Any even / odd integer:** `2n` / `2n + 1` (**two independent** evens/odds require **two letters** `2m` and `2n`!).\n"
-                "\u2022 **Consecutive integers:** `n, n + 1, n + 2` (consecutive evens: `2n, 2n + 2`).\n"
-                "\u2022 **Proving divisibility by `k`:** manipulate into **`k \u00d7 (integer expression)`** and state explicitly why the bracket is an integer!",
+                "\u2022 **Element vs Subset:** `3 \u2208 {1, 3, 5}` (`element`), whereas `{1, 3} \u2286 {1, 3, 5}` (`subset`; a finite set of `m` elements has **`2^m` subsets**!).\n"
+                "\u2022 **Operations inside `U`:** **Complement `A'`** (`in U, not in A`), **Intersection `A \u2229 B`** (`in BOTH A and B`), **Union `A \u222a B`** (`in A OR B or both`).\n"
+                "\u2022 **Disjoint (Mutually Exclusive) Sets:** `A \u2229 B = \u2205` (`n(A \u2229 B) = 0`).\n"
+                "\u2022 **De Morgan's Laws:** **`(A \u222a B)' = A' \u2229 B'`** (*neither `A` nor `B`*) and **`(A \u2229 B)' = A' \u222a B'`** (*not both*).",
             ],
         },
         {
             "num": "1.4",
-            "title": "`[EXTENDED]` Non-Linear Bound Propagation & Suitable Accuracy",
-            "Badge": "CRITERION A, D  \u2666  APPROXIMATION  \u2666  [EXTENDED]",
+            "title": "Two-Set Venn Diagrams & Algebraic Inclusion–Exclusion",
+            "Badge": "CRITERION A, D  \u2666  MODELS  \u2666  CARDINALITY",
             "paragraphs": [
-                "For positive measurements in `P = V^2 / R`: **`UB(P) = (UB(V))^2 / LB(R)`** and **`LB(P) = (LB(V))^2 / UB(R)`**. When asked for the value of `P` *'to a suitable degree of accuracy'*, compare `LB(P)` and `UB(P)` digit-by-digit and round to the **finest place where both round to the exact same number**!",
+                "To avoid double-counting the overlap `A \u2229 B`, always fill a Venn diagram **from the innermost intersection outward** and apply **Inclusion–Exclusion**:\n"
+                "**`n(A \u222a B) = n(A) + n(B) - n(A \u2229 B)`**   and   **`n(U) = n(A \u222a B) + n((A \u222a B)')`**.\n"
+                "When the overlap is unknown, set **`n(A \u2229 B) = x`**, write `'A only' = n(A) - x` and `'B only' = n(B) - x`, and sum all `4` disjoint regions to `n(U)`!",
             ],
+        },
+        {
+            "num": "1.5",
+            "title": "Three-Set Venn Diagrams: Region Shading & Survey Deductions",
+            "Badge": "CRITERION A, C, D  \u2666  SYSTEMS  \u2666  THREE SETS",
+            "paragraphs": [
+                "Three overlapping sets `A, B, C` inside `U` create **`8` mutually exclusive regions**. Master the Golden Rule:\n"
+                "1. Place the triple overlap **`n(A \u2229 B \u2229 C)`** first.\n"
+                "2. **Subtract `n(A \u2229 B \u2229 C)` from each pairwise overlap** `n(A \u2229 B)`, `n(B \u2229 C)`, `n(A \u2229 C)` to find the `3` 'exactly-two' petals (`A \u2229 B \u2229 C'`, etc.)!\n"
+                "3. Subtract the `3` inner pieces inside each circle from `n(A), n(B), n(C)` to get `'A only'`, `'B only'`, `'C only'`.\n"
+                "**Full Inclusion–Exclusion:** **`n(A \u222a B \u222a C) = n(A)+n(B)+n(C) - n(A\u2229B)-n(B\u2229C)-n(A\u2229C) + n(A\u2229B\u2229C)`**.",
+            ],
+            "diagram": {
+                "fn": lambda c, x, y, w, h: D.venn3(c, x, y, w, h, labels=("Drama", "Choir", "Band"), regions={"A": 9, "B": 7, "C": 6, "AB": 4, "BC": 3, "AC": 2, "ABC": 5, "out": 4}, u_total=40),
+                "h": 88,
+                "cap": "Three-set Venn partition (n(U) = 40): work strictly outward from the central triple overlap 5.",
+            },
         },
     ],
     "worked_examples": [
         {
-            "title": "Solving a Multi-Base Exponential Equation",
-            "problem": "Solve `9^{x+1} = 27^{2x-1}` without a calculator.",
+            "title": "Converting a Mixed Recurring Decimal `0.41\u03078\u0307` (`0.4181818\u2026`) to Lowest Terms",
+            "problem": "Prove algebraically that `x = 0.4181818\u2026` (`'18'` repeating, `'4'` non-repeating) is rational by writing it as a simplified fraction.",
             "steps": [
-                ("Rewrite `9 = 3^2` and `27 = 3^3`", "`(3^2)^{x+1} = (3^3)^{2x-1} \u21d2 3^{2x+2} = 3^{6x-3}`"),
-                ("Equate exponents of base `3`", "`2x + 2 = 6x - 3 \u21d2 4x = 5 \u21d2 x = 5/4 = 1.25`"),
+                ("Shift past non-repeating `'4'` (`10x`) and one full `'18'` cycle (`1000x`)", "`10x = 4.181818\u2026` and `1000x = 418.181818\u2026`"),
+                ("Subtract `1000x - 10x` to cancel the infinite `.1818\u2026` tail!", "`990x = 414 \u21d2 x = 414 / 990 = 23 / 55` (dividing by `18`)"),
             ],
-            "answer": "`x = 5/4`",
-            "check": "`9^{2.25} = 3^{4.5}` and `27^{1.5} = 3^{4.5}` \u2713!",
+            "answer": "`23 / 55`",
+            "check": "`23 \u00f7 55 = 0.4181818\u2026` \u2713!",
         },
         {
-            "title": "`[EXTENDED]` Equating Rational & Surd Parts",
-            "problem": "Given `(3 + 2\u221a5)(a - \u221a5) = 2 + b\u221a5` where `a, b \u2208 \u2124`, find `a` and `b`.",
+            "title": "Classifying Real Numbers Across `\u2115, \u2124, \u211a, \u211a', \u211d`",
+            "problem": "From the set `S = { -\u221a36,  0,  2.\u03077\u0307,  \u221a12,  \u03c0/2,  24/6 }`, list all elements belonging to `(a) \u2115`, `(b) \u2124`, `(c) \u211a`, and `(d) \u211a'`.",
             "steps": [
-                ("Expand LHS", "`3a - 3\u221a5 + 2a\u221a5 - 10 = (3a - 10) + (2a - 3)\u221a5`"),
-                ("Match rational & `\u221a5` coefficients!", "`3a - 10 = 2 \u21d2 a = 4`; then `b = 2(4) - 3 = 5`"),
+                ("Simplify disguised values FIRST!", "`-\u221a36 = -6`; `2.\u03077\u0307 = 25/9`; `\u221a12 = 2\u221a3`; `24/6 = 4`"),
+                ("Sort into nested sets", "`\u2115`: `{0, 24/6}`; `\u2124`: `{-\u221a36, 0, 24/6}`; `\u211a`: `{-\u221a36, 0, 2.\u03077\u0307, 24/6}`; `\u211a'`: `{\u221a12, \u03c0/2}`"),
             ],
-            "answer": "`a = 4, b = 5`",
-            "check": "Since `\u221a5` is irrational, `p + q\u221a5 = r + s\u221a5` (`p,q,r,s \u2208 \u211a`) forces `p = r` AND `q = s`!",
+            "answer": "`(a) {0, 24/6}`, `(b) {-\u221a36, 0, 24/6}`, `(c) {-\u221a36, 0, 2.\u03077\u0307, 24/6}`, `(d) {\u221a12, \u03c0/2}`",
+            "check": "`\u211a` and `\u211a'` partition all `6` real elements with zero overlap \u2713.",
         },
         {
-            "title": "`[EXTENDED]` Rationalising Two-Surd Denominators",
-            "problem": "Simplify `8 / (\u221a7 - \u221a3)` to exact surd form.",
+            "title": "Translating Compound Sets Into Interval Notation",
+            "problem": "Given `A = {x \u2208 \u211d \u2223 -3 \u2264 x < 4}` and `B = {x \u2208 \u211d \u2223 x > 1}`, express `(a) A \u2229 B`, `(b) A \u222a B`, and `(c) B'` in interval notation.",
             "steps": [
-                ("Multiply by `(\u221a7 + \u221a3) / (\u221a7 + \u221a3)`", "`8(\u221a7 + \u221a3) / ((\u221a7)^2 - (\u221a3)^2) = 8(\u221a7 + \u221a3) / 4`"),
-                ("Cancel factor `4`", "`2(\u221a7 + \u221a3)`"),
+                ("Overlap `A \u2229 B` (`must satisfy BOTH -3 \u2264 x < 4 AND x > 1`)", "`1 < x < 4 \u2192 (1, 4)` (note `1` is excluded from `B` and `4` is excluded from `A`!)"),
+                ("Union `A \u222a B` & Complement `B'`", "`A \u222a B = [-3, \u221e)`; Complement of `x > 1` is `x \u2264 1 \u2192 (-\u221e, 1]`!"),
             ],
-            "answer": "`2(\u221a7 + \u221a3)`",
-            "check": "`2(\u221a7+\u221a3)(\u221a7-\u221a3) = 2(7-3) = 8` \u2713.",
+            "answer": "`(a) (1, 4)`, `(b) [-3, \u221e)`, `(c) (-\u221e, 1]`",
+            "check": "Notice how complementing strict `>` flips it to inclusive `\u2264` (`]` bracket)!",
         },
         {
-            "title": "Deductive Divisibility Proof",
-            "problem": "Prove algebraically that the difference between the squares of any two consecutive odd integers is always a multiple of `8`.",
+            "title": "Set Operations & Verifying De Morgan's Law on Finite Sets",
+            "problem": "Let `U = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}`, `P = {primes in U}`, and `E = {even integers in U}`. Find `(P \u222a E)'` and verify `(P \u222a E)' = P' \u2229 E'`.",
             "steps": [
-                ("Let consecutive odds be `2n - 1` and `2n + 1` (`n \u2208 \u2124`)", "`(2n + 1)^2 - (2n - 1)^2 = (4n^2 + 4n + 1) - (4n^2 - 4n + 1) = 8n`"),
-                ("Conclude deductively", "Since `n \u2208 \u2124`, `8n` is `8 \u00d7 (integer)`, hence always a multiple of `8` \u25a0"),
+                ("List `P` and `E` (`remember 1 is NOT prime, 2 IS prime!`)", "`P = {2, 3, 5, 7}`, `E = {2, 4, 6, 8, 10}` \u21d2 `P \u222a E = {2, 3, 4, 5, 6, 7, 8, 10}`"),
+                ("Complement in `U` & De Morgan check", "`(P \u222a E)' = {1, 9}`; meanwhile `P' = {1,4,6,8,9,10}` and `E' = {1,3,5,7,9}` \u21d2 `P' \u2229 E' = {1, 9}` \u2713!"),
             ],
-            "answer": "`(2n+1)^2 - (2n-1)^2 \u2261 8n`",
-            "check": "Test `n=3`: `7^2 - 5^2 = 49 - 25 = 24 = 8(3)` \u2713.",
+            "answer": "`(P \u222a E)' = P' \u2229 E' = {1, 9}`",
+            "check": "Odd non-primes in `1..10` are indeed `{1, 9}`!",
         },
         {
-            "title": "`[EXTENDED]` Bound Propagation & Suitable Degree of Accuracy",
-            "problem": "Centripetal acceleration `a = v^2 / r`, where `v = 14.2 m/s` (`1` d.p.) and `r = 8.4 m` (`1` d.p.). Find `LB(a)`, `UB(a)`, and `a` to a **suitable degree of accuracy**.",
+            "title": "Algebraic Two-Set Venn Problem (`Let Overlap = x`)",
+            "problem": "In a Year 4 cohort of `85` students, `52` study French (`F`), `44` study Spanish (`S`), and `13` study neither. Find `(a)` how many study **both** languages and `(b)` how many study **exactly one** language.",
             "steps": [
-                ("Bounds of inputs", "`v \u2208 [14.15, 14.25)`, `r \u2208 [8.35, 8.45)`"),
-                ("Compute `LB` and `UB`", "`LB = 14.15^2 / 8.45 \u2248 23.695`; `UB = 14.25^2 / 8.35 \u2248 24.319`"),
-                ("Compare rounding!", "At `2` s.f.: `23.695 \u2192 24` and `24.319 \u2192 24` (**agree!**); at `1` d.p. (`23.7` vs `24.3`) they disagree!"),
+                ("Let `n(F \u2229 S) = x`; express `'F only' = 52 - x` and `'S only' = 44 - x`", "`(52 - x) + x + (44 - x) + 13 = 85 \u21d2 109 - x = 85 \u21d2 x = 24`"),
+                ("Exactly one `= (52 - 24) + (44 - 24)`", "`28 + 20 = 48` students"),
             ],
-            "answer": "`a = 24 m/s^2` (`2` s.f., since both bounds round to `24`)",
-            "check": "Never quote `24.01 m/s^2` when uncertainty spans `0.6 m/s^2`!",
+            "answer": "`(a) 24` study both; `(b) 48` study exactly one",
+            "check": "`28 + 24 + 20 + 13 = 85` \u2713.",
         },
         {
-            "title": "Negative Fractional Index With Mixed Number!",
-            "problem": "Evaluate `(2 1/4)^{-3/2}` as an exact fraction.",
+            "title": "Full Three-Set Venn Survey Deduction (`Outward From the Centre`)",
+            "problem": "Of `60` athletes: `28` swim (`S`), `30` cycle (`C`), `26` run (`R`); `12` do `S \u2229 C`, `11` do `C \u2229 R`, `9` do `S \u2229 R`, and `5` do all three (`triathletes`). Find `(a)` how many do **none** of the three and `(b)` how many do **cycling only**.",
             "steps": [
-                ("Convert mixed number to improper fraction FIRST!", "`2 1/4 = 9/4`"),
-                ("Flip (`-`) \u2192 root (`/2`) \u2192 power (`3`)", "`(9/4)^{-3/2} = (4/9)^{3/2} = (2/3)^3 = 8/27`"),
+                ("Subtract `5` from each pairwise overlap!", "`S \u2229 C only = 12 - 5 = 7`; `C \u2229 R only = 11 - 5 = 6`; `S \u2229 R only = 9 - 5 = 4`"),
+                ("Find solo regions", "`S only = 28 - (7+5+4) = 12`; `C only = 30 - (7+5+6) = 12`; `R only = 26 - (4+5+6) = 11`"),
+                ("Sum union & subtract from `60`", "`n(S \u222a C \u222a R) = 12+12+11 + 7+6+4 + 5 = 57 \u21d2 None = 60 - 57 = 3`"),
             ],
-            "answer": "`8/27`",
-            "check": "Never apply exponents separately to `2` and `1/4` in `2 + 1/4`!",
+            "answer": "`(a) 3` do none; `(b) 12` do cycling only",
+            "check": "Inclusion–Exclusion check: `28 + 30 + 26 - 12 - 11 - 9 + 5 = 57` \u2713!",
+        },
+        {
+            "title": "Finding an Unknown Triple Overlap `x` in a `3`-Set Venn Diagram",
+            "problem": "Every one of `50` music students plays Piano (`P, 26`), Guitar (`G, 25`), or Drums (`D, 22`). Given `n(P \u2229 G) = 10`, `n(G \u2229 D) = 9`, `n(P \u2229 D) = 8`, and `n((P \u222a G \u222a D)') = 0`, find `n(P \u2229 G \u2229 D)`.",
+            "steps": [
+                ("Apply `3`-set Inclusion–Exclusion with `n(P \u222a G \u222a D) = 50` and `x = n(P \u2229 G \u2229 D)`", "`50 = (26 + 25 + 22) - (10 + 9 + 8) + x`"),
+                ("Solve for `x`", "`50 = 73 - 27 + x = 46 + x \u21d2 x = 4`"),
+            ],
+            "answer": "`n(P \u2229 G \u2229 D) = 4`",
+            "check": "`26 + 25 + 22 - 27 + 4 = 50` \u2713!",
         },
     ],
     "mispractices": [
-        {"title": "Using the SAME Letter `n` for 'Any Two Odd Numbers'!", "work": "Let the two odd numbers be `2n + 1` and `2n + 3`.", "prompt": "Wait—`2n+1` and `2n+3` are **consecutive** odds, NOT *any* two odds!", "fix": "For *any* two independent odd numbers, use **two variables** `2m + 1` and `2n + 1`!"},
-        {"title": "Multiplying Bases `2^x \u00d7 4^x = 8^{2x}`!", "work": "`2^x \u00d7 4^x = 8^{2x}`.", "prompt": "Convert `4^x = 2^{2x}`!", "fix": "`2^x \u00d7 2^{2x} = 2^{3x} = 8^x`."},
-        {"title": "Testing `n = 1, 2, 3` and Writing 'Hence Proved'!", "work": "Checked `3` numbers and claimed proof.", "prompt": "Euler's `n^2 + n + 41` is prime for `n = 0..39` and fails at `n = 40`!", "fix": "Universal proof over `\u2124` **requires general algebra**."},
-        {"title": "Writing `(2 1/4)^{1/2} = \u221a2 + \u221a(1/4)`!", "work": "Split mixed number across `+`.", "prompt": "`2 1/4` means `2 + 1/4 = 9/4`!", "fix": "Always convert mixed numbers to `9/4` first (`\u221a(9/4) = 3/2`)."},
-        {"title": "Quoting `UB` to `4` d.p. When Asked for 'Suitable Accuracy'", "work": "Gave midpoint `(LB + UB)/2 = 24.007`.", "prompt": "Check which digits are actually **certain** across `[LB, UB]`!", "fix": "Round to the finest precision where `LB` and `UB` round identically."},
-        {"title": "Forgetting to Multiply the Numerator by the Conjugate", "work": "`8/(\u221a7-\u221a3) = 8/(7-3) = 2`.", "prompt": "Multiplying denominator alone changes the number!", "fix": "Multiply by `(\u221a7+\u221a3)/(\u221a7+\u221a3) = 1`."},
-        {"title": "Using `UB / UB` for Upper Bound of a Quotient", "work": "`UB(V^2 / R) = UB(V)^2 / UB(R)`.", "prompt": "Smaller denominator \u2192 larger fraction!", "fix": "Divide `UB(V)^2` by **`LB(R)`**."},
-        {"title": "Stopping Divisibility Proof at `8n + 16` Without Factorising `8(n + 2)`", "work": "Left `8n + 16` unfactorised.", "prompt": "Make the factor `8` explicit!", "fix": "Write `= 8(n + 2)`, where `n + 2 \u2208 \u2124`."},
+        {"title": "Writing `[-2, \u221e]` With a Square Bracket on `\u221e`!", "work": "`x \u2265 -2 \u2192 [-2, \u221e]`.", "prompt": "Is `\u221e` a reachable real number?!", "fix": "`\u00b1\u221e` ALWAYS takes a round parenthesis: **`[-2, \u221e)`**!"},
+        {"title": "Forgetting to Subtract `n(A \u2229 B \u2229 C)` From Pairwise Overlaps!", "work": "Put `12` directly into the `S \u2229 C` petal when `5` were already in `S \u2229 C \u2229 R`.", "prompt": "Those `5` triathletes are ALREADY inside `n(S \u2229 C) = 12`!", "fix": "Write **`12 - 5 = 7`** in `S \u2229 C \u2229 R'`."},
+        {"title": "Calling `1` a Prime Number or Forgetting `2` Is an Even Prime!", "work": "Listed `P = {1, 3, 5, 7}`.", "prompt": "A prime has **exactly `2` distinct positive factors** (`1` has only one; `2` has `{1, 2}`)!", "fix": "Primes start `2, 3, 5, 7, 11, \u2026`."},
+        {"title": "Complementing `x > 1` as `x < 1` (`Losing Boundary Point x = 1`!)", "work": "Complement of `(1, \u221e)` written as `(-\u221e, 1)`.", "prompt": "Where did `x = 1` go?! Since `1 \u2209 (1, \u221e)`, `1` MUST belong to the complement!", "fix": "Complement of `(1, \u221e)` is **`(-\u221e, 1]`**."},
+        {"title": "Confusing `(A \u222a B)'` With `A' \u222a B'`!", "work": "Expanded `(A \u222a B)' = A' \u222a B'`.", "prompt": "Complementing flips `\u222a \u2194 \u2229` (De Morgan's Law)!", "fix": "**`(A \u222a B)' = A' \u2229 B'`**."},
+        {"title": "Multiplying `0.41818\u2026` by `100` Instead of Comparing `1000x` and `10x`!", "work": "`100x - x = 41.818\u2026 - 0.418\u2026` (tails `.818\u2026` vs `.418\u2026` DO NOT match!).", "prompt": "Align the decimal point **immediately before** and **immediately after** the repeating block!", "fix": "Use `1000x - 10x = 414 \u21d2 414/990 = 23/55`."},
+        {"title": "Confusing Element `\u2208` With Subset `\u2286` (`Writing 3 \u2286 {1, 3, 5}`)!", "work": "`3 \u2286 {1, 3, 5}`.", "prompt": "`3` is an **element**, whereas `{3}` is a **set**!", "fix": "Write `3 \u2208 {1, 3, 5}` and `{3} \u2286 {1, 3, 5}`."},
+        {"title": "Claiming `n({\u2205}) = 0` or Writing `{0}` for the Empty Set!", "work": "Wrote `\u2205 = {0}`.", "prompt": "`{0}` contains ONE element (`the number 0`)!", "fix": "The empty set is `\u2205 = {}` with `n(\u2205) = 0`."},
     ],
     "challenge_spotlight": {
-        "title": "`[EXTENDED]` Nested Radical Miracle: Simplifying `\u221a(7 + 4\u221a3)`!",
-        "problem": "Can a square root of a surd collapse into a clean surd? Prove that `\u221a(7 + 4\u221a3) = 2 + \u221a3`!",
-        "hint": "Square `(2 + \u221a3)^2` and confirm `2 + \u221a3 > 0`!",
-        "solution_outline": "`(2 + \u221a3)^2 = 4 + 4\u221a3 + 3 = 7 + 4\u221a3`! Since `2 + \u221a3 > 0`, the principal square root `\u221a(7 + 4\u221a3) = 2 + \u221a3`!",
+        "title": "Why Does a Set With `m` Elements Have Exactly `2^m` Subsets?!",
+        "problem": "List all subsets of `A = {a, b, c}` (`including \u2205 and A itself!`) and prove why ANY finite set of `m` elements has **`2^m` subsets**!",
+        "hint": "When building a subset, how many binary choices (`IN` vs `OUT`) do you make for each of the `m` elements?",
+        "solution_outline": "Each of the `m` elements independently chooses `IN` or `OUT` (`2` choices), giving `2 \u00d7 2 \u00d7 \u2026 \u00d7 2 = 2^m` subsets (`for m=3: \u2205, {a},{b},{c}, {a,b},{a,c},{b,c}, {a,b,c} = 8 = 2^3`)!",
     },
-    "applications_title": "Electrical Engineering Tolerances (`P = V^2/R`), Cryptography Number Proofs & Precision Metrology",
-    "idu": ("Sciences (Physics — Uncertainty Propagation in Lab Reports)", "Comparing worst-case interval bounds `[LB, UB]` with percentage uncertainty rules (`2 \u00d7 %\u0394V + %\u0394R`)."),
-    "service": "Community Project: Computing worst-case material bounds so timber and paint orders never run short mid-build.",
-    "rubrics": default_rubrics(1, "Circuit Power Tolerance & Consecutive-Square Proof"),
+    "applications_title": "Database SQL Joins (`INNER/OUTER`), Medical Cohort Screening, Digital Logic Gates & Domain Notation",
+    "idu": ("Digital Design (Computer Science — Boolean Logic & SQL Queries)", "Mapping `A', A \u2229 B, A \u222a B` directly onto `NOT, AND, OR` gates and relational database `JOIN / UNION` queries."),
+    "service": "Community Project: Using `3`-set Venn overlaps to audit how many households lack clean water, solar lighting, or internet access simultaneously (`Chapter 16`).",
+    "rubrics": default_rubrics(1, "Three-Set Community Access Audit & Real Number Classification"),
     "summary": [
-        "Common-base exponential law: `a^u = a^v \u21d4 u = v` (`a > 0, a \u2260 1`).",
-        "**`[EXTENDED]`** Conjugate `(p - q\u221ar)(p + q\u221ar) = p^2 - q^2 r` clears binomial surd denominators.",
-        "Algebraic proofs use `2n` (even), `2n+1` (odd), and factor `k(\u22ef)` for divisibility by `k`.",
-        "**`[EXTENDED]`** Suitable accuracy is the finest precision to which `LB` and `UB` both round identically.",
+        "Real hierarchy: `\u2115 \u2282 \u2124 \u2282 \u211a \u2282 \u211d` with `\u211d = \u211a \u222a \u211a'` and `\u211a \u2229 \u211a' = \u2205`; recurring decimals always simplify to `p/q \u2208 \u211a`.",
+        "Intervals: `[` or `]` = included (`\u2264, \u2265`); `(` or `)` = excluded (`<, >, \u00b1\u221e`).",
+        "De Morgan's Laws: `(A \u222a B)' = A' \u2229 B'` and `(A \u2229 B)' = A' \u222a B'`; a set of size `m` has `2^m` subsets.",
+        "Inclusion–Exclusion: `n(A \u222a B) = n(A)+n(B)-n(A\u2229B)`; in `3`-set Venns, fill `n(A\u2229B\u2229C)` FIRST and work outward.",
     ],
     "glossary": [
-        ("Common-base reduction", "Expressing powers of `4, 8, 16` as powers of `2` to equate exponents."),
-        ("Surd conjugate", "Expression `p \u2213 q\u221ar` paired with `p \u00b1 q\u221ar` so their product is rational."),
-        ("Deductive proof", "Logical algebraic derivation valid for every element of a domain."),
-        ("Suitable degree of accuracy", "Most precise rounding shared by both `LB` and `UB`."),
+        ("Interval notation", "Compact representation `[a, b), (-\u221e, c]` of continuous subsets of `\u211d`."),
+        ("Set-builder notation", "Rule-based specification `{x \u2208 \u211d \u2223 condition(x)}`."),
+        ("Complement (`A'`)", "Set `{x \u2208 U \u2223 x \u2209 A}` of all universal-set elements outside `A`."),
+        ("Inclusion–exclusion", "Counting principle subtracting pairwise overlaps and adding back triple overlaps."),
     ],
     "reflections": [
-        "Why must 'any two odd integers' use `2m + 1` and `2n + 1` rather than `2n + 1` and `2n + 3`?",
-        "How does reporting `a = 24 m/s^2` (`agreed precision of LB and UB`) model intellectual honesty in science?",
-        "How do common-base exponential equations prepare us for Continuous Growth & Logarithms in MYP 5?",
-        "Next in Chapter 2: putting exponential multipliers to work across Effective Annual Rates, inflation, and loan amortisation!",
+        "Conceptual: Why do `NOT / AND / OR` in Python (`not`, `and`, `or`) obey the exact same De Morgan laws as `A', \u2229, \u222a`?",
+        "Debatable: Is `\u221e` a number, a set boundary symbol, or a process of unbounded growth?",
+        "Look Ahead: Chapter 5 uses interval notation for compound inequalities, Chapter 7 for function domains, and Chapter 14 for Venn probability!",
     ],
 }
 
+QP = build_chapter_qpack(SPEC["num"], n_wes=len(SPEC["worked_examples"]))
 ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 

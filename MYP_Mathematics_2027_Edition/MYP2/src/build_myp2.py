@@ -11,18 +11,19 @@ import runner
 import qa_check
 
 CHAPTERS = [
-    ("ch01", "Ratios, Proportions and Scale Drawings", "Number"),
-    ("ch02", "Rates, Compound Measures and Direct/Inverse Proportion", "Number"),
-    ("ch03", "Rational Numbers, Integer Indices, Significant Figures and Percentage Change", "Number"),
-    ("ch04", "Algebraic Manipulation, Index Laws and Factorising Linear Expressions", "Algebra"),
-    ("ch05", "Multi-Step Linear Equations, Formulae and Inequalities", "Algebra"),
-    ("ch06", "Linear Sequences, Mappings and Straight-Line Graphs (y = mx + c)", "Algebra"),
-    ("ch07", "Geometric Reasoning: Parallel Lines, Polygon Angles and Bearings", "Geometry and Trigonometry"),
-    ("ch08", "Circles, Trapezia, Kites and Composite 2D Mensuration", "Geometry and Trigonometry"),
-    ("ch09", "3D Solids, Plans & Elevations, Surface Area and Volume of Prisms & Cylinders", "Geometry and Trigonometry"),
-    ("ch10", "Geometric Transformations: Translations, Reflections, Rotations and Enlargements", "Geometry and Trigonometry"),
-    ("ch11", "Univariate Statistics: Grouped Data, Stem-and-Leaf, Quartiles and Box Plots", "Statistics and Probability"),
-    ("ch12", "Sample-Space Grids, Tree Diagrams and Probability Simulations", "Statistics and Probability"),
+    ("ch01", "Integers, Divisibility, Prime Factorisation (HCF & LCM) and Rational Numbers", "Number"),
+    ("ch02", "Ratios, Proportions and Scale Drawings", "Number"),
+    ("ch03", "Rates, Travel Graphs, Currency Exchange and Direct/Inverse Proportion", "Number"),
+    ("ch04", "Rational Numbers, Integer Indices, Significant Figures and Percentage Change", "Number"),
+    ("ch05", "Algebraic Manipulation, Index Laws and Factorising Linear Expressions", "Algebra"),
+    ("ch06", "Multi-Step Linear Equations, Flowcharts, Formulae and Inequalities", "Algebra"),
+    ("ch07", "Linear Sequences (nth Term), Mappings and Straight-Line Graphs (y = mx + c)", "Algebra"),
+    ("ch08", "Geometric Reasoning: Parallel Lines, Triangle Proofs, Constructions and Bearings", "Geometry and Trigonometry"),
+    ("ch09", "Circles, Trapezia, Kites and Composite 2D Mensuration", "Geometry and Trigonometry"),
+    ("ch10", "3D Solids, Plans & Elevations, Surface Area and Volume of Prisms & Cylinders", "Geometry and Trigonometry"),
+    ("ch11", "Geometric Transformations: Translations, Reflections, Rotations and Enlargements", "Geometry and Trigonometry"),
+    ("ch12", "Sampling, Categorical Graphs, Grouped Data, Stem-and-Leaf and Box Plots", "Statistics and Probability"),
+    ("ch13", "Venn Diagrams, Two-Way Tables, Sample-Space Grids, Tree Diagrams and Experimental Probability", "Statistics and Probability"),
 ]
 
 
@@ -41,7 +42,7 @@ def main():
     )
     rep = qa_check.audit_book(
         level=2,
-        min_pages=400,
+        min_pages=450,
         pdf_path=out_pdf,
         docx_path=out_docx,
         chapter_modules=CHAPTERS,

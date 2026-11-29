@@ -944,14 +944,42 @@ def _ch12_item(k, marks=None):
     return qd, f"Digits `0\u2013{d_hi}` = Make (`{d_hi+1}\u20139` = Miss); `P(both) = {p_both:g}`", f"`{pct//10}` out of `10` digits (`0..{d_hi}`) give `{pct}%`; `({pct/100})^2 = {p_both:g}`."
 
 
+from qgen_myp2_enriched import (
+    gen_ch01, gen_extra_ch03, gen_extra_ch06, gen_extra_ch07,
+    gen_extra_ch08, gen_extra_ch12, gen_extra_ch13,
+    make_crit_b_new, make_crit_d_new,
+)
+
+
+def _blend(base_fn, extra_fn):
+    def _fn(k, marks=None):
+        return extra_fn(k, marks=marks) if (k % 5 == 4) else base_fn(k, marks=marks)
+    return _fn
+
+
+NEW_TO_OLD = {c: c - 1 for c in range(2, 14)}
+
 CH_GEN_MAP = {
-    1: _ch01_item, 2: _ch02_item, 3: _ch03_item, 4: _ch04_item,
-    5: _ch05_item, 6: _ch06_item, 7: _ch07_item, 8: _ch08_item,
-    9: _ch09_item, 10: _ch10_item, 11: _ch11_item, 12: _ch12_item,
+    1: gen_ch01,
+    2: _ch01_item,
+    3: _blend(_ch02_item, gen_extra_ch03),
+    4: _ch03_item,
+    5: _ch04_item,
+    6: _blend(_ch05_item, gen_extra_ch06),
+    7: _blend(_ch06_item, gen_extra_ch07),
+    8: _blend(_ch07_item, gen_extra_ch08),
+    9: _ch08_item,
+    10: _ch09_item,
+    11: _ch10_item,
+    12: _blend(_ch11_item, gen_extra_ch12),
+    13: _blend(_ch12_item, gen_extra_ch13),
 }
 
 
 def _make_crit_b(ch):
+    if ch == 1:
+        return make_crit_b_new(1)
+    ch = NEW_TO_OLD[ch]
     b_data = {
         1: [
             ("Area & Volume Scaling Under Map Scale `1 : n`",
@@ -1280,7 +1308,7 @@ def _make_crit_d(ch):
         ],
     }
     out = []
-    for idx, (title, tbl, prompt, sa, fs) in enumerate(d_data[ch], start=1):
+    for idx, (title, tbl, prompt, sa, fs) in enumerate(d_data[NEW_TO_OLD[ch]], start=1):
         qd = q(f"**Modelling Task D{idx} \u2014 {title}:** {prompt}", table_data=tbl)
         out.append((qd, sa, fs))
     return out
@@ -1325,11 +1353,11 @@ def _make_exam_qs(ch, gen_fn):
     return out
 
 
-def build_chapter_qpack(ch):
+def build_chapter_qpack(ch, n_wes=6):
     gen = CH_GEN_MAP[ch]
     base = ch * 1000
     warmup = [gen(base + 1 + i) for i in range(5)]
-    try_sets = [[gen(base + 20 + w * 10 + j) for j in range(4)] for w in range(6)]
+    try_sets = [[gen(base + 20 + w * 10 + j) for j in range(4)] for w in range(n_wes)]
     core = [gen(base + 100 + i) for i in range(25)]
     developing = [gen(base + 200 + i) for i in range(20)]
     challenge = [gen(base + 300 + i) for i in range(15)]
@@ -1338,7 +1366,7 @@ def build_chapter_qpack(ch):
     crit_a = [gen(base + 600 + i) for i in range(10)]
     crit_b = _make_crit_b(ch)
     crit_c = _make_crit_c(ch, gen)
-    crit_d = _make_crit_d(ch)
+    crit_d = make_crit_d_new(1) if ch == 1 else _make_crit_d(ch)
     exam = _make_exam_qs(ch, gen)
 
     marks_pattern = [2, 2, 2, 3, 3, 2, 3, 3]
@@ -1349,10 +1377,10 @@ def build_chapter_qpack(ch):
 
     spiral = []
     for i in range(10):
-        prev_ch = ((i % ch) + 1) if ch > 1 else 1
+        prev_ch = ((i % (ch - 1)) + 1) if ch > 1 else 1
         sq, s_sa, s_fs = CH_GEN_MAP[prev_ch](prev_ch * 1000 + 950 + ch * 13 + i)
         sq_copy = dict(sq)
-        tag = f"[Spiral \u2190 MYP 2 Ch {prev_ch}]" if ch > 1 else "[Spiral \u2190 MYP 1 Ch 6 Ratios]"
+        tag = f"[Spiral \u2190 MYP 2 Ch {prev_ch}]" if ch > 1 else "[Spiral \u2190 MYP 1 Prime Factors & Rationals]"
         sq_copy["q"] = f"**{tag}** {sq['q']}"
         spiral.append((sq_copy, s_sa, s_fs))
 

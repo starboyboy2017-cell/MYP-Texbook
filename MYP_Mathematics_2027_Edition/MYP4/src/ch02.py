@@ -1,193 +1,221 @@
-"""MYP Mathematics 4 — Chapter 02: Exponential Growth & Decay, Compound Interest, Depreciation and Finance."""
+"""MYP Mathematics 4 — Chapter 02: Fractional Indices, Surds, Bounds and Algebraic Number Proof."""
 import diagrams as D
 from qgen_myp4 import build_chapter_qpack
 from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
 
-QP = build_chapter_qpack(2)
 
 SPEC = {
     "num": 2,
     "branch": "Number",
-    "unit_title": "Exponential Multipliers, Real Returns & Loan Amortisation",
-    "title": "Exponential Growth & Decay, Compound Interest, Depreciation and Finance",
-    "kicker": "NUMBER  \u00b7  STANDARD & [EXTENDED]  \u00b7  EAR, INFLATION & AMORTISATION",
-    "key_concept": "Relationships",
-    "related_concepts": "Change, Models, Quantity",
-    "global_context": "Fairness and development",
-    "soi": "Exponential multipliers unify biological growth, radioactive decay, inflation-adjusted returns, and loan amortisation—empowering ethical and informed financial choices.",
+    "unit_title": "Exact Real Structure, Error Propagation & Deductive Number Proof",
+    "title": "Indices, Standard Form, Surds, Bounds and Algebraic Number Proof",
+    "kicker": "NUMBER  \u00b7  STANDARD & [EXTENDED]  \u00b7  INDICES, STANDARD FORM, SURDS & BOUNDS",
+    "key_concept": "Form",
+    "related_concepts": "Equivalence, Approximation, Justification",
+    "global_context": "Scientific and technical innovation",
+    "soi": "Equivalent radical, exponential, and interval forms preserve mathematical precision while deductive algebraic proof establishes universal truths across all integers.",
     "criteria": "A, B, C, D",
-    "atl_focus": "Information-literacy (comparing nominal APR vs Effective Annual Rate) & Self-management",
+    "atl_focus": "Critical-thinking (deductive proof vs finite examples) & Communication (`[EXTENDED]` bound accuracy)",
     "intro": (
-        "Advancing from MYP 3 Chapter 3's introductory compound interest, Chapter 2 builds full Year-4 fluency in "
-        "**Effective Annual Rates (`EAR`, `[EXTENDED]`)**, **Fisher's exact inflation-adjusted real return**, "
-        "**present-value discounting**, **loan amortisation recurrence schedules (`B_{n+1} = B_n(1 + r) - M`)**, and "
-        "**`[EXTENDED]` threshold-time problems** (`minimum integer years to double/halve`)."
+        "Opening the **MYP 4\u20135 Standard & `[EXTENDED]` pathway**, Chapter 2 elevates Year 3 indices, surds, and "
+        "error intervals to pre-Diploma rigour: solving **common-base exponential equations (`a^{f(x)} = a^{g(x)}`)**, "
+        "**`[EXTENDED]` binomial-conjugate surd rationalisation**, **multi-step upper/lower bound propagation** to a "
+        "**suitable degree of accuracy**, and **deductive parity & divisibility proofs** over `\u2124`."
     ),
     "objectives": [
-        "Model continuous-time/discrete exponential growth and decay `Q(t) = Q_0 (1 \u00b1 r/100)^t` and half-life/doubling models.",
-        "**`[EXTENDED]`** Compute and compare **Effective Annual Rates** `EAR = (1 + r_{nom}/(100k))^k - 1` across compounding frequencies.",
-        "Calculate **present value `P = A(1 + r/100)^{-n}`** and exact **Fisher real return `1 + r_{real} = (1 + r_{nom})/(1 + i)`**.",
-        "Trace **loan amortisation tables** month-by-month and **`[EXTENDED]`** determine minimum integer periods `n` for target multiples.",
+        "Solve exponential equations by rewriting powers to a common prime base (`8^{x-1} = 4^{x+2} \u21d2 2^{3x-3} = 2^{2x+4}`).",
+        "Expand surd binomials `(a + b\u221ac)(d + e\u221ac)` and **`[EXTENDED]`** rationalise `p / (q \u00b1 r\u221as)` via difference-of-squares conjugates.",
+        "Prove parity, consecutive-integer, and divisibility theorems algebraically using `2n`, `2n + 1`, and factorised forms.",
+        "**`[EXTENDED]`** Propagate upper and lower bounds through non-linear formulas (`P = V^2/R`, `T = 2\u03c0\u221a(L/g)`) and state answers to the **most accurate agreed precision**.",
     ],
-    "prior": "MYP 3 Chapter 3 (Compound interest `P(1+r/100)^n`, depreciation & tiered tax) and MYP 4 Chapter 1 (Exponents)",
-    "warmup_diag": lambda c, x, y, w, h: D.growth_curve(c, x, y, w, h, p0=2000, rate=0.08, years=10, label="Compound vs Inflation"),
-    "warmup_diag_h": 60,
+    "prior": "MYP 3 Chapters 1 & 2 (Fractional indices `a^{m/n}`, surd rules & single-step rounding intervals)",
+    "warmup_diag": lambda c, x, y, w, h: D.bounds_interval(c, x, y, w, h, center="12.0 V", lo="11.5 V", hi="12.5 V", unit=""),
+    "warmup_diag_h": 58,
     "explore": {
-        "title": "The Minimum-Payment Trap on a `$5,000` Credit Balance!",
-        "intro": "Suppose a credit card charges `1.5%` interest **per month** (`~19.56% EAR`!). Compare repaying `$80/month` vs `$200/month` on `$5,000`:",
+        "title": "Why `1,000,000` Examples Never Prove a Theorem—Yet Two Lines of Algebra Do!",
+        "intro": "Square five consecutive odd numbers (`1^2, 3^2, 5^2, 7^2, 9^2`) and divide each by `8`.",
         "steps": [
-            "Month 1 interest is `5000 \u00d7 0.015 = $75`! If you pay `$80`, how many dollars actually reduce your `$5,000` principal (`$80 - $75 = $5`!!)?",
-            "If instead you pay `$200`, `$125` attacks the principal in Month 1 (`25\u00d7` faster principal reduction!).",
-            "What happens if someone pays only `$70/month` (`< $75` interest)?!",
+            "Check `1, 9, 25, 49, 81` modulo `8`: every single remainder is **`1`**!",
+            "Write *any* odd integer as `2n + 1` (`n \u2208 \u2124`) and expand `(2n + 1)^2 = 4n^2 + 4n + 1 = 4n(n + 1) + 1`!",
+            "Why MUST one of the two consecutive integers `n` or `n + 1` be **even** (`2k`), making `4n(n + 1) = 8k`?!",
         ],
-        "conjecture": "In `B_{n+1} = B_n(1 + r) - M`, whenever payment `M \u2264 r B_0`, the debt **never** shrinks (`grows forever` if `M < r B_0`)!",
+        "conjecture": "Every odd square `(2n + 1)^2 = 8k + 1` leaves remainder `1` on division by `8` for **all infinitely many** odd integers!",
     },
     "sections": [
         {
             "num": "2.1",
-            "title": "`[EXTENDED]` Nominal APR vs Effective Annual Rate (`EAR`)",
-            "Badge": "CRITERION A, D  \u2666  EQUIVALENCE  \u2666  [EXTENDED]",
+            "title": "Common-Base Exponential Equations & Rational Index Algebra",
+            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  STANDARD",
             "paragraphs": [
-                "A nominal rate `r%` compounded `k` times per year multiplies your balance over `1` year by `(1 + r/(100k))^k`. Subtracting `1` gives the **Effective Annual Rate (`EAR` / `APY`)**: **`EAR = ((1 + r/(100k))^k - 1) \u00d7 100%`**. For example, `12%` compounded monthly (`1%` per month) actually yields `1.01^{12} - 1 = 12.68%`!",
+                "Because `f(x) = a^x` (`a > 0, a \u2260 1`) is strictly one-to-one, **`a^{u} = a^{v} \u21d4 u = v`**! Whenever an equation mixes powers of `4, 8, 16, 1/32` (or `9, 27, 1/81`), rewrite every factor as a power of the **same prime base** (`2` or `3`), combine exponents using index laws, and equate exponents!",
             ],
             "key_terms": [
-                ("Effective Annual Rate (`EAR`)", "True `1`-year percentage yield `((1 + r/(100k))^k - 1)\u00d7100%` after intra-year compounding."),
-                ("Fisher real return", "`r_{real} = (1 + r_{nom})/(1 + i) - 1`, exact purchasing-power gain net of inflation `i`."),
+                ("Prime-base reduction", "Rewriting `4^x, 8^y, (1/2)^z` as `2^{2x}, 2^{3y}, 2^{-z}` to equate exponents."),
+                ("Agreed accuracy", "Finest decimal/s.f. precision to which `LB` and `UB` both round identically."),
             ],
         },
         {
             "num": "2.2",
-            "title": "Present Value Discounting & Exact Inflation-Adjusted Returns",
-            "Badge": "CRITERION A, D  \u2666  MODELS  \u2666  PURCHASING POWER",
+            "title": "Surd Algebra & `[EXTENDED]` Binomial Conjugate Rationalisation",
+            "Badge": "CRITERION A, C  \u2666  FORM  \u2666  [EXTENDED]",
             "paragraphs": [
-                "Using negative exponents from Chapter 1, the **present value** needed today to fund future liability `A` in `n` years is **`P = A(1 + r/100)^{-n}`**. When nominal return is `r` and inflation is `i`, exact purchasing power multiplies by **`(1 + r)/(1 + i)`** each year (`naive r - i` is only an approximation!).",
+                "In **`[EXTENDED]`** Mathematics, denominators of the form `p \u00b1 q\u221ar` or `\u221aa \u00b1 \u221ab` are cleared by multiplying numerator and denominator by the **conjugate** (`p \u2213 q\u221ar`), exploiting `(p - q\u221ar)(p + q\u221ar) = p^2 - q^2 r \u2208 \u211a`!",
             ],
+            "diagram": {
+                "fn": lambda c, x, y, w, h: D.area_brackets(c, x, y, w, h, top_terms=("3", "+\u221a5"), side_terms=("3", "-\u221a5"), cells=(("9", "+3\u221a5"), ("-3\u221a5", "-5"))),
+                "h": 58,
+                "cap": "[EXTENDED] Conjugate product (3 + \u221a5)(3 - \u221a5) = 9 - 5 = 4: cross-surds cancel identically.",
+            },
         },
         {
             "num": "2.3",
-            "title": "Loan Amortisation Schedules (`B_{n+1} = B_n(1 + r) - M`)",
-            "Badge": "CRITERION A, C  \u2666  CHANGE  \u2666  RECURRENCE",
+            "title": "Deductive Algebraic Number Proofs (Parity, Consecutive & Multiples)",
+            "Badge": "CRITERION B, C  \u2666  JUSTIFICATION  \u2666  PROOF",
             "paragraphs": [
-                "Each period on an amortising mortgage or student loan:\n"
-                "1. **Interest charged** `I_n = r \u00d7 B_{n-1}`\n"
-                "2. **Principal repaid** `= M - I_n`\n"
-                "3. **Closing balance** `B_n = B_{n-1} + I_n - M = B_{n-1}(1 + r) - M`.\n"
-                "As `B_n` drops each month, `I_n` shrinks and the principal-repaid share of fixed payment `M` accelerates!",
+                "Standard proof representations over `n \u2208 \u2124`:\n"
+                "\u2022 **Any even / odd integer:** `2n` / `2n + 1` (**two independent** evens/odds require **two letters** `2m` and `2n`!).\n"
+                "\u2022 **Consecutive integers:** `n, n + 1, n + 2` (consecutive evens: `2n, 2n + 2`).\n"
+                "\u2022 **Proving divisibility by `k`:** manipulate into **`k \u00d7 (integer expression)`** and state explicitly why the bracket is an integer!",
             ],
         },
         {
             "num": "2.4",
-            "title": "`[EXTENDED]` Exponential Thresholds & Half-Life / Doubling Time",
-            "Badge": "CRITERION A, B  \u2666  QUANTITY  \u2666  [EXTENDED]",
+            "title": "`[EXTENDED]` Non-Linear Bound Propagation & Suitable Accuracy",
+            "Badge": "CRITERION A, D  \u2666  APPROXIMATION  \u2666  [EXTENDED]",
             "paragraphs": [
-                "To find the smallest integer year `n` where `P(1 + r/100)^n \u2265 kP`, cancel `P` first (`(1 + r/100)^n \u2265 k`—notice **`P` never affects doubling time**!) and test integer powers systematically (or preview `n \u2265 log(k)/log(1 + r/100)`, formalised in MYP 5 Chapter 2!).",
+                "For positive measurements in `P = V^2 / R`: **`UB(P) = (UB(V))^2 / LB(R)`** and **`LB(P) = (LB(V))^2 / UB(R)`**. When asked for the value of `P` *'to a suitable degree of accuracy'*, compare `LB(P)` and `UB(P)` digit-by-digit and round to the **finest place where both round to the exact same number**!",
             ],
-            "diagram": {
-                "fn": lambda c, x, y, w, h: D.curve_graph(c, x, y, w, h, kind="exp", coeffs=(100, 0.82, 0), xlim=(0, 8), ylim=(0, 110), label="V(t) = 100(0.82)^t"),
-                "h": 58,
-                "cap": "Exponential decay approaches y = 0 asymptotically without ever turning negative.",
-            },
+        },
+        {
+            "num": "2.5",
+            "title": "Standard Form (`A \u00d7 10^k`) Operations & Absolute Value (`|x|`)",
+            "Badge": "CRITERION A, C  \u2666  REPRESENTATION  \u2666  SCIENTIFIC SCALE",
+            "paragraphs": [
+                "In **scientific notation (standard form) `A \u00d7 10^k`**, the mantissa MUST satisfy **`1 \u2264 |A| < 10`** with integer `k \u2208 \u2124`:\n"
+                "\u2022 **Multiplication / Division:** multiply/divide mantissas, add/subtract powers of `10`, then **re-normalise** (`e.g. 24 \u00d7 10^7 = 2.4 \u00d7 10^8`; `0.4 \u00d7 10^{-5} = 4.0 \u00d7 10^{-6}`)!\n"
+                "\u2022 **Addition / Subtraction:** rewrite to the **same power of `10`** before adding/subtracting mantissas (`3.8 \u00d7 10^6 + 4.5 \u00d7 10^5 = (3.8 + 0.45) \u00d7 10^6 = 4.25 \u00d7 10^6`).\n"
+                "\u2022 **Absolute Value `|x|`:** distance from `0` on the real line (`|x| = x` if `x \u2265 0`, `-x` if `x < 0`), measuring **absolute error `|x_{approx} - x_{exact}|`** and **percentage error `(|x_{approx} - x_{exact}| / |x_{exact}|) \u00d7 100%`**!",
+            ],
+            "key_terms": [
+                ("Standard form (`A \u00d7 10^k`)", "Scientific representation with `1 \u2264 |A| < 10` and `k \u2208 \u2124`."),
+                ("Percentage error", "`(|approx - exact| / |exact|) \u00d7 100%`, always non-negative via `|\u00b7|`."),
+            ],
         },
     ],
     "worked_examples": [
         {
-            "title": "`[EXTENDED]` Comparing Two Loan Offers via Effective Annual Rate (`EAR`)",
-            "problem": "Lender A charges `8.2%` p.a. compounded annually. Lender B charges `8.0%` nominal p.a. compounded **monthly**. Which loan is cheaper?",
+            "title": "Solving a Multi-Base Exponential Equation",
+            "problem": "Solve `9^{x+1} = 27^{2x-1}` without a calculator.",
             "steps": [
-                ("Compute Lender B's `EAR`", "`(1 + 0.08/12)^{12} - 1 = (1.006667)^{12} - 1 \u2248 0.08300 = 8.30%`"),
-                ("Compare `8.20%` vs `8.30%`", "**Lender A (`8.20%`)** is cheaper despite the higher headline rate!"),
+                ("Rewrite `9 = 3^2` and `27 = 3^3`", "`(3^2)^{x+1} = (3^3)^{2x-1} \u21d2 3^{2x+2} = 3^{6x-3}`"),
+                ("Equate exponents of base `3`", "`2x + 2 = 6x - 3 \u21d2 4x = 5 \u21d2 x = 5/4 = 1.25`"),
             ],
-            "answer": "Lender A (`8.20% < 8.30% EAR`)",
-            "check": "Monthly compounding added `0.30` percentage points onto Lender B's nominal `8.0%`!",
+            "answer": "`x = 5/4`",
+            "check": "`9^{2.25} = 3^{4.5}` and `27^{1.5} = 3^{4.5}` \u2713!",
         },
         {
-            "title": "Exact Fisher Real Rate of Return",
-            "problem": "A bond pays `6.5%` p.a. during a year when inflation is `4.0%`. Find the exact real rate of return (`2` d.p.).",
+            "title": "`[EXTENDED]` Equating Rational & Surd Parts",
+            "problem": "Given `(3 + 2\u221a5)(a - \u221a5) = 2 + b\u221a5` where `a, b \u2208 \u2124`, find `a` and `b`.",
             "steps": [
-                ("Apply `(1 + r_{nom}) / (1 + i) - 1`", "`1.065 / 1.040 - 1 = 1.024038 - 1 = 0.024038`"),
+                ("Expand LHS", "`3a - 3\u221a5 + 2a\u221a5 - 10 = (3a - 10) + (2a - 3)\u221a5`"),
+                ("Match rational & `\u221a5` coefficients!", "`3a - 10 = 2 \u21d2 a = 4`; then `b = 2(4) - 3 = 5`"),
             ],
-            "answer": "`2.40%` (note naive `6.5% - 4.0% = 2.50%` overstates by `0.10%`!)",
-            "check": "`$100 \u2192 $106.50` buys `106.50 / 1.04 = 102.40` base-year baskets \u2713!",
+            "answer": "`a = 4, b = 5`",
+            "check": "Since `\u221a5` is irrational, `p + q\u221a5 = r + s\u221a5` (`p,q,r,s \u2208 \u211a`) forces `p = r` AND `q = s`!",
         },
         {
-            "title": "Two-Month Mortgage Amortisation Trace",
-            "problem": "A `$20,000` solar micro-grid loan charges `0.5%` per month (`6%` nominal p.a.) with `$600` monthly repayments. Find the balance after `2` months and total interest paid in those `2` months.",
+            "title": "`[EXTENDED]` Rationalising Two-Surd Denominators",
+            "problem": "Simplify `8 / (\u221a7 - \u221a3)` to exact surd form.",
             "steps": [
-                ("Month 1", "`I_1 = 20000(0.005) = $100`; `B_1 = 20000 + 100 - 600 = $19,500`"),
-                ("Month 2", "`I_2 = 19500(0.005) = $97.50`; `B_2 = 19500 + 97.50 - 600 = $18,997.50`"),
-                ("Total interest (`I_1 + I_2`)", "`100 + 97.50 = $197.50`"),
+                ("Multiply by `(\u221a7 + \u221a3) / (\u221a7 + \u221a3)`", "`8(\u221a7 + \u221a3) / ((\u221a7)^2 - (\u221a3)^2) = 8(\u221a7 + \u221a3) / 4`"),
+                ("Cancel factor `4`", "`2(\u221a7 + \u221a3)`"),
             ],
-            "answer": "`B_2 = $18,997.50`; Interest `= $197.50`",
-            "check": "`$1,200` paid `- $197.50` interest `= $1,002.50` principal reduction (`20000 - 18997.50`) \u2713!",
+            "answer": "`2(\u221a7 + \u221a3)`",
+            "check": "`2(\u221a7+\u221a3)(\u221a7-\u221a3) = 2(7-3) = 8` \u2713.",
         },
         {
-            "title": "Present Value of a University Fee Liability",
-            "problem": "Parents want `$30,000` available in `5` years in an account earning `4.5%` p.a. compounded quarterly. How much must they deposit today (`2` d.p.)?",
+            "title": "Deductive Divisibility Proof",
+            "problem": "Prove algebraically that the difference between the squares of any two consecutive odd integers is always a multiple of `8`.",
             "steps": [
-                ("Quarterly rate `4.5%/4 = 1.125%`, `kn = 20` quarters", "`P = 30000 \u00d7 (1.01125)^{-20} \u2248 30000 / 1.25075 \u2248 $23,985.60`"),
+                ("Let consecutive odds be `2n - 1` and `2n + 1` (`n \u2208 \u2124`)", "`(2n + 1)^2 - (2n - 1)^2 = (4n^2 + 4n + 1) - (4n^2 - 4n + 1) = 8n`"),
+                ("Conclude deductively", "Since `n \u2208 \u2124`, `8n` is `8 \u00d7 (integer)`, hence always a multiple of `8` \u25a0"),
             ],
-            "answer": "`$23,985.60`",
-            "check": "`23985.60 \u00d7 1.01125^{20} = $30,000.00` \u2713.",
+            "answer": "`(2n+1)^2 - (2n-1)^2 \u2261 8n`",
+            "check": "Test `n=3`: `7^2 - 5^2 = 49 - 25 = 24 = 8(3)` \u2713.",
         },
         {
-            "title": "`[EXTENDED]` Minimum Years for Depreciation Below `25%` Scrap Value",
-            "problem": "A `$48,000` electric bus battery depreciates by `18%` per year. After how many **complete years** is its value first below `$12,000`?",
+            "title": "`[EXTENDED]` Bound Propagation & Suitable Degree of Accuracy",
+            "problem": "Centripetal acceleration `a = v^2 / r`, where `v = 14.2 m/s` (`1` d.p.) and `r = 8.4 m` (`1` d.p.). Find `LB(a)`, `UB(a)`, and `a` to a **suitable degree of accuracy**.",
             "steps": [
-                ("Ratio `12000 / 48000 = 0.25`; test `0.82^n < 0.25`", "`0.82^6 \u2248 0.3040 > 0.25`; `0.82^7 \u2248 0.2493 < 0.25`!"),
+                ("Bounds of inputs", "`v \u2208 [14.15, 14.25)`, `r \u2208 [8.35, 8.45)`"),
+                ("Compute `LB` and `UB`", "`LB = 14.15^2 / 8.45 \u2248 23.695`; `UB = 14.25^2 / 8.35 \u2248 24.319`"),
+                ("Compare rounding!", "At `2` s.f.: `23.695 \u2192 24` and `24.319 \u2192 24` (**agree!**); at `1` d.p. (`23.7` vs `24.3`) they disagree!"),
             ],
-            "answer": "`7` complete years (`$11,965.71 < $12,000`)",
-            "check": "Even if continuous `t \u2248 6.98`, complete annual valuations cross at `n = 7`!",
+            "answer": "`a = 24 m/s^2` (`2` s.f., since both bounds round to `24`)",
+            "check": "Never quote `24.01 m/s^2` when uncertainty spans `0.6 m/s^2`!",
         },
         {
-            "title": "Radioactive / Pharmacokinetic Half-Life Model",
-            "problem": "Caffeine in the bloodstream has a half-life of `5` hours (`M(t) = M_0 (0.5)^{t/5}`). If `160 mg` is consumed at `08:00`, how much remains at `20:30` (`12.5 h` later, `1` d.p.)?",
+            "title": "Negative Fractional Index With Mixed Number!",
+            "problem": "Evaluate `(2 1/4)^{-3/2}` as an exact fraction.",
             "steps": [
-                ("Evaluate `t / 5 = 12.5 / 5 = 2.5` half-lives!", "`M = 160 \u00d7 (0.5)^{2.5} = 160 / \u221a32 \u2248 28.3 mg`"),
+                ("Convert mixed number to improper fraction FIRST!", "`2 1/4 = 9/4`"),
+                ("Flip (`-`) \u2192 root (`/2`) \u2192 power (`3`)", "`(9/4)^{-3/2} = (4/9)^{3/2} = (2/3)^3 = 8/27`"),
             ],
-            "answer": "`28.3 mg`",
-            "check": "Between `2` half-lives (`40 mg`) and `3` half-lives (`20 mg`) \u2713!",
+            "answer": "`8/27`",
+            "check": "Never apply exponents separately to `2` and `1/4` in `2 + 1/4`!",
+        },
+        {
+            "title": "Non-Calculator Standard Form Quotient & Difference",
+            "problem": "Without a calculator, give `(a) (3.6 \u00d7 10^{-4}) \u00f7 (9.0 \u00d7 10^{-8})` and `(b) (6.2 \u00d7 10^7) - (7.5 \u00d7 10^6)` in standard form.",
+            "steps": [
+                ("Part (a) divide mantissas & subtract exponents (`-4 - (-8) = +4`)", "`0.4 \u00d7 10^4 = 4.0 \u00d7 10^3` (re-normalising `0.4 \u2192 4.0 \u00d7 10^{-1}`!)"),
+                ("Part (b) match `10^7` (`7.5 \u00d7 10^6 = 0.75 \u00d7 10^7`)", "`(6.2 - 0.75) \u00d7 10^7 = 5.45 \u00d7 10^7`"),
+            ],
+            "answer": "`(a) 4.0 \u00d7 10^3`, `(b) 5.45 \u00d7 10^7`",
+            "check": "`0.00036 / 0.00000009 = 36000 / 9 = 4000 = 4.0 \u00d7 10^3` \u2713!",
         },
     ],
     "mispractices": [
-        {"title": "Subtracting Payment `M` BEFORE Adding Monthly Interest!", "work": "`B_1 = (20000 - 600) \u00d7 1.005`.", "prompt": "You borrowed the full `$20,000` for all of Month 1!", "fix": "Interest accrues first (`20000 \u00d7 1.005 - 600`) unless payments are explicitly at the *start* of each month."},
-        {"title": "Using Naive `r - i` When Exact Real Return Is Requested", "work": "`r_{real} = 10% - 6% = 4.00%`.", "prompt": "Divide multipliers `1.10 / 1.06 = 1.0377`!", "fix": "Exact real return is `3.77%`."},
-        {"title": "Rounding `n = 6.12` Years DOWN to `6` Years for a Target Threshold!", "work": "`n = 6.12 \u2192 6` years to double.", "prompt": "Has it doubled yet at `t = 6.00`?!", "fix": "At `t = 6` it is still short! Always **round UP (`\u2308n\u2309 = 7`)** to reach/exceed a target."},
-        {"title": "Forgetting `- 1` in `EAR = (1 + r/(100k))^k - 1`", "work": "Reported `EAR = 108.3%` instead of `8.3%`.", "prompt": "`1.083` is the **growth factor**, `0.083` is the **rate**!", "fix": "Subtract `1` (`8.30%`)."},
-        {"title": "Thinking Doubling Time Depends on Starting Principal `$P`!", "work": "'`$10,000` takes twice as long to double as `$5,000`!'", "prompt": "Cancel `P` from `P(1+r)^n = 2P`!", "fix": "Doubling time depends **solely on `r`**, never on `P`!"},
-        {"title": "Dividing Depreciation Rate by `12` Directly (`(1 - 0.18/12)` vs `0.82^{1/12}`)", "work": "Converted `18%` annual decay linearly.", "prompt": "Match `(1 - r_m)^{12} = 0.82`!", "fix": "Monthly decay factor is `0.82^{1/12}`."},
-        {"title": "Assuming `4 \u00d7 25%` Annual Decay Reaches `$0`!", "work": "`100% - 4(25%) = 0%`.", "prompt": "`0.75^4 = 81/256 \u2248 31.6%`!", "fix": "Reducing-balance decay multiplies by `0.75` each year and never hits `$0`."},
-        {"title": "Rounding `1 + r/1200` to `2` d.p. Before Raising to Power `240`!", "work": "`1.00417 \u2192 1.00 \u21d2 1.00^{240} = 1`!", "prompt": "A `20`-year mortgage has `240` powers!", "fix": "Keep full calculator precision inside `(1 + r/1200)^{240}`."},
+        {"title": "Using the SAME Letter `n` for 'Any Two Odd Numbers'!", "work": "Let the two odd numbers be `2n + 1` and `2n + 3`.", "prompt": "Wait—`2n+1` and `2n+3` are **consecutive** odds, NOT *any* two odds!", "fix": "For *any* two independent odd numbers, use **two variables** `2m + 1` and `2n + 1`!"},
+        {"title": "Multiplying Bases `2^x \u00d7 4^x = 8^{2x}`!", "work": "`2^x \u00d7 4^x = 8^{2x}`.", "prompt": "Convert `4^x = 2^{2x}`!", "fix": "`2^x \u00d7 2^{2x} = 2^{3x} = 8^x`."},
+        {"title": "Testing `n = 1, 2, 3` and Writing 'Hence Proved'!", "work": "Checked `3` numbers and claimed proof.", "prompt": "Euler's `n^2 + n + 41` is prime for `n = 0..39` and fails at `n = 40`!", "fix": "Universal proof over `\u2124` **requires general algebra**."},
+        {"title": "Writing `(2 1/4)^{1/2} = \u221a2 + \u221a(1/4)`!", "work": "Split mixed number across `+`.", "prompt": "`2 1/4` means `2 + 1/4 = 9/4`!", "fix": "Always convert mixed numbers to `9/4` first (`\u221a(9/4) = 3/2`)."},
+        {"title": "Quoting `UB` to `4` d.p. When Asked for 'Suitable Accuracy'", "work": "Gave midpoint `(LB + UB)/2 = 24.007`.", "prompt": "Check which digits are actually **certain** across `[LB, UB]`!", "fix": "Round to the finest precision where `LB` and `UB` round identically."},
+        {"title": "Forgetting to Multiply the Numerator by the Conjugate", "work": "`8/(\u221a7-\u221a3) = 8/(7-3) = 2`.", "prompt": "Multiplying denominator alone changes the number!", "fix": "Multiply by `(\u221a7+\u221a3)/(\u221a7+\u221a3) = 1`."},
+        {"title": "Using `UB / UB` for Upper Bound of a Quotient", "work": "`UB(V^2 / R) = UB(V)^2 / UB(R)`.", "prompt": "Smaller denominator \u2192 larger fraction!", "fix": "Divide `UB(V)^2` by **`LB(R)`**."},
+        {"title": "Stopping Divisibility Proof at `8n + 16` Without Factorising `8(n + 2)`", "work": "Left `8n + 16` unfactorised.", "prompt": "Make the factor `8` explicit!", "fix": "Write `= 8(n + 2)`, where `n + 2 \u2208 \u2124`."},
     ],
     "challenge_spotlight": {
-        "title": "`[EXTENDED]` The Rule of 72: Why Does `72 \u00f7 r` Predict Doubling Time So Well?!",
-        "problem": "Test `72 / r` against exact doubling times `ln(2) / ln(1 + r/100)` at `r = 4%, 6%, 8%, 9%, 12%`!",
-        "hint": "At small `r`, `ln(1 + r/100) \u2248 r/100` and `ln(2) \u2248 0.693` (`~69.3/r`, nudged to `72` because `72` has `12` integer divisors and `1 + r/100` curves slightly below `r/100`)!",
-        "solution_outline": "At `r = 8%`: `72/8 = 9.0` yrs vs exact `9.006` yrs (`0.07%` error!!); at `r = 6%`: `12.0` vs `11.90` yrs!",
+        "title": "`[EXTENDED]` Nested Radical Miracle: Simplifying `\u221a(7 + 4\u221a3)`!",
+        "problem": "Can a square root of a surd collapse into a clean surd? Prove that `\u221a(7 + 4\u221a3) = 2 + \u221a3`!",
+        "hint": "Square `(2 + \u221a3)^2` and confirm `2 + \u221a3 > 0`!",
+        "solution_outline": "`(2 + \u221a3)^2 = 4 + 4\u221a3 + 3 = 7 + 4\u221a3`! Since `2 + \u221a3 > 0`, the principal square root `\u221a(7 + 4\u221a3) = 2 + \u221a3`!",
     },
-    "applications_title": "Microfinance Ethics, Sovereign Green Bonds, Pharmacology Half-Lives & Mortgage Literacy",
-    "idu": ("Individuals & Societies (Economics) & Sciences (Physics/Biology)", "Modelling central-bank real interest rates (`Fisher equation`) alongside Carbon-14 radiometric dating."),
-    "service": "Community Project: Running a youth financial-literacy workshop exposing payday-loan `EAR` (`> 400%`!) vs credit-union rates.",
-    "rubrics": default_rubrics(2, "Payday-Loan EAR Audit & Solar Micro-Grid Amortisation"),
+    "applications_title": "Electrical Engineering Tolerances (`P = V^2/R`), Cryptography Number Proofs & Precision Metrology",
+    "idu": ("Sciences (Physics — Uncertainty Propagation in Lab Reports)", "Comparing worst-case interval bounds `[LB, UB]` with percentage uncertainty rules (`2 \u00d7 %\u0394V + %\u0394R`)."),
+    "service": "Community Project: Computing worst-case material bounds so timber and paint orders never run short mid-build.",
+    "rubrics": default_rubrics(1, "Circuit Power Tolerance & Consecutive-Square Proof"),
     "summary": [
-        "**`[EXTENDED]`** Effective Annual Rate: `EAR = ((1 + r/(100k))^k - 1) \u00d7 100%`.",
-        "Present value: `P = A(1 + r/100)^{-n}`; Exact real return: `r_{real} = (1 + r_{nom})/(1 + i) - 1`.",
-        "Loan amortisation recurrence: `B_{n+1} = B_n(1 + r) - M` (requires `M > r B_0` to amortise).",
-        "Doubling/halving time `(1 \u00b1 r/100)^n = 2` or `0.5` is **independent** of initial amount `P`.",
+        "Common-base exponential law: `a^u = a^v \u21d4 u = v` (`a > 0, a \u2260 1`).",
+        "**`[EXTENDED]`** Conjugate `(p - q\u221ar)(p + q\u221ar) = p^2 - q^2 r` clears binomial surd denominators.",
+        "Algebraic proofs use `2n` (even), `2n+1` (odd), and factor `k(\u22ef)` for divisibility by `k`.",
+        "**`[EXTENDED]`** Suitable accuracy is the finest precision to which `LB` and `UB` both round identically.",
     ],
     "glossary": [
-        ("Effective Annual Rate (`EAR`)", "Actual annual percentage increase accounting for intra-year compounding."),
-        ("Present value (`PV`)", "Current discounted lump sum equivalent to a future cash flow."),
-        ("Amortisation", "Gradual extinction of a debt via periodic payments covering interest plus principal."),
-        ("Half-life", "Constant time interval required for an exponentially decaying quantity to halve."),
+        ("Common-base reduction", "Expressing powers of `4, 8, 16` as powers of `2` to equate exponents."),
+        ("Surd conjugate", "Expression `p \u2213 q\u221ar` paired with `p \u00b1 q\u221ar` so their product is rational."),
+        ("Deductive proof", "Logical algebraic derivation valid for every element of a domain."),
+        ("Suitable degree of accuracy", "Most precise rounding shared by both `LB` and `UB`."),
     ],
     "reflections": [
-        "Why should consumer-protection laws mandate displaying `EAR` alongside every advertised monthly loan rate?",
-        "Why did `$80/month` barely dent a `$5,000` debt at `1.5%/month` while `$200/month` crushed it `25\u00d7` faster?",
-        "How does `B_{n+1} = B_n(1 + r) - M` link Chapter 2 directly to Recursive Sequences in Chapter 7 and Annuities in MYP 5?",
-        "Onward to Algebra in Chapter 3: algebraic fractions, rational equations, and rearranging complex formulas!",
+        "Why must 'any two odd integers' use `2m + 1` and `2n + 1` rather than `2n + 1` and `2n + 3`?",
+        "How does reporting `a = 24 m/s^2` (`agreed precision of LB and UB`) model intellectual honesty in science?",
+        "How do common-base exponential equations prepare us for Continuous Growth & Logarithms in MYP 5?",
+        "Next in Chapter 2: putting exponential multipliers to work across Effective Annual Rates, inflation, and loan amortisation!",
     ],
 }
 
+QP = build_chapter_qpack(SPEC["num"], n_wes=len(SPEC["worked_examples"]))
 ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 

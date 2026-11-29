@@ -1,201 +1,200 @@
-"""MYP Mathematics 5 — Chapter 11: Conditional Probability, Bayes Trees, Permutations and Combinations."""
+"""MYP Mathematics 5 — Chapter 11: Circle Theorems and Formal Deductive Geometric Proof."""
 import diagrams as D
 from qgen_myp5 import build_chapter_qpack
 from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
 
-QP = build_chapter_qpack(11)
 
 SPEC = {
     "num": 11,
-    "branch": "Statistics and Probability",
-    "unit_title": "Bayesian Inference, Combinatorial Counting & Binomial Models",
-    "title": "Conditional Probability, Bayes Trees, Permutations and Combinations",
-    "kicker": "STATISTICS & PROBABILITY  \u00b7  STANDARD & [EXTENDED]  \u00b7  BAYES, COMBINATORICS & BINOMIAL",
+    "branch": "Geometry and Trigonometry",
+    "unit_title": "Euclidean Circle Geometry, Cyclic Invariants & Deductive Proof",
+    "title": "Circle Theorems and Formal Deductive Geometric Proof",
+    "kicker": "GEOMETRY & TRIGONOMETRY  \u00b7  STANDARD & [EXTENDED]  \u00b7  CIRCLE THEOREMS & PROOF",
     "key_concept": "Logic",
-    "related_concepts": "Systems, Validity, Patterns",
-    "global_context": "Scientific and technical innovation",
-    "soi": "Combinatorial counting and conditional probability update rational beliefs in the face of evidence and quantify reliability across complex systems.",
+    "related_concepts": "Justification, Space, Equivalence",
+    "global_context": "Orientation in space and time",
+    "soi": "From the single defining symmetry that all radii of a circle are equal, deductive logic constructs an interlocking cathedral of angle and chord invariants.",
     "criteria": "A, B, C, D",
-    "atl_focus": "Critical-thinking (overcoming base-rate neglect in Bayes' Theorem & distinguishing ordered `nPr` from unordered `nCr`)",
+    "atl_focus": "Critical-thinking (proving every circle theorem from isosceles radii `\u25b3OAP`) & Communication (exact theorem citations)",
     "intro": (
-        "If a `98%`-accurate medical test flags positive for a rare `0.5%` disease, why is the true probability you have "
-        "the disease under `20%`?! Chapter 11 masters **multi-partition Bayes' Theorem**, **series vs parallel engineering "
-        "reliability**, and **`[EXTENDED]` combinatorics (`n!`, permutations `^nP_r`, combinations `^nC_r`, restricted "
-        "arrangements, Pascal's triangle, and the Binomial Distribution `X \u223c B(n, p)`)**."
+        "Why does an angle inscribed in a semicircle ALWAYS equal `90\u00b0`—and why do opposite angles of ANY cyclic "
+        "quadrilateral sum to `180\u00b0`? Chapter 11 proves every **Standard** circle theorem deductively from isosceles "
+        "radius triangles, then extends to the **`[EXTENDED]` Alternate Segment Theorem** and **Intersecting Chords / "
+        "Secant–Tangent Power of a Point (`PA \u00b7 PB = PC \u00b7 PD = PT^2`)**."
     ),
     "objectives": [
-        "Apply `P(A \u2223 B) = P(A \u2229 B) / P(B)`, the **Law of Total Probability**, and **Bayes' Theorem** across `2`- and `3`-branch partitions.",
-        "Calculate overall reliability of **series (`p_1 p_2`)** and **parallel (`1 - (1 - p_1)(1 - p_2)`)** engineering subsystems.",
-        "**`[EXTENDED]`** Count sample spaces using the multiplication principle, factorials `n!`, **permutations `^nP_r = n!/(n-r)!`**, and **combinations `^nC_r = n!/(r!(n-r)!)`** (with adjacency/inclusion constraints).",
-        "**`[EXTENDED]`** Model `n` independent Bernoulli trials with **`X \u223c B(n, p)`**: `P(X = k) = ^nC_k p^k (1 - p)^{n-k}`, `E(X) = np`, `Var(X) = np(1 - p)`.",
+        "Prove and apply the **Central Angle (`\u2220AOB = 2\u2220APB`)**, **Thales' Semicircle (`90\u00b0`)**, **Same-Segment**, and **Cyclic Quadrilateral (`\u03b1 + \u03b2 = 180\u00b0`)** theorems.",
+        "Apply **Perpendicular Bisector of a Chord**, **Tangent `\u22a5` Radius (`90\u00b0`)**, and **Two Equal Tangents from an External Point (`PA = PB`)**.",
+        "**`[EXTENDED]`** Prove and apply the **Alternate Segment Theorem** (`angle between tangent and chord = inscribed angle in alternate segment`).",
+        "**`[EXTENDED]`** Prove via `AA` similarity and apply **Intersecting Chords & Secant–Tangent Power of a Point (`PA \u00b7 PB = PC \u00b7 PD = PT^2`)**.",
     ],
-    "prior": "MYP 4 Chapter 12 (2-stage conditional trees, Venn set algebra, De Morgan's laws & expected value `E(X)`)",
-    "warmup_diag": lambda c, x, y, w, h: D.tree_diagram(c, x, y, w, h, s1=(("D", "0.02"), ("D'", "0.98")), s2_top=(("+", "0.95"), ("-", "0.05")), s2_bot=(("+", "0.04"), ("-", "0.96"))),
+    "prior": "MYP 4 Chapter 8 (Congruence `RHS/SAS/ASA`, `AA` similarity proofs & triangle/polygon angle theorems)",
+    "warmup_diag": lambda c, x, y, w, h: D.circle_theorem(c, x, y, w, h, mode="central", labels=("128\u00b0", "64\u00b0")),
     "warmup_diag_h": 60,
     "explore": {
-        "title": "The Base-Rate Paradox: Test `10,000` People (`0.5%` Prevalence, `98%` Accuracy) With Natural Frequencies!",
-        "intro": "Instead of guessing, sort `10,000` people into Sick (`50`) vs Healthy (`9950`):",
+        "title": "One Auxiliary Radius `OP` Unlocks Every Circle Theorem in Euclid Book III!",
+        "intro": "Draw a circle with centre `O` and points `A, B, P` on the circumference. Draw the auxiliary line `OP` extended to `Q`:",
         "steps": [
-            "Of the `50` truly sick people, `98%` test `+`: **`49` true positives** (`and 1 false negative`).",
-            "Of the `9950` healthy people, `2%` test falsely `+`: **`199` false positives** (`4\u00d7` more than the true positives!)!",
-            "Total `+` tests `= 49 + 199 = 248`, so **`P(Sick \u2223 +) = 49 / 248 \u2248 19.8%`**—and a SECOND independent `+` test updates the prior from `0.5%` to `19.8%`, leaping posterior certainty to **`92.4%`**!",
+            "Because **`OA = OP = OB = r`** (`radii`), `\u25b3OAP` is isosceles (`\u2220OAP = \u2220OPA = \u03b1`) and `\u25b3OBP` is isosceles (`\u2220OBP = \u2220OPB = \u03b2`)!",
+            "By the exterior angle theorem, `\u2220AOQ = 2\u03b1` and `\u2220BOQ = 2\u03b2`!",
+            "Adding gives **`\u2220AOB = 2(\u03b1 + \u03b2) = 2\u2220APB`**—and from THIS single result follow Thales' `90\u00b0` (`180\u00b0/2`), same-segment equality, and cyclic quadrilateral `360\u00b0/2 = 180\u00b0`!",
         ],
-        "conjecture": "Bayes' Theorem `P(D \u2223 +) = P(D)P(+ \u2223 D) / P(+)` is the mathematical engine of scientific diagnosis, spam filters, and AI inference!",
+        "conjecture": "Memorising `8` disconnected rules is fragile; seeing how ALL `8` flow from `OA = OB = OP = r` makes you unstoppable in proof questions!",
     },
     "sections": [
         {
             "num": "11.1",
-            "title": "Law of Total Probability, Bayes' Theorem & Engineering Reliability",
-            "Badge": "CRITERION A, D  \u2666  VALIDITY  \u2666  STANDARD",
+            "title": "Arc & Inscribed-Angle Theorems (`Central, Semicircle, Same Segment, Cyclic`)",
+            "Badge": "CRITERION A, B, C  \u2666  LOGIC  \u2666  STANDARD",
             "paragraphs": [
-                "If mutually exclusive events `B_1, B_2, \u2026, B_m` partition `U` (`\u03a3 P(B_i) = 1`):\n"
-                "\u2022 **Total Probability:** **`P(A) = \u03a3 P(B_i) P(A \u2223 B_i)`**.\n"
-                "\u2022 **Bayes' Theorem:** **`P(B_k \u2223 A) = P(B_k) P(A \u2223 B_k) / \u03a3 P(B_i) P(A \u2223 B_i)`**.\n"
-                "For independent components with working probabilities `p_1, p_2`: **Series** (`both required`) has `R_{ser} = p_1 p_2`; **Parallel** (`fails ONLY if all fail!`) has **`R_{par} = 1 - (1 - p_1)(1 - p_2)`**!",
+                "Four foundational angle theorems (always cite the bracketed reason in Criterion C proofs!):\n"
+                "1. **Angle at Centre = `2 \u00d7` Angle at Circumference** on the same arc (`\u2220AOB = 2\u2220APB`).\n"
+                "2. **Angle in a Semicircle = `90\u00b0`** (`AB` diameter `\u21d2 \u2220APB = 90\u00b0`).\n"
+                "3. **Angles in the Same Segment Are Equal** (`\u2220APB = \u2220AQB` subtended by chord `AB`).\n"
+                "4. **Opposite Angles of a Cyclic Quadrilateral Sum to `180\u00b0`** (`\u2220A + \u2220C = 180\u00b0`; hence exterior angle at `C` equals interior opposite `\u2220A`!).",
             ],
             "key_terms": [
-                ("Prior vs posterior", "Initial probability `P(D)` before evidence vs updated `P(D \u2223 +)` after evidence."),
-                ("Parallel redundancy", "Backup architecture failing only when every parallel unit fails simultaneously."),
+                ("Cyclic quadrilateral", "Four-sided polygon with ALL four vertices lying on the circumference of one circle."),
+                ("Subtended angle", "Angle formed at `O` or `P` by rays drawn from the endpoints of chord/arc `AB`."),
             ],
         },
         {
             "num": "11.2",
-            "title": "`[EXTENDED]` Permutations `^nP_r` (`Order Matters`) vs Combinations `^nC_r` (`Unordered`)",
-            "Badge": "CRITERION A, C  \u2666  LOGIC  \u2666  [EXTENDED]",
+            "title": "Chords, Radii & Tangent Kite Geometry (`RHS` Congruence)",
+            "Badge": "CRITERION A, C  \u2666  SPACE  \u2666  STANDARD",
             "paragraphs": [
-                "With `0! = 1` and `n! = n(n - 1)\u22ef 1`:\n"
-                "\u2022 **Permutations (ordered lineups, codes, Gold–Silver–Bronze):** **`^nP_r = n! / (n - r)!`**.\n"
-                "\u2022 **Combinations (unordered committees, lottery subsets, handshakes):** divide out `r!` internal rearrangements: **`^nC_r = n! / (r!(n - r)!)`** (symmetric **`^nC_r = ^nC_{n-r}`**!).",
+                "5. **Perpendicular from Centre to a Chord Bisects the Chord** (`OM \u22a5 AB \u21d4 AM = MB`, by `RHS` in `\u25b3OMA \u2245 \u25b3OMB`).\n"
+                "6. **Tangent `\u22a5` Radius at Point of Contact** (`\u2220OAT = 90\u00b0`).\n"
+                "7. **Equal Tangents from an External Point `P`:** `PA = PB`, `OP` bisects `\u2220APB` and `\u2220AOB`, and `\u2220AOB + \u2220APB = 180\u00b0` (`kite OAPB` via `RHS` congruence `\u25b3OAP \u2245 \u25b3OBP`!).",
             ],
+            "diagram": {
+                "fn": lambda c, x, y, w, h: D.circle_theorem(c, x, y, w, h, mode="tangent", labels=("OAT = 90\u00b0",)),
+                "h": 58,
+                "cap": "Tangent perpendicular to radius at point of contact, forming right-angled triangle OAP.",
+            },
         },
         {
             "num": "11.3",
-            "title": "`[EXTENDED]` Restricted Counting (`Glue Together` & `Complement / Slotting`)",
-            "Badge": "CRITERION B, C  \u2666  PATTERNS  \u2666  [EXTENDED]",
+            "title": "`[EXTENDED]` The Alternate Segment Theorem (Proof & Recognition)",
+            "Badge": "CRITERION B, C  \u2666  JUSTIFICATION  \u2666  [EXTENDED]",
             "paragraphs": [
-                "Three classic combinatorial strategies:\n"
-                "1. **Must sit together (`Glue Block`):** tie the `k` grouped items into `1` super-block, permute `(n - k + 1)!` objects, then multiply by **`k!`** internal orders inside the block!\n"
-                "2. **Must NOT sit together (`2` items):** `Total n! - Together (n-1)!2!` (for `3+` separated items, arrange the others first and choose **gaps** via `^mC_k \u00d7 k!`!).\n"
-                "3. **'At least `1`' committee constraint:** either sum mutually exclusive cases OR subtract the forbidden `'0 chosen'` case from `^nC_r`!",
+                "**Alternate Segment Theorem:** If line `TAQ` is tangent to a circle at `A` and `AB` is a chord, then the angle **`\u2220BAQ`** between tangent and chord equals ANY inscribed angle **`\u2220ACB`** subtended by `AB` in the **alternate segment**!\n"
+                "*Three-line Proof:* Draw diameter `AD` and join `BD`. Then `\u2220ABD = 90\u00b0` (`semicircle`) and `\u2220DAQ = 90\u00b0` (`tangent \u22a5 radius`). Let `\u2220BAQ = \u03b8`: then `\u2220DAB = 90\u00b0 - \u03b8`, so in right `\u25b3ABD`, `\u2220ADB = \u03b8`—and `\u2220ACB = \u2220ADB = \u03b8` (`angles in same segment`) \u25a0!",
             ],
         },
         {
             "num": "11.4",
-            "title": "`[EXTENDED]` The Binomial Distribution `X \u223c B(n, p)` & Pascal's Triangle",
-            "Badge": "CRITERION A, C, D  \u2666  SYSTEMS  \u2666  [EXTENDED]",
+            "title": "`[EXTENDED]` Intersecting Chords & Secant–Tangent Power of a Point",
+            "Badge": "CRITERION A, B, C  \u2666  EQUIVALENCE  \u2666  [EXTENDED]",
             "paragraphs": [
-                "Under **BINS** (`Binary success/failure`, `Independent trials`, `Fixed number n`, `Same probability p`), the count `X` of successes obeys **`X \u223c B(n, p)`**:\n"
-                "**`P(X = k) = ^nC_k \u00b7 p^k \u00b7 (1 - p)^{n-k}`** (`k = 0, 1, \u2026, n`), with **`E(X) = np`** and **`\u03c3 = \u221a(np(1 - p))`**!\n"
-                "Notice `^nC_k` are the exact entries of **Pascal's Triangle** in the Binomial Expansion `(a + b)^n = \u03a3_{k=0}^n (^nC_k) a^{n-k} b^k` (`setting a = 1 - p, b = p proves \u03a3 P(X = k) = (1 - p + p)^n = 1^n = 1`!)!",
+                "Join `AC` and `BD` where chords `AB` and `CD` meet at `P`: `\u2220CAP = \u2220DBP` (`same segment`) and `\u2220APC = \u2220DPB` (`vertically opposite`), so **`\u25b3PAC \u223c \u25b3PDB` (`AA`)**, giving `PA / PD = PC / PB \u21d4` **`PA \u00b7 PB = PC \u00b7 PD`**!\n"
+                "For external secants `PAB`, `PCD` and tangent `PT` from outside point `P`, `AA` similarity (`via cyclic quad & alternate segment!`) gives the unified **Power of a Point Theorem**: **`PA \u00b7 PB = PC \u00b7 PD = PT^2`** (always multiply `whole external secant PB \u00d7 outside piece PA`!)!",
             ],
-            "diagram": {
-                "fn": lambda c, x, y, w, h: D.bar_chart(c, x, y, w, h, cats=("k=0", "k=1", "k=2", "k=3", "k=4"), vals=(8, 31, 46, 31, 8), y_max=50, y_step=25, title="[EXT] Binomial B(4, 0.5) x 124"),
-                "h": 58,
-                "cap": "[EXTENDED] Symmetric Pascal weights 1 : 4 : 6 : 4 : 1 in Binomial distribution B(4, 0.5).",
-            },
         },
     ],
     "worked_examples": [
         {
-            "title": "Three-Factory Bayes' Theorem Partition",
-            "problem": "Factories `F_1, F_2, F_3` supply `50%, 30%, 20%` of batteries with defect rates `1%, 2%, 5%`. Given a randomly chosen battery is defective (`D`), find `P(F_3 \u2223 D)`.",
+            "title": "Multi-Step Central, Isosceles & Cyclic Quadrilateral Chase",
+            "problem": "Points `A, B, C, D` lie on a circle with centre `O` (`B` and `D` on opposite sides of chord `AC`). Given `\u2220OAC = 32\u00b0`, find (a) `\u2220AOC`, (b) `\u2220ABC` (major arc), and (c) `\u2220ADC` (minor arc), citing every geometric reason.",
             "steps": [
-                ("Apply Law of Total Probability for `P(D)`", "`P(D) = 0.50(0.01) + 0.30(0.02) + 0.20(0.05) = 0.005 + 0.006 + 0.010 = 0.021`"),
-                ("Divide `F_3` defective branch by `P(D)`", "`P(F_3 \u2223 D) = 0.010 / 0.021 = 10 / 21 \u2248 0.476`"),
+                ("Use isosceles `\u25b3OAC` (`OA = OC = r`!)", "`\u2220OCA = 32\u00b0 \u21d2 \u2220AOC = 180\u00b0 - 64\u00b0 = 116\u00b0` (`isosceles triangle, equal radii`)"),
+                ("Apply Central Angle & Cyclic Quad", "(b) `\u2220ABC = 116\u00b0 / 2 = 58\u00b0` (`angle at centre = 2 \u00d7 circumference`); (c) `\u2220ADC = 180\u00b0 - 58\u00b0 = 122\u00b0` (`cyclic quadrilateral ABCD`)"),
             ],
-            "answer": "`10/21 \u2248 0.476` (`47.6%`—nearly half of all defects come from the `20%` supplier!)",
-            "check": "Notice `5/21 + 6/21 + 10/21 = 21/21 = 1` across the three posterior branches \u2713!",
+            "answer": "(a) `116\u00b0`; (b) `58\u00b0`; (c) `122\u00b0`",
+            "check": "Notice reflex `\u2220AOC = 360\u00b0 - 116\u00b0 = 244\u00b0`, and `244\u00b0 / 2 = 122\u00b0 = \u2220ADC` \u2713!",
         },
         {
-            "title": "Hybrid Series–Parallel Spacecraft Avionics Reliability",
-            "problem": "A flight computer (`p_C = 0.99`) feeds into TWO parallel redundant thrusters (`p_T = 0.95` each), all independent. Find overall mission success probability (`5 d.p.`).",
+            "title": "Chord Length & Distance from Centre (`OM \u22a5 AB`)",
+            "problem": "A circle of radius `13 cm` contains a chord `AB` of length `24 cm`. Find the perpendicular distance `OM` from centre `O` to `AB`.",
             "steps": [
-                ("Compute parallel thruster block `R_{par}` first", "`R_{par} = 1 - (1 - 0.95)^2 = 1 - 0.0025 = 0.9975`"),
-                ("Multiply in series with computer `p_C`", "`R_{sys} = 0.99 \u00d7 0.9975 = 0.987525 \u2248 0.98753`"),
+                ("Bisect the chord (`OM \u22a5 AB \u21d2 AM = MB`)", "`AM = 24 / 2 = 12 cm`"),
+                ("Apply Pythagoras in right `\u25b3OMA`", "`OM = \u221a(13^2 - 12^2) = \u221a(169 - 144) = \u221a25 = 5 cm`"),
             ],
-            "answer": "`0.98753` (`98.75%`)",
-            "check": "Parallel redundancy slashed thruster failure `20`-fold from `5%` down to `0.25%`!",
+            "answer": "`OM = 5 cm`",
+            "check": "Classic `5\u201312\u201313` right triangle inside circle geometry!",
         },
         {
-            "title": "`[EXTENDED]` Restricted Line Arrangements (`Glue` & `Gap-Slotting`)",
-            "problem": "How many ways can `5` engineers and `3` designers stand in a row if (a) all `3` designers stand together, and (b) NO two designers stand adjacent?",
+            "title": "External Tangent Kite Geometry",
+            "problem": "Tangents `PA` and `PB` from `P` touch circle centre `O` (`r = 9 cm`) at `A` and `B` with `\u2220APB = 56\u00b0`. Find (a) `\u2220AOB`, (b) `\u2220OAB`, and (c) `PA` (`3 s.f.`).",
             "steps": [
-                ("(a) Glue `3` designers into `1` super-block (`5 + 1 = 6` units)", "`6! \u00d7 3! = 720 \u00d7 6 = 4320`"),
-                ("(b) Line up `5` engineers (`5!`), creating `6` gaps `_ E _ E _ E _ E _ E _`!", "Slot `3` designers into `3` of the `6` gaps: `5! \u00d7 ^6P_3 = 120 \u00d7 120 = 14,400`"),
+                ("Use `90\u00b0` at `A` and `B` in kite `OAPB`", "(a) `\u2220AOB = 360\u00b0 - 90\u00b0 - 90\u00b0 - 56\u00b0 = 124\u00b0`; (b) in isosceles `\u25b3OAB`, `\u2220OAB = (180\u00b0 - 124\u00b0)/2 = 28\u00b0`"),
+                ("Use right `\u25b3OAP` (`\u2220OPA = 28\u00b0`)", "(c) `tan 28\u00b0 = OA / PA = 9 / PA \u21d2 PA = 9 / tan 28\u00b0 \u2248 16.9 cm`"),
             ],
-            "answer": "(a) `4320`; (b) `14,400`",
-            "check": "Watch out in (b): for **`3`** items, `'Total - All 3 Together'` (`8! - 4320 = 36,000`) is WRONG because it still includes `2` together + `1` apart! Gap-slotting is exact!",
+            "answer": "(a) `124\u00b0`; (b) `28\u00b0`; (c) `16.9 cm`",
+            "check": "Notice `\u2220OAB = (1/2)\u2220APB = 28\u00b0` ALWAYS holds in a tangent kite!",
         },
         {
-            "title": "`[EXTENDED]` Committee Combinations With 'At Least One' Constraint",
-            "problem": "From `6` MYP 5 girls and `5` MYP 5 boys, a `4`-member Personal Project panel must include **at least `1` girl and at least `1` boy**. How many panels are possible?",
+            "title": "`[EXTENDED]` Alternate Segment & Isosceles Chord Synthesis",
+            "problem": "Line `TAQ` is tangent at `A`. Chord `AB = AC` (`isosceles \u25b3ABC` inscribed in the circle) and `\u2220BAQ = 68\u00b0`. Find all three interior angles of `\u25b3ABC`.",
             "steps": [
-                ("Total unrestricted `4`-person panels from `11`", "`^{11}C_4 = 330`"),
-                ("Subtract forbidden all-girl (`^6C_4`) and all-boy (`^5C_4`) panels!", "`330 - ^6C_4 - ^5C_4 = 330 - 15 - 5 = 310`"),
+                ("Apply Alternate Segment Theorem", "`\u2220ACB = \u2220BAQ = 68\u00b0` (`angle in alternate segment`)"),
+                ("Use `AB = AC \u21d2 \u2220ABC = \u2220ACB`", "`\u2220ABC = 68\u00b0`, so `\u2220BAC = 180\u00b0 - 2(68\u00b0) = 44\u00b0`"),
             ],
-            "answer": "`310` panels",
-            "check": "Case sum check: `^6C_1 ^5C_3 + ^6C_2 ^5C_2 + ^6C_3 ^5C_1 = 60 + 150 + 100 = 310` \u2713!",
+            "answer": "`\u2220ACB = 68\u00b0, \u2220ABC = 68\u00b0, \u2220BAC = 44\u00b0`",
+            "check": "Also `\u2220TAP = 68\u00b0` on the other side, and `68\u00b0 + 44\u00b0 + 68\u00b0 = 180\u00b0` along straight tangent `TAQ` \u2713!",
         },
         {
-            "title": "`[EXTENDED]` Binomial Cumulative Probability `P(X \u2265 2)`",
-            "problem": "Seeds germinate independently with probability `p = 0.85`. In a tray of `n = 6` seeds (`X \u223c B(6, 0.85)`), find (a) `P(X = 5)` and (b) `P(X \u2265 2)` (`4 d.p.`).",
+            "title": "`[EXTENDED]` Secant–Tangent Power of a Point (`PT^2 = PA \u00b7 PB`)",
+            "problem": "From external point `P`, tangent `PT` has length `12 cm`, and secant `PAB` cuts the circle at `A` then `B` with `PA = 8 cm`. Find chord length `AB`.",
             "steps": [
-                ("Evaluate `P(X = 5)`", "`^6C_5 (0.85)^5 (0.15)^1 = 6(0.443705)(0.15) \u2248 0.3993`"),
-                ("Use complement `1 - P(X = 0) - P(X = 1)` for `P(X \u2265 2)`!", "`1 - (0.15)^6 - 6(0.85)^1(0.15)^5 = 1 - 0.000011 - 0.000387 \u2248 0.9996`"),
+                ("Apply `PT^2 = PA \u00b7 PB` (**PB is the WHOLE secant `8 + AB`, NOT `AB`!**)", "`12^2 = 8 \u00b7 PB \u21d2 144 = 8 PB \u21d2 PB = 18 cm`"),
+                ("Subtract `PA` to isolate chord `AB`", "`AB = PB - PA = 18 - 8 = 10 cm`"),
             ],
-            "answer": "(a) `0.3993`; (b) `0.9996`",
-            "check": "Complement took `2` terms (`k = 0, 1`) instead of summing `5` terms (`k = 2,3,4,5,6`)!",
+            "answer": "`AB = 10 cm`",
+            "check": "`PA \u00b7 PB = 8 \u00d7 (8 + 10) = 144 = 12^2` \u2713!",
         },
         {
-            "title": "`[EXTENDED]` Minimum Sample Size `n` Problem (`1 - q^n \u2265 0.99`)!",
-            "problem": "Each deep-space radio packet arrives uncorrupted with `p = 0.35`. How many independent copies `n` must be sent so the probability **at least one** arrives cleanly is at least `0.99`?",
+            "title": "Formal Two-Triangle Deductive Proof (`Equal Tangents PA = PB`)",
+            "problem": "Write a complete Euclidean proof that tangents `PA` and `PB` from external point `P` to circle centre `O` have equal length.",
             "steps": [
-                ("Use complement `P(X \u2265 1) = 1 - P(X = 0) = 1 - 0.65^n \u2265 0.99`", "`0.65^n \u2264 0.01`"),
-                ("Take `ln` (`remember ln(0.65) < 0 flips \u2264 to \u2265!`)", "`n \u2265 ln(0.01) / ln(0.65) \u2248 -4.6052 / -0.43078 \u2248 10.69 \u21d2 n = 11` packets!"),
+                ("Construct radii `OA, OB` and line `OP`", "`\u2220OAP = \u2220OBP = 90\u00b0` (`tangent \u22a5 radius`)"),
+                ("Prove `\u25b3OAP \u2245 \u25b3OBP` (`RHS`)", "Hypotenuse `OP = OP` (`common`), right angles `90\u00b0`, and `OA = OB` (`radii`). Hence `\u25b3OAP \u2245 \u25b3OBP` (`RHS`), so corresponding sides `PA = PB` \u25a0"),
             ],
-            "answer": "Minimum `n = 11` packets",
-            "check": "Connects Chapter 2 logarithms (`ln 0.65 < 0`), Chapter 6 inequality sign flip, and Chapter 11 Binomial probability!",
+            "answer": "Proved via `RHS` congruence of `\u25b3OAP` and `\u25b3OBP`",
+            "check": "State all `3` conditions (`R, H, S`) explicitly for full Criterion C marks!",
         },
     ],
     "mispractices": [
-        {"title": "Confusing `P(D \u2223 +)` With `P(+ \u2223 D)` (`Prosecutor's / Base-Rate Fallacy`)!", "work": "Claimed a `98%`-sensitive test means `P(D \u2223 +) = 98%`.", "prompt": "`P(+ \u2223 D) = 0.98` ignores how rare `D` is (`P(D) = 0.005`)!", "fix": "Always draw the two-stage tree or `10,000`-person frequency table before dividing."},
-        {"title": "Using `Total - All 3 Together` for 'NO Two of 3 Adjacent'!", "work": "Subtracted `6!3!` from `8!` when `3` designers could still sit `2` together + `1` apart!", "fix": "'Total - Together' works ONLY for **`2`** items; for `3+` items use **gap-slotting**!"},
-        {"title": "Using `^nP_r` When Order Does NOT Matter (Committees/Handshakes)!", "work": "Counted `^{11}P_4 = 7920` committees instead of `^{11}C_4 = 330`.", "fix": "Ask: *'If I swap Alice and Bob, is it a DIFFERENT outcome?'* Yes \u2192 `P`; No \u2192 `C`."},
-        {"title": "Forgetting to Flip `\u2264` to `\u2265` When Dividing by `ln(0.65) < 0`!", "work": "`0.65^n \u2264 0.01 \u21d2 n \u2264 10.69`!", "prompt": "For `0 < q < 1`, **`ln(q) < 0`** is NEGATIVE!", "fix": "Dividing an inequality by `ln(0.65) < 0` reverses `\u2264` to **`\u2265`**."},
-        {"title": "Applying Binomial `B(n, p)` to Draws WITHOUT Replacement from a Small Group!", "work": "Used `B(4, 6/11)` for choosing `4` students from `11`.", "prompt": "Without replacement, `p` changes on every draw (`hypergeometric`, use `^6C_k ^5C_{4-k} / ^{11}C_4`)!", "fix": "Verify **independence / constant `p`** before invoking `B(n, p)`."},
-        {"title": "Forgetting `0! = 1` (Writing `0! = 0` and Dividing by Zero)!", "work": "`^6C_6 = 6! / (6! \u00d7 0!) = undefined`!", "fix": "By empty-product definition, **`0! = 1`**, so `^nC_n = ^nC_0 = 1`."},
-        {"title": "Excluding `k = 2` When Computing `1 - P(X \u2264 2)` for `P(X \u2265 2)`!", "work": "Wrote `P(X \u2265 2) = 1 - P(X \u2264 2)` (dropped `X = 2`!).", "fix": "Discrete integer complement of `X \u2265 2` is **`X \u2264 1`** (`k = 0, 1`)!"},
-        {"title": "Forgetting Internal `k!` Permutations Inside a Glued Block!", "work": "Answered `6! = 720` instead of `6! \u00d7 3! = 4320`.", "fix": "Multiply block arrangements by **`k!`** ways to permute items inside the block."},
+        {"title": "Treating `OABCD` (One Vertex at Centre `O`!) as a Cyclic Quadrilateral!", "work": "Claimed `\u2220AOC + \u2220ABC = 180\u00b0` when `O` is the **centre**!", "prompt": "A cyclic quadrilateral requires **ALL FOUR** vertices on the circumference!", "fix": "Here `\u2220AOC = 2\u2220ABC` (`central angle theorem`), NOT `180\u00b0 - \u2220ABC`!"},
+        {"title": "Writing `PT^2 = PA \u00b7 AB` Instead of `PT^2 = PA \u00b7 PB` (`Outside \u00d7 Whole`)!", "work": "`12^2 = 8 \u00b7 AB \u21d2 AB = 18`.", "prompt": "Similar triangles `\u25b3PAT \u223c \u25b3PTB` use full side **`PB = PA + AB`**!", "fix": "`PT^2 = PA(PA + AB)` (**outside piece `\u00d7` whole secant**)."},
+        {"title": "Assuming a Chord Passing Near `O` Is a Diameter (`90\u00b0`) Without Proof!", "work": "Used `\u2220APB = 90\u00b0` when `AB` was not given as passing through `O`.", "fix": "Only invoke Thales' Semicircle Theorem when `AB` is explicitly a diameter (or converse when `\u2220APB = 90\u00b0`)."},
+        {"title": "Confusing Opposite Angles Sum to `180\u00b0` With 'Opposite Angles Are Equal'!", "work": "Set `\u2220A = \u2220C` in a cyclic quadrilateral (confused with parallelogram!).", "fix": "Cyclic quad: `\u2220A + \u2220C = 180\u00b0`; parallelogram: `\u2220A = \u2220C`."},
+        {"title": "Matching Alternate Segment Angle With the ADJACENT Angle Instead of the Opposite Inscribed Angle!", "work": "Equated `\u2220BAQ` to `\u2220ABC` instead of `\u2220ACB`.", "prompt": "`\u2220BAQ` is formed with chord `AB`—look across to the angle **subtended by `AB`** (`\u2220ACB`)!", "fix": "Trace the two endpoints `A, B` of the chord to the third vertex `C`: `\u2220BAQ = \u2220ACB`."},
+        {"title": "Overlooking Hidden Isosceles Radius Triangles (`OA = OB = r`)!", "work": "Got stuck because only ONE base angle `\u2220OAB` was marked.", "fix": "Mark tick-marks on EVERY radius immediately (`OA = OB = OC = r`)."},
+        {"title": "Writing Vague Reasons Like 'Circle Rule' in Criterion C Proofs!", "work": "Wrote `\u2220APB = 58\u00b0` (circle theorem).", "fix": "Name the specific theorem (`angle at centre = 2 \u00d7 angle at circumference`)."},
+        {"title": "Using Minor `\u2220AOB` Instead of Reflex `\u2220AOB` for Major-Arc Angles!", "work": "Halved `116\u00b0` instead of `244\u00b0` for an obtuse inscribed angle.", "fix": "Both angles must face the **same direction** toward the same arc!"},
     ],
     "challenge_spotlight": {
-        "title": "`[EXTENDED]` The Birthday Paradox: Why Just `23` Students Give `> 50%` Chance of a Shared Birthday!",
-        "problem": "Assuming `365` equally likely birthdays, express the probability that `n` students all have **distinct** birthdays, and verify `1 - P(all distinct) > 0.5` at `n = 23`!",
-        "hint": "`P(all distinct) = (365/365)(364/365)(363/365)\u22ef((365 - n + 1)/365) = ^{365}P_n / 365^n`!",
-        "solution_outline": "With `23` students there are `^{23}C_2 = 253` pairs! `^{365}P_{23} / 365^{23} \u2248 0.4927`, so `P(match) = 1 - 0.4927 = 0.5073 > 50%`!",
+        "title": "`[EXTENDED]` Earth's Horizon Distance `d = \u221a(2Rh + h^2)` From Secant–Tangent Power of a Point!",
+        "problem": "Stand atop a lighthouse at height `h` above sea level on spherical Earth (`radius R`). Your line of sight `PT` is tangent to Earth at the horizon `T`, and secant `PAB` passes straight through Earth's centre (`PA = h`, `PB = h + 2R`)! Derive the exact horizon formula!",
+        "hint": "Apply `PT^2 = PA \u00b7 PB` directly!",
+        "solution_outline": "`d^2 = PT^2 = h(h + 2R) = 2Rh + h^2 \u21d2 d = \u221a(2Rh + h^2) \u2248 \u221a(2Rh)` for `h \u226a R` (at `R = 6371 km`, `h = 0.05 km` gives `d \u2248 25.2 km`!)!",
     },
-    "applications_title": "Clinical Diagnostic Screening, Aviation Triple-Modular Redundancy, Cryptographic Keyspaces & Packet Retransmission",
-    "idu": ("Sciences & Medicine (Epidemiology — Positive Predictive Value in Mass Screening)", "Explaining why medical boards target high-risk cohorts (`higher prior P(D)`) rather than low-risk populations to prevent false-positive cascades."),
-    "service": "Personal Project: Designing an interactive 'Beat Base-Rate Neglect' probability exhibit for a school science fair.",
-    "rubrics": default_rubrics(11, "Bayesian Diagnostic Updating & Combinatorial/Binomial Proofs"),
+    "applications_title": "Satellite Horizon Coverage, Maritime Danger-Angle Navigation (`Same-Segment Arc!`), Arch Bridges & Optical Lenses",
+    "idu": ("Individuals and Societies (History of Navigation — Horizontal Danger Angle)", "Showing how `18`th-century mariners steered safely past submerged reefs without GPS by keeping sextant angle `\u2220APB < \u03b8_{crit}` outside the reef's circumscribed danger circle!"),
+    "service": "Personal Project: Designing an amphitheatre seating arc where every seat enjoys an equal viewing angle (`same-segment theorem`) of the stage.",
+    "rubrics": default_rubrics(7, "Deductive Circle-Theorem Proofs & Horizon Geometry"),
     "summary": [
-        "Bayes' Theorem: `P(B_k \u2223 A) = P(B_k)P(A \u2223 B_k) / \u03a3 P(B_i)P(A \u2223 B_i)`; parallel reliability `1 - \u03a0(1 - p_i)`.",
-        "**`[EXTENDED]`** Counting: `^nP_r = n!/(n - r)!` (`ordered`), `^nC_r = n!/(r!(n - r)!)` (`unordered`, `0! = 1`).",
-        "**`[EXTENDED]`** Binomial `X \u223c B(n, p)`: `P(X = k) = ^nC_k p^k (1 - p)^{n-k}`, `E(X) = np`, `\u03c3 = \u221a(np(1 - p))`.",
+        "Arc/angle invariants: `\u2220AOB = 2\u2220APB`, semicircle `= 90\u00b0`, same-segment angles equal, cyclic quad opposite angles sum to `180\u00b0`.",
+        "Chord & tangent invariants: `OM \u22a5 AB \u21d4 AM = MB`, `tangent \u22a5 radius`, external tangents `PA = PB` (`RHS`).",
+        "**`[EXTENDED]`** Alternate Segment: tangent–chord angle `\u2220BAQ` equals inscribed angle `\u2220ACB` in alternate segment.",
+        "**`[EXTENDED]`** Power of a Point: `PA \u00b7 PB = PC \u00b7 PD` (`internal/external`) and `PT^2 = PA \u00b7 PB` (`outside \u00d7 whole`).",
     ],
     "glossary": [
-        ("Bayes' Theorem", "Formula inverting conditional probabilities from `P(+ \u2223 D)` and prior `P(D)` to posterior `P(D \u2223 +)`."),
-        ("Permutation `^nP_r`", "Ordered arrangement of `r` distinct items chosen from `n`."),
-        ("Combination `^nC_r`", "Unordered subset of `r` distinct items chosen from `n`."),
-        ("Binomial distribution", "Discrete distribution `B(n, p)` counting successes in `n` independent Bernoulli trials."),
+        ("Alternate segment", "Region of the circle on the side of chord `AB` opposite to the tangent–chord acute/obtuse angle."),
+        ("Power of a point", "Invariant product `PA \u00b7 PB` (`= PT^2` externally) for secants/chords through `P`."),
+        ("Concyclic points", "Set of points that all lie on a single common circle."),
+        ("Thales' Theorem", "An angle inscribed in a semicircle is always a right angle (`90\u00b0`)."),
     ],
     "reflections": [
-        "Why do even experienced doctors misjudge `P(Disease \u2223 +)` until they draw a natural-frequency `10,000`-person tree?",
-        "How did `^{23}C_2 = 253` pairs demystify the `23`-person Birthday Paradox?",
-        "Notice how `0.65^n \u2264 0.01` wove logarithms, inequalities, and probability into a single thread!",
-        "Next in Chapter 12: crossing the threshold into **Differential Calculus & Rates of Change `[EXTENDED]`**!",
+        "How did drawing ONE auxiliary line `OP` reveal that four seemingly separate circle theorems are really one theorem?",
+        "Why did `18`th-century navigators trust the Same-Segment Theorem with their ships' lives?",
+        "How does `PT^2 = h(2R + h)` compute Earth's horizon in one line without Pythagoras expansion?",
+        "Next in Chapter 8: breaking free of `90\u00b0`—**Sine Rule, Cosine Rule, Radians & Periodic Trigonometric Waves**!",
     ],
 }
 
+QP = build_chapter_qpack(SPEC["num"], n_wes=len(SPEC["worked_examples"]))
 ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 

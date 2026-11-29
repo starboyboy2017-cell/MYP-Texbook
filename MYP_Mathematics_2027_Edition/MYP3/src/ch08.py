@@ -1,199 +1,198 @@
-"""MYP Mathematics 3 — Chapter 08: Congruence (SSS, SAS, ASA, RHS), Similarity and Deductive Proofs."""
+"""MYP Mathematics 3 — Chapter 08: Quadratic Equations, Non-Linear Sequences and Parabolas."""
 import diagrams as D
 from qgen_myp3 import build_chapter_qpack
 from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
 
-QP = build_chapter_qpack(8)
 
 SPEC = {
     "num": 8,
-    "branch": "Geometry and Trigonometry",
-    "unit_title": "Rigidity, Proportional Scaling & Euclidean Proof",
-    "title": "Congruence (SSS, SAS, ASA, RHS), Similarity and Deductive Proofs",
-    "kicker": "GEOMETRY  \u00b7  SSS/SAS/ASA/RHS CONGRUENCE & k, k\u00b2, k\u00b3 SIMILARITY",
-    "key_concept": "Logic",
-    "related_concepts": "Equivalence, Justification, Space",
+    "branch": "Algebra",
+    "unit_title": "Zero-Product Logic, Second Differences & Parabolic Symmetry",
+    "title": "Quadratic Equations, Non-Linear Sequences and Parabolas",
+    "kicker": "ALGEBRA  \u00b7  QUADRATIC EQUATIONS, SEQUENCES & PARABOLAS",
+    "key_concept": "Relationships",
+    "related_concepts": "Change, Pattern, Representation",
     "global_context": "Scientific and technical innovation",
-    "soi": "Four minimal congruence conditions lock triangle rigidity, while angle-preserving similarity extends linear scale `k` into `k^2` area and `k^3` volume laws.",
+    "soi": "Constant second differences, factorised roots, and symmetric parabolic turning points are three faces of the same quadratic relationship governing projectiles, bridges, and area optimisation.",
     "criteria": "A, B, C, D",
-    "atl_focus": "Critical-thinking (why `ASS` fails!) & Communication (vertex-correspondence order `\u25b3ABC \u2245 \u25b3DEF`)",
+    "atl_focus": "Thinking (connecting roots, symmetry & vertex) & Critical-thinking (Zero-Product Property)",
     "intro": (
-        "Why does a triangular steel bridge truss stay completely rigid while a four-bar rectangle collapses into a "
-        "parallelogram? Because three side lengths (`SSS`) uniquely lock a triangle! Chapter 8 masters the four "
-        "**triangle congruence theorems (`SSS, SAS, ASA/AAS, RHS`)**, exposes why `AAA` and `ASS` fail congruence, "
-        "proves quadrilateral theorems deductively, and extends **similarity (`\u223c`)** across `k, k^2,` and `k^3`."
+        "Chapter 8 brings Chapter 4's quadratic factorisation to life! Using the **Null Factor (Zero-Product) Law** "
+        "(`AB = 0 \u21d4 A = 0` or `B = 0`), we solve quadratic equations `ax^2 + bx + c = 0`, discover how constant "
+        "**second differences (`2a`)** unlock the `n`-th term of **quadratic sequences** alongside **geometric "
+        "sequences** (`u_1 r^{n-1}`), and sketch **parabolas** with their roots, `y`-intercept, axis of symmetry, and vertex."
     ),
     "objectives": [
-        "Prove triangles congruent (`\u2245`) using `SSS`, `SAS` (included angle!), `ASA`/`AAS`, and `RHS`, respecting exact vertex order.",
-        "Explain with counterexamples why `AAA` gives similarity only and why `SSA`/`ASS` is ambiguous.",
-        "Prove triangle similarity (`AA`, `SAS` ratio, `SSS` ratio) including parallel-line (`Thales`) and bowtie configurations.",
-        "Apply linear (`k`), area (`k^2`), and volume/mass (`k^3`) ratios to 2D and 3D similar solids and frustums.",
+        "Solve quadratic equations by rearranging to `ax^2 + bx + c = 0`, factorising, and applying the Zero-Product Law (plus `x^2 = k \u21d2 x = \u00b1\u221ak`).",
+        "Find the `n`-th term of **quadratic sequences** `u_n = an^2 + bn + c` via second differences, and **geometric sequences** `u_n = u_1 r^{n-1}`.",
+        "Sketch and analyse **parabolas** `y = ax^2 + bx + c`: concavity (`a > 0` vs `a < 0`), `y`-intercept `(0, c)`, `x`-intercepts, axis of symmetry `x = (r_1+r_2)/2 = -b/(2a)`, and vertex.",
+        "Model projectile paths, arch clearances, and revenue/area optimisation, rejecting unphysical roots.",
     ],
-    "prior": "MYP 2 Chapters 1, 7 & 10 (Scale `k^2`, angle proofs & isometric/enlargement transformations)",
-    "warmup_diag": lambda c, x, y, w, h: D.non_right_trig(c, x, y, w, h, mode="triangle", sides=("6 cm", "8 cm", "10 cm"), angles=("A", "B", "C")),
-    "warmup_diag_h": 62,
+    "prior": "MYP 3 Chapter 4 (Factorising quadratics) and MYP 1 Chapter 7 (Linear sequences)",
+    "warmup_diag": lambda c, x, y, w, h: D.curve_graph(c, x, y, w, h, kind="parabola", coeffs=(1, -2, -3), xlim=(-3, 5), ylim=(-5, 6), label="y = x\u00b2 - 2x - 3"),
+    "warmup_diag_h": 66,
     "explore": {
-        "title": "The Swinging-Arm Trap: Why `SSA` (`Angle-Side-Side`) Creates TWO Different Triangles!",
-        "intro": "Draw ray `AX` horizontally and ray `AY` at `30\u00b0` above `AX`. Mark `B` on `AY` at `AB = 10 cm`. Now set your compass to `BC = 6 cm` (`< 10`, `> 10 sin 30\u00b0 = 5`) and swing an arc from `B` across `AX`!",
+        "title": "Why Must the RHS Equal **ZERO** Before Factorising?!",
+        "intro": "Compare two equations: `(A) (x - 3)(x - 5) = 0` vs `(B) (x - 3)(x - 5) = 8`.",
         "steps": [
-            "How many distinct points `C_1` and `C_2` does the `6 cm` compass arc cut along `AX`?",
-            "Check `\u25b3ABC_1` (obtuse at `C_1`) and `\u25b3ABC_2` (acute at `C_2`): both have `\u2220A = 30\u00b0, AB = 10 cm, BC = 6 cm`, yet they are **NOT congruent**!",
-            "Why does making `\u2220A = 90\u00b0` (`RHS`) eliminate the second swing point on the same ray?",
+            "If two real numbers multiply to **`0`** (`A \u00d7 B = 0`), can both be non-zero? No—at least one MUST be `0` (`x = 3` or `x = 5`)!",
+            "If two real numbers multiply to **`8`** (`A \u00d7 B = 8`), must one of them equal `8`?! Test `2 \u00d7 4 = 8`, `(-1)(-8) = 8`, `16 \u00d7 0.5 = 8`—infinitely many pairs!",
+            "Expand `(x - 3)(x - 5) = 8 \u2192 x^2 - 8x + 15 = 8 \u2192 x^2 - 8x + 7 = 0 \u2192 (x - 1)(x - 7) = 0`: check `x = 1` and `x = 7` in `(B)`!",
         ],
-        "conjecture": "`SAS` requires the angle **included between** the two sides; non-included `SSA` is ambiguous unless the angle is `90\u00b0` (`RHS`) or the opposite side `\u2265` adjacent side!",
+        "conjecture": "`0` is the **ONLY** number with the Zero-Product Property (`AB = 0 \u21d4 A = 0` or `B = 0`), so **always rearrange a quadratic equation to `= 0` BEFORE factorising**!",
     },
     "sections": [
         {
             "num": "8.1",
-            "title": "The Four Congruence Criteria (`SSS, SAS, ASA/AAS, RHS`) & Proofs",
-            "Badge": "CRITERION A, C  \u2666  LOGIC  \u2666  JUSTIFICATION",
+            "title": "Solving Quadratic Equations via the Zero-Product Law & `x^2 = k`",
+            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  LOGIC",
             "paragraphs": [
-                "Writing `\u25b3ABC \u2245 \u25b3PQR` asserts **six** simultaneous equalities in exact slot order (`A\u2194P, B\u2194Q, C\u2194R`). To prove congruence, establish **three** valid matching facts (`(S)`, `(A)`, `(R)`/`(H)`), cite the reason for each fact (*given*, *common side*, *alternate interior angles*, *radii of same circle*), and conclude with **`\u2234 \u25b3ABC \u2245 \u25b3PQR` (`SAS`)** + *CPCTC* (*corresponding parts of congruent triangles are equal*).",
+                "To solve any factorisable quadratic: (1) expand and move all terms to one side so **`RHS = 0`**; (2) factorise completely; (3) set each linear factor equal to `0` (`2`, `1` repeated, or `0` real roots).",
+                "**Never divide both sides by `x`!** In `x^2 = 7x`, dividing by `x` throws away the valid root `x = 0`! Instead write `x^2 - 7x = 0 \u21d2 x(x - 7) = 0 \u21d2 x = 0` or `x = 7`. And in `x^2 = 25`, remember **both** signs: `x = \u00b1 5`!",
             ],
             "key_terms": [
-                ("Congruent (`\u2245`)", "Identical in all corresponding side lengths and angles (`k = 1`)."),
-                ("Similar (`\u223c`)", "Equal corresponding angles and constant ratio `k` of corresponding sides."),
+                ("Zero-Product Law", "`AB = 0` if and only if `A = 0` or `B = 0`."),
+                ("Parabola", "U-shaped (`a > 0`) or arch-shaped (`a < 0`) symmetric graph of `y = ax^2 + bx + c`."),
             ],
         },
         {
             "num": "8.2",
-            "title": "Proving Triangle Similarity (`AA, SAS-Ratio, SSS-Ratio`)",
-            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  PROPORTION",
+            "title": "Quadratic Sequences (`2a` Second Differences) & Geometric Sequences",
+            "Badge": "CRITERION A, B  \u2666  PATTERN  \u2666  GENERALIZATION",
             "paragraphs": [
-                "Because triangle angles sum to `180\u00b0`, **two equal angle pairs (`AA`)** automatically force the third pair equal, proving `\u25b3ABC \u223c \u25b3DEF`! Watch the two classic exam configurations:\n"
-                "1. **Nested Parallel (`Thales`):** `DE \u2225 BC` inside `\u25b3ABC` (`\u2220A` shared + corresponding angles) — **always use full side `AB = AD + DB`**, never `DB` alone when comparing `DE` to `BC`!\n"
-                "2. **Bowtie / Hourglass Parallel:** `AB \u2225 DC` with diagonals crossing at `X` (vertically opposite at `X` + alternate interior `Z` pairs\u2014notice vertex reversal `\u25b3AXB \u223c \u25b3CXD`!).",
+                "For `u_n = an^2 + bn + c`, first differences grow linearly while the **second difference is constant and equals `2a`**! Algorithm: (1) `a = (2nd diff)/2`; (2) subtract `an^2` from each given term `u_n`; (3) find the linear rule `bn + c` of the remainder!",
+                "By contrast, a **geometric sequence** multiplies by a constant **common ratio `r = u_{n+1}/u_n`**: **`u_n = u_1 \u00b7 r^{n-1}`**.",
             ],
-            "diagram": {
-                "fn": lambda c, x, y, w, h: D.angle_figure(c, x, y, w, h, mode="parallel", labels=("DE \u2225 BC", "AA")),
-                "h": 62,
-                "cap": "Parallel transversals create equal corresponding and alternate angles for AA similarity.",
-            },
         },
         {
             "num": "8.3",
-            "title": "Similar 2D Areas (`k^2`) & Similar 3D Volumes/Masses (`k^3`)",
-            "Badge": "CRITERION A, B  \u2666  SPACE  \u2666  SCALING",
+            "title": "Graphs of Parabolas: Roots, Axis of Symmetry & Turning Point",
+            "Badge": "CRITERION A, C  \u2666  REPRESENTATION  \u2666  SYMMETRY",
             "paragraphs": [
-                "If similar solids `S_1 \u223c S_2` have linear ratio `L_1 : L_2 = p : q` (scale factor `k = q/p`), then:\n"
-                "\u2022 **Any corresponding Areas** (`surface, base, paint`) are in ratio **`p^2 : q^2`** (`\u00d7 k^2`).\n"
-                "\u2022 **Volumes, Capacities & Same-Material Masses** are in ratio **`p^3 : q^3`** (`\u00d7 k^3`).\n"
-                "Going backwards? Take **`\u221a(A_2/A_1) = k`** FIRST, then cube `k^3` to reach volume!",
+                "Every parabola `y = ax^2 + bx + c` (`a \u2260 0`) is perfectly mirror-symmetric across its vertical **axis of symmetry** **`x = (r_1 + r_2)/2 = -b / (2a)`**! If **`a > 0`**, the parabola opens upward (`\u222a`) with a **minimum** at its vertex; if **`a < 0`**, it opens downward (`\u2229`) with a **maximum** at its vertex.",
             ],
+            "diagram": {
+                "fn": lambda c, x, y, w, h: D.curve_graph(c, x, y, w, h, kind="parabola", coeffs=(1, -4, -5), xlim=(-3, 7), ylim=(-10, 8), label="y = (x + 1)(x - 5)"),
+                "h": 68,
+                "cap": "Parabola y = x\u00b2 - 4x - 5 with roots (-1, 0), (5, 0), axis x = 2, and minimum vertex (2, -9).",
+            },
         },
         {
             "num": "8.4",
-            "title": "Deductive Quadrilateral & Circle-Chord Proofs",
-            "Badge": "CRITERION A, C  \u2666  PROOF  \u2666  DEDUCTION",
+            "title": "Quadratic Modelling: Projectiles, Arches & Area Optimisation",
+            "Badge": "CRITERION A, D  \u2666  CHANGE  \u2666  OPTIMISATION",
             "paragraphs": [
-                "Congruence proves every familiar property you met informally in MYP 1: e.g., in parallelogram `ABCD`, diagonal `AC` creates `\u25b3ABC \u2245 \u25b3CDA` (`ASA`: two alternate interior pairs + common `AC`), proving opposite sides `AB = CD` and `BC = DA`!",
+                "In projectile height `h(t) = -5t^2 + 20t + 25`, `h(0) = 25 m` is launch height, the vertex `(2, 45 m)` gives time and height of **peak apex**, and the positive root `h(t) = 0` (`t = 5 s`) gives **ground impact** (reject `t = -1 s` because `t \u2265 0`!).",
             ],
         },
     ],
     "worked_examples": [
         {
-            "title": "Formal Congruence Proof (Perpendicular From Circle Centre Bisects Chord)",
-            "problem": "`O` is the centre of a circle, `AB` is a chord, and `OM \u22a5 AB` at `M`. Prove `AM = MB`.",
+            "title": "Rearranging & Solving a Non-Monic Quadratic",
+            "problem": "Solve `3x^2 - 2x = 8`.",
             "steps": [
-                ("In right triangles `\u25b3OMA` and `\u25b3OMB`", "`\u2220OMA = \u2220OMB = 90\u00b0` (`given OM \u22a5 AB`) `(R)`"),
-                ("Radii & shared leg", "`OA = OB` (`radii of same circle`) `(H)`; `OM = OM` (`common side`) `(S)`"),
-                ("Conclude by `RHS`", "`\u2234 \u25b3OMA \u2245 \u25b3OMB` (`RHS`) `\u21d2 AM = MB` (`corresponding sides`)"),
+                ("Move `8` to LHS (`= 0`!)", "`3x^2 - 2x - 8 = 0`"),
+                ("Factorise (`ac = -24 \u2192 -6, +4`)", "`(3x + 4)(x - 2) = 0`"),
+                ("Apply Zero-Product Law", "`x = -4/3` or `x = 2`"),
             ],
-            "answer": "`AM = MB` proved by `RHS` congruence",
-            "check": "Previews MYP 4 Circle Theorems deductively \u2713!",
+            "answer": "`x = -4/3` or `x = 2`",
+            "check": "At `x = -4/3`: `3(16/9) - 2(-4/3) = 16/3 + 8/3 = 24/3 = 8` \u2713.",
         },
         {
-            "title": "Nested Parallel Triangle Trap (`AB = AD + DB`!)",
-            "problem": "In `\u25b3ABC`, `DE \u2225 BC` (`D` on `AB`, `E` on `AC`). `AD = 6 cm, DB = 4 cm, DE = 9 cm`. Find `BC`.",
+            "title": "Quadratic Fractional Equation",
+            "problem": "Solve `x + 3 = 10 / x` (`x \u2260 0`).",
             "steps": [
-                ("Prove `\u25b3ADE \u223c \u25b3ABC` (`AA`)", "Full side `AB = 6 + 4 = 10 cm`!"),
-                ("Equate ratios `BC / DE = AB / AD`", "`BC / 9 = 10 / 6 \u21d2 BC = 90 / 6 = 15 cm`"),
+                ("Multiply through by `x` & rearrange", "`x^2 + 3x = 10 \u21d2 x^2 + 3x - 10 = 0`"),
+                ("Factorise", "`(x + 5)(x - 2) = 0 \u21d2 x = -5` or `x = 2`"),
             ],
-            "answer": "`BC = 15 cm`",
-            "check": "Using `DB = 4` (`9 \u00d7 4/6 = 6 cm < 9 cm`!) fails common sense immediately!",
+            "answer": "`x = -5` or `x = 2`",
+            "check": "`-5 + 3 = -2 = 10/(-5)` \u2713 and `2 + 3 = 5 = 10/2` \u2713.",
         },
         {
-            "title": "Hourglass / Bowtie Parallel Similarity",
-            "problem": "`AB \u2225 CD` with `AC` and `BD` intersecting at `X`. `AB = 8 cm, CD = 12 cm, AX = 5 cm`. Find `XC` and `AC`.",
+            "title": "Finding the `n`-th Term of a Quadratic Sequence",
+            "problem": "Find `u_n` for `5, 12, 23, 38, 57, \u2026` and calculate `u_{20}`.",
             "steps": [
-                ("Match alternate vertices (`A \u2194 C, B \u2194 D`)", "`\u25b3AXB \u223c \u25b3CXD` (`AA`)"),
-                ("Solve `XC / AX = CD / AB`", "`XC / 5 = 12 / 8 = 1.5 \u21d2 XC = 7.5 cm`; `AC = 5 + 7.5 = 12.5 cm`"),
+                ("1st & 2nd differences", "1st diffs: `7, 11, 15, 19`; 2nd diffs: `4, 4, 4 \u21d2 2a = 4 \u21d2 a = 2`"),
+                ("Subtract `2n^2` (`2, 8, 18, 32, 50`)", "Remainder: `3, 4, 5, 6, 7`, which is `n + 2`!"),
+                ("Combine & evaluate `u_{20}`", "`u_n = 2n^2 + n + 2`; `u_{20} = 2(400) + 20 + 2 = 822`"),
             ],
-            "answer": "`XC = 7.5 cm`, `AC = 12.5 cm`",
-            "check": "Ratio `7.5 : 5 = 3 : 2 = 12 : 8` \u2713.",
+            "answer": "`u_n = 2n^2 + n + 2`; `u_{20} = 822`",
+            "check": "`n = 4`: `2(16) + 4 + 2 = 38` \u2713.",
         },
         {
-            "title": "Bridging Area Ratio (`k^2`) to Volume Ratio (`k^3`)!",
-            "problem": "Two similar perfume bottles have surface areas `54 cm^2` and `96 cm^2`. The smaller holds `135 mL`. Find the capacity of the larger bottle!",
+            "title": "Full Parabola Feature Analysis (`a < 0`)",
+            "problem": "For `y = -x^2 + 6x - 5`, find the `y`-intercept, `x`-intercepts, axis of symmetry, and maximum turning point.",
             "steps": [
-                ("Simplify area ratio `p^2 : q^2`", "`54 : 96 = 9 : 16` (`\u00f7 6`)"),
-                ("Square-root for linear ratio `p : q`!", "`\u221a9 : \u221a16 = 3 : 4`"),
-                ("Cube for volume ratio `p^3 : q^3 = 27 : 64`", "`V_{large} = 135 \u00d7 (64 / 27) = 5 \u00d7 64 = 320 mL`"),
+                ("`y`-intercept (`x = 0`)", "`(0, -5)`"),
+                ("Set `y = 0` (multiply by `-1`)", "`x^2 - 6x + 5 = 0 \u21d2 (x - 1)(x - 5) = 0 \u21d2 (1, 0)` and `(5, 0)`"),
+                ("Midpoint axis & vertex `y`", "`x = (1 + 5)/2 = 3`; `y(3) = -9 + 18 - 5 = 4 \u21d2` max vertex `(3, 4)`"),
             ],
-            "answer": "`320 mL`",
-            "check": "Two-step bridge `Area \u2192 \u221a(Linear) \u2192 ^3(Volume)` (`k^{3/2}`) works every time!",
+            "answer": "`(0, -5)`; roots `(1, 0), (5, 0)`; axis `x = 3`; max `(3, 4)`",
+            "check": "`a = -1 < 0` confirms arch with maximum `(3, 4)` \u2713.",
         },
         {
-            "title": "Volume of a Cone Frustum via Similarity!",
-            "problem": "A right cone of height `12 cm` and volume `320 cm^3` has its top `6 cm` sliced off parallel to the base. Find the volume of the remaining **frustum**.",
+            "title": "Geometric Sequence Ratio & Term",
+            "problem": "A geometric sequence has `u_2 = 12` and `u_5 = -96`. Find common ratio `r`, `u_1`, and `u_8`.",
             "steps": [
-                ("Linear ratio small cone : whole cone", "`6 : 12 = 1 : 2 \u21d2` volume ratio `1^3 : 2^3 = 1 : 8`!"),
-                ("Subtract top cone (`1/8`) from whole (`8/8`)", "`V_{top} = 320 / 8 = 40 cm^3 \u21d2 V_{frustum} = 320 - 40 = 280 cm^3` (`7/8` of the cone!)"),
+                ("Divide `u_5 / u_2 = r^3`", "`r^3 = -96 / 12 = -8 \u21d2 r = \u221b(-8) = -2`"),
+                ("Find `u_1` and `u_8`", "`u_1 = 12 / (-2) = -6`; `u_8 = (-6)(-2)^7 = (-6)(-128) = 768`"),
             ],
-            "answer": "`280 cm^3`",
-            "check": "Half-height cone holds only **`1/8`** of the volume, NOT `1/2`!",
+            "answer": "`r = -2`, `u_1 = -6`, `u_8 = 768`",
+            "check": "Terms alternate sign: `-6, 12, -24, 48, -96` \u2713.",
         },
         {
-            "title": "Testing Similarity by `SAS-Ratio`",
-            "problem": "Triangle `P` has sides `4 cm` and `6 cm` enclosing `55\u00b0`. Triangle `Q` has sides `9 cm` and `6 cm` enclosing `55\u00b0`. Are `P` and `Q` similar?",
+            "title": "Fencing Against a Barn Wall (Area Optimisation)",
+            "problem": "A farmer uses `40 m` of fencing for three sides of a rectangular pen against a straight barn wall (`width = x`, `length = 40 - 2x`). Find `x` that **maximises** the enclosed area `A(x) = x(40 - 2x)`.",
             "steps": [
-                ("Sort legs (`short/short` vs `long/long`!)", "`4 / 6 = 2/3` and `6 / 9 = 2/3` (`equal` ratio!) + included angle `55\u00b0 = 55\u00b0`"),
+                ("Identify roots of `A(x) = 0`", "`x = 0` and `40 - 2x = 0 \u21d2 x = 20`"),
+                ("Vertex lies halfway between roots!", "`x = (0 + 20)/2 = 10 m \u21d2` length `= 20 m`, max area `= 10 \u00d7 20 = 200 m^2`!"),
             ],
-            "answer": "Yes, similar by `SAS` proportionality (`k = 1.5`)",
-            "check": "Always match shortest-to-shortest and longest-to-longest when testing ratios \u2713!",
+            "answer": "`10 m \u00d7 20 m` gives maximum area `200 m^2`",
+            "check": "Notice `10 \u00d7 20 = 200 > 9 \u00d7 22 = 198` and `> 11 \u00d7 18 = 198` \u2713!",
         },
     ],
     "mispractices": [
-        {"title": "Using `DB` Instead of Full Side `AB = AD + DB` in Nested Triangles!", "work": "`DE / BC = AD / DB` (`9/BC = 6/4`).", "prompt": "Is `DB` a side of `\u25b3ABC`?!", "fix": "`DB` is a trapezium leg! Use **`AD / AB = 6 / 10`**!"},
-        {"title": "Using `ASS` (`SSA`) as a Congruence Proof!", "work": "Matched `2` sides and a non-included `40\u00b0` angle `\u21d2 SAS`.", "prompt": "Where must the angle sit for `SAS`?", "fix": "**Strictly included** at the vertex where the two known sides meet!"},
-        {"title": "Multiplying Volume by Area Ratio (`96/54`) Instead of `(4/3)^3`!", "work": "`135 \u00d7 (16/9) = 240 mL`.", "prompt": "Go down to linear `k` first (`\u221a`), THEN cube (`k^3`)!", "fix": "`135 \u00d7 (4/3)^3 = 320 mL`."},
-        {"title": "Saying Half-Height Drink Cone Is 'Half Full' (`50%`)!", "work": "Filled conical cup to half its height `\u21d2 1/2` volume.", "prompt": "Cube `(1/2)^3`!", "fix": "Half-height cone holds only **`1/8 = 12.5%`** of full capacity (`87.5%` lies in the top half)!"},
-        {"title": "Scrambled Vertex Order `\u25b3AXB \u223c \u25b3DXC` on Bowtie", "work": "Paired `AX` with `DX` instead of `CX`.", "prompt": "Trace alternate interior angles along the straight diagonal `AC`!", "fix": "`A` matches `C` (`\u25b3AXB \u223c \u25b3CXD`)."},
-        {"title": "Claiming `AAA` Proves Congruence", "work": "Two equilateral triangles have `60\u00b0, 60\u00b0, 60\u00b0`, so they are congruent.", "prompt": "Can one have side `2 cm` and the other `2 km`?", "fix": "`AAA` (`AA`) proves **similarity**, never congruence."},
-        {"title": "Circular Proof (Assuming What You Were Asked to Prove!)", "work": "Used `AM = MB` as Step 2 while proving `AM = MB`.", "prompt": "Use only *given* hypotheses + independent theorems!", "fix": "Cite radii `OA = OB`, `90\u00b0`, and shared `OM`."},
-        {"title": "Assuming All Rectangles Are Similar!", "work": "`2 \u00d7 10` rectangle `\u223c 5 \u00d7 6` rectangle because all angles are `90\u00b0`.", "prompt": "In polygons with `n \u2265 4` sides, equal angles alone do NOT force proportional sides!", "fix": "`2/5 \u2260 10/6`; polygons (`n \u2265 4`) require BOTH equal angles AND proportional sides!"},
+        {"title": "Dividing Both Sides by `x` and Losing `x = 0`!", "work": "`5x^2 = 15x \u21d2 5x = 15 \u21d2 x = 3`.", "prompt": "Test `x = 0` in `5x^2 = 15x`!", "fix": "`5x^2 - 15x = 0 \u21d2 5x(x - 3) = 0 \u21d2 x = 0` **or** `x = 3`!"},
+        {"title": "Setting Factors Equal to Non-Zero RHS (`(x-2)(x+3) = 6`)!", "work": "`(x - 2)(x + 3) = 6 \u21d2 x - 2 = 6` or `x + 3 = 6`.", "prompt": "Does `A \u00d7 B = 6` imply `A = 6` or `B = 6`?!", "fix": "Expand & rearrange to `= 0`: `x^2 + x - 12 = 0 \u21d2 (x+4)(x-3) = 0 \u21d2 x = -4, 3`."},
+        {"title": "Forgetting `-` Sign in `x^2 = 36 \u21d2 x = 6` Only!", "work": "Wrote `x = 6`.", "prompt": "What is `(-6)^2`?", "fix": "`x = \u00b1 6` (`+6` and `-6`)."},
+        {"title": "Forgetting to Halve the Second Difference (`a = 2nd diff`!)", "work": "2nd diff `= 6 \u21d2 u_n = 6n^2 + \u2026`.", "prompt": "Recall `2a = 2nd diff`!", "fix": "`a = 6 / 2 = 3` (`3n^2 + \u2026`)."},
+        {"title": "Evaluating `-3^2` as `+9` at Vertex of `y = -x^2 + 6x - 5`!", "work": "`y(3) = (-3)^2 + 18 - 5 = 22`.", "prompt": "`-x^2` means `-(x^2)`!", "fix": "`-(3^2) + 18 - 5 = -9 + 18 - 5 = 4`."},
+        {"title": "Reading Roots Backwards Off `(x - 4)(x + 1) = 0`", "work": "Roots are `x = -4` and `x = +1`.", "prompt": "Solve `x - 4 = 0`!", "fix": "`x - 4 = 0 \u21d2 x = +4`, and `x + 1 = 0 \u21d2 x = -1`."},
+        {"title": "Keeping Negative Width `w = -12 m` in a Geometry Answer", "work": "Garden width is `7 m` or `-12 m`.", "prompt": "Can physical length be negative?", "fix": "Explicitly state *'reject `w = -12` since `w > 0`'*."},
+        {"title": "Using `u_n = u_1 r^n` Instead of `u_1 r^{n-1}`", "work": "For `3, 6, 12, \u2026`, wrote `u_n = 3 \u00b7 2^n` (`u_1 = 6`!).", "prompt": "Check `n = 1`: `2^{1-1} = 2^0 = 1`!", "fix": "`u_n = u_1 \u00b7 r^{n-1}`."},
     ],
     "challenge_spotlight": {
-        "title": "Galileo's Square–Cube Law: Why Can't an Ant Be Scaled Up `100\u00d7` to Elephant Size?",
-        "problem": "If a creature is scaled up isometrically in every dimension by factor `k = 100`, by what factor does the **cross-sectional strength of its leg bones** (`area`) increase, and by what factor does its **body weight** (`volume`) increase?",
-        "hint": "Compare `k^2` (`bone cross-section`) against `k^3` (`mass`)!",
-        "solution_outline": "Leg strength grows by `100^2 = 10,000\u00d7`, whereas body weight grows by `100^3 = 1,000,000\u00d7`! Every square centimetre of bone would carry **`100\u00d7` greater stress** and snap instantly—which is why elephants evolved thick pillar legs while ants have spindly legs!",
+        "title": "Handshake & Diagonal Connection (`T_{n-1}` vs Quadratics)",
+        "problem": "In a chess tournament every pair of `n` players plays `1` game, and `78` games are played in total. How many players `n` entered?",
+        "hint": "Each of `n` players plays `n - 1` others, double-counting every pair: `n(n - 1)/2 = 78`!",
+        "solution_outline": "`n^2 - n - 156 = 0 \u21d2 (n - 13)(n + 12) = 0`. Rejecting `-12` gives **`n = 13` players**!",
     },
-    "applications_title": "Structural Bridge Trusses, Photogrammetry, Biomechanics Square–Cube Law & Scale Hydrodynamics",
-    "idu": ("Sciences (Biology — Galileo's Square–Cube Allometry & Heat Loss)", "Explaining why tiny shrews lose body heat rapidly (`high SA/V \u221d 1/k`) while whales retain heat (`low SA/V`)."),
-    "service": "Community Project: Using Thales' shadow/mirror similarity to survey shade-tree heights around school courtyards without climbing.",
-    "rubrics": default_rubrics(8, "Thales Shadow Surveying & Dam Scale-Model Ratios"),
+    "applications_title": "Suspension-Bridge Arches, Ballistics Safety, Revenue Pricing & Geometric Viral Growth",
+    "idu": ("Sciences (Physics — Projectile Kinematics) & Economics", "Analysing `s = ut - (1/2)gt^2` parabolic trajectories and quadratic revenue curves `R(p) = p(A - Bp)`."),
+    "service": "Community Project: Pricing charity fundraiser tickets at the parabolic vertex while offering equitable youth scholarships.",
+    "rubrics": default_rubrics(6, "Fountain Arch Clearance & Fundraiser Revenue Parabola"),
     "summary": [
-        "Four valid congruence criteria: **`SSS`, `SAS` (included!), `ASA`/`AAS`, `RHS`** (`AAA` and `SSA` are NOT valid).",
-        "Triangle similarity: `AA`, `SAS-ratio`, or `SSS-ratio` (polygons `n \u2265 4` need both angles AND side ratios).",
-        "In nested `\u25b3ADE \u223c \u25b3ABC` (`DE \u2225 BC`), always use full side `AB = AD + DB`.",
-        "Similar solids (`linear ratio p : q`): **Areas `p^2 : q^2`**, **Volumes & Masses `p^3 : q^3`**.",
+        "**Zero-Product Law:** rearrange to `ax^2 + bx + c = 0` BEFORE factorising (`AB = 0 \u21d4 A=0` or `B=0`).",
+        "Quadratic sequence `u_n = an^2 + bn + c` has constant **second difference `= 2a`**; geometric has `u_n = u_1 r^{n-1}`.",
+        "Parabola `y = ax^2 + bx + c`: axis of symmetry `x = (r_1+r_2)/2 = -b/(2a)`, vertex on that axis.",
+        "Always reject extraneous algebraic roots violating physical domains (`t \u2265 0`, `w > 0`).",
     ],
     "glossary": [
-        ("Congruence (`\u2245`)", "Exact equality of shape and size (`SSS, SAS, ASA/AAS, RHS`)."),
-        ("Included angle", "Angle formed directly between two specified sides (`SAS`)."),
-        ("Hypotenuse (`RHS`)", "Side opposite the `90\u00b0` angle in a right-angled triangle."),
-        ("Frustum", "Portion of a cone or pyramid remaining after slicing off the apex parallel to the base."),
-        ("Square–Cube Law", "Scaling by `k` multiplies area by `k^2` and volume/mass by `k^3`, so `SA/V` scales by `1/k`."),
+        ("Zero-Product Law", "Property of real numbers: `AB = 0 \u21d4 A = 0` or `B = 0`."),
+        ("Roots (`Zeros`)", "Solutions of `f(x) = 0`, corresponding to `x`-intercepts `(r, 0)` of `y = f(x)`."),
+        ("Vertex (Turning point)", "Minimum (`a > 0`) or maximum (`a < 0`) point of a parabola on its axis of symmetry."),
+        ("Second difference", "Difference of consecutive first differences; constant `2a` iff sequence is quadratic."),
+        ("Geometric sequence", "Sequence `u_n = u_1 r^{n-1}` with constant multiplicative ratio `r`."),
     ],
     "reflections": [
-        "How does Galileo's Square–Cube Law connect geometry directly to biology, architecture, and cooking times?",
-        "Why do triangles uniquely enjoy `AA \u21d2` similarity while rectangles (`90\u00b0` everywhere) do not?",
-        "How does `AA` similarity inside a right triangle with an altitude prove **Pythagoras' Theorem** in Chapter 9?!",
-        "Check that proof out on the very next page!",
+        "How did parabolic symmetry let us maximise the `40 m` barn fence area (`200 m^2`) without any calculus?",
+        "Why is dividing an equation by an unknown variable `x` one of the riskiest moves in algebra?",
+        "What if a parabola like `y = x^2 - 4x + 1` crosses the `x`-axis at **irrational** surd roots? In *MYP 4* we will complete the square to derive the famous Quadratic Formula!",
+        "Next in Geometry & Trigonometry: coordinate distance, perpendicular gradients, and loci in Chapter 7!",
     ],
 }
 
+QP = build_chapter_qpack(SPEC["num"], n_wes=len(SPEC["worked_examples"]))
 ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 

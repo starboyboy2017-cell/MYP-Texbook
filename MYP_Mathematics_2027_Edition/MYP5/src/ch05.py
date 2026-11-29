@@ -1,197 +1,199 @@
-"""MYP Mathematics 5 — Chapter 05: Arithmetic and Geometric Series, Sigma Notation and Annuities."""
+"""MYP Mathematics 5 — Chapter 05: Polynomials, Remainder & Factor Theorems and Rational Functions [EXTENDED]."""
 import diagrams as D
 from qgen_myp5 import build_chapter_qpack
 from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
 
-QP = build_chapter_qpack(5)
 
 SPEC = {
     "num": 5,
     "branch": "Algebra",
-    "unit_title": "Finite & Infinite Series, Sigma Summation & Financial Annuities",
-    "title": "Arithmetic and Geometric Series, Sigma Notation and Annuities",
-    "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  SERIES, SIGMA & ANNUITIES",
-    "key_concept": "Patterns",
-    "related_concepts": "Generalization, Change, Quantity",
-    "global_context": "Fairness and development",
-    "soi": "Closed-form summation formulas and convergence criteria compress thousands—or infinitely many—payments and geometric terms into exact finite totals.",
+    "unit_title": "Higher-Degree Polynomial Structure, Division Theorems & Rational Asymptotes",
+    "title": "Polynomials, Remainder & Factor Theorems and Rational Functions [EXTENDED]",
+    "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  POLYNOMIALS & RATIONAL FUNCTIONS",
+    "key_concept": "Form",
+    "related_concepts": "Equivalence, Patterns, Representation",
+    "global_context": "Scientific and technical innovation",
+    "soi": "Factorised and quotient-remainder representations reveal the roots, multiplicities, and asymptotic boundaries of higher-degree and rational models.",
     "criteria": "A, B, C, D",
-    "atl_focus": "Critical-thinking (proving `S_n` by reversal/telescoping & checking `|r| < 1` before invoking `S_\u221e`) & Self-management",
+    "atl_focus": "Critical-thinking (connecting algebraic Remainder Theorem `P(a)` to division identity) & Organisation",
     "intro": (
-        "MYP 4 Chapter 7 found individual sequence terms `u_n`; Chapter 5 sums them into **series (`S_n = u_1 + u_2 + \u22ef + u_n`)**! "
-        "We derive **Gauss's arithmetic series formula**, the **finite geometric series formula**, **`[EXTENDED]` Sigma (`\u03a3`) "
-        "summation algebra**, **`[EXTENDED]` convergent infinite geometric series `S_\u221e = u_1 / (1 - r)` (`|r| < 1`)** (resolving "
-        "Zeno's paradox & recurring decimals!), and **retirement savings annuities & perpetuities**."
+        "Quadratics have a neat closed formula—what about **cubics, quartics, and rational quotients `P(x)/Q(x)`**? "
+        "Chapter 5 links **Standard** graphical behaviour (end behaviour, root multiplicity—crossing vs touching!) "
+        "with the **`[EXTENDED]` Polynomial Division Algorithm, Remainder Theorem, Factor Theorem, complete cubic "
+        "factorisation, and linear-over-linear rational functions `f(x) = (ax + b)/(cx + d)`**."
     ),
     "objectives": [
-        "Derive and apply arithmetic series sums `S_n = (n/2)(u_1 + u_n) = (n/2)(2u_1 + (n - 1)d)`.",
-        "Derive and apply finite geometric series sums `S_n = u_1(r^n - 1)/(r - 1) = u_1(1 - r^n)/(1 - r)` (`r \u2260 1`).",
-        "**`[EXTENDED]`** Translate between expanded sums and **Sigma notation `\u03a3_{k=m}^n a_k`**, using linearity properties.",
-        "**`[EXTENDED]`** Prove convergence for **`|r| < 1`**, evaluate **`S_\u221e = u_1 / (1 - r)`**, and model multi-year **annuities**.",
+        "Sketch cubic and quartic polynomials from factored form, distinguishing **odd multiplicity (crosses axis)** from **even multiplicity (tangent touch)**.",
+        "**`[EXTENDED]`** Divide a polynomial `P(x)` by `(x - a)` via long division or comparing coefficients: `P(x) \u2261 (x - a)Q(x) + R`.",
+        "**`[EXTENDED]`** Prove and apply the **Remainder Theorem (`R = P(a)`)** and **Factor Theorem (`(x - a)` divides `P(x) \u21d4 P(a) = 0`)** to factorise cubics completely.",
+        "**`[EXTENDED]`** Sketch rational functions `f(x) = (ax + b)/(cx + d)`, identifying vertical asymptote `x = -d/c`, horizontal asymptote `y = a/c`, and intercepts.",
     ],
-    "prior": "MYP 4 Chapters 2 & 7 (Compound interest, amortisation & arithmetic/geometric `n`-th term formulas)",
-    "warmup_diag": lambda c, x, y, w, h: D.bar_model(c, x, y, w, h, parts=(("1/2", 4), ("1/4", 2), ("1/8", 1), ("1/16+\u2026", 1)), total_lbl="Zeno's Sum: 1/2 + 1/4 + 1/8 + \u2026 = 1"),
-    "warmup_diag_h": 56,
+    "prior": "MYP 4 Chapters 3, 4 & 6 (Algebraic fractions, quadratic factorisation & cubic/hyperbola curves)",
+    "warmup_diag": lambda c, x, y, w, h: D.curve_graph(c, x, y, w, h, kind="cubic", coeffs=(1, -1, -4, 4), xlim=(-3.2, 3.2), ylim=(-8, 10), label="P(x) = (x+2)(x-1)(x-2)"),
+    "warmup_diag_h": 58,
     "explore": {
-        "title": "Young Gauss (`Age 9`) & Zeno's Dichotomy: Adding `100` Terms—and Then `Infinitely Many`—in Seconds!",
-        "intro": "Pair `S_{100} = 1 + 2 + \u22ef + 100` with itself reversed, then cut a `1 \u00d7 1` unit square repeatedly in half:",
+        "title": "Why Does Dividing `P(x)` by `(x - 3)` Give the EXACT Same Remainder as Simply Plugging in `x = 3`?!",
+        "intro": "Write Euclid's Polynomial Division Identity for ANY polynomial `P(x)` divided by linear `(x - a)`:",
         "steps": [
-            "Writing `S_{100}` forwards and backwards gives `100` vertical pairs `(1+100), (2+99), \u2026, (100+1)`, each summing to `101`: **`2S_{100} = 100 \u00d7 101 \u21d2 S_{100} = 5050`**!",
-            "Inside a `1 \u00d7 1` square of area `1`, shade `1/2`, then half the remainder (`1/4`), then `1/8`, `1/16\u2026`",
-            "After `n` steps the unshaded corner has area `(1/2)^n \u2192 0` as `n \u2192 \u221e`, proving **`1/2 + 1/4 + 1/8 + \u22ef = 1`**!",
+            "**`P(x) \u2261 (x - a) \u00b7 Q(x) + R`**, where remainder `R` is a constant (`degree < 1`)!",
+            "Now substitute **`x = a`** into BOTH sides—even without knowing `Q(x)` at all: **`P(a) = (a - a)Q(a) + R = 0 \u00b7 Q(a) + R = R`**!",
+            "And when `R = 0`, **`P(a) = 0 \u21d4 P(x) = (x - a)Q(x)`**: roots `x = a` and linear factors `(x - a)` are two faces of the same coin!",
         ],
-        "conjecture": "Adding infinitely many positive numbers CAN yield a finite exact sum whenever the common ratio shrinks strictly inside `|r| < 1`!",
+        "conjecture": "One two-line identity (`P(x) \u2261 (x - a)Q(x) + R`) proves both the **Remainder Theorem** and the **Factor Theorem** for polynomials of ANY degree `n`!",
     },
     "sections": [
         {
             "num": "5.1",
-            "title": "Arithmetic Series (`S_n`) & Recovering `u_n = S_n - S_{n-1}`",
-            "Badge": "CRITERION A, B, C  \u2666  GENERALIZATION  \u2666  STANDARD",
+            "title": "Polynomial Degree, End Behaviour & Root Multiplicity",
+            "Badge": "CRITERION A, C  \u2666  REPRESENTATION  \u2666  STANDARD",
             "paragraphs": [
-                "Reversing and adding `S_n = u_1 + (u_1 + d) + \u22ef + u_n` proves:\n"
-                "**`S_n = (n / 2)(u_1 + u_n) = (n / 2)(2u_1 + (n - 1)d)`**.\n"
-                "**Universal Partial-Sum Identity:** For ANY sequence (`arithmetic, geometric, or arbitrary`), `u_1 = S_1` and **`u_n = S_n - S_{n-1}`** for all `n \u2265 2`!",
+                "For `P(x) = a_n x^n + \u22ef + a_0` (`a_n \u2260 0`), the leading term **`a_n x^n`** governs end behaviour as `x \u2192 \u00b1\u221e` (`even n`: both ends up if `a_n > 0`, both down if `a_n < 0`; `odd n`: opposite ends). At a factored root `(x - r)^m`:\n"
+                "\u2022 **`m = 1` (simple root):** curve **cuts straight through** `(r, 0)`.\n"
+                "\u2022 **`m = 2` (double root):** curve **bounces tangentially** off `(r, 0)` without changing sign!\n"
+                "\u2022 **`m = 3` (triple inflection root):** curve flattens (`P'(r) = 0`) and **inflects across** `(r, 0)`.",
             ],
             "key_terms": [
-                ("Partial sum `S_n`", "Sum `u_1 + u_2 + \u22ef + u_n` of the first `n` terms of a sequence."),
-                ("Series vs sequence", "A sequence lists terms `u_1, u_2, \u2026`; a series adds them `u_1 + u_2 + \u2026`."),
+                ("Degree `n`", "Highest power of `x` with non-zero leading coefficient `a_n` (`at most n real roots`)."),
+                ("Multiplicity `m`", "Exponent of `(x - r)^m` in factored form: odd `m` crosses, even `m` touches."),
             ],
         },
         {
             "num": "5.2",
-            "title": "Finite Geometric Series (`S_n`) & Telescoping Multiplication Proof",
-            "Badge": "CRITERION A, B, C  \u2666  PATTERNS  \u2666  STANDARD",
+            "title": "`[EXTENDED]` Polynomial Division & Comparing Coefficients",
+            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  [EXTENDED]",
             "paragraphs": [
-                "Multiply `S_n = u_1 + u_1 r + u_1 r^2 + \u22ef + u_1 r^{n-1}` by `r` and subtract: every interior term cancels!\n"
-                "`(1 - r)S_n = u_1 - u_1 r^n \u21d2` **`S_n = u_1(1 - r^n)/(1 - r) = u_1(r^n - 1)/(r - 1)`** (`r \u2260 1`; if `r = 1`, `S_n = n u_1`). Use the `(r^n - 1)/(r - 1)` form when `r > 1` and `(1 - r^n)/(1 - r)` when `r < 1` to keep denominators positive!",
+                "To divide `P(x)` of degree `3` by `(x - a)`, use either **polynomial long division** (inserting `0x^2` or `0x` placeholders for missing powers!) or **coefficient matching**: write `a_3 x^3 + \u22ef + a_0 \u2261 (x - a)(a_3 x^2 + px + q) + R` and read off `p`, `q`, and `R` in `20` seconds!",
             ],
         },
         {
             "num": "5.3",
-            "title": "`[EXTENDED]` Sigma (`\u03a3`) Notation & Convergent Infinite Series `S_\u221e`",
-            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  [EXTENDED]",
+            "title": "`[EXTENDED]` Remainder Theorem, Factor Theorem & Cubic Equations",
+            "Badge": "CRITERION A, B, C  \u2666  PATTERNS  \u2666  [EXTENDED]",
             "paragraphs": [
-                "**Counting Terms in `\u03a3_{k=m}^n`:** There are **`n - m + 1`** terms (e.g., `\u03a3_{k=4}^{15}` has `15 - 4 + 1 = 12` terms, NOT `11`!). Linearity: `\u03a3(c a_k + b_k) = c \u03a3 a_k + \u03a3 b_k` and `\u03a3_{k=1}^n c = nc`.\n"
-                "**Infinite Geometric Convergence (`|r| < 1`):** Since `r^n \u2192 0` as `n \u2192 \u221e` **if and only if `-1 < r < 1` (`|r| < 1`)**, the finite formula `u_1(1 - r^n)/(1 - r)` approaches **`S_\u221e = u_1 / (1 - r)`**! If `|r| \u2265 1`, the infinite series **diverges**.",
+                "**Remainder Theorem:** When `P(x)` is divided by `(x - a)`, the remainder is **`R = P(a)`** (and when divided by `(px - q)`, **`R = P(q/p)`**!).\n"
+                "**Factor Theorem:** `(x - a)` is a factor of `P(x)` **if and only if `P(a) = 0`**. To solve a cubic `P(x) = 0`: test integer divisors of the constant term `a_0` to find one root `r_1`, divide out `(x - r_1)` to obtain a quadratic quotient `Q(x)`, and solve `Q(x) = 0` via factorising or the quadratic formula!",
             ],
         },
         {
             "num": "5.4",
-            "title": "Financial Annuities, Sinking Funds & `[EXTENDED]` Perpetuities",
-            "Badge": "CRITERION A, D  \u2666  QUANTITY  \u2666  FINANCE",
+            "title": "`[EXTENDED]` Rational Functions `f(x) = (ax + b) / (cx + d)`",
+            "Badge": "CRITERION A, C  \u2666  FORM  \u2666  [EXTENDED]",
             "paragraphs": [
-                "Depositing `$P` at the end of every period at periodic interest rate `i` (`r = 1 + i`) for `n` periods builds a **geometric series** of compounded deposits (`$P` just deposited + `$P(1+i)` + `\u22ef` + `$P(1+i)^{n-1}`):\n"
-                "**`FV = P \u00b7 ((1 + i)^n - 1) / i`**!\n"
-                "Conversely, a scholarship endowment paying `$D` at the end of every year forever at rate `i` has present value **`PV_\u221e = D/(1+i) + D/(1+i)^2 + \u22ef = [D/(1+i)] / [1 - 1/(1+i)] = D / i`** (**perpetuity**!",
+                "Every non-degenerate quotient `f(x) = (ax + b)/(cx + d)` (`c \u2260 0, ad - bc \u2260 0`) is a translated rectangular hyperbola (`y = k/(x - h) + q`) with four instant landmarks:\n"
+                "1. **Domain & Vertical Asymptote:** denominator `cx + d = 0 \u21d2 x = -d/c` (`domain x \u2260 -d/c`).\n"
+                "2. **Range & Horizontal Asymptote:** ratio of leading `x`-coefficients **`y = a/c`** as `x \u2192 \u00b1\u221e` (`range y \u2260 a/c`).\n"
+                "3. **`x`-intercept:** numerator `ax + b = 0 \u21d2 (-b/a, 0)`.\n"
+                "4. **`y`-intercept:** `(0, b/d)` (`d \u2260 0`).",
             ],
             "diagram": {
-                "fn": lambda c, x, y, w, h: D.growth_curve(c, x, y, w, h, p0=500, rate=0.07, years=12, label="Annuity FV = P((1+i)^n - 1)/i"),
-                "h": 56,
-                "cap": "Compound growth of periodic annuity contributions summed via a finite geometric series.",
+                "fn": lambda c, x, y, w, h: D.curve_graph(c, x, y, w, h, kind="recip", coeffs=(2,), xlim=(-5, 5), ylim=(-5, 5), label="Asymptotes VA & HA"),
+                "h": 58,
+                "cap": "[EXTENDED] Rectangular hyperbola branches approaching orthogonal vertical and horizontal asymptotes.",
             },
         },
     ],
     "worked_examples": [
         {
-            "title": "Finding `n` in an Arithmetic Series Exceeding a Target",
-            "problem": "An arithmetic series `7 + 11 + 15 + \u22ef` first exceeds `1000` after `n` terms. Find the least integer `n`.",
+            "title": "`[EXTENDED]` Remainder Theorem With Linear Divisor `(2x - 1)`",
+            "problem": "Find the exact remainder when `P(x) = 4x^3 - 6x^2 + 2x + 5` is divided by `(2x - 1)`.",
             "steps": [
-                ("Substitute `u_1 = 7, d = 4` into `S_n`", "`S_n = (n/2)(14 + 4(n - 1)) = (n/2)(4n + 10) = 2n^2 + 5n > 1000`"),
-                ("Solve `2n^2 + 5n - 1000 = 0`", "`n = (-5 + \u221a(25 + 8000))/4 = (-5 + \u221a8025)/4 \u2248 21.15 \u21d2` round UP to **`n = 22`**!"),
+                ("Set divisor `2x - 1 = 0 \u21d2 x = 1/2`", "`R = P(1/2) = 4(1/2)^3 - 6(1/2)^2 + 2(1/2) + 5`"),
+                ("Simplify exact fractions", "`R = 4/8 - 6/4 + 1 + 5 = 1/2 - 3/2 + 6 = 5`"),
             ],
-            "answer": "`n = 22` terms (`S_{21} = 987 < 1000`, `S_{22} = 1078 > 1000`)",
-            "check": "Checking both `S_{21}` and `S_{22}` guarantees Criterion C precision!",
+            "answer": "`R = 5`",
+            "check": "`4x^3 - 6x^2 + 2x + 5 = (2x - 1)(2x^2 - 2x) + 5` \u2713!",
         },
         {
-            "title": "Recovering `u_n` From a Quadratic Partial-Sum Formula `S_n`!",
-            "problem": "Given `S_n = 3n^2 - 2n` for all `n \u2265 1`, find `u_1`, derive `u_n` (`n \u2265 2`), and prove the sequence is arithmetic.",
+            "title": "`[EXTENDED]` Finding Two Unknown Coefficients via Remainder & Factor Theorems",
+            "problem": "Polynomial `P(x) = 2x^3 + ax^2 + bx - 6` has `(x - 2)` as a factor and leaves remainder `-12` when divided by `(x + 1)`. Find `a` and `b`.",
             "steps": [
-                ("Compute `u_1 = S_1` and `u_n = S_n - S_{n-1}`", "`u_1 = 3(1)^2 - 2(1) = 1`; `u_n = (3n^2 - 2n) - (3(n-1)^2 - 2(n-1)) = 6n - 5`"),
-                ("Check constant difference", "`u_n - u_{n-1} = (6n - 5) - (6n - 11) = 6` (`constant d = 6`!)"),
+                ("Apply `P(2) = 0` and `P(-1) = -12`", "`P(2) = 16 + 4a + 2b - 6 = 0 \u21d2 2a + b = -5`; `P(-1) = -2 + a - b - 6 = -12 \u21d2 a - b = -4`"),
+                ("Add simultaneous equations!", "`3a = -9 \u21d2 a = -3`, so `b = -5 - 2(-3) = 1`"),
             ],
-            "answer": "`u_n = 6n - 5` (`u_1 = 1, d = 6`)",
-            "check": "`S_3 = 3(9)-6 = 21`, and `u_1 + u_2 + u_3 = 1 + 7 + 13 = 21` \u2713!",
+            "answer": "`a = -3, b = 1`",
+            "check": "`P(x) = 2x^3 - 3x^2 + x - 6`: `P(2) = 16-12+2-6 = 0` and `P(-1) = -2-3-1-6 = -12` \u2713!",
         },
         {
-            "title": "`[EXTENDED]` Infinite Geometric Series With Unknown `r`",
-            "problem": "A convergent geometric series has first term `u_1 = 18` and sum to infinity `S_\u221e = 12`. Find common ratio `r` and `S_4`.",
+            "title": "`[EXTENDED]` Complete Factorisation & Roots of a Cubic",
+            "problem": "Solve `x^3 - 4x^2 + x + 6 = 0` completely without a graphing calculator.",
             "steps": [
-                ("Solve `S_\u221e = u_1 / (1 - r)`", "`12 = 18 / (1 - r) \u21d2 1 - r = 3/2 \u21d2 r = -1/2` (confirm `|-1/2| = 0.5 < 1` \u2713!)"),
-                ("Evaluate `S_4`", "`S_4 = 18(1 - (-1/2)^4)/(1 - (-1/2)) = 18(15/16)/(3/2) = 45/4 = 11.25`"),
+                ("Test divisors `\u00b11, \u00b12, \u00b13, \u00b16` of `+6`", "`P(-1) = -1 - 4 - 1 + 6 = 0`! So `(x + 1)` is a factor!"),
+                ("Match `x^3 - 4x^2 + x + 6 \u2261 (x + 1)(x^2 - 5x + 6)`", "Factor quadratic: `(x + 1)(x - 2)(x - 3) = 0 \u21d2 x = -1, 2, 3`"),
             ],
-            "answer": "`r = -1/2`; `S_4 = 45/4 = 11.25`",
-            "check": "Alternating ratios `-1 < r < 0` make `S_\u221e < u_1` (`18 - 9 + 4.5 - 2.25 = 11.25`) \u2713!",
+            "answer": "`x = -1, x = 2, x = 3`",
+            "check": "Sum of roots `-1 + 2 + 3 = 4` (`= -a_2/a_3`) and product `(-1)(2)(3) = -6` (`= -a_0/a_3`) \u2713!",
         },
         {
-            "title": "`[EXTENDED]` Parameter `x` for Geometric Convergence!",
-            "problem": "For what real values of `x` does `1 + (2x - 3) + (2x - 3)^2 + \u22ef` converge, and for which `x` does `S_\u221e = 4`?",
+            "title": "Deductive Equation of a Cubic from Its Graph!",
+            "problem": "A cubic `y = P(x)` touches (is tangent to) the `x`-axis at `(-2, 0)`, crosses at `(3, 0)`, and passes through `(0, 12)`. Find `P(x)`.",
             "steps": [
-                ("Enforce `|r| < 1` on `r = 2x - 3`", "`-1 < 2x - 3 < 1 \u21d2 2 < 2x < 4 \u21d2 1 < x < 2`"),
-                ("Solve `S_\u221e = 1 / (1 - (2x - 3)) = 4`", "`1 / (4 - 2x) = 4 \u21d2 4 - 2x = 1/4 \u21d2 2x = 15/4 \u21d2 x = 15/8 = 1.875 \u2208 (1, 2)` \u2713!"),
+                ("Translate multiplicity into factors!", "Touch at `-2` (`double root`) & cross at `3` (`simple root`) `\u21d2 P(x) = a(x + 2)^2(x - 3)`"),
+                ("Use `P(0) = 12` to find scale factor `a`!", "`a(2)^2(-3) = 12 \u21d2 -12a = 12 \u21d2 a = -1`"),
             ],
-            "answer": "Converges for `1 < x < 2`; `S_\u221e = 4` at `x = 15/8`",
-            "check": "At `x = 15/8`, `r = 3/4` and `1 / (1 - 3/4) = 4` \u2713!",
+            "answer": "`P(x) = -(x + 2)^2(x - 3) = -x^3 - x^2 + 8x + 12`",
+            "check": "Never assume leading coefficient `a = 1` without substituting the off-axis point!",
         },
         {
-            "title": "`[EXTENDED]` Shifted-Index Sigma Summation",
-            "problem": "Evaluate `\u03a3_{k=5}^{12} 3 \u00b7 2^{k-4}`.",
+            "title": "`[EXTENDED]` Rewriting & Sketching `f(x) = (3x - 5)/(x - 2)`",
+            "problem": "Express `f(x) = (3x - 5)/(x - 2)` in the form `q + k/(x - h)` and state both asymptotes and both axis intercepts.",
             "steps": [
-                ("Write first two terms & count terms!", "`k = 5 \u2192 u_1 = 3(2^1) = 6`; `k = 6 \u2192 12` (`r = 2`); term count `N = 12 - 5 + 1 = 8` terms!"),
-                ("Apply finite geometric formula", "`S_8 = 6(2^8 - 1)/(2 - 1) = 6(255) = 1530`"),
+                ("Split numerator `3(x - 2) + 1`", "`f(x) = (3(x - 2) + 1)/(x - 2) = 3 + 1/(x - 2)`"),
+                ("Read off landmarks", "VA: `x = 2`; HA: `y = 3`; `x`-int: `(5/3, 0)`; `y`-int: `(0, 5/2)`"),
             ],
-            "answer": "`1530`",
-            "check": "`N = 12 - 5 + 1 = 8` (NOT `7`!) is the #1 Sigma trap on IB papers!",
+            "answer": "`f(x) = 3 + 1/(x - 2)`; VA `x = 2`, HA `y = 3`, `(5/3, 0)`, `(0, 2.5)`",
+            "check": "Translated `y = 1/x` right `2` and up `3` \u2713!",
         },
         {
-            "title": "Retirement Savings Annuity via Geometric Series",
-            "problem": "Amara invests `$3000` at the end of every year for `25` years at `6%` p.a. compounded annually. Find her accumulated fund immediately after the `25`th deposit (`2 d.p.`) and total interest earned.",
+            "title": "`[EXTENDED]` Cubic With One Real & Two Non-Real Roots",
+            "problem": "Show that `x^3 - 2x^2 + 3x - 6 = 0` has **exactly one** real root.",
             "steps": [
-                ("Sum geometric series `3000(1 + 1.06 + \u22ef + 1.06^{24})`", "`FV = 3000(1.06^{25} - 1) / 0.06 \u2248 $164,593.54`"),
-                ("Subtract `25 \u00d7 $3000 = $75,000` principal", "`Interest = 164,593.54 - 75,000 = $89,593.54` (compound interest exceeds her own deposits!)"),
+                ("Factor by grouping", "`x^2(x - 2) + 3(x - 2) = (x - 2)(x^2 + 3) = 0`"),
+                ("Check quadratic factor's discriminant", "For `x^2 + 3 = 0`, `\u0394 = 0^2 - 4(1)(3) = -12 < 0` (no real roots!), leaving `x = 2` alone"),
             ],
-            "answer": "`FV = $164,593.54` (`$89,593.54` interest earned)",
-            "check": "Starting `10` years earlier nearly doubles retirement wealth via `(1.06)^n`!",
+            "answer": "Unique real root `x = 2` (`x^2 + 3 \u2265 3 > 0` for all `x \u2208 \u211d`)",
+            "check": "Every odd-degree real polynomial has AT LEAST `1` real root (`1` or `3` for cubics)!",
         },
     ],
     "mispractices": [
-        {"title": "Plug-and-Pray Into `S_\u221e = u_1/(1 - r)` When `|r| \u2265 1`!", "work": "For `1 + 2 + 4 + 8 + \u22ef` (`r = 2`), wrote `S_\u221e = 1/(1 - 2) = -1`!", "prompt": "Adding positive numbers CANNOT give `-1`—`2^n` explodes!", "fix": "`S_\u221e = u_1/(1 - r)` is valid **ONLY when `|r| < 1`**!"},
-        {"title": "Counting `n - m` Instead of `n - m + 1` Terms in `\u03a3_{k=m}^n`!", "work": "Said `\u03a3_{k=5}^{12}` has `12 - 5 = 7` terms.", "prompt": "Count on fingers: `5,6,7,8,9,10,11,12` is **`8`** integers!", "fix": "Inclusive term count is ALWAYS **`top - bottom + 1`**."},
-        {"title": "Using `u_n` Formula When the Question Asked for `S_n` (Total/Cumulative)!", "work": "Found `20`th year salary instead of `20`-year total earnings.", "fix": "Highlight keywords: *'in the nth year'* = `u_n`; *'altogether over n years'* = `S_n`."},
-        {"title": "Dropping Parentheses Around Negative `r` (`-1/2^4` vs `(-1/2)^4`)!", "work": "Typed `-0.5^4 = -0.0625` instead of `(-0.5)^4 = +0.0625`.", "fix": "Always bracket negative common ratios `(r)^n`."},
-        {"title": "Assuming `r > 0` When Solving `r^2 = 1/4`!", "work": "`u_3 / u_1 = 1/4 \u21d2 r = 1/2` only.", "prompt": "Even powers hide signs: `r = +1/2` OR `r = -1/2`!", "fix": "Keep both `\u00b1` unless told all terms are positive."},
-        {"title": "Writing `\u03a3_{k=1}^n 5 = 5` Instead of `5n`!", "work": "Treated constant sum as `5`.", "prompt": "`5 + 5 + \u22ef + 5` (`n` copies) equals `5n`!", "fix": "`\u03a3_{k=1}^n c = nc`."},
-        {"title": "Rounding `n = 21.15` Down to `21` When Exceeding a Target!", "work": "Rounded to nearest integer `21`, where `S_{21} = 987 < 1000`!", "fix": "Test `S_{21}` and `S_{22}`; to exceed `1000`, round UP to `22`."},
-        {"title": "Confusing Beginning-of-Year vs End-of-Year Annuity Deposits!", "work": "Added an extra `(1 + i)` factor to an ordinary end-of-year deposit.", "fix": "End-of-year deposit `n` earns `0` years of interest (`1`st term of `FV` is `P`, not `P(1+i)`)."},
+        {"title": "Evaluating `P(+3)` When Dividing by `(x + 3)`!", "work": "Divisor `(x + 3) \u2192` substituted `x = +3`.", "prompt": "Set the divisor equal to ZERO: `x + 3 = 0 \u21d2 x = -3`!", "fix": "Remainder on division by `(x + 3)` is **`P(-3)`**!"},
+        {"title": "Forgetting Zero Placeholders (`0x^2` or `0x`) in Long Division!", "work": "Divided `x^3 - 7x + 6` without a `0x^2` column, misaligning like terms!", "prompt": "Write `x^3 + 0x^2 - 7x + 6`!", "fix": "Insert `0x^k` for every missing power before long division."},
+        {"title": "Assuming Leading Coefficient `a = 1` When Recovering `P(x)` From Roots!", "work": "Roots `-2, 1, 3 \u2192` wrote `P(x) = (x+2)(x-1)(x-3)` ignoring `(0, 12)`!", "fix": "Always include leading parameter `a`: `P(x) = a(x - r_1)(x - r_2)(x - r_3)`."},
+        {"title": "Drawing a Double Root `(x + 2)^2` Cutting Straight Through the `x`-Axis!", "work": "Crossed the axis at `x = -2`.", "prompt": "`(x + 2)^2 \u2265 0` on BOTH sides of `x = -2`!", "fix": "Even multiplicity = **tangent bounce**; odd multiplicity = **sign-change crossing**."},
+        {"title": "Confusing Vertical (`cx + d = 0`) and Horizontal (`y = a/c`) Asymptotes!", "work": "Swapped `x = a/c` and `y = -d/c`.", "prompt": "Division by zero occurs when the **denominator** `cx + d = 0`!", "fix": "VA is `x = -d/c`; HA is `y = a/c` (`limit as x \u2192 \u00b1\u221e`)."},
+        {"title": "Cancelling `(x - 2)/(x - 2)` Without Recording a Hole at `x = 2`!", "work": "`f(x) = (x^2 - 4)/(x - 2) = x + 2` for all `x \u2208 \u211d`.", "prompt": "`f(2) = 0/0` is undefined!", "fix": "`f(x) = x + 2` **for `x \u2260 2`** (open-circle removable discontinuity `(2, 4)`)."},
+        {"title": "Stopping After Finding `P(2) = 0` Without Writing the Factors!", "work": "Found `x = 2` and stopped when asked to *solve completely*.", "fix": "Divide by `(x - 2)` and solve the remaining quadratic for all three roots."},
+        {"title": "Saying Horizontal Asymptote `y = 0` for `(3x + 1)/(x - 4)`!", "work": "Memorised `y = 0` from `y = 1/x`.", "prompt": "Divide top and bottom by `x`: `(3 + 1/x)/(1 - 4/x) \u2192 3/1 = 3`!", "fix": "Same degree `1` over `1` gives horizontal asymptote `y = a/c = 3`."},
     ],
     "challenge_spotlight": {
-        "title": "`[EXTENDED]` Koch Snowflake Paradox: Finite Area Enclosed by an INFINITE Perimeter!",
-        "problem": "Start with an equilateral triangle of perimeter `3` and area `A_0 = 1`. At each step `k \u2265 1`, perimeter multiplies by `4/3`, while `3 \u00b7 4^{k-1}` tiny triangles each of area `(1/9)^k` are added. Find `lim_{n\u2192\u221e} Perimeter_n` and exact `Area_\u221e`!",
-        "hint": "Sum `A_\u221e = 1 + 3(1/9) + 3\u00b74(1/9)^2 + 3\u00b74^2(1/9)^3 + \u22ef` (`geometric tail with u_1 = 1/3, r = 4/9`)!",
-        "solution_outline": "`Perimeter_n = 3(4/3)^n \u2192 \u221e`, yet `Area_\u221e = 1 + (1/3)/(1 - 4/9) = 1 + (1/3)/(5/9) = 1 + 3/5 = 8/5 = 1.6`!",
+        "title": "`[EXTENDED]` Vieta's Cubic Root Relations Without Solving the Cubic!",
+        "problem": "Let `\u03b1, \u03b2, \u03b3` be the three roots of `x^3 - 6x^2 + 11x - 6 = 0`. Expand `(x - \u03b1)(x - \u03b2)(x - \u03b3)` to find `\u03b1 + \u03b2 + \u03b3`, `\u03b1\u03b2 + \u03b2\u03b3 + \u03b3\u03b1`, and `\u03b1\u03b2\u03b3`—then compute `\u03b1^2 + \u03b2^2 + \u03b3^2`!",
+        "hint": "Use `(\u03b1 + \u03b2 + \u03b3)^2 = (\u03b1^2 + \u03b2^2 + \u03b3^2) + 2(\u03b1\u03b2 + \u03b2\u03b3 + \u03b3\u03b1)`!",
+        "solution_outline": "`\u03b1+\u03b2+\u03b3 = 6`, `\u03b1\u03b2+\u03b2\u03b3+\u03b3\u03b1 = 11`, `\u03b1\u03b2\u03b3 = 6`; hence `\u03b1^2+\u03b2^2+\u03b3^2 = 6^2 - 2(11) = 14` (`1^2+2^2+3^2 = 14`!)!",
     },
-    "applications_title": "Bouncing-Ball Rebound Distances, Pharmacokinetic Steady-State Dosing, Fractals & Pension Annuities",
-    "idu": ("Individuals and Societies (Economics — Keynesian Fiscal Multiplier `1/(1 - MPC)`)", "Deriving why `$1B` of infrastructure spending with marginal propensity to consume `MPC = 0.8` generates `$1B / (1 - 0.8) = $5B` of total economic activity via `S_\u221e`!"),
-    "service": "Personal Project: Designing a transparent micro-scholarship endowment calculator (`PV = D / i`) for a school alumni fund.",
-    "rubrics": default_rubrics(5, "Fractal Area/Perimeter Limits & Annuity Wealth Investigation"),
+    "applications_title": "Computer-Aided Design (`CAD`) Spline Cubics, Michaelis–Menten Enzyme Kinetics `v = V_{max}[S]/(K_m + [S])` & Thin-Lens Optics",
+    "idu": ("Sciences (Biochemistry — Michaelis–Menten Rational Saturation)", "Interpreting horizontal asymptote `V_{max}` as full enzyme active-site saturation when substrate `[S] \u2192 \u221e` in `v([S]) = V_{max}[S]/(K_m + [S])`!"),
+    "service": "Personal Project: Designing ergonomic curved furniture profiles using piecewise cubic polynomials.",
+    "rubrics": default_rubrics(3, "Polynomial Remainder/Factor Investigation & Rational Modelling"),
     "summary": [
-        "Arithmetic series: `S_n = (n/2)(u_1 + u_n) = (n/2)(2u_1 + (n - 1)d)`; partial-sum link `u_n = S_n - S_{n-1}`.",
-        "Finite geometric series: `S_n = u_1(r^n - 1)/(r - 1)` (`r \u2260 1`); ordinary annuity `FV = P((1 + i)^n - 1)/i`.",
-        "**`[EXTENDED]`** `\u03a3_{k=m}^n` has `n - m + 1` terms; infinite geometric series converges **iff `|r| < 1`** with **`S_\u221e = u_1 / (1 - r)`**.",
+        "Factored root `(x - r)^m`: odd `m` crosses `(r, 0)`; even `m` touches tangentially without sign change.",
+        "**`[EXTENDED]`** Division identity: `P(x) \u2261 (x - a)Q(x) + R` proves **Remainder Theorem `R = P(a)`** & **Factor Theorem `P(a) = 0`**.",
+        "**`[EXTENDED]`** Rational `f(x) = (ax + b)/(cx + d)`: VA `x = -d/c`, HA `y = a/c`, `x`-int `(-b/a, 0)`, `y`-int `(0, b/d)`.",
     ],
     "glossary": [
-        ("Convergent series", "Infinite series whose partial sums `S_n` approach a finite limit `S_\u221e` as `n \u2192 \u221e`."),
-        ("Divergent series", "Infinite series whose partial sums fail to approach a finite limit (`|r| \u2265 1`)."),
-        ("Annuity", "Sequence of equal periodic payments compounded over `n` periods."),
-        ("Perpetuity", "Infinite stream of equal periodic payments `D` with present value `PV = D / i`."),
+        ("Remainder Theorem", "Dividing polynomial `P(x)` by `(x - a)` leaves constant remainder `R = P(a)`."),
+        ("Factor Theorem", "`(x - a)` is a linear factor of `P(x)` if and only if `P(a) = 0`."),
+        ("Root multiplicity", "Power `m` of `(x - r)^m` in factored form governing crossing vs tangent touch."),
+        ("Horizontal asymptote", "Line `y = L` approached by `f(x)` as `x \u2192 +\u221e` or `x \u2192 -\u221e`."),
     ],
     "reflections": [
-        "How does the Koch Snowflake (`infinite perimeter wrapping finite area 8/5`) challenge everyday geometric intuition?",
-        "Why is checking `|r| < 1` BEFORE writing `S_\u221e = u_1 / (1 - r)` non-negotiable in higher mathematics?",
-        "How does the Keynesian multiplier `1 / (1 - MPC)` turn pure geometric series into macroeconomic policy?",
-        "Next in Chapter 6: **Systems of Inequalities, Linear Programming & `[EXTENDED]` Non-Linear Sign-Chart Inequalities**!",
+        "Why is `P(x) \u2261 (x - a)Q(x) + R` one of the most economical proofs in all of school algebra?",
+        "How does horizontal asymptote `V_{max}` in enzyme kinetics show why rational functions outperform unbounded polynomials in biology?",
+        "Notice how `f(x) = 3 + 1/(x - 2)` was just `1/x` shifted `(2, 3)`—ready to generalise that to EVERY function `y = a f(b(x - h)) + k`?",
+        "Next in Chapter 4: **Function Transformations, Composites `f(g(x))` & Inverses `f^{-1}(x)`**!",
     ],
 }
 
+QP = build_chapter_qpack(SPEC["num"], n_wes=len(SPEC["worked_examples"]))
 ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 

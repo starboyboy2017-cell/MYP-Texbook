@@ -10,8 +10,8 @@ SPEC = {
         "chapter_no": 1,
         "branch": "Number",
         "kicker": "Branch \u00b7 Number \u00b7 Positional Structure",
-        "title": "Number Systems, Place Value and Estimation",
-        "title_lines": ["Number Systems, Place Value", "and Estimation"],
+        "title": "Number Systems, Place Value, Scales and Time",
+        "title_lines": ["Number Systems, Place Value,", "Scales and Time"],
         "lead": "How ten simple Hindu\u2013Arabic digits, the placeholder zero, metric scaling, and sensible rounding empower humanity to measure galaxies, molecules, and global timetables.",
         "soi": "Understanding positional form and place-value representation allows communities to quantify, approximate, and communicate measurements across space and time.",
         "key_concept": "Form",
@@ -183,6 +183,27 @@ SPEC = {
                 },
             ],
         },
+        {
+            "num": "1.5",
+            "title": "Reading Calibrated Scales, Dials & Multi-Zone Timetables",
+            "crit": "A, C, D",
+            "rel": ["Measurement", "Representation"],
+            "paragraphs": [
+                "Laboratory cylinders, speedometers, and kitchen balances rarely label every single tick mark! Always find the **value of one subdivision** first: `step = (difference between adjacent numbered marks) \u00f7 (number of equal spaces between them)` (`e.g. 5 spaces between 20 mL and 30 mL \u21d2 10 \u00f7 5 = 2 mL per tick`, NEVER `1 mL`!).",
+                "For **12-hour vs 24-hour clocks**: `12:00 am` (midnight) is **`00:00`**, `12:00 pm` (noon) stays **`12:00`**, and afternoon times `1:00 pm\u201311:59 pm` add `+12` hours (`13:00\u201323:59`).",
+            ],
+            "worked_examples": [
+                {
+                    "title": "Subdivided Measuring Scale & Overnight Flight Timetable",
+                    "problem": "(a) A measuring jug has `4` equal divisions between `200 mL` and `300 mL`; the liquid reaches the `3`rd tick above `200 mL`. State the volume.  (b) A flight leaves Nairobi at `22:40` and lands `4 h 35 min` later (same time zone). Find the arrival time in `24`-hour and `12`-hour notation.",
+                    "steps": [
+                        ("Part (a) subdivision size", "(300 - 200) \u00f7 4 = 25 mL per tick \u21d2 200 + 3(25) = 275 mL", "Count spaces (4), not inner ticks (3)!"),
+                        ("Part (b) bridge across midnight 24:00 = 00:00", "22:40 \u2192 00:00 takes 1 h 20 min; remaining 3 h 15 min lands at 03:15 (`3:15 am`)", "Next morning"),
+                    ],
+                    "answer": "(a) `275 mL`;  (b) `03:15` (`3:15 am` next day)",
+                },
+            ],
+        },
     ],
     "challenge_spotlight": (
         "When Rounding Direction Depends on Real-World Safety",
@@ -247,7 +268,7 @@ SPEC = {
     },
 }
 
-_QPACK = build_chapter_qpack(1)
+_QPACK = build_chapter_qpack(1, n_wes=7)
 ANSWERS = build_answers_table(SPEC, _QPACK)
 GLOSSARY = SPEC["close"]["glossary"]
 

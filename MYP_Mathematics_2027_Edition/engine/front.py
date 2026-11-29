@@ -84,7 +84,8 @@ class ContentsFlow(Flow):
                 y -= 19
             elif kind == "chapter":
                 T(c, x + 4, y - 12.5, str(ch).zfill(2), "Playfair-Bold", 11.8, br["dark"])
-                disp = title if len(title) <= 64 else title[:62] + "\u2026"
+                clean_t = plain(title)
+                disp = clean_t if len(clean_t) <= 64 else clean_t[:62] + "\u2026"
                 T(c, x + 28, y - 12.0, disp, "SourceSerif-Semi", 10.0, spec.INK)
                 tw = typeset.width(disp, "SourceSerif-Semi", 10.0)
                 pw = typeset.width(str(label), "Inter-Bold", 7.8)

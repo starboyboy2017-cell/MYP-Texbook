@@ -25,8 +25,24 @@ def _normalize_spec(s):
     branch = s["branch"]
     title = s["title"]
     rel_list = [x.strip() for x in s.get("related_concepts", "Equivalence, Representation").split(",")]
-    opener_fn = s.get("opener_art") or getattr(D, f"opener_ch{((ch - 1) % 10) + 1:02d}", D.opener_ch01)
+    opener_fn = s.get("opener_art") or D.select_topic_opener(title, branch, ch)
     refs = s.get("reflections", [])
+
+    def _pick_ref(prefix, idx_fallback, default_q):
+        for r in refs:
+            if r.lower().startswith(prefix.lower()):
+                return r.split(":", 1)[1].strip()
+        if len(refs) > idx_fallback:
+            val = refs[idx_fallback]
+            for pfx in ("factual:", "conceptual:", "debatable:", "look ahead:"):
+                if val.lower().startswith(pfx):
+                    val = val.split(":", 1)[1].strip()
+            return val
+        return default_q
+
+    short_lens = s.get("unit_title", branch)
+    if len(short_lens) > 38:
+        short_lens = short_lens[:36].rsplit(" ", 1)[0] + "\u2026"
 
     meta = {
         "chapter_no": ch,
@@ -39,10 +55,10 @@ def _normalize_spec(s):
         "key_concept": s["key_concept"],
         "related": rel_list,
         "global_context": s["global_context"],
-        "lens": s.get("unit_title", branch),
+        "lens": short_lens,
         "factual": s.get("factual") or f"What definitions, representations, and laws govern {title.lower()}?",
-        "conceptual": s.get("conceptual") or (refs[0] if len(refs) > 0 else f"Why do structural invariants hold across {title.lower()}?"),
-        "debatable": s.get("debatable") or (refs[2] if len(refs) > 2 else "When is an exact symbolic model preferable to a numerical approximation in real-world decisions?"),
+        "conceptual": s.get("conceptual") or _pick_ref("conceptual:", 0, f"Why do structural invariants hold across {title.lower()}?"),
+        "debatable": s.get("debatable") or _pick_ref("debatable:", 1, "When is an exact symbolic model preferable to a numerical approximation in real-world decisions?"),
         "objectives": s["objectives"],
         "opener_art": opener_fn,
         "art_caption": s.get("art_caption") or f"Visual structure and geometric/algebraic representations for Chapter {ch}: {title}.",
@@ -70,8 +86,14 @@ def _normalize_spec(s):
 
     raw_secs = [dict(sec) for sec in s["sections"]]
     top_wes = list(s.get("worked_examples", []))
-    # Distribute 6 worked examples cleanly across 4 sections: [1, 1, 2, 2]
-    counts = [1, 1, 2, 2] if len(raw_secs) == 4 and len(top_wes) == 6 else None
+    # Distribute top_wes evenly across any number of sections while using 100% of top_wes
+    n_s, n_w = len(raw_secs), len(top_wes)
+    if n_s > 0 and n_w > 0:
+        base_q, rem = divmod(n_w, n_s)
+        # Put extra worked examples in the later (harder) sections
+        counts = [base_q + (1 if idx >= n_s - rem else 0) for idx in range(n_s)]
+    else:
+        counts = None
     norm_secs = []
     we_cursor = 0
     for idx, sec in enumerate(raw_secs):

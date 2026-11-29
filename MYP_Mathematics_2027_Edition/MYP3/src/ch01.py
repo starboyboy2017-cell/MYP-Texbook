@@ -1,190 +1,206 @@
-"""MYP Mathematics 3 — Chapter 01: Integer & Fractional Indices and Standard Form (A × 10^n)."""
+"""MYP Mathematics 3 — Chapter 01: Sets, Real Numbers and Venn Diagrams."""
 import diagrams as D
 from qgen_myp3 import build_chapter_qpack
 from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
 
-QP = build_chapter_qpack(1)
 
 SPEC = {
     "num": 1,
     "branch": "Number",
-    "unit_title": "Rational Powers & Cosmic/Atomic Magnitudes",
-    "title": "Integer & Fractional Indices and Standard Form (A \u00d7 10^n)",
-    "kicker": "NUMBER  \u00b7  FRACTIONAL INDICES a^(m/n) & STANDARD FORM",
+    "unit_title": "Set Language, Real Numbers & Venn Problem Solving",
+    "title": "Sets, Real Numbers and Venn Diagrams",
+    "kicker": "NUMBER  \u00b7  YEAR 3  \u00b7  SETS, REAL NUMBERS & VENN LOGIC",
     "key_concept": "Form",
-    "related_concepts": "Representation, Quantity, Equivalence",
+    "related_concepts": "Representation, Systems, Equivalence",
     "global_context": "Scientific and technical innovation",
-    "soi": "Extending index laws to rational exponents and scientific standard form unifies roots and powers while compressing cosmic and sub-atomic scales into comparable representations.",
+    "soi": "Organising numbers and data into well-defined sets and Venn partitions reveals hidden overlaps and builds a rigorous symbolic language for Year 3 mathematics.",
     "criteria": "A, B, C, D",
-    "atl_focus": "Thinking (generalising integer laws to rational powers) & Communication (strict scientific form)",
+    "atl_focus": "Communication (exact set symbols `\u2208, \u2286, \u2229, \u222a, A'`) & Critical-thinking (Venn deduction)",
     "intro": (
-        "Picking up directly from MYP 2 Chapter 3's negative integer exponents (`a^{-n} = 1/a^n`), *MYP Mathematics 3* "
-        "opens by asking: **what could `a^{1/2}` or `8^{2/3}` possibly mean?** Requiring the power-of-a-power law "
-        "`(a^p)^q = a^{pq}` to stay unbroken forces `a^{1/n} = \u207f\u221aa` and `a^{m/n} = (\u207f\u221aa)^m`! Alongside rational "
-        "indices, we master **scientific standard form `A \u00d7 10^n`** (`1 \u2264 A < 10`) and common-base exponential equations."
+        "Year 3 bridges middle-years arithmetic to upper-MYP algebra, geometry, and probability! Chapter 1 opens by "
+        "organising the entire **real number family (`\u2115 \u2282 \u2124 \u2282 \u211a \u2282 \u211d` and irrationals `\u211a'`)**, "
+        "mastering **roster and set-builder notation**, evaluating **subsets (`\u2286`), complements (`A'`), "
+        "intersections (`A \u2229 B`), and unions (`A \u222a B`)**, and solving **two-set and introductory three-set "
+        "Venn diagram** survey problems."
     ),
     "objectives": [
-        "Define and evaluate fractional and negative-fractional indices `a^{1/n} = \u207f\u221aa`, `a^{m/n} = (\u207f\u221aa)^m`, and `a^{-m/n} = 1/(\u207f\u221aa)^m`.",
-        "Convert numbers of any magnitude into and out of strict standard form `A \u00d7 10^n` (`1 \u2264 A < 10, n \u2208 \u2124`).",
-        "Multiply, divide, add, and subtract numbers in standard form (with and without a calculator).",
-        "Solve exponential equations (`4^{x-1} = 32`) by rewriting both sides over a common prime base.",
+        "Classify integers, terminating/recurring decimals, fractions, surds, and `\u03c0` across `\u2115, \u2124, \u211a, \u211a', \u211d`.",
+        "Write sets in **roster form** and **set-builder form**, using `\u2208, \u2209, \u2286, \u2282, \u2205, U,` and cardinality `n(A)`.",
+        "Perform **complement (`A'`)**, **intersection (`A \u2229 B`)**, and **union (`A \u222a B`)** operations and shade Venn regions.",
+        "Solve **two-set** and **three-set Venn diagram** word problems using `n(A \u222a B) = n(A) + n(B) - n(A \u2229 B)` and algebraic unknowns.",
     ],
-    "prior": "MYP 2 Chapters 3 & 4 (Negative integer indices `a^{-n}` and algebraic index laws)",
-    "warmup_diag": lambda c, x, y, w, h: D.number_line(c, x, y, w, h, vmin=1, vmax=10, step=3, marks=((3.2, "A = 3.2"),)),
-    "warmup_diag_h": 54,
+    "prior": "MYP 1 & MYP 2 (Factors, multiples, primes, fractions/decimals & two-set sorting)",
+    "warmup_diag": lambda c, x, y, w, h: D.venn2(c, x, y, w, h, label_a="A", label_b="B", only_a="9", both="6", only_b="11", outside="4"),
+    "warmup_diag_h": 60,
     "explore": {
-        "title": "Why Does `(9^{1/2})^2 = 9^1` Force `9^{1/2} = \u221a9 = 3`?",
-        "intro": "Suppose we insist that `(a^p)^q = a^{p \u00d7 q}` continues to hold even when `p` is a fraction!",
+        "title": "The Double-Counting Trap: How Can `18` Footballers + `15` Swimmers Fit Inside a Class of `25`?!",
+        "intro": "In a Year 3 class of `25` students, `18` play Football (`F`), `15` swim (`S`), and `3` do neither.",
         "steps": [
-            "Evaluate `(9^{1/2})^2` using `(a^p)^q = a^{pq}`: since `(1/2) \u00d7 2 = 1`, its square must equal `9^1 = 9`!",
-            "What positive number squared equals `9` (`\u221a9 = 3`)? Now test `(8^{1/3})^3 = 8^1 = 8` (`\u221b8 = 2`).",
-            "Compare computing `27^{2/3}` as `\u221b(27^2) = \u221b729` vs `(\u221b27)^2 = 3^2 = 9`: why is **root first, power second** dramatically easier mentally?",
+            "Wait: `18 + 15 + 3 = 36`, which is **`11` more than `25`**! Where did those `11` 'extra' people come from?!",
+            "Every student who does **both** `F \u2229 S` got counted **twice**—once in `18` and once again in `15`!",
+            "Check: `F only = 18 - 11 = 7`, `Both = 11`, `S only = 15 - 11 = 4`, `Neither = 3` \u2192 `7 + 11 + 4 + 3 = 25`!",
         ],
-        "conjecture": "Denominator = **root**, numerator = **power**, minus sign = **reciprocal**: `a^{-m/n} = 1 / (\u207f\u221aa)^m`!",
+        "conjecture": "**Inclusion–Exclusion Principle:** `n(A \u222a B) = n(A) + n(B) - n(A \u2229 B)` subtracts the overlap once so every element is counted **exactly once**!",
     },
     "sections": [
         {
             "num": "1.1",
-            "title": "Unit-Fraction & Rational Exponents (`a^{1/n}` and `a^{\u00b1 m/n}`)",
-            "Badge": "CRITERION A, B  \u2666  FORM  \u2666  EQUIVALENCE",
+            "title": "Classifying Real Numbers (`\u2115, \u2124, \u211a, \u211a', \u211d`) & Recurring Decimals",
+            "Badge": "CRITERION A, C  \u2666  SYSTEMS  \u2666  NUMBER FAMILIES",
             "paragraphs": [
-                "For `a > 0` and integer `n \u2265 2`, `a^{1/n} = \u207f\u221aa` and `a^{m/n} = (\u207f\u221aa)^m = \u207f\u221a(a^m)`. Always take the **`n`-th root FIRST** (`(\u207f\u221aa)^m`) so numbers shrink before you raise them to power `m`: `64^{-2/3} = 1 / (\u221b64)^2 = 1 / 4^2 = 1/16`!",
+                "As mathematics grows, each new operation forces us to expand our number universe:\n"
+                "\u2022 **Natural numbers `\u2115 = {0, 1, 2, 3, \u2026}`** (counting; `\u2124^+ = {1, 2, 3, \u2026}`).\n"
+                "\u2022 **Integers `\u2124 = {\u2026, -2, -1, 0, 1, 2, \u2026}`** (closed under subtraction!).\n"
+                "\u2022 **Rational numbers `\u211a = {p/q \u2223 p, q \u2208 \u2124, q \u2260 0}`**: all fractions, terminating decimals (`0.375 = 3/8`), and **recurring decimals** (`0.\u03074\u0307 = 4/9`, `0.\u03072\u03077\u0307 = 27/99 = 3/11`).\n"
+                "\u2022 **Irrational numbers `\u211a'`**: decimals that **never terminate and never repeat**, such as `\u221a2, \u221a5` (studied deeply in Chapter 3!) and `\u03c0`.\n"
+                "\u2022 **Real numbers `\u211d = \u211a \u222a \u211a'`**.",
             ],
             "key_terms": [
-                ("Fractional index", "`a^{m/n} = (\u207f\u221aa)^m`: denominator `n` takes the root, numerator `m` raises to the power."),
-                ("Standard form", "`A \u00d7 10^n` where mantissa `1 \u2264 A < 10` and exponent `n \u2208 \u2124`."),
+                ("Rational number (`\u2208 \u211a`)", "Any number expressible as `p/q` with integers `p, q` (`q \u2260 0`)."),
+                ("Cardinality `n(A)`", "Number of distinct elements inside a finite set `A`."),
             ],
         },
         {
             "num": "1.2",
-            "title": "Common-Base Exponential Equations (`a^{f(x)} = a^{g(x)}`)",
-            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  PRIMES",
+            "title": "Set Notation, Subsets (`\u2286`), Empty Set (`\u2205`) & Universal Set (`U`)",
+            "Badge": "CRITERION A, C  \u2666  REPRESENTATION  \u2666  SET GRAMMAR",
             "paragraphs": [
-                "Because `y = a^x` (`a > 0, a \u2260 1`) is strictly one-to-one, `a^u = a^v \u21d4 u = v`! Whenever bases belong to the same prime-power family (`2, 4, 8, 16, 32` or `3, 9, 27, 81`), rewrite both sides over that common prime: `9^{x+1} = 27^x \u21d2 (3^2)^{x+1} = (3^3)^x \u21d2 2x + 2 = 3x \u21d2 x = 2`.",
+                "A **set** is an unordered collection of **distinct** objects (`{2, 4, 4, 6}` is simply `{2, 4, 6}`, so `n = 3`!):\n"
+                "\u2022 **Element of:** `5 \u2208 {1, 3, 5, 7}`, `4 \u2209 {1, 3, 5, 7}`.\n"
+                "\u2022 **Subset (`A \u2286 B`):** every element of `A` is also in `B` (`\u2205 \u2286 B` for every set `B`!). Proper subset **`A \u2282 B`** means `A \u2286 B` and `A \u2260 B`.\n"
+                "\u2022 **Set-builder notation:** `{x \u2208 \u2124 \u2223 -2 \u2264 x < 3}` reads *'the set of all integers `x` such that `-2 \u2264 x < 3`'*, which equals `{-2, -1, 0, 1, 2}`.",
             ],
         },
         {
             "num": "1.3",
-            "title": "Standard Form (`A \u00d7 10^n`) — Representation & Ordering",
-            "Badge": "CRITERION A, C  \u2666  REPRESENTATION  \u2666  MAGNITUDE",
+            "title": "Complement (`A'`), Intersection (`A \u2229 B`), Union (`A \u222a B`) & Disjoint Sets",
+            "Badge": "CRITERION A, B  \u2666  EQUIVALENCE  \u2666  OPERATIONS",
             "paragraphs": [
-                "A positive number is in **strict standard form** `A \u00d7 10^n` if and only if **`1 \u2264 A < 10`** and `n` is an integer (`24 \u00d7 10^5` and `0.7 \u00d7 10^{-3}` are **NOT** in standard form!). To compare two numbers in standard form, compare **exponent `n` first** (`9.8 \u00d7 10^6 < 1.2 \u00d7 10^7`), and compare `A` only when exponents tie.",
+                "Inside a universal set `U`:\n"
+                "\u2022 **Complement `A'`**: elements in `U` **not** in `A` (`n(A') = n(U) - n(A)`).\n"
+                "\u2022 **Intersection `A \u2229 B`**: elements in **`A` AND `B`** (`shared overlap`). If `A \u2229 B = \u2205`, `A` and `B` are **disjoint (mutually exclusive)**.\n"
+                "\u2022 **Union `A \u222a B`**: elements in **`A` OR `B` (or both)**.\n"
+                "\u2022 **De Morgan's Visual Truth:** the region outside both circles `(A \u222a B)'` is identical to `A' \u2229 B'`!",
             ],
         },
         {
             "num": "1.4",
-            "title": "Multiplying, Dividing & Adding/Subtracting in Standard Form",
-            "Badge": "CRITERION A, D  \u2666  QUANTITY  \u2666  OPERATIONS",
+            "title": "Two-Set & Introductory Three-Set Venn Problem Solving",
+            "Badge": "CRITERION A, D  \u2666  MODELS  \u2666  SURVEY LOGIC",
             "paragraphs": [
-                "**Multiply/Divide:** group mantissas and powers of `10`, then re-normalise if `A \u2265 10` or `A < 1` (`(4 \u00d7 10^5)(6 \u00d7 10^3) = 24 \u00d7 10^8 = 2.4 \u00d7 10^9`).",
-                "**Add/Subtract:** you **cannot** add exponents! Factor out the larger power of `10` (aligning place value): `5.2 \u00d7 10^7 + 6.0 \u00d7 10^6 = (5.2 + 0.6) \u00d7 10^7 = 5.8 \u00d7 10^7`.",
+                "Always populate Venn diagrams **from the innermost overlap outward**! When `n(A \u2229 B)` is unknown, call it **`x`**, write `A only = n(A) - x` and `B only = n(B) - x`, and solve:\n"
+                "**`(n(A) - x) + x + (n(B) - x) + n((A \u222a B)') = n(U)`**.\n"
+                "In **three-set Venn diagrams** (`deepened in Chapter 14 for conditional probability!`), place the central **`n(A \u2229 B \u2229 C)`** first and subtract it from each pairwise overlap before finding solo regions!",
             ],
-            "why_title": "Why `24 \u00d7 10^8` Becomes `2.4 \u00d7 10^9` (Not `10^7`!)",
-            "why_body": "Dividing `24` by `10` (`2.4`) must be compensated by **multiplying** `10^8` by `10` (`10^9`) so the product `(24 \u00f7 10) \u00d7 (10^8 \u00d7 10)` stays completely unchanged!",
+            "diagram": {
+                "fn": lambda c, x, y, w, h: D.venn3(c, x, y, w, h, labels=("Coding", "Robotics", "Chess"), counts=("7", "5", "6", "3", "2", "4", "3", "5")),
+                "h": 72,
+                "cap": "Three-set club Venn diagram (n(U) = 35): start from the central triple overlap 3.",
+            },
         },
     ],
     "worked_examples": [
         {
-            "title": "Negative Fractional Exponents on Fractions",
-            "problem": "Evaluate `(a) 32^{-3/5}` and `(b) (27/8)^{-2/3}` without a calculator.",
+            "title": "Sorting Numbers Across `\u2115, \u2124, \u211a, \u211a'`",
+            "problem": "Sort `{-4,  0,  3/5,  \u221a9,  \u221a7,  0.\u03076\u0307}` into `(a) \u2115`, `(b) \u2124`, `(c) \u211a`, and `(d) \u211a'`.",
             "steps": [
-                ("Part (a) 5th root of 32 = 2", "`1 / (32^{1/5})^3 = 1 / 2^3 = 1/8`"),
-                ("Part (b) flip fraction, cube-root, then square", "`(8/27)^{2/3} = (2/3)^2 = 4/9`"),
+                ("Simplify `\u221a9 = 3` and `0.\u03076\u0307 = 2/3`", "`\u2115 = {0, \u221a9}`; `\u2124 = {-4, 0, \u221a9}`"),
+                ("Separate rationals vs irrationals", "`\u211a = {-4, 0, 3/5, \u221a9, 0.\u03076\u0307}`; `\u211a' = {\u221a7}`"),
             ],
-            "answer": "`(a) 1/8`, `(b) 4/9`",
-            "check": "`(27/8)^{2/3} = 9/4`, reciprocal is `4/9` \u2713.",
+            "answer": "`\u2115: {0, \u221a9}`; `\u2124: {-4, 0, \u221a9}`; `\u211a: {-4, 0, 3/5, \u221a9, 0.\u03076\u0307}`; `\u211a': {\u221a7}`",
+            "check": "Never judge `\u221a9` by its radical sign—simplify `\u221a9 = 3` first!",
         },
         {
-            "title": "Algebraic Simplification With Fractional Indices",
-            "problem": "Simplify `(16x^8 y^{-4})^{3/4}` with positive indices only.",
+            "title": "Converting Recurring Decimal `0.363636\u2026` to a Fraction",
+            "problem": "Express `x = 0.363636\u2026` as a simplified fraction `p/q`.",
             "steps": [
-                ("Apply `3/4` to `16`, `x^8`, and `y^{-4}`", "`16^{3/4} \u00b7 x^{8 \u00d7 3/4} \u00b7 y^{-4 \u00d7 3/4} = 2^3 x^6 y^{-3}`"),
-                ("Rewrite `y^{-3}` in denominator", "`8x^6 / y^3`"),
+                ("Two repeating digits \u2192 multiply by `10^2 = 100`", "`100x = 36.3636\u2026`"),
+                ("Subtract `x` and simplify by `HCF = 9`", "`99x = 36 \u21d2 x = 36/99 = 4/11`"),
             ],
-            "answer": "`8x^6 / y^3`",
-            "check": "`(\u2074\u221a16)^3 = 2^3 = 8` \u2713.",
+            "answer": "`4/11`",
+            "check": "`4 \u00f7 11 = 0.363636\u2026` \u2713!",
         },
         {
-            "title": "Solving an Index Equation via Prime Base `2`",
-            "problem": "Solve `8^{x - 1} = 1 / 16`.",
+            "title": "Translating Set-Builder Form & Performing Set Operations",
+            "problem": "Let `U = {x \u2208 \u2124 \u2223 1 \u2264 x \u2264 12}`, `A = {factors of 12}`, and `B = {even numbers in U}`. Find `(a) A \u2229 B`, `(b) A \u222a B`, and `(c) n((A \u222a B)')`.",
             "steps": [
-                ("Rewrite `8 = 2^3` and `1/16 = 2^{-4}`", "`(2^3)^{x - 1} = 2^{-4} \u21d2 2^{3x - 3} = 2^{-4}`"),
-                ("Equate exponents", "`3x - 3 = -4 \u21d2 3x = -1 \u21d2 x = -1/3`"),
+                ("List `A` and `B`", "`A = {1, 2, 3, 4, 6, 12}`, `B = {2, 4, 6, 8, 10, 12}`"),
+                ("Intersect, unite & count complement", "`A \u2229 B = {2, 4, 6, 12}`; `A \u222a B = {1, 2, 3, 4, 6, 8, 10, 12}` (`8` elements) `\u21d2 n((A \u222a B)') = 12 - 8 = 4` (`{5, 7, 9, 11}`)"),
             ],
-            "answer": "`x = -1/3`",
-            "check": "`8^{-4/3} = 1 / (\u221b8)^4 = 1 / 2^4 = 1/16` \u2713!",
+            "answer": "`(a) {2, 4, 6, 12}`, `(b) {1, 2, 3, 4, 6, 8, 10, 12}`, `(c) 4`",
+            "check": "`n(A)+n(B)-n(A\u2229B) = 6 + 6 - 4 = 8` \u2713!",
         },
         {
-            "title": "Multiplying & Dividing in Standard Form",
-            "problem": "Calculate `(a) (4.5 \u00d7 10^{-4}) \u00d7 (6 \u00d7 10^9)` and `(b) (2.4 \u00d7 10^5) \u00f7 (8 \u00d7 10^{-3})` in standard form.",
+            "title": "Algebraic Two-Set Venn Survey (`Finding Unknown Overlap x`)",
+            "problem": "Of `50` households in a neighbourhood, `34` compost food waste (`C`), `27` harvest rainwater (`R`), and `6` do neither. Find how many do **both** and how many do **composting only**.",
             "steps": [
-                ("Part (a) product & re-normalise", "`27 \u00d7 10^5 = 2.7 \u00d7 10^6`"),
-                ("Part (b) quotient (`5 - (-3) = +8`!) & re-normalise", "`0.3 \u00d7 10^8 = 3.0 \u00d7 10^7`"),
+                ("Let `n(C \u2229 R) = x`", "`(34 - x) + x + (27 - x) + 6 = 50 \u21d2 67 - x = 50 \u21d2 x = 17`"),
+                ("Composting only `= 34 - 17`", "`17` households"),
             ],
-            "answer": "`(a) 2.7 \u00d7 10^6`, `(b) 3 \u00d7 10^7`",
-            "check": "Watch `5 - (-3) = 8`, then `0.3 = 3 \u00d7 10^{-1} \u2192 10^7` \u2713.",
+            "answer": "Both `= 17`; Composting only `= 17`",
+            "check": "`17 + 17 + 10 + 6 = 50` \u2713!",
         },
         {
-            "title": "Adding & Subtracting Numbers in Standard Form",
-            "problem": "Evaluate `(7.4 \u00d7 10^8) - (6.5 \u00d7 10^7)` in standard form.",
+            "title": "Three-Set Venn Deduction From the Centre Outward",
+            "problem": "In `U` (`45` students): `n(M)=22, n(P)=20, n(C)=19`, `n(M\u2229P)=8, n(P\u2229C)=7, n(M\u2229C)=6`, and `n(M\u2229P\u2229C)=3`. Find `(a)` Maths only and `(b)` none of the three.",
             "steps": [
-                ("Rewrite `6.5 \u00d7 10^7` as `0.65 \u00d7 10^8`", "`(7.4 - 0.65) \u00d7 10^8 = 6.75 \u00d7 10^8`"),
+                ("Subtract `3` from pairwise overlaps", "`M\u2229P only = 5`, `P\u2229C only = 4`, `M\u2229C only = 3`"),
+                ("Solo regions & outside", "`M only = 22 - (5+3+3) = 11`; `P only = 20 - (5+3+4) = 8`; `C only = 19 - (3+3+4) = 9`; `Union = 11+8+9+5+4+3+3 = 43 \u21d2 None = 45 - 43 = 2`"),
             ],
-            "answer": "`6.75 \u00d7 10^8`",
-            "check": "`740,000,000 - 65,000,000 = 675,000,000` \u2713.",
+            "answer": "`(a) 11`, `(b) 2`",
+            "check": "`22 + 20 + 19 - 8 - 7 - 6 + 3 = 43` \u2713!",
         },
         {
-            "title": "Atomic Mass & Avogadro Scale Calculation",
-            "problem": "One carbon-12 atom has mass `1.99 \u00d7 10^{-23} g`. How many carbon atoms are in a `0.6 g` pencil-lead sample (`3` s.f.)?",
+            "title": "Counting Subsets of a Finite Set",
+            "problem": "List all subsets of `T = {x, y}` and state how many subsets a `5`-topping pizza menu offers.",
             "steps": [
-                ("Divide total mass by mass per atom", "`0.6 / (1.99 \u00d7 10^{-23}) \u2248 0.3015 \u00d7 10^{23}`"),
-                ("Normalise to `[1, 10)`", "`3.02 \u00d7 10^{22}` atoms"),
+                ("List all `2^2 = 4` subsets of `{x, y}`", "`\u2205, {x}, {y}, {x, y}`"),
+                ("Apply `2^m` for `m = 5`", "`2^5 = 32` distinct topping combinations (from plain `\u2205` to all `5`!)"),
             ],
-            "answer": "`3.02 \u00d7 10^{22}` atoms",
-            "check": "Half of `12 g` (`1` mole `\u2248 6.02 \u00d7 10^{23}`) divided by `10` is `~3 \u00d7 10^{22}` \u2713.",
+            "answer": "`\u2205, {x}, {y}, {x, y}`; `32` combinations",
+            "check": "Each topping has `2` choices (`Yes` / `No`) \u2713.",
         },
     ],
     "mispractices": [
-        {"title": "Inverting Numerator & Denominator Roles in `8^{2/3}`", "work": "`8^{2/3} = (\u221a8)^3`.", "prompt": "Which part of `2/3` is the root?", "fix": "Denominator `3` is the **cube root**: `(\u221b8)^2 = 2^2 = 4`."},
-        {"title": "Leaving `35 \u00d7 10^6` as 'Standard Form'", "work": "Stopped at `35 \u00d7 10^6`.", "prompt": "Check `1 \u2264 A < 10`!", "fix": "`3.5 \u00d7 10^7`."},
-        {"title": "Adjusting Negative Exponents the Wrong Way!", "work": "`0.4 \u00d7 10^{-5} = 4 \u00d7 10^{-4}`.", "prompt": "`0.4 = 4 \u00d7 10^{-1}`!", "fix": "`4 \u00d7 10^{-1} \u00d7 10^{-5} = 4 \u00d7 10^{-6}`."},
-        {"title": "Copying Calculator `3.2E-05` Syntax on Exam Paper", "work": "Wrote `3.2E-05` (or `3.2^{ -5 }`!).", "prompt": "Use formal mathematical notation!", "fix": "Always write **`3.2 \u00d7 10^{-5}`** (`3.2^{-5}` is a completely different tiny number!)."},
-        {"title": "Adding Exponents When Adding Standard Form!", "work": "`(3\u00d710^4) + (2\u00d710^3) = 5 \u00d7 10^7`.", "prompt": "`30,000 + 2,000` is NOT `50,000,000`!", "fix": "`(3 + 0.2) \u00d7 10^4 = 3.2 \u00d7 10^4`."},
-        {"title": "Multiplying Bases `2^x \u00d7 4^x = 8^{2x}`", "work": "Multiplied bases AND added exponents.", "fix": "`2^x \u00d7 (2^2)^x = 2^{3x} = 8^x`."},
-        {"title": "Applying Fractional Power Only to Variable in `(9x^4)^{1/2}`", "work": "`(9x^4)^{1/2} = 9x^2`.", "prompt": "Take `\u221a9` as well!", "fix": "`9^{1/2} (x^4)^{1/2} = 3x^2`."},
-        {"title": "Subtracting Negative Exponent Without Brackets", "work": "`10^4 \u00f7 10^{-3} = 10^{4-3} = 10^1`.", "prompt": "Compute `4 - (-3)`!", "fix": "`10^{4 - (-3)} = 10^7`."},
+        {"title": "Listing Duplicate Elements in a Set `{2, 3, 3, 5} \u21d2 n = 4`!", "work": "Counted repeated `3` twice.", "prompt": "Sets contain **distinct** elements only!", "fix": "`{2, 3, 5}` has `n = 3`."},
+        {"title": "Classifying `\u221a16` as Irrational Because of the `\u221a` Symbol!", "work": "Put `\u221a16` in `\u211a'`.", "prompt": "Simplify `\u221a16 = 4` first!", "fix": "Perfect-square roots `\u221a16 = 4 \u2208 \u2115 \u2282 \u211a`."},
+        {"title": "Adding `n(A) + n(B)` Without Subtracting `n(A \u2229 B)`!", "work": "`n(A \u222a B) = 34 + 27 = 61` inside a group of `50`!", "prompt": "Can a subset of `U` be larger than `n(U)`?!", "fix": "Subtract `n(A \u2229 B)` via Inclusion–Exclusion."},
+        {"title": "Forgetting to Subtract `n(A \u2229 B \u2229 C)` From Pairwise Petals!", "work": "Wrote `8` instead of `8 - 3 = 5` in `M \u2229 P \u2229 C'`.", "prompt": "`n(M \u2229 P) = 8` ALREADY includes the `3` in the centre!", "fix": "Always fill the centre `3` first and subtract."},
+        {"title": "Writing `\u2205 = {0}`!", "work": "Said `{0}` is empty.", "prompt": "`0` is a valid number—so `{0}` has `1` element!", "fix": "Empty set is `\u2205 = {}` (`n(\u2205) = 0`)."},
+        {"title": "Confusing `\u2208` (`Element`) With `\u2286` (`Subset`)!", "work": "Wrote `{2} \u2208 {1, 2, 3}` or `2 \u2286 {1, 2, 3}`.", "prompt": "Elements use `\u2208`; sets of elements use `\u2286`!", "fix": "`2 \u2208 {1, 2, 3}` and `{2} \u2286 {1, 2, 3}`."},
+        {"title": "Calling `0.333\u2026` Irrational Because It Goes On Forever!", "work": "'Infinite decimals are irrational'.", "prompt": "`0.333\u2026 = 1/3` **repeats**!", "fix": "Only **non-terminating AND non-repeating** decimals are irrational."},
+        {"title": "Forgetting the Outside Region `(A \u222a B)'` When Summing to `n(U)`!", "work": "Solved `(34 - x) + x + (27 - x) = 50` ignoring the `6` doing neither.", "prompt": "Every member of `U` must be accounted for!", "fix": "Include `+ 6` before equating to `50`."},
     ],
     "challenge_spotlight": {
-        "title": "Which Is Larger: `2^{300}` or `3^{200}`?",
-        "problem": "Without any calculator, prove decisively which giant integer is larger: `2^{300}` or `3^{200}`!",
-        "hint": "Rewrite both powers with the **same outer exponent `100`** using `a^{mn} = (a^m)^n`!",
-        "solution_outline": "`2^{300} = (2^3)^{100} = 8^{100}`, whereas `3^{200} = (3^2)^{100} = 9^{100}`. Since `9 > 8 > 1`, **`3^{200} > 2^{300}`**!",
+        "title": "Hilbert's Grand Hotel Preview: Can an Infinite Set Equal Same Size as Its Own Proper Subset?!",
+        "problem": "Match every natural number `n \u2208 {1, 2, 3, 4, \u2026}` one-to-one with its double `2n \u2208 {2, 4, 6, 8, \u2026}`! Even though `{2, 4, 6, \u2026}` throws away HALF the positive integers, is any even number left unpaired?!",
+        "hint": "Pair `1 \u2194 2`, `2 \u2194 4`, `3 \u2194 6`, \u2026, `k \u2194 2k`!",
+        "solution_outline": "Every positive integer `k` pairs uniquely with `2k` (**Georg Cantor's bijection**)—defining what makes an **infinite set** fundamentally different from every finite set!",
     },
-    "applications_title": "Astrophysics Light-Times, Chemistry Avogadro Moles & Community Solar Sizing",
-    "idu": ("Sciences (Chemistry & Astrophysics)", "Computing photon wavelengths, molar masses, and planetary orbital scales in standard form."),
-    "service": "MYP Year 3 Community Project: Calculating annual `Wh` clean-energy savings in standard form for a school solar-lighting proposal.",
-    "rubrics": default_rubrics(1, "Standard-Form Astrophysics & Solar Micro-Grid Sizing"),
+    "applications_title": "Search-Engine Boolean Filters (`AND / OR / NOT`), Medical Allergy Screening & Community Needs Audits",
+    "idu": ("Digital Design (Search Algorithms & Databases)", "Using Boolean `AND (\u2229)`, `OR (\u222a)`, and `NOT (')` filters to query library and medical records."),
+    "service": "Community Project: Using Venn overlaps (`Chapter 15`) to identify students interested in multiple service-action teams.",
+    "rubrics": default_rubrics(1, "Neighbourhood Sustainability Venn Audit & Real Number Classification"),
     "summary": [
-        "`a^{1/n} = \u207f\u221aa`,  `a^{m/n} = (\u207f\u221aa)^m`,  `a^{-m/n} = 1 / (\u207f\u221aa)^m` (`a > 0`).",
-        "Common-base equations: rewrite over a shared prime base `p` and equate exponents (`p^u = p^v \u21d4 u = v`).",
-        "Strict standard form: `A \u00d7 10^n` with `1 \u2264 A < 10` and `n \u2208 \u2124`.",
-        "Align to a common power of `10` before adding or subtracting in standard form.",
+        "`\u2115 \u2282 \u2124 \u2282 \u211a \u2282 \u211d` and `\u211d = \u211a \u222a \u211a'`; terminating and recurring decimals belong to `\u211a`.",
+        "`x \u2208 A` (element), `A \u2286 B` (subset), `A'` (complement), `A \u2229 B` (both), `A \u222a B` (either or both).",
+        "Inclusion–Exclusion: `n(A \u222a B) = n(A) + n(B) - n(A \u2229 B)`.",
+        "Always fill `2`-set and `3`-set Venn diagrams **from the innermost overlap outward**.",
     ],
     "glossary": [
-        ("Rational exponent", "Fractional power `m/n` combining `n`-th root extraction and `m`-th power."),
-        ("Standard form (Scientific notation)", "Unique representation `A \u00d7 10^n` (`1 \u2264 A < 10, n \u2208 \u2124`)."),
-        ("Mantissa (`A`)", "Coefficient in `[1, 10)` carrying all significant digits in `A \u00d7 10^n`."),
-        ("Order of magnitude", "Power-of-ten scale `10^n` used for rapid cosmic/atomic comparison."),
-        ("Exponential equation", "Equation in which the unknown variable appears in an exponent."),
+        ("Universal set (`U`)", "Set containing all objects under consideration in a given context."),
+        ("Disjoint sets", "Two sets with empty intersection `A \u2229 B = \u2205`."),
+        ("Irrational number (`\u2208 \u211a'`)", "Real number that cannot be written as `p/q` (`non-terminating, non-repeating decimal`)."),
+        ("Proper subset (`A \u2282 B`)", "Subset `A \u2286 B` with `A \u2260 B`."),
     ],
     "reflections": [
-        "How did preserving `(a^p)^q = a^{pq}` leave us *zero choice* other than defining `a^{1/n} = \u207f\u221aa`?",
-        "Why is writing `3.2 \u00d7 10^{-8} m` far safer against zero-counting errors than `0.000000032 m`?",
-        "When `a^{1/2}` is irrational (`2^{1/2} = \u221a2`), how do we manipulate exact roots symbolically? Welcome to Chapter 2!",
-        "How can standard-form data strengthen your Year 3 MYP Community Project evidence?",
+        "Conceptual: Why does the decimal expansion of `p / q` ALWAYS have to terminate or repeat within at most `q - 1` steps of long division?",
+        "Debatable: Were negative and irrational numbers *discovered* in nature or *invented* by mathematicians?",
+        "Look Ahead: Chapter 3 explores exact irrational surds, and Chapter 14 turns `3`-set Venns into conditional probabilities!",
     ],
 }
 
+QP = build_chapter_qpack(SPEC["num"], n_wes=len(SPEC["worked_examples"]))
 ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 

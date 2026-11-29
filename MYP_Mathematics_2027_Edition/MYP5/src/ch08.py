@@ -1,203 +1,198 @@
-"""MYP Mathematics 5 — Chapter 08: Non-Right Trigonometry (Sine & Cosine Rules) and Periodic Functions."""
+"""MYP Mathematics 5 — Chapter 08: Arithmetic and Geometric Series, Sigma Notation and Annuities."""
 import diagrams as D
 from qgen_myp5 import build_chapter_qpack
 from chapter_builder import assemble_chapter, build_answers_table, default_rubrics
 
-QP = build_chapter_qpack(8)
 
 SPEC = {
     "num": 8,
-    "branch": "Geometry and Trigonometry",
-    "unit_title": "Arbitrary-Triangle Laws, Radian Unit Circle & Harmonic Wave Models",
-    "title": "Non-Right Trigonometry (Sine & Cosine Rules) and Periodic Functions",
-    "kicker": "GEOMETRY & TRIGONOMETRY  \u00b7  STANDARD & [EXTENDED]  \u00b7  SINE/COSINE RULES & WAVES",
-    "key_concept": "Relationships",
-    "related_concepts": "Space, Change, Generalization",
-    "global_context": "Orientation in space and time",
-    "soi": "Extending trigonometry beyond right triangles and onto the unit circle unifies spatial surveying with rhythmic periodic phenomena across nature.",
+    "branch": "Algebra",
+    "unit_title": "Finite & Infinite Series, Sigma Summation & Financial Annuities",
+    "title": "Arithmetic & Geometric Series, Sigma Notation [EXTENDED] and Annuities",
+    "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  SERIES, SIGMA & ANNUITIES",
+    "key_concept": "Patterns",
+    "related_concepts": "Generalization, Change, Quantity",
+    "global_context": "Fairness and development",
+    "soi": "Closed-form summation formulas and convergence criteria compress thousands—or infinitely many—payments and geometric terms into exact finite totals.",
     "criteria": "A, B, C, D",
-    "atl_focus": "Critical-thinking (testing the `[EXTENDED]` SSA ambiguous obtuse solution `180\u00b0 - \u03b8`) & Transfer (tidal/climate waves)",
+    "atl_focus": "Critical-thinking (proving `S_n` by reversal/telescoping & checking `|r| < 1` before invoking `S_\u221e`) & Self-management",
     "intro": (
-        "`SOH-CAH-TOA` requires a `90\u00b0` angle—yet real survey parcels, coastal bearings, and robot arms form "
-        "**arbitrary acute and obtuse triangles**! Chapter 8 proves and applies **`Area = (1/2)ab sin C`**, the **Sine Rule**, "
-        "and the **Cosine Rule**, unlocks the **`[EXTENDED]` SSA Ambiguous Case (`\u03b8` vs `180\u00b0 - \u03b8`)** and **radian measure "
-        "(`s = r\u03b8, A = (1/2)r^2\u03b8`)**, and models tides, seasons, and AC electricity via **sinusoidal waves "
-        "`y = a sin(b(x - c)) + d`**."
+        "Chapter 7 established explicit and recursive laws for individual sequence terms `u_n`; Chapter 8 sums them into "
+        "**series (`S_n = u_1 + u_2 + \u22ef + u_n`)**! "
+        "We derive **Gauss's arithmetic series formula**, the **finite geometric series formula**, **`[EXTENDED]` Sigma (`\u03a3`) "
+        "summation algebra**, **`[EXTENDED]` convergent infinite geometric series `S_\u221e = u_1 / (1 - r)` (`|r| < 1`)** (resolving "
+        "Zeno's paradox & recurring decimals!), and **retirement savings annuities & perpetuities**."
     ),
     "objectives": [
-        "Prove and apply `Area = (1/2)ab sin C`, the **Sine Rule (`a/sin A = b/sin B`)**, and the **Cosine Rule (`c^2 = a^2 + b^2 - 2ab cos C`)** in 2D/bearings.",
-        "**`[EXTENDED]`** Diagnose and solve both triangles (`B_1` acute and `B_2 = 180\u00b0 - B_1` obtuse) in the **SSA Ambiguous Case**.",
-        "**`[EXTENDED]`** Convert between degrees and **radians (`\u03c0 rad = 180\u00b0`)**, use unit-circle coordinates `(cos \u03b8, sin \u03b8)`, and compute `s = r\u03b8` & `A = (1/2)r^2\u03b8`.",
-        "Model periodic phenomena with `y = a sin(b(x - c)) + d` and `y = a cos(b(x - c)) + d`, and **`[EXTENDED]`** solve trigonometric equations on `[0, 2\u03c0]`.",
+        "Derive and apply arithmetic series sums `S_n = (n/2)(u_1 + u_n) = (n/2)(2u_1 + (n - 1)d)`.",
+        "Derive and apply finite geometric series sums `S_n = u_1(r^n - 1)/(r - 1) = u_1(1 - r^n)/(1 - r)` (`r \u2260 1`).",
+        "**`[EXTENDED]`** Translate between expanded sums and **Sigma notation `\u03a3_{k=m}^n a_k`**, using linearity properties.",
+        "**`[EXTENDED]`** Prove convergence for **`|r| < 1`**, evaluate **`S_\u221e = u_1 / (1 - r)`**, and model multi-year **annuities**.",
     ],
-    "prior": "MYP 4 Chapters 9 & 10 (`SOH-CAH-TOA`, bearings, 3D trig, `sin^2\u03b8 + cos^2\u03b8 = 1` & degree sectors)",
-    "warmup_diag": lambda c, x, y, w, h: D.non_right_trig(c, x, y, w, h, mode="triangle", sides=("9 cm", "12 cm", "c = ?"), angles=("64\u00b0", "B", "A")),
-    "warmup_diag_h": 58,
+    "prior": "MYP 5 Chapter 7 (Arithmetic, quadratic, geometric & financial sequences) & Chapter 3 (`[EXTENDED]` Logarithms)",
+    "warmup_diag": lambda c, x, y, w, h: D.bar_model(c, x, y, w, h, parts=(("1/2", 4), ("1/4", 2), ("1/8", 1), ("1/16+\u2026", 1)), total_lbl="Zeno's Sum: 1/2 + 1/4 + 1/8 + \u2026 = 1"),
+    "warmup_diag_h": 56,
     "explore": {
-        "title": "Dropping ONE Altitude `h` Turns `SOH-CAH-TOA` Into Both the Sine Rule AND the Cosine Rule!",
-        "intro": "In ANY triangle `\u25b3ABC` (acute or obtuse!), drop altitude `h` from vertex `B` perpendicular to `AC`:",
+        "title": "Young Gauss (`Age 9`) & Zeno's Dichotomy: Adding `100` Terms—and Then `Infinitely Many`—in Seconds!",
+        "intro": "Pair `S_{100} = 1 + 2 + \u22ef + 100` with itself reversed, then cut a `1 \u00d7 1` unit square repeatedly in half:",
         "steps": [
-            "From right `\u25b3ABH` and `\u25b3CBH`: **`h = c sin A`** AND **`h = a sin C`**! Equating `c sin A = a sin C` immediately gives **`a / sin A = c / sin C`** (`Sine Rule`) and **`Area = (1/2)b h = (1/2)bc sin A`**!",
-            "By Pythagoras in `\u25b3CBH`: `a^2 = h^2 + (b - c cos A)^2 = c^2 sin^2 A + b^2 - 2bc cos A + c^2 cos^2 A`!",
-            "Using **`sin^2 A + cos^2 A = 1`**, `c^2(sin^2 A + cos^2 A)` collapses to `c^2`, giving **`a^2 = b^2 + c^2 - 2bc cos A`** (`Cosine Rule`—Pythagoras generalised to ANY angle `A`!)!",
+            "Writing `S_{100}` forwards and backwards gives `100` vertical pairs `(1+100), (2+99), \u2026, (100+1)`, each summing to `101`: **`2S_{100} = 100 \u00d7 101 \u21d2 S_{100} = 5050`**!",
+            "Inside a `1 \u00d7 1` square of area `1`, shade `1/2`, then half the remainder (`1/4`), then `1/8`, `1/16\u2026`",
+            "After `n` steps the unshaded corner has area `(1/2)^n \u2192 0` as `n \u2192 \u221e`, proving **`1/2 + 1/4 + 1/8 + \u22ef = 1`**!",
         ],
-        "conjecture": "When `A = 90\u00b0`, `cos 90\u00b0 = 0` and the Cosine Rule becomes `a^2 = b^2 + c^2`; when `A > 90\u00b0`, `cos A < 0` makes `a^2 > b^2 + c^2`!",
+        "conjecture": "Adding infinitely many positive numbers CAN yield a finite exact sum whenever the common ratio shrinks strictly inside `|r| < 1`!",
     },
     "sections": [
         {
             "num": "8.1",
-            "title": "Triangle Area `(1/2)ab sin C`, Sine Rule & Cosine Rule Decision Tree",
-            "Badge": "CRITERION A, C  \u2666  SPACE  \u2666  STANDARD",
+            "title": "Arithmetic Series (`S_n`) & Recovering `u_n = S_n - S_{n-1}`",
+            "Badge": "CRITERION A, B, C  \u2666  GENERALIZATION  \u2666  STANDARD",
             "paragraphs": [
-                "Which rule fits a non-right triangle?\n"
-                "\u2022 **Cosine Rule (`c^2 = a^2 + b^2 - 2ab cos C` or `cos C = (a^2 + b^2 - c^2)/(2ab)`):** use for **`SAS`** (two sides + included angle) or **`SSS`** (all three sides—note `cos^{-1}` uniquely distinguishes acute vs obtuse `C \u2208 (0\u00b0, 180\u00b0)`!).\n"
-                "\u2022 **Sine Rule (`a / sin A = b / sin B = c / sin C`):** use whenever you know a **matching opposite pair `(a, A)`** (`AAS, ASA, or SSA`)!\n"
-                "\u2022 **Non-Right Area:** **`Area = (1/2)ab sin C`** (`two sides and their INCLUDED angle C`).",
+                "Reversing and adding `S_n = u_1 + (u_1 + d) + \u22ef + u_n` proves:\n"
+                "**`S_n = (n / 2)(u_1 + u_n) = (n / 2)(2u_1 + (n - 1)d)`**.\n"
+                "**Universal Partial-Sum Identity:** For ANY sequence (`arithmetic, geometric, or arbitrary`), `u_1 = S_1` and **`u_n = S_n - S_{n-1}`** for all `n \u2265 2`!",
             ],
             "key_terms": [
-                ("Included angle (`SAS`)", "Angle sandwiched directly between the two known sides `a` and `b`."),
-                ("Cosine Rule angle test", "`a^2 + b^2 < c^2 \u21d4 cos C < 0 \u21d4 C` is **obtuse** (`> 90\u00b0`)."),
+                ("Partial sum `S_n`", "Sum `u_1 + u_2 + \u22ef + u_n` of the first `n` terms of a sequence."),
+                ("Series vs sequence", "A sequence lists terms `u_1, u_2, \u2026`; a series adds them `u_1 + u_2 + \u2026`."),
             ],
         },
         {
             "num": "8.2",
-            "title": "`[EXTENDED]` The Ambiguous Case (`SSA`: Two Valid Triangles!)",
-            "Badge": "CRITERION A, B, C  \u2666  GENERALIZATION  \u2666  [EXTENDED]",
+            "title": "Finite Geometric Series (`S_n`) & Telescoping Multiplication Proof",
+            "Badge": "CRITERION A, B, C  \u2666  PATTERNS  \u2666  STANDARD",
             "paragraphs": [
-                "Why is `SSA` NOT a congruence theorem? Because **`sin(180\u00b0 - \u03b8) = sin \u03b8`**, `sin B = k` (`0 < k < 1`) has **TWO** supplementary solutions in `(0\u00b0, 180\u00b0)`: acute **`B_1 = sin^{-1}(k)`** AND obtuse **`B_2 = 180\u00b0 - B_1`**!\n"
-                "Given acute `A`, adjacent `b`, and opposite `a`: if **`b sin A < a < b`**, swinging side `a` like a compass arc cuts the base line TWICE—producing **two distinct valid triangles** (`A + B_2 < 180\u00b0`!). Always check `A + (180\u00b0 - B_1) < 180\u00b0` whenever finding an angle via the Sine Rule!",
+                "Multiply `S_n = u_1 + u_1 r + u_1 r^2 + \u22ef + u_1 r^{n-1}` by `r` and subtract: every interior term cancels!\n"
+                "`(1 - r)S_n = u_1 - u_1 r^n \u21d2` **`S_n = u_1(1 - r^n)/(1 - r) = u_1(r^n - 1)/(r - 1)`** (`r \u2260 1`; if `r = 1`, `S_n = n u_1`). Use the `(r^n - 1)/(r - 1)` form when `r > 1` and `(1 - r^n)/(1 - r)` when `r < 1` to keep denominators positive!",
             ],
         },
         {
             "num": "8.3",
-            "title": "`[EXTENDED]` Radian Measure (`\u03c0 rad = 180\u00b0`) & Unit-Circle Exact Values",
+            "title": "`[EXTENDED]` Sigma (`\u03a3`) Notation & Convergent Infinite Series `S_\u221e`",
             "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  [EXTENDED]",
             "paragraphs": [
-                "One **radian** is the central angle subtended by an arc of length `r` (`2\u03c0 rad = 360\u00b0 \u21d4 \u03c0 rad = 180\u00b0`). In radians, circular formulas shed every `360\u00b0` clutter:\n"
-                "**`Arc length s = r\u03b8`**,   **`Sector area A = (1/2)r^2\u03b8`**,   **`Segment area = (1/2)r^2(\u03b8 - sin \u03b8)`**!\n"
-                "On the **unit circle `x^2 + y^2 = 1`**, ray angle `\u03b8` meets `(cos \u03b8, sin \u03b8)`, showing Quadrant signs (`All\u2013Sin\u2013Tan\u2013Cos`) and exact benchmarks at `\u03c0/6 (30\u00b0)`, `\u03c0/4 (45\u00b0)`, and `\u03c0/3 (60\u00b0)`!",
+                "**Counting Terms in `\u03a3_{k=m}^n`:** There are **`n - m + 1`** terms (e.g., `\u03a3_{k=4}^{15}` has `15 - 4 + 1 = 12` terms, NOT `11`!). Linearity: `\u03a3(c a_k + b_k) = c \u03a3 a_k + \u03a3 b_k` and `\u03a3_{k=1}^n c = nc`.\n"
+                "**Infinite Geometric Convergence (`|r| < 1`):** Since `r^n \u2192 0` as `n \u2192 \u221e` **if and only if `-1 < r < 1` (`|r| < 1`)**, the finite formula `u_1(1 - r^n)/(1 - r)` approaches **`S_\u221e = u_1 / (1 - r)`**! If `|r| \u2265 1`, the infinite series **diverges**.",
             ],
         },
         {
             "num": "8.4",
-            "title": "Periodic Sinusoidal Models `y = a sin(b(x - c)) + d`",
-            "Badge": "CRITERION A, D  \u2666  CHANGE  \u2666  WAVES",
+            "title": "Financial Annuities, Sinking Funds & `[EXTENDED]` Perpetuities",
+            "Badge": "CRITERION A, D  \u2666  QUANTITY  \u2666  FINANCE",
             "paragraphs": [
-                "For `y = a sin(b(t - c)) + d` (or `cos`):\n"
-                "\u2022 **Principal axis (midline):** `y = d = (y_{max} + y_{min}) / 2`.\n"
-                "\u2022 **Amplitude:** `|a| = (y_{max} - y_{min}) / 2`.\n"
-                "\u2022 **Period `P`:** **`P = 2\u03c0 / |b|`** in radians (or **`360\u00b0 / |b|`** in degrees), so **`b = 2\u03c0 / P`**!\n"
-                "\u2022 **Phase shift `c`:** `y = a cos(b(t - c)) + d` starts AT a peak at **`t = c`**—the cleanest way to fit real tidal/temperature data!",
+                "Depositing `$P` at the end of every period at periodic interest rate `i` (`r = 1 + i`) for `n` periods builds a **geometric series** of compounded deposits (`$P` just deposited + `$P(1+i)` + `\u22ef` + `$P(1+i)^{n-1}`):\n"
+                "**`FV = P \u00b7 ((1 + i)^n - 1) / i`**!\n"
+                "Conversely, a scholarship endowment paying `$D` at the end of every year forever at rate `i` has present value **`PV_\u221e = D/(1+i) + D/(1+i)^2 + \u22ef = [D/(1+i)] / [1 - 1/(1+i)] = D / i`** (**perpetuity**!",
             ],
             "diagram": {
-                "fn": lambda c, x, y, w, h: D.non_right_trig(c, x, y, w, h, mode="wave", sides=("y = a sin(bt) + d",)),
+                "fn": lambda c, x, y, w, h: D.growth_curve(c, x, y, w, h, p0=500, rate=0.07, years=12, label="Annuity FV = P((1+i)^n - 1)/i"),
                 "h": 56,
-                "cap": "Harmonic wave geometry: amplitude |a|, midline y = d, and fundamental period P = 2pi / b.",
+                "cap": "Compound growth of periodic annuity contributions summed via a finite geometric series.",
             },
         },
     ],
     "worked_examples": [
         {
-            "title": "Bearings & Cosine Rule Navigation",
-            "problem": "Ship `P` sails `18 km` from port `O` on bearing `050\u00b0`, and Ship `Q` sails `24 km` from `O` on bearing `160\u00b0`. Find distance `PQ` (`3 s.f.`).",
+            "title": "Finding `n` in an Arithmetic Series Exceeding a Target",
+            "problem": "An arithmetic series `7 + 11 + 15 + \u22ef` first exceeds `1000` after `n` terms. Find the least integer `n`.",
             "steps": [
-                ("Find included angle `\u2220POQ`", "`\u2220POQ = 160\u00b0 - 50\u00b0 = 110\u00b0` (`obtuse!`)"),
-                ("Apply Cosine Rule (`cos 110\u00b0 < 0` ADDS to `a^2 + b^2`!)", "`PQ^2 = 18^2 + 24^2 - 2(18)(24) cos 110\u00b0 = 900 - 864(-0.34202) \u2248 1195.5 \u21d2 PQ \u2248 34.6 km`"),
+                ("Substitute `u_1 = 7, d = 4` into `S_n`", "`S_n = (n/2)(14 + 4(n - 1)) = (n/2)(4n + 10) = 2n^2 + 5n > 1000`"),
+                ("Solve `2n^2 + 5n - 1000 = 0`", "`n = (-5 + \u221a(25 + 8000))/4 = (-5 + \u221a8025)/4 \u2248 21.15 \u21d2` round UP to **`n = 22`**!"),
             ],
-            "answer": "`PQ \u2248 34.6 km` (`3 s.f.`)",
-            "check": "Because `110\u00b0 > 90\u00b0`, `PQ = 34.6 km` MUST exceed the `3\u20134\u20135` right hypotenuse `30 km` \u2713!",
+            "answer": "`n = 22` terms (`S_{21} = 987 < 1000`, `S_{22} = 1078 > 1000`)",
+            "check": "Checking both `S_{21}` and `S_{22}` guarantees Criterion C precision!",
         },
         {
-            "title": "Finding the Largest Angle of an `SSS` Triangle",
-            "problem": "A triangular park has sides `70 m`, `90 m`, and `130 m`. Find its largest interior angle and its area (`3 s.f.`).",
+            "title": "Recovering `u_n` From a Quadratic Partial-Sum Formula `S_n`!",
+            "problem": "Given `S_n = 3n^2 - 2n` for all `n \u2265 1`, find `u_1`, derive `u_n` (`n \u2265 2`), and prove the sequence is arithmetic.",
             "steps": [
-                ("Largest angle `C` sits opposite the longest side `130 m`!", "`cos C = (70^2 + 90^2 - 130^2)/(2 \u00d7 70 \u00d7 90) = (4900 + 8100 - 16900)/12600 = -3900/12600 \u21d2 C \u2248 108.0\u00b0`"),
-                ("Compute `Area = (1/2)ab sin C`", "`Area = 0.5(70)(90) sin(108.03\u00b0) \u2248 2995 \u2248 3000 m^2` (`2995 m^2`)"),
+                ("Compute `u_1 = S_1` and `u_n = S_n - S_{n-1}`", "`u_1 = 3(1)^2 - 2(1) = 1`; `u_n = (3n^2 - 2n) - (3(n-1)^2 - 2(n-1)) = 6n - 5`"),
+                ("Check constant difference", "`u_n - u_{n-1} = (6n - 5) - (6n - 11) = 6` (`constant d = 6`!)"),
             ],
-            "answer": "Largest angle `108\u00b0`; `Area \u2248 3000 m^2` (`2995 m^2`)",
-            "check": "Finding the largest angle via Cosine Rule FIRST avoids any Sine-Rule obtuse ambiguity!",
+            "answer": "`u_n = 6n - 5` (`u_1 = 1, d = 6`)",
+            "check": "`S_3 = 3(9)-6 = 21`, and `u_1 + u_2 + u_3 = 1 + 7 + 13 = 21` \u2713!",
         },
         {
-            "title": "`[EXTENDED]` Complete Solution of an Ambiguous `SSA` Pair",
-            "problem": "In `\u25b3ABC`, `A = 34\u00b0`, `b = 15 cm`, and `a = 10 cm`. Find BOTH possible values of `\u2220B` and the corresponding third sides `c_1, c_2` (`3 s.f.`).",
+            "title": "`[EXTENDED]` Infinite Geometric Series With Unknown `r`",
+            "problem": "A convergent geometric series has first term `u_1 = 18` and sum to infinity `S_\u221e = 12`. Find common ratio `r` and `S_4`.",
             "steps": [
-                ("Solve `sin B / 15 = sin 34\u00b0 / 10`", "`sin B = 1.5 sin 34\u00b0 \u2248 0.83879 \u21d2 B_1 = 57.0\u00b0` OR `B_2 = 180\u00b0 - 57.01\u00b0 = 123.0\u00b0` (`34\u00b0 + 123\u00b0 = 157\u00b0 < 180\u00b0` \u2713!)"),
-                ("Find `C_i = 180\u00b0 - A - B_i` and `c_i = 10 sin C_i / sin 34\u00b0`", "`C_1 = 89.0\u00b0 \u21d2 c_1 \u2248 17.9 cm`; `C_2 = 23.0\u00b0 \u21d2 c_2 \u2248 6.98 cm`"),
+                ("Solve `S_\u221e = u_1 / (1 - r)`", "`12 = 18 / (1 - r) \u21d2 1 - r = 3/2 \u21d2 r = -1/2` (confirm `|-1/2| = 0.5 < 1` \u2713!)"),
+                ("Evaluate `S_4`", "`S_4 = 18(1 - (-1/2)^4)/(1 - (-1/2)) = 18(15/16)/(3/2) = 45/4 = 11.25`"),
             ],
-            "answer": "Triangle 1: `B_1 = 57.0\u00b0, c_1 = 17.9 cm`; Triangle 2: `B_2 = 123.0\u00b0, c_2 = 6.98 cm`",
-            "check": "Notice `c_1 + c_2 = 2b cos 34\u00b0 \u2248 24.87 cm` (`17.89 + 6.98 = 24.87`!)—pure Vieta quadratic beauty!",
+            "answer": "`r = -1/2`; `S_4 = 45/4 = 11.25`",
+            "check": "Alternating ratios `-1 < r < 0` make `S_\u221e < u_1` (`18 - 9 + 4.5 - 2.25 = 11.25`) \u2713!",
         },
         {
-            "title": "`[EXTENDED]` Radian Sector & Segment Geometry",
-            "problem": "A circular arch window has radius `r = 80 cm` and central angle `\u03b8 = 2\u03c0/3 rad`. Find exact Perimeter of the sector and exact Area of the minor segment.",
+            "title": "`[EXTENDED]` Parameter `x` for Geometric Convergence!",
+            "problem": "For what real values of `x` does `1 + (2x - 3) + (2x - 3)^2 + \u22ef` converge, and for which `x` does `S_\u221e = 4`?",
             "steps": [
-                ("Sector perimeter `= 2r + r\u03b8`", "`P = 160 + 80(2\u03c0/3) = (160 + 160\u03c0/3) cm`"),
-                ("Minor segment area `= (1/2)r^2(\u03b8 - sin \u03b8)`", "`A_{seg} = (1/2)(6400)(2\u03c0/3 - \u221a3/2) = (6400\u03c0/3 - 1600\u221a3) cm^2 \u2248 3931 cm^2`"),
+                ("Enforce `|r| < 1` on `r = 2x - 3`", "`-1 < 2x - 3 < 1 \u21d2 2 < 2x < 4 \u21d2 1 < x < 2`"),
+                ("Solve `S_\u221e = 1 / (1 - (2x - 3)) = 4`", "`1 / (4 - 2x) = 4 \u21d2 4 - 2x = 1/4 \u21d2 2x = 15/4 \u21d2 x = 15/8 = 1.875 \u2208 (1, 2)` \u2713!"),
             ],
-            "answer": "`P = 160 + 160\u03c0/3 cm`; `A_{seg} = 6400\u03c0/3 - 1600\u221a3 cm^2`",
-            "check": "Ensure calculator is in `RAD` mode whenever evaluating `sin(2\u03c0/3)` numerically!",
+            "answer": "Converges for `1 < x < 2`; `S_\u221e = 4` at `x = 15/8`",
+            "check": "At `x = 15/8`, `r = 3/4` and `1 / (1 - 3/4) = 4` \u2713!",
         },
         {
-            "title": "Fitting a Harbour Tidal Cosine Model from Extremes",
-            "problem": "High tide of `9.4 m` occurs at `03:00` (`t = 3`) and the next low tide of `2.2 m` occurs at `09:00` (`t = 9`). Fit `h(t) = a cos(b(t - c)) + d` (`b` in radians/h).",
+            "title": "`[EXTENDED]` Shifted-Index Sigma Summation",
+            "problem": "Evaluate `\u03a3_{k=5}^{12} 3 \u00b7 2^{k-4}`.",
             "steps": [
-                ("Compute midline `d` and amplitude `a`", "`d = (9.4 + 2.2)/2 = 5.8 m`; `a = (9.4 - 2.2)/2 = 3.6 m`"),
-                ("Half-period (`peak \u2192 trough`) is `9 - 3 = 6 h \u21d2` full period `P = 12 h`!", "`b = 2\u03c0 / 12 = \u03c0/6`; peak at `t = 3 \u21d2 c = 3`"),
+                ("Write first two terms & count terms!", "`k = 5 \u2192 u_1 = 3(2^1) = 6`; `k = 6 \u2192 12` (`r = 2`); term count `N = 12 - 5 + 1 = 8` terms!"),
+                ("Apply finite geometric formula", "`S_8 = 6(2^8 - 1)/(2 - 1) = 6(255) = 1530`"),
             ],
-            "answer": "`h(t) = 3.6 cos((\u03c0/6)(t - 3)) + 5.8`",
-            "check": "Check `t = 9`: `3.6 cos(\u03c0) + 5.8 = -3.6 + 5.8 = 2.2 m` \u2713!",
+            "answer": "`1530`",
+            "check": "`N = 12 - 5 + 1 = 8` (NOT `7`!) is the #1 Sigma trap on IB papers!",
         },
         {
-            "title": "`[EXTENDED]` Solving `2 sin^2 x - sin x - 1 = 0` on `[0, 2\u03c0]`",
-            "problem": "Find all exact solutions of `2 sin^2 x - sin x - 1 = 0` for `0 \u2264 x \u2264 2\u03c0`.",
+            "title": "Retirement Savings Annuity via Geometric Series",
+            "problem": "Amara invests `$3000` at the end of every year for `25` years at `6%` p.a. compounded annually. Find her accumulated fund immediately after the `25`th deposit (`2 d.p.`) and total interest earned.",
             "steps": [
-                ("Factor quadratic in `u = sin x`", "`(2u + 1)(u - 1) = 0 \u21d2 sin x = -1/2` or `sin x = 1`"),
-                ("Locate all unit-circle angles in `[0, 2\u03c0]`!", "`sin x = 1 \u21d2 x = \u03c0/2`; `sin x = -1/2` (`QIII & QIV`, ref `\u03c0/6`) `\u21d2 x = 7\u03c0/6, 11\u03c0/6`"),
+                ("Sum geometric series `3000(1 + 1.06 + \u22ef + 1.06^{24})`", "`FV = 3000(1.06^{25} - 1) / 0.06 \u2248 $164,593.54`"),
+                ("Subtract `25 \u00d7 $3000 = $75,000` principal", "`Interest = 164,593.54 - 75,000 = $89,593.54` (compound interest exceeds her own deposits!)"),
             ],
-            "answer": "`x = \u03c0/2,  7\u03c0/6,  11\u03c0/6`",
-            "check": "`3` distinct roots in `[0, 2\u03c0]`—never stop at a single calculator `sin^{-1}` output!",
+            "answer": "`FV = $164,593.54` (`$89,593.54` interest earned)",
+            "check": "Starting `10` years earlier nearly doubles retirement wealth via `(1.06)^n`!",
         },
     ],
     "mispractices": [
-        {"title": "Wrong Calculator Mode (`DEG` vs `RAD`)!", "work": "Evaluated `sin(\u03c0/3)` in `DEG` mode (`0.0183` instead of `0.8660`)!", "prompt": "Check angle units BEFORE pressing `sin/cos/tan`!", "fix": "Verify `sin(30\u00b0) = 0.5` (`DEG`) or `sin(\u03c0/2) = 1` (`RAD`) at the start of every problem."},
-        {"title": "Sign Blunder on `-2ab cos C` When `C > 90\u00b0`!", "work": "`900 - 864(-0.342) = 900 - 295 = 605`.", "prompt": "Minus times minus (`cos 110\u00b0 < 0`) is **PLUS**!", "fix": "Opposite an obtuse angle, `c^2` MUST exceed `a^2 + b^2`!"},
-        {"title": "Missing the Obtuse Second Solution `180\u00b0 - \u03b8` in `SSA`!", "work": "Reported only `B_1 = 57.0\u00b0` from `sin^{-1}`.", "fix": "Always test `B_2 = 180\u00b0 - B_1`: if `A + B_2 < 180\u00b0`, BOTH triangles exist!"},
-        {"title": "Setting Period `P = 6 h` (`Peak-to-Trough`) Instead of `2 \u00d7 6 = 12 h` (`Peak-to-Peak`)!", "work": "High tide `03:00` to low tide `09:00 \u2192 P = 6 h`.", "prompt": "Peak to trough is only **HALF** a cycle!", "fix": "Double `(t_{trough} - t_{peak})` to get full period `P = 12 h`."},
-        {"title": "Using `(1/2)ab sin C` With a NON-Included Angle!", "work": "Multiplied sides `a, b` by `sin A`.", "fix": "Angle MUST sit directly between the two multiplied sides (`a, b` with `C`; `b, c` with `A`)."},
-        {"title": "Dividing Both Sides of `sin 2x = sin x` by `sin x` (Losing Roots `sin x = 0`!)!", "work": "Cancelled `sin x` and lost `x = 0, \u03c0, 2\u03c0`!", "fix": "Move to LHS and **factor** (`never divide by an expression that can equal 0`)."},
-        {"title": "Using `s = r\u03b8` With `\u03b8` in Degrees (`r \u00d7 60 = 4800 cm`!)!", "work": "Multiplied `80 \u00d7 120` in `s = r\u03b8`.", "fix": "`s = r\u03b8` and `A = (1/2)r^2\u03b8` require `\u03b8` in **radians**!"},
-        {"title": "Setting Amplitude `a = y_{max} - y_{min}` Instead of `(y_{max} - y_{min}) / 2`!", "work": "Wrote `a = 9.4 - 2.2 = 7.2`.", "fix": "Amplitude is **half** the peak-to-trough range (`3.6`)."},
+        {"title": "Plug-and-Pray Into `S_\u221e = u_1/(1 - r)` When `|r| \u2265 1`!", "work": "For `1 + 2 + 4 + 8 + \u22ef` (`r = 2`), wrote `S_\u221e = 1/(1 - 2) = -1`!", "prompt": "Adding positive numbers CANNOT give `-1`—`2^n` explodes!", "fix": "`S_\u221e = u_1/(1 - r)` is valid **ONLY when `|r| < 1`**!"},
+        {"title": "Counting `n - m` Instead of `n - m + 1` Terms in `\u03a3_{k=m}^n`!", "work": "Said `\u03a3_{k=5}^{12}` has `12 - 5 = 7` terms.", "prompt": "Count on fingers: `5,6,7,8,9,10,11,12` is **`8`** integers!", "fix": "Inclusive term count is ALWAYS **`top - bottom + 1`**."},
+        {"title": "Using `u_n` Formula When the Question Asked for `S_n` (Total/Cumulative)!", "work": "Found `20`th year salary instead of `20`-year total earnings.", "fix": "Highlight keywords: *'in the nth year'* = `u_n`; *'altogether over n years'* = `S_n`."},
+        {"title": "Dropping Parentheses Around Negative `r` (`-1/2^4` vs `(-1/2)^4`)!", "work": "Typed `-0.5^4 = -0.0625` instead of `(-0.5)^4 = +0.0625`.", "fix": "Always bracket negative common ratios `(r)^n`."},
+        {"title": "Assuming `r > 0` When Solving `r^2 = 1/4`!", "work": "`u_3 / u_1 = 1/4 \u21d2 r = 1/2` only.", "prompt": "Even powers hide signs: `r = +1/2` OR `r = -1/2`!", "fix": "Keep both `\u00b1` unless told all terms are positive."},
+        {"title": "Writing `\u03a3_{k=1}^n 5 = 5` Instead of `5n`!", "work": "Treated constant sum as `5`.", "prompt": "`5 + 5 + \u22ef + 5` (`n` copies) equals `5n`!", "fix": "`\u03a3_{k=1}^n c = nc`."},
+        {"title": "Rounding `n = 21.15` Down to `21` When Exceeding a Target!", "work": "Rounded to nearest integer `21`, where `S_{21} = 987 < 1000`!", "fix": "Test `S_{21}` and `S_{22}`; to exceed `1000`, round UP to `22`."},
+        {"title": "Confusing Beginning-of-Year vs End-of-Year Annuity Deposits!", "work": "Added an extra `(1 + i)` factor to an ordinary end-of-year deposit.", "fix": "End-of-year deposit `n` earns `0` years of interest (`1`st term of `FV` is `P`, not `P(1+i)`)."},
     ],
     "challenge_spotlight": {
-        "title": "`[EXTENDED]` Heron's Formula & Circumradius `2R = a / sin A` Unified!",
-        "problem": "Combine Inscribed Angle Theorem (`Ch 7`) with right-triangle `sin` to prove that for ANY `\u25b3ABC` inscribed in a circle of radius `R`, **`a / sin A = b / sin B = c / sin C = 2R`**!",
-        "hint": "Draw diameter `BD = 2R` through `O` and join `DC`: `\u2220BCD = 90\u00b0` (`semicircle`) and `\u2220BDC = \u2220A` (`same segment`)!",
-        "solution_outline": "In right `\u25b3BCD`, `sin(\u2220BDC) = BC / BD = a / (2R)`. Since `\u2220BDC = \u2220A`, `sin A = a / (2R) \u21d4 a / sin A = 2R` (`Extended Law of Sines`!)!",
+        "title": "`[EXTENDED]` Koch Snowflake Paradox: Finite Area Enclosed by an INFINITE Perimeter!",
+        "problem": "Start with an equilateral triangle of perimeter `3` and area `A_0 = 1`. At each step `k \u2265 1`, perimeter multiplies by `4/3`, while `3 \u00b7 4^{k-1}` tiny triangles each of area `(1/9)^k` are added. Find `lim_{n\u2192\u221e} Perimeter_n` and exact `Area_\u221e`!",
+        "hint": "Sum `A_\u221e = 1 + 3(1/9) + 3\u00b74(1/9)^2 + 3\u00b74^2(1/9)^3 + \u22ef` (`geometric tail with u_1 = 1/3, r = 4/9`)!",
+        "solution_outline": "`Perimeter_n = 3(4/3)^n \u2192 \u221e`, yet `Area_\u221e = 1 + (1/3)/(1 - 4/9) = 1 + (1/3)/(5/9) = 1 + 3/5 = 8/5 = 1.6`!",
     },
-    "applications_title": "Porto-Novo / Atlantic Tidal Shipping Windows, GPS Triangulation, Seasonal Daylight Curves & Musical Acoustics",
-    "idu": ("Sciences (Physics — Simple Harmonic Motion & Sound Synthesis)", "Superposing sinusoidal pressure waves `y = a sin(2\u03c0 f t)` to explain musical octaves (`2f`) and noise-cancelling phase shifts (`\u0394\u03c6 = \u03c0`)."),
-    "service": "Personal Project: Modelling monthly solar daylight hours and solar-panel tilt angles across the year for a community school.",
-    "rubrics": default_rubrics(8, "Tidal Harmonic Modelling & Extended Law of Sines"),
+    "applications_title": "Bouncing-Ball Rebound Distances, Pharmacokinetic Steady-State Dosing, Fractals & Pension Annuities",
+    "idu": ("Individuals and Societies (Economics — Keynesian Fiscal Multiplier `1/(1 - MPC)`)", "Deriving why `$1B` of infrastructure spending with marginal propensity to consume `MPC = 0.8` generates `$1B / (1 - 0.8) = $5B` of total economic activity via `S_\u221e`!"),
+    "service": "Personal Project: Designing a transparent micro-scholarship endowment calculator (`PV = D / i`) for a school alumni fund.",
+    "rubrics": default_rubrics(5, "Fractal Area/Perimeter Limits & Annuity Wealth Investigation"),
     "summary": [
-        "Non-right laws: `Area = (1/2)ab sin C`, `a/sin A = b/sin B = c/sin C`, and `c^2 = a^2 + b^2 - 2ab cos C`.",
-        "**`[EXTENDED]`** SSA Ambiguous Case: when `b sin A < a < b` (`A` acute), BOTH `B_1` and `B_2 = 180\u00b0 - B_1` form valid triangles.",
-        "**`[EXTENDED]`** Radians (`\u03c0 rad = 180\u00b0`): `s = r\u03b8`, `A_{sec} = (1/2)r^2\u03b8`, `A_{seg} = (1/2)r^2(\u03b8 - sin \u03b8)`.",
-        "Periodic wave `y = a cos(b(t - c)) + d`: midline `d = (max+min)/2`, amplitude `|a| = (max-min)/2`, period `P = 2\u03c0/|b|`.",
+        "Arithmetic series: `S_n = (n/2)(u_1 + u_n) = (n/2)(2u_1 + (n - 1)d)`; partial-sum link `u_n = S_n - S_{n-1}`.",
+        "Finite geometric series: `S_n = u_1(r^n - 1)/(r - 1)` (`r \u2260 1`); ordinary annuity `FV = P((1 + i)^n - 1)/i`.",
+        "**`[EXTENDED]`** `\u03a3_{k=m}^n` has `n - m + 1` terms; infinite geometric series converges **iff `|r| < 1`** with **`S_\u221e = u_1 / (1 - r)`**.",
     ],
     "glossary": [
-        ("Radian", "SI unit of plane angle where arc length equals radius (`2\u03c0 rad = 360\u00b0`)."),
-        ("Ambiguous case (`SSA`)", "Configuration `b sin A < a < b` yielding two distinct non-congruent triangles."),
-        ("Amplitude", "Half the vertical distance `(y_{max} - y_{min})/2` from midline to peak."),
-        ("Period `P`", "Smallest positive horizontal shift `P > 0` for which `f(t + P) = f(t)` for all `t`."),
+        ("Convergent series", "Infinite series whose partial sums `S_n` approach a finite limit `S_\u221e` as `n \u2192 \u221e`."),
+        ("Divergent series", "Infinite series whose partial sums fail to approach a finite limit (`|r| \u2265 1`)."),
+        ("Annuity", "Sequence of equal periodic payments compounded over `n` periods."),
+        ("Perpetuity", "Infinite stream of equal periodic payments `D` with present value `PV = D / i`."),
     ],
     "reflections": [
-        "How did Chapter 7's Semicircle & Same-Segment theorems reveal the geometric meaning of the Sine Rule ratio `a / sin A = 2R`?",
-        "Why do calculus and physics use radians (`s = r\u03b8`) universally rather than arbitrary `360` Babylonian degrees?",
-        "How can four numbers `(a, b, c, d)` capture the rhythm of ocean tides, seasons, and heartbeats?",
-        "Next in Chapter 9: **Vectors in 2D/3D, the Scalar Product & `2 \u00d7 2` Transformation Matrices**!",
+        "How does the Koch Snowflake (`infinite perimeter wrapping finite area 8/5`) challenge everyday geometric intuition?",
+        "Why is checking `|r| < 1` BEFORE writing `S_\u221e = u_1 / (1 - r)` non-negotiable in higher mathematics?",
+        "How does the Keynesian multiplier `1 / (1 - MPC)` turn pure geometric series into macroeconomic policy?",
+        "Next in Chapter 6: **Systems of Inequalities, Linear Programming & `[EXTENDED]` Non-Linear Sign-Chart Inequalities**!",
     ],
 }
 
+QP = build_chapter_qpack(SPEC["num"], n_wes=len(SPEC["worked_examples"]))
 ANSWERS, GLOSSARY = build_answers_table(SPEC, QP)
 
 
