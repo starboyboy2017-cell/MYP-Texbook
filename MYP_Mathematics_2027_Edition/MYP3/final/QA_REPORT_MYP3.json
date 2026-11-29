@@ -1,0 +1,102 @@
+{
+  "level": 3,
+  "pages": 456,
+  "min_pages": 400,
+  "chapters": 12,
+  "total_questions": 2224,
+  "visual_questions": 1661,
+  "visual_pct": 74.7,
+  "docx_paragraphs": 5101,
+  "docx_tables": 865,
+  "chapter_stats": [
+    {
+      "chapter": 1,
+      "title": "Integer & Fractional Indices and Standard Form (A \u00d7 10^n)",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 66.5
+    },
+    {
+      "chapter": 2,
+      "title": "Irrational Numbers, Surds and Measurement Bounds",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 73.9
+    },
+    {
+      "chapter": 3,
+      "title": "Financial Mathematics: Compound Interest, Depreciation, Tax and Currency Exchange",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 75.6
+    },
+    {
+      "chapter": 4,
+      "title": "Expanding Binomials and Factorising Quadratics",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 67.0
+    },
+    {
+      "chapter": 5,
+      "title": "Simultaneous Linear Equations and Linear Regions",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 75.6
+    },
+    {
+      "chapter": 6,
+      "title": "Quadratic Equations, Non-Linear Sequences and Parabolas",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 63.1
+    },
+    {
+      "chapter": 7,
+      "title": "Coordinate Geometry: Distance, Midpoint, Perpendicular Lines and Locus",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 75.0
+    },
+    {
+      "chapter": 8,
+      "title": "Congruence (SSS, SAS, ASA, RHS), Similarity and Deductive Proofs",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 80.1
+    },
+    {
+      "chapter": 9,
+      "title": "Pythagoras' Theorem in 2D and 3D",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 77.3
+    },
+    {
+      "chapter": 10,
+      "title": "Right-Angled Trigonometry (sin, cos, tan) and Angles of Elevation/Depression",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 76.1
+    },
+    {
+      "chapter": 11,
+      "title": "Cumulative Frequency, Histograms and Bivariate Scatter / Correlation",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 82.4
+    },
+    {
+      "chapter": 12,
+      "title": "Conditional Probability, Dependent Tree Diagrams and Three-Set Venn Diagrams",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 83.5
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "passed": true,
+  "pdf_mb": 3.36,
+  "docx_mb": 1.27
+}

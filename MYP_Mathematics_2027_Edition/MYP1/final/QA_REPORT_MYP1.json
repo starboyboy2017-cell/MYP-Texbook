@@ -1,0 +1,102 @@
+{
+  "level": 1,
+  "pages": 432,
+  "min_pages": 350,
+  "chapters": 12,
+  "total_questions": 2224,
+  "visual_questions": 1352,
+  "visual_pct": 60.8,
+  "docx_paragraphs": 4888,
+  "docx_tables": 661,
+  "chapter_stats": [
+    {
+      "chapter": 1,
+      "title": "Number Systems, Place Value and Estimation",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 52.3
+    },
+    {
+      "chapter": 2,
+      "title": "Directed Numbers and the Four Operations",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 51.7
+    },
+    {
+      "chapter": 3,
+      "title": "Powers, Roots and Order of Operations",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 49.4
+    },
+    {
+      "chapter": 4,
+      "title": "Factors, Multiples and Prime Factorisation",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 58.5
+    },
+    {
+      "chapter": 5,
+      "title": "Fractions, Decimals and Equivalence",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 52.3
+    },
+    {
+      "chapter": 6,
+      "title": "Percentages and Introductory Ratios",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 52.8
+    },
+    {
+      "chapter": 7,
+      "title": "Patterns, Sequences and Generalisation",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 67.0
+    },
+    {
+      "chapter": 8,
+      "title": "Algebraic Expressions, Equations and Formulae",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 66.5
+    },
+    {
+      "chapter": 9,
+      "title": "Angles, Polygons and Geometric Constructions",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 72.7
+    },
+    {
+      "chapter": 10,
+      "title": "Coordinates, Symmetry, Perimeter, Area and Volume",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 81.8
+    },
+    {
+      "chapter": 11,
+      "title": "Sets, Venn Diagrams and Data Representation",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 60.8
+    },
+    {
+      "chapter": 12,
+      "title": "Chance and Introductory Probability",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 64.2
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "passed": true,
+  "pdf_mb": 3.42,
+  "docx_mb": 1.88
+}

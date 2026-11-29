@@ -1,0 +1,109 @@
+{
+  "level": 5,
+  "pages": 532,
+  "min_pages": 400,
+  "chapters": 13,
+  "total_questions": 2504,
+  "visual_questions": 2104,
+  "visual_pct": 84.0,
+  "docx_paragraphs": 5898,
+  "docx_tables": 992,
+  "chapter_stats": [
+    {
+      "chapter": 1,
+      "title": "Direct and Inverse Variation, Power Models and Dimensional Analysis",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 95.7
+    },
+    {
+      "chapter": 2,
+      "title": "Exponentials, Logarithms and Continuous Models",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 80.4
+    },
+    {
+      "chapter": 3,
+      "title": "Polynomials, Remainder & Factor Theorems and Rational Functions [EXTENDED]",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 64.1
+    },
+    {
+      "chapter": 4,
+      "title": "Function Transformations, Composites f(g(x)) and Inverses f^{-1}(x)",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 94.0
+    },
+    {
+      "chapter": 5,
+      "title": "Arithmetic and Geometric Series, Sigma Notation and Annuities",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 80.4
+    },
+    {
+      "chapter": 6,
+      "title": "Systems of Inequalities and Linear / Non-Linear Optimization",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 79.9
+    },
+    {
+      "chapter": 7,
+      "title": "Circle Theorems and Formal Deductive Geometric Proof",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 94.0
+    },
+    {
+      "chapter": 8,
+      "title": "Non-Right Trigonometry (Sine & Cosine Rules) and Periodic Functions",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 95.1
+    },
+    {
+      "chapter": 9,
+      "title": "Vectors in 2D/3D and 2x2 Transformation Matrices",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 72.3
+    },
+    {
+      "chapter": 10,
+      "title": "Standard Deviation, Correlation, Linear Regression and Data Validity",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 95.1
+    },
+    {
+      "chapter": 11,
+      "title": "Conditional Probability, Bayes Trees, Permutations and Combinations",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 64.7
+    },
+    {
+      "chapter": 12,
+      "title": "Rates of Change, Gradients of Curves and Pre-Calculus Foundations [EXTENDED]",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 80.4
+    },
+    {
+      "chapter": 13,
+      "title": "The MYP Personal Project & On-Screen eAssessment Mastery",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 94.0
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "passed": true,
+  "pdf_mb": 4.72,
+  "docx_mb": 2.32
+}

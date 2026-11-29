@@ -1,0 +1,102 @@
+{
+  "level": 2,
+  "pages": 451,
+  "min_pages": 400,
+  "chapters": 12,
+  "total_questions": 2224,
+  "visual_questions": 1613,
+  "visual_pct": 72.5,
+  "docx_paragraphs": 5088,
+  "docx_tables": 789,
+  "chapter_stats": [
+    {
+      "chapter": 1,
+      "title": "Ratios, Proportions and Scale Drawings",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 76.1
+    },
+    {
+      "chapter": 2,
+      "title": "Rates, Compound Measures and Direct/Inverse Proportion",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 76.1
+    },
+    {
+      "chapter": 3,
+      "title": "Rational Numbers, Integer Indices, Significant Figures and Percentage Change",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 59.7
+    },
+    {
+      "chapter": 4,
+      "title": "Algebraic Manipulation, Index Laws and Factorising Linear Expressions",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 55.1
+    },
+    {
+      "chapter": 5,
+      "title": "Multi-Step Linear Equations, Formulae and Inequalities",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 67.6
+    },
+    {
+      "chapter": 6,
+      "title": "Linear Sequences, Mappings and Straight-Line Graphs (y = mx + c)",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 73.3
+    },
+    {
+      "chapter": 7,
+      "title": "Geometric Reasoning: Parallel Lines, Polygon Angles and Bearings",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 81.2
+    },
+    {
+      "chapter": 8,
+      "title": "Circles, Trapezia, Kites and Composite 2D Mensuration",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 81.8
+    },
+    {
+      "chapter": 9,
+      "title": "3D Solids, Plans & Elevations, Surface Area and Volume of Prisms & Cylinders",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 83.0
+    },
+    {
+      "chapter": 10,
+      "title": "Geometric Transformations: Translations, Reflections, Rotations and Enlargements",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 69.3
+    },
+    {
+      "chapter": 11,
+      "title": "Univariate Statistics: Grouped Data, Stem-and-Leaf, Quartiles and Box Plots",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 75.0
+    },
+    {
+      "chapter": 12,
+      "title": "Sample-Space Grids, Tree Diagrams and Probability Simulations",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 76.1
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "passed": true,
+  "pdf_mb": 3.43,
+  "docx_mb": 1.53
+}
