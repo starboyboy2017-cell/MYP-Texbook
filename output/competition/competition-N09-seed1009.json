@@ -1,0 +1,627 @@
+{
+ "event": "competition-niveau-09",
+ "niveau": 9,
+ "seed": 1009,
+ "count_items": 50,
+ "count_anzan": 20,
+ "verified_ok": true,
+ "verified_checked": 53,
+ "verified_skipped": 17,
+ "files": {
+  "paper": "Abacus-Mental-Math-N09-Competition-Paper.pdf",
+  "jury_key": "Abacus-Mental-Math-N09-Competition-Jury-Key.pdf",
+  "certificate": "Abacus-Mental-Math-N09-Competition-Certificate.pdf"
+ },
+ "items": [
+  {
+   "id": "N09-CP01",
+   "class": "STD",
+   "palier": "E",
+   "stimulus": "Écris en notation scientifique · Write in standard form : 120000000.0",
+   "answer": "1.2×10^8"
+  },
+  {
+   "id": "N09-CP02",
+   "class": "POW",
+   "palier": "E",
+   "stimulus": "10^2",
+   "answer": "100"
+  },
+  {
+   "id": "N09-CP03",
+   "class": "STD",
+   "palier": "E",
+   "stimulus": "Écris en notation scientifique · Write in standard form : 75000.0",
+   "answer": "7.5×10^4"
+  },
+  {
+   "id": "N09-CP04",
+   "class": "STD",
+   "palier": "E",
+   "stimulus": "Écris en notation scientifique · Write in standard form : 4600.0",
+   "answer": "4.6×10^3"
+  },
+  {
+   "id": "N09-CP05",
+   "class": "POW",
+   "palier": "E",
+   "stimulus": "3^2",
+   "answer": "9"
+  },
+  {
+   "id": "N09-CP06",
+   "class": "STD",
+   "palier": "E",
+   "stimulus": "Écris en notation scientifique · Write in standard form : 8500.0",
+   "answer": "8.5×10^3"
+  },
+  {
+   "id": "N09-CP07",
+   "class": "PROP",
+   "palier": "E",
+   "stimulus": "10% de 240",
+   "answer": "24"
+  },
+  {
+   "id": "N09-CP08",
+   "class": "POW",
+   "palier": "E",
+   "stimulus": "5^2",
+   "answer": "25"
+  },
+  {
+   "id": "N09-CP09",
+   "class": "PROP",
+   "palier": "E",
+   "stimulus": "5% de 240",
+   "answer": "12"
+  },
+  {
+   "id": "N09-CP10",
+   "class": "STD",
+   "palier": "E",
+   "stimulus": "Écris en notation scientifique · Write in standard form : 8700000.0",
+   "answer": "8.7×10^6"
+  },
+  {
+   "id": "N09-CP11",
+   "class": "STD",
+   "palier": "E",
+   "stimulus": "Écris en notation scientifique · Write in standard form : 280000000.0",
+   "answer": "2.8×10^8"
+  },
+  {
+   "id": "N09-CP12",
+   "class": "STD",
+   "palier": "E",
+   "stimulus": "Écris en notation scientifique · Write in standard form : 6500.0",
+   "answer": "6.5×10^3"
+  },
+  {
+   "id": "N09-CP13",
+   "class": "STD",
+   "palier": "E",
+   "stimulus": "Écris en notation scientifique · Write in standard form : 690000000.0",
+   "answer": "6.9×10^8"
+  },
+  {
+   "id": "N09-CP14",
+   "class": "DEC",
+   "palier": "E",
+   "stimulus": "2.21 + 4.24",
+   "answer": "6.45"
+  },
+  {
+   "id": "N09-CP15",
+   "class": "DEC",
+   "palier": "E",
+   "stimulus": "4.55 + 5.47",
+   "answer": "10.02"
+  },
+  {
+   "id": "N09-CP16",
+   "class": "STD",
+   "palier": "E",
+   "stimulus": "Écris en notation scientifique · Write in standard form : 98000.0",
+   "answer": "9.8×10^4"
+  },
+  {
+   "id": "N09-CP17",
+   "class": "STD",
+   "palier": "E",
+   "stimulus": "Écris en notation scientifique · Write in standard form : 8000000",
+   "answer": "8×10^6"
+  },
+  {
+   "id": "N09-CP18",
+   "class": "DEC",
+   "palier": "E",
+   "stimulus": "8.78 − 7.66",
+   "answer": "1.12"
+  },
+  {
+   "id": "N09-CP19",
+   "class": "POW",
+   "palier": "E",
+   "stimulus": "2^2",
+   "answer": "4"
+  },
+  {
+   "id": "N09-CP20",
+   "class": "STD",
+   "palier": "E",
+   "stimulus": "Écris en notation scientifique · Write in standard form : 680000000.0",
+   "answer": "6.8×10^8"
+  },
+  {
+   "id": "N09-CP21",
+   "class": "DEC",
+   "palier": "C",
+   "stimulus": "7.42 − 5.56",
+   "answer": "1.86"
+  },
+  {
+   "id": "N09-CP22",
+   "class": "DEC",
+   "palier": "C",
+   "stimulus": "5.38 + 8.88",
+   "answer": "14.26"
+  },
+  {
+   "id": "N09-CP23",
+   "class": "STD",
+   "palier": "C",
+   "stimulus": "Écris en notation scientifique · Write in standard form : 6100.0",
+   "answer": "6.1×10^3"
+  },
+  {
+   "id": "N09-CP24",
+   "class": "PROP",
+   "palier": "C",
+   "stimulus": "20% de 120",
+   "answer": "24"
+  },
+  {
+   "id": "N09-CP25",
+   "class": "PROP",
+   "palier": "C",
+   "stimulus": "10% de 80",
+   "answer": "8"
+  },
+  {
+   "id": "N09-CP26",
+   "class": "STD",
+   "palier": "C",
+   "stimulus": "Écris en notation scientifique · Write in standard form : 6200000.0",
+   "answer": "6.2×10^6"
+  },
+  {
+   "id": "N09-CP27",
+   "class": "MUL",
+   "palier": "C",
+   "stimulus": "628 × 62",
+   "answer": "38936"
+  },
+  {
+   "id": "N09-CP28",
+   "class": "STD",
+   "palier": "C",
+   "stimulus": "Écris en notation scientifique · Write in standard form : 4000000",
+   "answer": "4×10^6"
+  },
+  {
+   "id": "N09-CP29",
+   "class": "DEC",
+   "palier": "C",
+   "stimulus": "2.78 + 0.67",
+   "answer": "3.45"
+  },
+  {
+   "id": "N09-CP30",
+   "class": "POW",
+   "palier": "C",
+   "stimulus": "10^3",
+   "answer": "1000"
+  },
+  {
+   "id": "N09-CP31",
+   "class": "POW",
+   "palier": "C",
+   "stimulus": "2^3",
+   "answer": "8"
+  },
+  {
+   "id": "N09-CP32",
+   "class": "PROP",
+   "palier": "C",
+   "stimulus": "5% de 200",
+   "answer": "10"
+  },
+  {
+   "id": "N09-CP33",
+   "class": "MUL",
+   "palier": "C",
+   "stimulus": "564 × 17",
+   "answer": "9588"
+  },
+  {
+   "id": "N09-CP34",
+   "class": "MUL",
+   "palier": "C",
+   "stimulus": "467 × 74",
+   "answer": "34558"
+  },
+  {
+   "id": "N09-CP35",
+   "class": "DEC",
+   "palier": "C",
+   "stimulus": "7.22 − 3.33",
+   "answer": "3.89"
+  },
+  {
+   "id": "N09-CP36",
+   "class": "MUL",
+   "palier": "C",
+   "stimulus": "884 × 16",
+   "answer": "14144"
+  },
+  {
+   "id": "N09-CP37",
+   "class": "MUL",
+   "palier": "C",
+   "stimulus": "688 × 71",
+   "answer": "48848"
+  },
+  {
+   "id": "N09-CP38",
+   "class": "STD",
+   "palier": "C",
+   "stimulus": "Écris en notation scientifique · Write in standard form : 9900.0",
+   "answer": "9.9×10^3"
+  },
+  {
+   "id": "N09-CP39",
+   "class": "DEC",
+   "palier": "C",
+   "stimulus": "8.5 − 5.59",
+   "answer": "2.91"
+  },
+  {
+   "id": "N09-CP40",
+   "class": "POW",
+   "palier": "C",
+   "stimulus": "3^3",
+   "answer": "27"
+  },
+  {
+   "id": "N09-CP41",
+   "class": "STD",
+   "palier": "D",
+   "stimulus": "Écris en notation scientifique · Write in standard form : 8800.0",
+   "answer": "8.8×10^3"
+  },
+  {
+   "id": "N09-CP42",
+   "class": "MUL",
+   "palier": "D",
+   "stimulus": "145 × 32",
+   "answer": "4640"
+  },
+  {
+   "id": "N09-CP43",
+   "class": "MUL",
+   "palier": "D",
+   "stimulus": "939 × 34",
+   "answer": "31926"
+  },
+  {
+   "id": "N09-CP44",
+   "class": "STD",
+   "palier": "D",
+   "stimulus": "Écris en notation scientifique · Write in standard form : 4000",
+   "answer": "4×10^3"
+  },
+  {
+   "id": "N09-CP45",
+   "class": "MUL",
+   "palier": "D",
+   "stimulus": "104 × 120",
+   "answer": "12480"
+  },
+  {
+   "id": "N09-CP46",
+   "class": "PROP",
+   "palier": "D",
+   "stimulus": "5% de 40",
+   "answer": "2"
+  },
+  {
+   "id": "N09-CP47",
+   "class": "MUL",
+   "palier": "D",
+   "stimulus": "90 × 46",
+   "answer": "4140"
+  },
+  {
+   "id": "N09-CP48",
+   "class": "PROP",
+   "palier": "D",
+   "stimulus": "50% de 80",
+   "answer": "40"
+  },
+  {
+   "id": "N09-CP49",
+   "class": "POW",
+   "palier": "D",
+   "stimulus": "5^4",
+   "answer": "625"
+  },
+  {
+   "id": "N09-CP50",
+   "class": "DEC",
+   "palier": "D",
+   "stimulus": "6.53 + 8.22",
+   "answer": "14.75"
+  },
+  {
+   "id": "N09-CA01",
+   "terms": [
+    "255",
+    "+ 132",
+    "− 7",
+    "+ 46",
+    "− 161",
+    "+ 13",
+    "+ 114"
+   ],
+   "total": "392"
+  },
+  {
+   "id": "N09-CA02",
+   "terms": [
+    "326",
+    "+ 72",
+    "− 138",
+    "+ 113",
+    "+ 124",
+    "+ 56",
+    "+ 155"
+   ],
+   "total": "708"
+  },
+  {
+   "id": "N09-CA03",
+   "terms": [
+    "357",
+    "+ 130",
+    "+ 64",
+    "+ 151",
+    "+ 8",
+    "+ 101",
+    "− 76"
+   ],
+   "total": "735"
+  },
+  {
+   "id": "N09-CA04",
+   "terms": [
+    "439",
+    "+ 111",
+    "+ 39",
+    "+ 96",
+    "+ 77",
+    "+ 127",
+    "+ 56"
+   ],
+   "total": "945"
+  },
+  {
+   "id": "N09-CA05",
+   "terms": [
+    "318",
+    "+ 120",
+    "+ 109",
+    "− 103",
+    "− 100",
+    "+ 112",
+    "+ 75"
+   ],
+   "total": "531"
+  },
+  {
+   "id": "N09-CA06",
+   "terms": [
+    "384",
+    "+ 136",
+    "+ 115",
+    "− 30",
+    "− 39",
+    "− 142",
+    "− 87"
+   ],
+   "total": "337"
+  },
+  {
+   "id": "N09-CA07",
+   "terms": [
+    "496",
+    "+ 68",
+    "− 157",
+    "− 84",
+    "− 91",
+    "+ 65",
+    "+ 151"
+   ],
+   "total": "448"
+  },
+  {
+   "id": "N09-CA08",
+   "terms": [
+    "400",
+    "+ 112",
+    "+ 127",
+    "+ 37",
+    "− 143",
+    "− 30",
+    "− 80"
+   ],
+   "total": "423"
+  },
+  {
+   "id": "N09-CA09",
+   "terms": [
+    "284",
+    "+ 22",
+    "− 13",
+    "− 12",
+    "− 80",
+    "− 79",
+    "+ 62"
+   ],
+   "total": "184"
+  },
+  {
+   "id": "N09-CA10",
+   "terms": [
+    "340",
+    "+ 4",
+    "− 110",
+    "+ 122",
+    "+ 78",
+    "− 90",
+    "+ 62"
+   ],
+   "total": "406"
+  },
+  {
+   "id": "N09-CA11",
+   "terms": [
+    "366",
+    "+ 64",
+    "− 98",
+    "+ 116",
+    "− 14",
+    "+ 144",
+    "+ 3"
+   ],
+   "total": "581"
+  },
+  {
+   "id": "N09-CA12",
+   "terms": [
+    "369",
+    "+ 22",
+    "− 107",
+    "+ 96",
+    "− 26",
+    "+ 71",
+    "− 54"
+   ],
+   "total": "371"
+  },
+  {
+   "id": "N09-CA13",
+   "terms": [
+    "423",
+    "+ 79",
+    "− 107",
+    "+ 154",
+    "− 96",
+    "+ 120",
+    "+ 120"
+   ],
+   "total": "693"
+  },
+  {
+   "id": "N09-CA14",
+   "terms": [
+    "448",
+    "− 87",
+    "+ 77",
+    "+ 86",
+    "+ 73",
+    "+ 133",
+    "+ 57"
+   ],
+   "total": "787"
+  },
+  {
+   "id": "N09-CA15",
+   "terms": [
+    "370",
+    "− 131",
+    "+ 63",
+    "− 152",
+    "+ 104",
+    "− 95",
+    "− 125"
+   ],
+   "total": "34"
+  },
+  {
+   "id": "N09-CA16",
+   "terms": [
+    "290",
+    "− 50",
+    "+ 89",
+    "− 62",
+    "+ 112",
+    "− 115",
+    "− 45"
+   ],
+   "total": "219"
+  },
+  {
+   "id": "N09-CA17",
+   "terms": [
+    "281",
+    "+ 11",
+    "− 134",
+    "+ 150",
+    "+ 159",
+    "− 53",
+    "− 53"
+   ],
+   "total": "361"
+  },
+  {
+   "id": "N09-CA18",
+   "terms": [
+    "451",
+    "+ 22",
+    "− 77",
+    "+ 13",
+    "− 106",
+    "− 89",
+    "+ 56"
+   ],
+   "total": "270"
+  },
+  {
+   "id": "N09-CA19",
+   "terms": [
+    "420",
+    "+ 22",
+    "− 130",
+    "− 122",
+    "+ 93",
+    "+ 98",
+    "+ 135"
+   ],
+   "total": "516"
+  },
+  {
+   "id": "N09-CA20",
+   "terms": [
+    "333",
+    "+ 37",
+    "− 64",
+    "+ 149",
+    "− 132",
+    "+ 74",
+    "− 7"
+   ],
+   "total": "390"
+  }
+ ]
+}

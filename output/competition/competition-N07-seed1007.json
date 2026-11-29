@@ -1,0 +1,606 @@
+{
+ "event": "competition-niveau-07",
+ "niveau": 7,
+ "seed": 1007,
+ "count_items": 50,
+ "count_anzan": 20,
+ "verified_ok": true,
+ "verified_checked": 70,
+ "verified_skipped": 0,
+ "files": {
+  "paper": "Abacus-Mental-Math-N07-Competition-Paper.pdf",
+  "jury_key": "Abacus-Mental-Math-N07-Competition-Jury-Key.pdf"
+ },
+ "items": [
+  {
+   "id": "N07-CP01",
+   "class": "DEC",
+   "palier": "E",
+   "stimulus": "6.09 − 1.79",
+   "answer": "4.30"
+  },
+  {
+   "id": "N07-CP02",
+   "class": "MUL",
+   "palier": "E",
+   "stimulus": "242 × 77",
+   "answer": "18634"
+  },
+  {
+   "id": "N07-CP03",
+   "class": "DEC",
+   "palier": "E",
+   "stimulus": "5.72 + 0.55",
+   "answer": "6.27"
+  },
+  {
+   "id": "N07-CP04",
+   "class": "DIV",
+   "palier": "E",
+   "stimulus": "87875 ÷ 95",
+   "answer": "925"
+  },
+  {
+   "id": "N07-CP05",
+   "class": "DEC",
+   "palier": "E",
+   "stimulus": "8.52 + 1.94",
+   "answer": "10.46"
+  },
+  {
+   "id": "N07-CP06",
+   "class": "DEC",
+   "palier": "E",
+   "stimulus": "9.4 − 8.9",
+   "answer": "0.5"
+  },
+  {
+   "id": "N07-CP07",
+   "class": "DIV",
+   "palier": "E",
+   "stimulus": "59760 ÷ 90",
+   "answer": "664"
+  },
+  {
+   "id": "N07-CP08",
+   "class": "MIXED",
+   "palier": "E",
+   "stimulus": "4858 + 4783",
+   "answer": "9641"
+  },
+  {
+   "id": "N07-CP09",
+   "class": "DEC",
+   "palier": "E",
+   "stimulus": "3.32 + 0.94",
+   "answer": "4.26"
+  },
+  {
+   "id": "N07-CP10",
+   "class": "DEC",
+   "palier": "E",
+   "stimulus": "8.36 + 4.55",
+   "answer": "12.91"
+  },
+  {
+   "id": "N07-CP11",
+   "class": "MIXED",
+   "palier": "E",
+   "stimulus": "4684 + 6966",
+   "answer": "11650"
+  },
+  {
+   "id": "N07-CP12",
+   "class": "DEC",
+   "palier": "E",
+   "stimulus": "9.88 − 8.92",
+   "answer": "0.96"
+  },
+  {
+   "id": "N07-CP13",
+   "class": "MUL",
+   "palier": "E",
+   "stimulus": "814 × 72",
+   "answer": "58608"
+  },
+  {
+   "id": "N07-CP14",
+   "class": "MUL",
+   "palier": "E",
+   "stimulus": "129 × 41",
+   "answer": "5289"
+  },
+  {
+   "id": "N07-CP15",
+   "class": "DEC",
+   "palier": "E",
+   "stimulus": "3.84 + 0.08",
+   "answer": "3.92"
+  },
+  {
+   "id": "N07-CP16",
+   "class": "MUL",
+   "palier": "E",
+   "stimulus": "652 × 43",
+   "answer": "28036"
+  },
+  {
+   "id": "N07-CP17",
+   "class": "MIXED",
+   "palier": "E",
+   "stimulus": "3609 + 9244",
+   "answer": "12853"
+  },
+  {
+   "id": "N07-CP18",
+   "class": "DEC",
+   "palier": "E",
+   "stimulus": "8.19 + 7.02",
+   "answer": "15.21"
+  },
+  {
+   "id": "N07-CP19",
+   "class": "MUL",
+   "palier": "E",
+   "stimulus": "195 × 51",
+   "answer": "9945"
+  },
+  {
+   "id": "N07-CP20",
+   "class": "MUL",
+   "palier": "E",
+   "stimulus": "994 × 58",
+   "answer": "57652"
+  },
+  {
+   "id": "N07-CP21",
+   "class": "DEC",
+   "palier": "C",
+   "stimulus": "4.78 − 4.71",
+   "answer": "0.07"
+  },
+  {
+   "id": "N07-CP22",
+   "class": "DIV",
+   "palier": "C",
+   "stimulus": "55571 ÷ 61",
+   "answer": "911"
+  },
+  {
+   "id": "N07-CP23",
+   "class": "MUL",
+   "palier": "C",
+   "stimulus": "610 × 90",
+   "answer": "54900"
+  },
+  {
+   "id": "N07-CP24",
+   "class": "DEC",
+   "palier": "C",
+   "stimulus": "6.51 − 6.05",
+   "answer": "0.46"
+  },
+  {
+   "id": "N07-CP25",
+   "class": "DEC",
+   "palier": "C",
+   "stimulus": "5.05 − 2.79",
+   "answer": "2.26"
+  },
+  {
+   "id": "N07-CP26",
+   "class": "DIV",
+   "palier": "C",
+   "stimulus": "33836 ÷ 44",
+   "answer": "769"
+  },
+  {
+   "id": "N07-CP27",
+   "class": "MIXED",
+   "palier": "C",
+   "stimulus": "3048 + 2090",
+   "answer": "5138"
+  },
+  {
+   "id": "N07-CP28",
+   "class": "MUL",
+   "palier": "C",
+   "stimulus": "811 × 50",
+   "answer": "40550"
+  },
+  {
+   "id": "N07-CP29",
+   "class": "DEC",
+   "palier": "C",
+   "stimulus": "7.37 + 9.22",
+   "answer": "16.59"
+  },
+  {
+   "id": "N07-CP30",
+   "class": "MIXED",
+   "palier": "C",
+   "stimulus": "4293 + 915",
+   "answer": "5208"
+  },
+  {
+   "id": "N07-CP31",
+   "class": "DIV",
+   "palier": "C",
+   "stimulus": "38456 ÷ 88",
+   "answer": "437"
+  },
+  {
+   "id": "N07-CP32",
+   "class": "MUL",
+   "palier": "C",
+   "stimulus": "196 × 99",
+   "answer": "19404"
+  },
+  {
+   "id": "N07-CP33",
+   "class": "MUL",
+   "palier": "C",
+   "stimulus": "430 × 21",
+   "answer": "9030"
+  },
+  {
+   "id": "N07-CP34",
+   "class": "DEC",
+   "palier": "C",
+   "stimulus": "5.99 + 5.8",
+   "answer": "11.79"
+  },
+  {
+   "id": "N07-CP35",
+   "class": "MIXED",
+   "palier": "C",
+   "stimulus": "8478 + 3302",
+   "answer": "11780"
+  },
+  {
+   "id": "N07-CP36",
+   "class": "DIV",
+   "palier": "C",
+   "stimulus": "37000 ÷ 50",
+   "answer": "740"
+  },
+  {
+   "id": "N07-CP37",
+   "class": "MIXED",
+   "palier": "C",
+   "stimulus": "2084 + 4459",
+   "answer": "6543"
+  },
+  {
+   "id": "N07-CP38",
+   "class": "DIV",
+   "palier": "C",
+   "stimulus": "1368 ÷ 8",
+   "answer": "171"
+  },
+  {
+   "id": "N07-CP39",
+   "class": "DEC",
+   "palier": "C",
+   "stimulus": "5.38 + 8.96",
+   "answer": "14.34"
+  },
+  {
+   "id": "N07-CP40",
+   "class": "MUL",
+   "palier": "C",
+   "stimulus": "775 × 25",
+   "answer": "19375"
+  },
+  {
+   "id": "N07-CP41",
+   "class": "MUL",
+   "palier": "D",
+   "stimulus": "352 × 59",
+   "answer": "20768"
+  },
+  {
+   "id": "N07-CP42",
+   "class": "DIV",
+   "palier": "D",
+   "stimulus": "44274 ÷ 94",
+   "answer": "471"
+  },
+  {
+   "id": "N07-CP43",
+   "class": "DEC",
+   "palier": "D",
+   "stimulus": "5.81 − 0.61",
+   "answer": "5.20"
+  },
+  {
+   "id": "N07-CP44",
+   "class": "DIV",
+   "palier": "D",
+   "stimulus": "10640 ÷ 80",
+   "answer": "133"
+  },
+  {
+   "id": "N07-CP45",
+   "class": "DIV",
+   "palier": "D",
+   "stimulus": "2472 ÷ 12",
+   "answer": "206"
+  },
+  {
+   "id": "N07-CP46",
+   "class": "DEC",
+   "palier": "D",
+   "stimulus": "1.2 + 7.96",
+   "answer": "9.16"
+  },
+  {
+   "id": "N07-CP47",
+   "class": "MIXED",
+   "palier": "D",
+   "stimulus": "5588 + 729",
+   "answer": "6317"
+  },
+  {
+   "id": "N07-CP48",
+   "class": "MUL",
+   "palier": "D",
+   "stimulus": "979 × 88",
+   "answer": "86152"
+  },
+  {
+   "id": "N07-CP49",
+   "class": "DIV",
+   "palier": "D",
+   "stimulus": "2457 ÷ 9",
+   "answer": "273"
+  },
+  {
+   "id": "N07-CP50",
+   "class": "DIV",
+   "palier": "D",
+   "stimulus": "28726 ÷ 53",
+   "answer": "542"
+  },
+  {
+   "id": "N07-CA01",
+   "terms": [
+    "49",
+    "− 12",
+    "+ 27",
+    "− 3",
+    "− 14",
+    "+ 9"
+   ],
+   "total": "56"
+  },
+  {
+   "id": "N07-CA02",
+   "terms": [
+    "70",
+    "+ 24",
+    "− 6",
+    "− 15",
+    "+ 33",
+    "+ 16"
+   ],
+   "total": "122"
+  },
+  {
+   "id": "N07-CA03",
+   "terms": [
+    "74",
+    "+ 3",
+    "− 19",
+    "+ 19",
+    "+ 14",
+    "+ 32"
+   ],
+   "total": "123"
+  },
+  {
+   "id": "N07-CA04",
+   "terms": [
+    "64",
+    "+ 32",
+    "+ 3",
+    "− 20",
+    "− 33",
+    "− 32"
+   ],
+   "total": "14"
+  },
+  {
+   "id": "N07-CA05",
+   "terms": [
+    "96",
+    "− 4",
+    "+ 31",
+    "− 9",
+    "− 4",
+    "− 7"
+   ],
+   "total": "103"
+  },
+  {
+   "id": "N07-CA06",
+   "terms": [
+    "70",
+    "+ 25",
+    "+ 28",
+    "− 2",
+    "+ 16",
+    "+ 4"
+   ],
+   "total": "141"
+  },
+  {
+   "id": "N07-CA07",
+   "terms": [
+    "78",
+    "+ 8",
+    "+ 18",
+    "− 33",
+    "+ 25",
+    "+ 26"
+   ],
+   "total": "122"
+  },
+  {
+   "id": "N07-CA08",
+   "terms": [
+    "52",
+    "− 24",
+    "+ 33",
+    "+ 19",
+    "+ 10",
+    "+ 2"
+   ],
+   "total": "92"
+  },
+  {
+   "id": "N07-CA09",
+   "terms": [
+    "81",
+    "− 25",
+    "− 25",
+    "− 12",
+    "+ 16",
+    "− 27"
+   ],
+   "total": "8"
+  },
+  {
+   "id": "N07-CA10",
+   "terms": [
+    "84",
+    "+ 14",
+    "− 30",
+    "+ 32",
+    "+ 28",
+    "− 29"
+   ],
+   "total": "99"
+  },
+  {
+   "id": "N07-CA11",
+   "terms": [
+    "93",
+    "+ 26",
+    "− 13",
+    "− 24",
+    "− 27",
+    "+ 24"
+   ],
+   "total": "79"
+  },
+  {
+   "id": "N07-CA12",
+   "terms": [
+    "82",
+    "− 15",
+    "− 29",
+    "+ 33",
+    "− 29",
+    "− 10"
+   ],
+   "total": "32"
+  },
+  {
+   "id": "N07-CA13",
+   "terms": [
+    "96",
+    "− 11",
+    "− 17",
+    "− 10",
+    "+ 14",
+    "− 30"
+   ],
+   "total": "42"
+  },
+  {
+   "id": "N07-CA14",
+   "terms": [
+    "64",
+    "− 3",
+    "− 5",
+    "+ 32",
+    "− 30",
+    "+ 9"
+   ],
+   "total": "67"
+  },
+  {
+   "id": "N07-CA15",
+   "terms": [
+    "68",
+    "− 27",
+    "+ 32",
+    "− 32",
+    "− 24",
+    "+ 12"
+   ],
+   "total": "29"
+  },
+  {
+   "id": "N07-CA16",
+   "terms": [
+    "72",
+    "− 15",
+    "+ 19",
+    "− 13",
+    "+ 10",
+    "+ 9"
+   ],
+   "total": "82"
+  },
+  {
+   "id": "N07-CA17",
+   "terms": [
+    "93",
+    "+ 24",
+    "+ 31",
+    "− 15",
+    "+ 23",
+    "− 18"
+   ],
+   "total": "138"
+  },
+  {
+   "id": "N07-CA18",
+   "terms": [
+    "91",
+    "− 15",
+    "+ 7",
+    "− 7",
+    "+ 23",
+    "− 11"
+   ],
+   "total": "88"
+  },
+  {
+   "id": "N07-CA19",
+   "terms": [
+    "75",
+    "− 24",
+    "+ 28",
+    "+ 7",
+    "− 19",
+    "− 32"
+   ],
+   "total": "35"
+  },
+  {
+   "id": "N07-CA20",
+   "terms": [
+    "99",
+    "− 31",
+    "− 29",
+    "+ 14",
+    "+ 8",
+    "− 5"
+   ],
+   "total": "56"
+  }
+ ]
+}
