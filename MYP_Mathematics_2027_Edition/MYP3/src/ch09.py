@@ -28,7 +28,7 @@ SPEC = {
         "Prove triangle similarity (`AA`, `SAS` ratio, `SSS` ratio) including parallel-line (`Thales`) and bowtie configurations.",
         "Apply linear (`k`), area (`k^2`), and volume/mass (`k^3`) ratios to 2D and 3D similar solids and frustums.",
     ],
-    "prior": "MYP 2 Chapters 1, 7 & 10 (Scale `k^2`, angle proofs & isometric/enlargement transformations)",
+    "prior": "MYP 2 Chapters 2, 8 & 11 (Scale `k^2`, angle proofs & isometric/enlargement transformations)",
     "warmup_diag": lambda c, x, y, w, h: D.non_right_trig(c, x, y, w, h, mode="triangle", sides=("6 cm", "8 cm", "10 cm"), angles=("A", "B", "C")),
     "warmup_diag_h": 62,
     "explore": {
@@ -211,7 +211,7 @@ SPEC = {
     "reflections": [
         "How does Galileo's Square–Cube Law connect geometry directly to biology, architecture, and cooking times?",
         "Why do triangles uniquely enjoy `AA \u21d2` similarity while rectangles (`90\u00b0` everywhere) do not?",
-        "How does `AA` similarity inside a right triangle with an altitude prove **Pythagoras' Theorem** in Chapter 9?!",
+        "How does `AA` similarity inside a right triangle with an altitude prove **Pythagoras' Theorem** in Chapter 10?!",
         "Check that proof out on the very next page!",
     ],
 }

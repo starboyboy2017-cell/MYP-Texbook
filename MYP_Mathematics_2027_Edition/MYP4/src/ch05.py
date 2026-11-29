@@ -30,7 +30,7 @@ SPEC = {
         "Solve **`2 \u00d7 2` simultaneous linear systems** graphically, by substitution, and by elimination, classifying unique, zero (`parallel`), and infinitely many (`coincident`) solutions.",
         "Solve **compound linear inequalities** (`a \u2264 mx + c < b`) in interval notation and **`[EXTENDED]`** graph feasible regions of linear inequalities in the `xy`-plane.",
     ],
-    "prior": "MYP 3 Chapters 5 & 6 (Single-line gradients, introductory elimination & single-step inequalities) and MYP 4 Chapter 1 (Intervals)",
+    "prior": "MYP 3 Chapters 6 & 7 (Single-line gradients, introductory elimination & single-step inequalities) and MYP 4 Chapter 1 (Intervals)",
     "opener_art": lambda c, x, y, w, h: D.chapter_opener_split(
         c, x, y, w, h,
         lambda c2, x2, y2, w2, h2: D.coord_plane(c2, x2, y2, w2, h2, xlim=(-3, 6), ylim=(-2, 7), lines=[(1.0, 1.0, "y = x + 1", D.INDIGO), (-1.0, 5.0, "x + y = 5", D.TERRA)], pts=[(2, 3, "(2, 3)")]),

@@ -57,7 +57,7 @@ SPEC = {
                 "\u2022 **Natural numbers `N = {0, 1, 2, 3, \u2026}`** (with positive integers `Z^+ = {1, 2, 3, \u2026}`).\n"
                 "\u2022 **Integers `Z = {\u2026, -2, -1, 0, 1, 2, \u2026}`**.\n"
                 "\u2022 **Rational numbers `Q = {p / q : p, q \u2208 Z, q \u2260 0}`** — every terminating decimal (`0.375 = 3/8`) and every recurring decimal (`0.2727\u2026 = 3/11`) belongs to `Q`!\n"
-                "\u2022 **Irrational numbers `Q'`** (`R \\ Q`) — non-terminating, non-recurring decimals such as `\u221a2, \u221a15, \u03c0, e`, and `log_2(5)`. Notice `Q \u2229 Q' = \u2205` and `Q \u222a Q' = R`!\n"
+                "\u2022 **Irrational numbers `Q'`** (`R ∖ Q`) — non-terminating, non-recurring decimals such as `\u221a2, \u221a15, \u03c0, e`, and `log_2(5)`. Notice `Q \u2229 Q' = \u2205` and `Q \u222a Q' = R`!\n"
                 "Continuous subsets of `R` are written interchangeably in **set-builder notation** `{x \u2208 R : -2 \u2264 x < 5}` and **interval notation** **`[-2, 5)`**, where square brackets `[ ]` mark **included** endpoints (`\u2264, \u2265`, solid dots) and round parentheses `( )` mark **excluded** endpoints (`<, >`, open circles, and ALWAYS `-\u221e` or `+\u221e`).",
             ],
             "key_terms": [
@@ -117,13 +117,13 @@ SPEC = {
         },
         {
             "num": "1.5",
-            "title": "Formal Set Operations (`A', \u2229, \u222a, \\`), Subsets & De Morgan's Laws",
+            "title": "Formal Set Operations (`A', \u2229, \u222a, ∖`), Subsets & De Morgan's Laws",
             "crit": "A, B, C",
             "paragraphs": [
                 "Relative to a **universal set `U`**, for any subsets `A, B \u2286 U`:\n"
                 "\u2022 **Complement `A'`:** `{x \u2208 U : x \u2209 A}`, with `n(A') = n(U) - n(A)` and `(A')' = A`.\n"
                 "\u2022 **Intersection `A \u2229 B` (`AND`):** elements in *both* `A` and `B` (`disjoint / mutually exclusive` iff `A \u2229 B = \u2205`).\n"
-                "\u2022 **Union `A \u222a B` (`OR`, inclusive):** elements in `A` or `B` or both; **Set difference `A \\ B = A \u2229 B'`** (`in A only`).\n"
+                "\u2022 **Union `A \u222a B` (`OR`, inclusive):** elements in `A` or `B` or both; **Set difference `A ∖ B = A \u2229 B'`** (`in A only`).\n"
                 "\u2022 **Subsets:** `A \u2286 B` means every `x \u2208 A` also satisfies `x \u2208 B` (`so A \u2229 B = A` and `A \u222a B = B`). A finite set with `k` elements has **`2^k` subsets** (`including \u2205 and A itself`)!\n"
                 "\u2022 **De Morgan's Laws:** **`(A \u222a B)' = A' \u2229 B'`** (*neither A nor B*) and **`(A \u2229 B)' = A' \u222a B'`** (*not both*).",
             ],

@@ -28,7 +28,7 @@ SPEC = {
         "Rationalise denominators of the form `k/\u221ap` and `k/(a \u00b1 \u221ap)` using **conjugate pairs**.",
         "Write continuous error intervals `LB \u2264 x < UB` and calculate worst-case bounds of `x \u00b1 y`, `xy`, and `x/y`.",
     ],
-    "prior": "MYP 2 Chapter 3 (Significant figures & `%` error) and MYP 3 Chapter 1 (`a^{1/2} = \u221aa`)",
+    "prior": "MYP 2 Chapter 4 (Significant figures & `%` error) and MYP 3 Chapter 2 (`a^{1/2} = \u221aa`)",
     "warmup_diag": lambda c, x, y, w, h: D.bounds_interval(c, x, y, w, h, center="12.4", lo="12.35", hi="12.45", unit="m"),
     "warmup_diag_h": 58,
     "explore": {
@@ -185,7 +185,7 @@ SPEC = {
         "Why was Hippasus' ancient discovery that `\u221a2` is irrational such a philosophical shock to the Pythagoreans?",
         "Why do subtraction and division require pairing `UB` with `LB` rather than `UB` with `UB`?",
         "How does agreeing-digits checking between `LB` and `UB` justify final significant figures scientifically?",
-        "How do exponential multipliers `(1 \u00b1 r/100)^n` power compound finance in Chapter 3?",
+        "How do exponential multipliers `(1 \u00b1 r/100)^n` power compound finance in Chapter 4?",
     ],
 }
 

@@ -8,6 +8,15 @@ CITIES = [
     "Porto-Novo", "Nairobi", "Quito", "Osaka", "Geneva", "Singapore", "Accra", "Lima",
     "Montreal", "Auckland", "Helsinki", "Cairo", "Kigali", "Lisbon", "Bogota", "Seoul",
     "Dakar", "Jakarta", "Prague", "Dublin", "Amman", "Tunis", "Santiago", "Hanoi",
+    "Tallinn", "Bergen", "Lyon", "Perth", "Zurich", "Valletta", "Ottawa", "Kampala",
+    "Lusaka", "Muscat", "Reykjavik", "Suva", "Gaborone",
+]
+NAMES = [
+    "Amina", "Kofi", "Mateo", "Yuki", "Lina", "Tariq", "Zuri", "Noah",
+    "Mei", "Lucas", "Priya", "Idris", "Elena", "Samir", "Chloe", "Kwame",
+    "Sofia", "Malik", "Hana", "Diego", "Nadia", "Ethan", "Fatima", "Leo",
+    "Asha", "Omar", "Clara", "Rohan", "Sora", "Tendai", "Eva", "Kenji",
+    "Zainab", "Hugo", "Ananya", "Darius", "Leila", "Felix", "Mina", "Jaime", "Noor",
 ]
 
 
@@ -22,6 +31,7 @@ def _fmt_frac(fr):
 
 def _ch01_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1):
         # Fractional indices a^(m/n) & a^(-m/n)
         cases = [
@@ -39,7 +49,7 @@ def _ch01_item(k, marks=None):
         sign_s = "-" if neg else ""
         ans = f"`1/{val_s}`" if neg else f"`{val_s}`"
         qd = q(
-            f"Evaluate `{base}^{{{sign_s}{m}/{n}}}` (Index #{k}) without a calculator by taking the `{n}`-th root first.",
+            f"Evaluate `{base}^{{{sign_s}{m}/{n}}}` without a calculator by taking the `{n}`-th root first.",
             table_data=(["Base `a`", "Exponent `p/q`", "Root `a^{1/q}`", "Exact Value"], [[str(base), f"`{sign_s}{m}/{n}`", "?", "?"]]),
             marks=marks,
         )
@@ -57,7 +67,7 @@ def _ch01_item(k, marks=None):
             ep += 1
         prod_s = f"{prod:.3g}"
         qd = q(
-            f"Calculate `({a1:g} \u00d7 10^{{{e1}}}) \u00d7 ({a2:g} \u00d7 10^{{{e2}}})` (Astronomical Data #{k}), giving your answer in strict standard form `A \u00d7 10^n` (`1 \u2264 A < 10`).",
+            f"Calculate `({a1:g} \u00d7 10^{{{e1}}}) \u00d7 ({a2:g} \u00d7 10^{{{e2}}})`, giving your answer in strict standard form `A \u00d7 10^n` (`1 \u2264 A < 10`).",
             diag_fn=D.number_line, diag_h=52,
             diag_kwargs={"vmin": 1, "vmax": 10, "step": 3, "marks": ((float(prod_s), f"A={prod_s}"),)},
             marks=marks,
@@ -75,7 +85,7 @@ def _ch01_item(k, marks=None):
             tot_mant /= 10
             ep += 1
         qd = q(
-            f"Evaluate `({a1:g} \u00d7 10^{{{e+1}}}) + ({a2:g} \u00d7 10^{{{e}}})` (Sum #{k}) in standard form without a calculator.",
+            f"Evaluate `({a1:g} \u00d7 10^{{{e+1}}}) + ({a2:g} \u00d7 10^{{{e}}})` in standard form without a calculator.",
             marks=marks,
         )
         return qd, f"`{tot_mant:.3g} \u00d7 10^{{{ep}}}`", f"Align powers to `10^{{{e+1}}}`: `({a1:g} + {a2/10:g}) \u00d7 10^{{{e+1}}} = {tot_mant:.3g} \u00d7 10^{{{ep}}}`."
@@ -91,7 +101,7 @@ def _ch01_item(k, marks=None):
         # Solve b^(2x - 2) = rhs_val => 2x - 2 = rhs_pow => x = (rhs_pow + 2)/2
         x_ans = Fraction(rhs_pow + 2, 2)
         qd = q(
-            f"Rewrite both sides with base `{b}` to solve `({b**2})^{{x - 1}} = {rhs_val}` (Index Equation #{k}).",
+            f"Rewrite both sides with base `{b}` to solve `({b**2})^{{x - 1}} = {rhs_val}`.",
             table_data=(["LHS Base `{}`".format(b), "RHS `{}` as `{}`^k".format(rhs_val, b), "Equated Exponents"], [[f"`{b}^{{2x - 2}}`", f"`{b}^{rhs_pow}`", "?"]]),
             marks=marks,
         )
@@ -103,7 +113,7 @@ def _ch01_item(k, marks=None):
     mant = sig / 10
     exp_n = -(zeros + 1)
     qd = q(
-        f"Express the wavelength `{dec_s} m` (Photon #{k}) in scientific standard form `A \u00d7 10^n`.",
+        f"Express the wavelength `{dec_s} m` in scientific standard form `A \u00d7 10^n`.",
         marks=marks,
     )
     return qd, f"`{mant:g} \u00d7 10^{{{exp_n}}} m`", f"Decimal shifts `{abs(exp_n)}` places right to reach `{mant:g} \u2208 [1, 10)` \u2192 `{mant:g} \u00d7 10^{{{exp_n}}}`."
@@ -111,37 +121,38 @@ def _ch01_item(k, marks=None):
 
 def _ch02_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1):
         # Simplify surd sqrt(a^2 * p) + sqrt(b^2 * p)
-        p = [2, 3, 5, 6, 7][k % 5]
-        a = (k % 4) + 2
-        b = ((k * 2) % 4) + 3
+        p = [2, 3, 5, 6, 7, 10, 11][k % 7]
+        a = ((k // 7) % 8) + 2
+        b = ((k // 11) % 8) + 3
         n1, n2 = a * a * p, b * b * p
         qd = q(
-            f"Simplify `\u221a{n1} + \u221a{n2}` into the single surd form `c\u221a{p}` (Surd #{k}).",
+            f"Simplify `\u221a{n1} + \u221a{n2}` into the single surd form `c\u221a{p}`.",
             diag_fn=D.right_triangle_trig, diag_h=60,
-            diag_kwargs={"a": f"{a}\u221a{p}", "b": f"{b}\u221a{p}", "hyp": f"Surd #{k}", "mode": "pythag"},
+            diag_kwargs={"a": f"{a}\u221a{p}", "b": f"{b}\u221a{p}", "hyp": f"c\u221a{p}", "mode": "pythag"},
             marks=marks,
         )
         return qd, f"`{a+b}\u221a{p}`", f"`\u221a({a**2}\u00d7{p}) + \u221a({b**2}\u00d7{p}) = {a}\u221a{p} + {b}\u221a{p} = {a+b}\u221a{p}`."
     if v in (2, 3):
         # Rationalise single or conjugate denominator!
         if k % 2 == 0:
-            p = [2, 3, 5, 7][k % 4]
-            num = p * ((k % 4) + 2)
+            p = [2, 3, 5, 6, 7, 10, 11][(k // 2) % 7]
+            num = p * (((k // 14) % 11) + 2)
             coef = num // p
             qd = q(
-                f"Rationalise the denominator of `{num} / \u221a{p}` (Rationalise #{k}) and simplify completely.",
+                f"Rationalise the denominator of `{num} / \u221a{p}` and simplify completely.",
                 marks=marks,
             )
             return qd, f"`{coef}\u221a{p}`", f"Multiply by `\u221a{p}/\u221a{p}`: `{num}\u221a{p} / {p} = {coef}\u221a{p}`."
-        a = (k % 3) + 3  # 3, 4, 5 -> a^2 = 9, 16, 25
-        p = [2, 3, 5][k % 3]  # a^2 - p > 0
+        a = ((k // 2) % 7) + 3
+        p = [2, 3, 5, 6, 7][(k // 14) % 5]
         den_val = a * a - p
-        num = den_val * ((k % 3) + 1)
+        num = den_val * (((k // 9) % 6) + 1)
         mult = num // den_val
         qd = q(
-            f"Multiply numerator and denominator by the **conjugate** `{a} + \u221a{p}` to rationalise `{num} / ({a} - \u221a{p})` (Conjugate #{k}).",
+            f"Multiply numerator and denominator by the **conjugate** `{a} + \u221a{p}` to rationalise `{num} / ({a} - \u221a{p})`.",
             table_data=(["Denominator", "Conjugate", "Difference of Squares", "Simplified"], [[f"`{a} - \u221a{p}`", f"`{a} + \u221a{p}`", f"`{a}^2 - {p} = {den_val}`", "?"]]),
             marks=marks,
         )
@@ -149,34 +160,34 @@ def _ch02_item(k, marks=None):
         return qd, ans, f"`{num}({a}+\u221a{p}) / ({a}^2 - {p}) = {num}({a}+\u221a{p})/{den_val} =` {ans}."
     if v == 4:
         # Expand (a + sqrt(p))(b - sqrt(p))
-        p = [2, 3, 5][k % 3]
-        a, b = (k % 4) + 2, ((k * 2) % 4) + 1
+        p = [2, 3, 5, 6, 7][k % 5]
+        a, b = ((k // 5) % 9) + 2, ((k // 11) % 9) + 1
         rat_part = a * b - p
         surd_c = b - a
         qd = q(
-            f"Expand and simplify `({a} + \u221a{p})({b} - \u221a{p})` in the form `m + n\u221a{p}` (Expansion #{k}).",
+            f"Expand and simplify `({a} + \u221a{p})({b} - \u221a{p})` in the form `m + n\u221a{p}`.",
             marks=marks,
         )
         ans = f"`{rat_part} {'+' if surd_c >= 0 else '-'} {abs(surd_c)}\u221a{p}`" if surd_c != 0 else f"`{rat_part}`"
         return qd, ans, f"`{a*b} - {a}\u221a{p} + {b}\u221a{p} - {p} =` {ans}."
     if v in (5, 6, 7):
         # Upper and lower bounds a <= x < b + propagated perimeter/quotient bounds!
-        val = 12 + (k % 18)
+        val = 11 + (k % 85)
         lb, ub = val - 0.5, val + 0.5
         qd = q(
-            f"Length `L = {val} cm` (Rod #{k}) is measured to the nearest `1 cm`. State the error interval `LB \u2264 L < UB` and calculate the upper bound of the perimeter of an equilateral triangle of side `L`.",
+            f"Length `L = {val} cm` is measured to the nearest `1 cm`. State the error interval `LB \u2264 L < UB` and calculate the upper bound of the perimeter of an equilateral triangle of side `L`.",
             diag_fn=D.bounds_interval, diag_h=56,
             diag_kwargs={"center": f"{val}", "lo": f"{lb:.1f}", "hi": f"{ub:.1f}", "unit": "cm"},
             marks=marks,
         )
         return qd, f"`{lb:.1f} \u2264 L < {ub:.1f}`; `UB(P) = {3*ub:.1f} cm`", f"Half-unit `= \u00b1 0.5 cm \u21d2 {lb:.1f} \u2264 L < {ub:.1f}`; `3 \u00d7 {ub:.1f} = {3*ub:.1f} cm`."
     # Upper bound of a quotient d / t (UB(d) / LB(t)!)
-    d = 100 + 20 * (k % 5)  # nearest 10 m -> +- 5
-    t = 20 + (k % 6)        # nearest 1 s -> +- 0.5
+    d = 80 + 10 * (k % 23)  # nearest 10 m -> +- 5
+    t = 12 + ((k // 23) % 19)        # nearest 1 s -> +- 0.5
     ub_v = round((d + 5) / (t - 0.5), 2)
     lb_v = round((d - 5) / (t + 0.5), 2)
     qd = q(
-        f"Runner #{k} covers `{d} m` (nearest `10 m`) in `{t} s` (nearest `1 s`). Calculate the **upper bound** and **lower bound** of average speed `v = d/t` (`2` d.p.).",
+        f"A track sprinter covers `{d} m` (nearest `10 m`) in `{t} s` (nearest `1 s`). Calculate the **upper bound** and **lower bound** of average speed `v = d/t` (`2` d.p.).",
         table_data=(["Quantity", "Lower Bound", "Upper Bound"], [[f"`d = {d} m`", f"{d-5}", f"{d+5}"], [f"`t = {t} s`", f"{t-0.5}", f"{t+0.5}"]]),
         marks=marks,
     )
@@ -185,6 +196,7 @@ def _ch02_item(k, marks=None):
 
 def _ch03_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     city = CITIES[k % len(CITIES)]
     if v in (0, 1, 2):
         # Annual & non-annual compound interest A = P(1 + r/100)^n
@@ -194,7 +206,7 @@ def _ch03_item(k, marks=None):
         A = round(P * ((1 + r / 100) ** n), 2)
         I = round(A - P, 2)
         qd = q(
-            f"Community Co-op #{k} in {city} invests `${P}` at `{r}%` p.a. **compounded annually** for `{n}` years. Calculate the final balance `A` and total compound interest earned (`2` d.p.).",
+            f"A community cooperative in {city} invests `${P}` at `{r}%` p.a. **compounded annually** for `{n}` years. Calculate the final balance `A` and total compound interest earned (`2` d.p.).",
             diag_fn=D.growth_curve, diag_h=62,
             diag_kwargs={"p0": P, "rate": r / 100, "years": n, "label": f"A = {P}(1.{r:02d})^n"},
             marks=marks,
@@ -207,7 +219,7 @@ def _ch03_item(k, marks=None):
         n = (k % 4) + 2
         Vn = round(V0 * ((1 - r / 100) ** n), 2)
         qd = q(
-            f"Delivery Van #{k} costs `${V0:,}` new and depreciates by `{r}%` per year (reducing balance). Find its value after `{n}` years (`2` d.p.).",
+            f"A commercial delivery van costs `${V0:,}` new and depreciates by `{r}%` per year (reducing balance). Find its value after `{n}` years (`2` d.p.).",
             diag_fn=D.curve_graph, diag_h=60,
             diag_kwargs={"kind": "exp", "coeffs": (V0 / 1000, 1 - r / 100), "xlim": (0, 6), "ylim": (0, V0 / 1000 + 2), "label": f"Decay ({1-r/100:.2f})^t"},
             marks=marks,
@@ -221,7 +233,7 @@ def _ch03_item(k, marks=None):
         net_usd = usd * (1 - comm_pct / 100)
         eur = round(net_usd * rate, 2)
         qd = q(
-            f"Traveller #{k} exchanges `${usd} USD` into `EUR` at `1 USD = {rate:.2f} EUR` after a `{comm_pct}%` commission fee is deducted. How many `EUR` are received?",
+            f"An international traveller exchanges `${usd} USD` into `EUR` at `1 USD = {rate:.2f} EUR` after a `{comm_pct}%` commission fee is deducted. How many `EUR` are received?",
             table_data=(["Gross `USD`", "Commission", "Exchange Rate", "Net `EUR`"], [[f"${usd}", f"{comm_pct}%", f"1 USD = {rate:.2f} EUR", "?"]]),
             marks=marks,
         )
@@ -232,7 +244,7 @@ def _ch03_item(k, marks=None):
         # 0% on first $12,000; 15% on $12,000-$30,000 ($2,700); 25% above $30,000
         tax = round(0.15 * 18000 + 0.25 * (inc - 30000), 2)
         qd = q(
-            f"Taxpayer #{k} earns `${inc:,}`. Under tiered brackets (`0%` on `$0\u2013$12,000`, `15%` on `$12,001\u2013$30,000`, `25%` above `$30,000`), calculate total income tax and net take-home pay.",
+            f"A salaried taxpayer earns `${inc:,}`. Under tiered brackets (`0%` on `$0\u2013$12,000`, `15%` on `$12,001\u2013$30,000`, `25%` above `$30,000`), calculate total income tax and net take-home pay.",
             marks=marks,
         )
         return qd, f"Tax `= ${tax:,.0f}`, Net `= ${inc - tax:,.0f}`", f"`0 + 0.15(18,000) + 0.25({inc - 30000:,}) = 2,700 + {0.25*(inc-30000):,.0f} = ${tax:,.0f}`."
@@ -243,7 +255,7 @@ def _ch03_item(k, marks=None):
     yrs = (k % 3) + 1
     A = round(P * ((1 + (r_nom / 4) / 100) ** (4 * yrs)), 2)
     qd = q(
-        f"Deposit #{k} invests `${P:,}` at `{r_nom}%` nominal annual rate **compounded quarterly** (`4` times/year) for `{yrs}` year(s). Calculate the maturity value.",
+        f"A fixed-term deposit invests `${P:,}` at `{r_nom}%` nominal annual rate **compounded quarterly** (`4` times/year) for `{yrs}` year(s). Calculate the maturity value.",
         marks=marks,
     )
     return qd, f"`${A:,.2f}`", f"Quarterly rate `= {r_nom}/4 = 2%` over `{4*yrs}` quarters: `{P}(1.02)^{{{4*yrs}}} = ${A:,.2f}`."
@@ -251,6 +263,7 @@ def _ch03_item(k, marks=None):
 
 def _ch04_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1):
         # Expand (x + a)(x + b) with 2x2 area model
         a = ((k % 6) + 2) * (-1 if k % 3 == 0 else 1)
@@ -260,7 +273,7 @@ def _ch04_item(k, marks=None):
         a_s = f"+ {a}" if a >= 0 else f"- {abs(a)}"
         b_s = f"+ {b}" if b >= 0 else f"- {abs(b)}"
         qd = q(
-            f"Use `2 \u00d7 2` Area Grid #{k} to expand and simplify `(x {a_s})(x {b_s})`.",
+            f"Use the `2 \u00d7 2` area grid below to expand and simplify `(x {a_s})(x {b_s})`.",
             diag_fn=D.area_brackets, diag_h=66,
             diag_kwargs={"top_terms": ("x", b_s), "side_terms": ("x", a_s), "cells": (("x\u00b2", f"{b:+}x"), (f"{a:+}x", f"{p:+}"))},
             marks=marks,
@@ -279,48 +292,48 @@ def _ch04_item(k, marks=None):
         f1 = f"(x {'+' if r1 >= 0 else '-'} {abs(r1)})"
         f2 = f"(x {'+' if r2 >= 0 else '-'} {abs(r2)})"
         qd = q(
-            f"Factorise the quadratic trinomial `{expr}` (Quadratic #{k}) by finding two integers with sum `{b_v}` and product `{c_v}`.",
+            f"Factorise the quadratic trinomial `{expr}` by finding two integers with sum `{b_v}` and product `{c_v}`.",
             table_data=(["Target Sum `b`", "Target Product `c`", "Integer Pair", "Factorised Form"], [[str(b_v), str(c_v), "?", "?"]]),
             marks=marks,
         )
         return qd, f"`{f1}{f2}`", f"Integers `{r1}` and `{r2}` satisfy `{r1}+({r2})={b_v}` and `({r1})({r2})={c_v}` \u2192 `{f1}{f2}`."
     if v in (4, 5):
         # Difference of two squares a^2 x^2 - b^2
-        a = [1, 2, 3, 4, 5][k % 5]
-        b = [3, 5, 7, 4, 9][(k + 1) % 5]
+        a = [1, 2, 3, 4, 5, 6, 7][k % 7]
+        b = ((k // 7) % 13) + 2
         if math.gcd(a, b) > 1:
             b += 1
         ax = f"{a}x" if a > 1 else "x"
         ax2 = f"{a*a}x^2" if a > 1 else "x^2"
         qd = q(
-            f"Recognise the **difference of two squares** to factorise `{ax2} - {b*b}` (DOTS #{k}) completely.",
+            f"Recognise the **difference of two squares** to factorise `{ax2} - {b*b}` completely.",
             marks=marks,
         )
         return qd, f"`({ax} - {b})({ax} + {b})`", f"`({ax})^2 - {b}^2 = ({ax} - {b})({ax} + {b})`."
     if v in (6, 7):
         # Non-monic quadratic ax^2 + bx + c by splitting middle term!
-        a = [2, 3][k % 2]
-        q1 = (k % 4) + 1
-        p2 = ((k * 2) % 3) + 2
+        a = [2, 3, 4, 5][k % 4]
+        q1 = ((k // 4) % 7) + 1
+        p2 = ((k // 11) % 7) + 2
         # (ax + q1)(x + p2) = a x^2 + (a*p2 + q1)x + q1*p2
         if math.gcd(a, q1) > 1:
             q1 += 1
         B = a * p2 + q1
         C = q1 * p2
         qd = q(
-            f"Factorise the non-monic quadratic `{a}x^2 + {B}x + {C}` (AC-Split #{k}) by splitting `{B}x` using `ac = {a*C}`.",
+            f"Factorise the non-monic quadratic `{a}x^2 + {B}x + {C}` by splitting `{B}x` using `ac = {a*C}`.",
             diag_fn=D.area_brackets, diag_h=62,
             diag_kwargs={"top_terms": ("x", f"+ {p2}"), "side_terms": (f"{a}x", f"+ {q1}"), "cells": ((f"{a}x\u00b2", f"+{a*p2}x"), (f"+{q1}x", f"+{C}"))},
             marks=marks,
         )
         return qd, f"`({a}x + {q1})(x + {p2})`", f"`ac = {a*C}` splits into `{a*p2} + {q1} = {B}` \u2192 `({a}x + {q1})(x + {p2})`."
     # Perfect square binomial (ax +- b)^2
-    a = [1, 2, 3][k % 3]
-    b = (k % 5) + 2
-    sgn = "-" if k % 2 else "+"
+    a = [1, 2, 3, 4, 5, 6][k % 6]
+    b = ((k // 6) % 11) + 2
+    sgn = "-" if (k // 3) % 2 else "+"
     ax = f"{a}x" if a > 1 else "x"
     qd = q(
-        f"Expand `({ax} {sgn} {b})^2` (Square #{k}) using `(A {sgn} B)^2 = A^2 {sgn} 2AB + B^2`.",
+        f"Expand `({ax} {sgn} {b})^2` using `(A {sgn} B)^2 = A^2 {sgn} 2AB + B^2`.",
         marks=marks,
     )
     ans = f"`{a*a if a>1 else ''}x^2 {sgn} {2*a*b}x + {b*b}`"
@@ -329,41 +342,42 @@ def _ch04_item(k, marks=None):
 
 def _ch05_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1, 2):
         # Graphical + algebraic intersection of two lines!
-        xs = (k % 5) - 1
-        ys = ((k * 2) % 5) - 1
-        m1, m2 = 2, -1
+        xs = (k % 7) - 3
+        ys = ((k // 7) % 7) - 3
+        m1, m2 = [1, 2, 3][(k // 49) % 3], [-1, -2][(k // 11) % 2]
         c1 = ys - m1 * xs
         c2 = ys - m2 * xs
-        l1 = f"y = 2x {'+' if c1>=0 else '-'} {abs(c1)}"
-        l2 = f"y = -x {'+' if c2>=0 else '-'} {abs(c2)}"
+        l1 = f"y = {m1 if m1>1 else ''}x {'+' if c1>=0 else '-'} {abs(c1)}"
+        l2 = f"y = -{abs(m2) if abs(m2)>1 else ''}x {'+' if c2>=0 else '-'} {abs(c2)}"
         qd = q(
-            f"Solve the simultaneous system `{l1}` and `{l2}` (System #{k}), verifying your solution against their intersection point on the coordinate plane.",
+            f"Solve the simultaneous system `{l1}` and `{l2}`, verifying your solution against their intersection point on the coordinate plane.",
             diag_fn=D.linear_graph, diag_h=68,
             diag_kwargs={"xlim": (-4, 5), "ylim": (-5, 6), "lines": ((m1, c1, l1), (m2, c2, l2)), "points": [(xs, ys, f"({xs},{ys})")]},
             marks=marks,
         )
-        return qd, f"`x = {xs}, y = {ys}`", f"Equate `2x + ({c1}) = -x + ({c2}) \u21d2 3x = {c2 - c1} \u21d2 x = {xs}`, `y = {ys}`."
+        return qd, f"`x = {xs}, y = {ys}`", f"Equate `{m1}x + ({c1}) = {m2}x + ({c2}) \u21d2 {m1 - m2}x = {c2 - c1} \u21d2 x = {xs}`, `y = {ys}`."
     if v in (3, 4):
         # Elimination method a1 x + b1 y = c1, a2 x + b2 y = c2
-        xs = (k % 6) + 1
-        ys = ((k * 3) % 5) - 2
+        xs = (k % 11) - 3
+        ys = ((k // 11) % 11) - 4
         a1, b1 = 3, 2
         a2, b2 = 2, -5
         C1 = a1 * xs + b1 * ys
         C2 = a2 * xs + b2 * ys
         qd = q(
-            f"Use **elimination** to solve `{a1}x + {b1}y = {C1}` and `{a2}x - 5y = {C2}` (Elimination #{k}).",
+            f"Use **elimination** to solve `{a1}x + {b1}y = {C1}` and `{a2}x - 5y = {C2}`.",
             table_data=(["Equation", "`LHS`", "`RHS`"], [["(1)", f"`3x + 2y`", str(C1)], ["(2)", f"`2x - 5y`", str(C2)]]),
             marks=marks,
         )
         return qd, f"`x = {xs}, y = {ys}`", f"`5\u00d7(1) + 2\u00d7(2)`: `19x = {5*C1 + 2*C2} \u21d2 x = {xs}`; substitute into `(1) \u21d2 y = {ys}`."
     if v in (5, 6):
         # 2D Linear Inequality Region!
-        c_top = (k % 4) + 3
+        c_top = (k % 24) + 3
         qd = q(
-            f"State the three linear inequalities that bound the shaded feasible region `R` (#{k}) above `y = 0`, right of `x = 0`, and on or below `x + y = {c_top}`.",
+            f"State the three linear inequalities that bound the shaded feasible region `R` above `y = 0`, right of `x = 0`, and on or below `x + y = {c_top}`.",
             diag_fn=D.linear_graph, diag_h=68,
             diag_kwargs={"xlim": (-1, c_top + 2), "ylim": (-1, c_top + 2), "lines": ((-1, c_top, f"x + y = {c_top}"),), "shade_region": [(0, 0), (c_top, 0), (0, c_top)]},
             marks=marks,
@@ -371,18 +385,18 @@ def _ch05_item(k, marks=None):
         return qd, f"`x \u2265 0`, `y \u2265 0`, `x + y \u2264 {c_top}`", f"Test `(0,0)`: `0 + 0 = 0 \u2264 {c_top}` holds, with solid boundary lines `\u2265, \u2264`."
     if v == 7:
         # Parallel inconsistent vs coincident infinite solutions!
-        c1 = (k % 5) + 2
-        c2 = c1 + 3
+        c1 = (k % 17) + 2
+        c2 = c1 + ((k // 17) % 7) + 2
         qd = q(
-            f"Without plotting, explain how many solutions the simultaneous pair `2x - 3y = {c1}` and `4x - 6y = {2*c2}` (Pair #{k}) possesses.",
+            f"Without plotting, explain how many solutions the simultaneous pair `2x - 3y = {c1}` and `4x - 6y = {2*c2}` possesses.",
             marks=marks,
         )
         return qd, "`0` solutions (inconsistent parallel lines)", f"Doubling Eq 1 gives `4x - 6y = {2*c1} \u2260 {2*c2}`: identical gradient `2/3`, distinct intercepts \u2192 parallel, never intersect."
     # Contextual ticket / coffee simultaneous word problem
-    p_a = 4 + (k % 4)
-    p_b = 2 + (k % 3)
+    p_a = 5 + (k % 14)
+    p_b = 2 + ((k // 14) % 9)
     qd = q(
-        f"At Community Fair #{k}, `3` adult tickets and `2` child tickets cost `${3*p_a + 2*p_b}`, while `2` adult and `5` child tickets cost `${2*p_a + 5*p_b}`. Form and solve simultaneous equations to find each ticket price.",
+        f"At a community festival, `3` adult tickets and `2` child tickets cost `${3*p_a + 2*p_b}`, while `2` adult and `5` child tickets cost `${2*p_a + 5*p_b}`. Form and solve simultaneous equations to find each ticket price.",
         marks=marks,
     )
     return qd, f"Adult `= ${p_a}`, Child `= ${p_b}`", f"`3a + 2c = {3*p_a+2*p_b}` and `2a + 5c = {2*p_a+5*p_b}` solve by elimination to `a = {p_a}, c = {p_b}`."
@@ -390,17 +404,18 @@ def _ch05_item(k, marks=None):
 
 def _ch06_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1, 2):
         # Parabola y = (x - r1)(x - r2): roots, y-intercept, axis of symmetry & vertex!
-        r1 = -((k % 3) + 1)
-        r2 = r1 + 2 * ((k % 3) + 2)  # even gap so integer h!
+        r1 = -((k % 7) + 1)
+        r2 = r1 + 2 * (((k // 7) % 7) + 2)  # even gap so integer h!
         b_c = -(r1 + r2)
         c_c = r1 * r2
         h = (r1 + r2) // 2
         kv = (h - r1) * (h - r2)
         eq = f"y = x^2 {'+' if b_c>=0 else '-'} {abs(b_c)}x {'+' if c_c>=0 else '-'} {abs(c_c)}" if b_c != 0 else f"y = x^2 - {abs(c_c)}"
         qd = q(
-            f"For Parabola #{k} with equation `{eq}`, find its `x`-intercepts (roots), `y`-intercept, axis of symmetry, and minimum turning point (vertex).",
+            f"For the parabola with equation `{eq}`, find its `x`-intercepts (roots), `y`-intercept, axis of symmetry, and minimum turning point (vertex).",
             diag_fn=D.curve_graph, diag_h=68,
             diag_kwargs={"kind": "parabola", "coeffs": (1, b_c, c_c), "xlim": (r1 - 2, r2 + 2), "ylim": (kv - 2, max(6, abs(c_c) + 2)), "label": eq},
             marks=marks,
@@ -408,12 +423,12 @@ def _ch06_item(k, marks=None):
         return qd, f"Roots `({r1}, 0), ({r2}, 0)`; `(0, {c_c})`; `x = {h}`; Vertex `({h}, {kv})`", f"Factorises as `(x - ({r1}))(x - {r2}) = 0`; midpoint `h = ({r1}+{r2})/2 = {h}`, `y({h}) = {kv}`."
     if v in (3, 4):
         # Quadratic sequence u_n = a n^2 + b n + c via second differences!
-        a = [1, 2, 3][k % 3]
-        b = (k % 5) - 2
-        c = (k % 6) + 1
+        a = [1, 2, 3, 4][k % 4]
+        b = ((k // 4) % 9) - 4
+        c = ((k // 9) % 11) + 1
         terms = [a * (n ** 2) + b * n + c for n in range(1, 6)]
         qd = q(
-            f"Find the first and second differences of Quadratic Sequence #{k}: `{', '.join(map(str, terms))}, \u2026` and deduce its `n`-th term `u_n = an^2 + bn + c`.",
+            f"Find the first and second differences of the quadratic sequence `{', '.join(map(str, terms))}, \u2026` and deduce its `n`-th term `u_n = an^2 + bn + c`.",
             table_data=(["`n`", "1", "2", "3", "4", "5"], [["`u_n`", *[str(t) for t in terms]]]),
             marks=marks,
         )
@@ -423,49 +438,51 @@ def _ch06_item(k, marks=None):
         return qd, ans, f"Constant 2nd difference `= {2*a} \u21d2 a = {a}`; subtracting `{a}n^2` leaves linear `{b}n + {c}` \u2192 {ans}."
     if v in (5, 6):
         # Solve quadratic equation by rearranging to = 0 and factorising
-        r1 = (k % 6) + 2
-        r2 = -((k % 4) + 1)
+        r1 = (k % 12) + 2
+        r2 = -(((k // 12) % 9) + 1)
         b_c = -(r1 + r2)
         rhs = -r1 * r2  # positive
         b_s = f"+ {b_c}x" if b_c >= 0 else f"- {abs(b_c)}x"
         qd = q(
-            f"Rearrange into standard form `ax^2 + bx + c = 0` to solve `x^2 {b_s} = {rhs}` (Equation #{k}).",
+            f"Rearrange into standard form `ax^2 + bx + c = 0` to solve `x^2 {b_s} = {rhs}`.",
             marks=marks,
         )
         return qd, f"`x = {r1}` or `x = {r2}`", f"`x^2 {b_s} - {rhs} = 0 \u21d2 (x - {r1})(x + {abs(r2)}) = 0 \u21d2 x = {r1}` or `{r2}`."
     if v == 7:
         # Geometric sequence preview u_n = u1 * r^(n-1)
-        u1 = [2, 3, 5][k % 3]
-        r = [2, 3][(k + 1) % 2]
+        u1 = [1, 2, 3, 4, 5, 6, 7, 10][k % 8]
+        r = [2, 3, 4, -2][(k // 8) % 4]
         seq = [u1 * (r ** i) for i in range(4)]
         u7 = u1 * (r ** 6)
         qd = q(
-            f"Identify the common ratio `r` of Geometric Sequence #{k}: `{', '.join(map(str, seq))}, \u2026`, state its `n`-th term `u_n`, and calculate `u_7`.",
+            f"Identify the common ratio `r` of the geometric sequence `{', '.join(map(str, seq))}, \u2026`, state its `n`-th term `u_n`, and calculate `u_7`.",
             marks=marks,
         )
         return qd, f"`r = {r}`, `u_n = {u1} \u00b7 {r}^{{n-1}}`, `u_7 = {u7}`", f"Constant ratio `{seq[1]}/{seq[0]} = {r}`; `u_7 = {u1} \u00d7 {r}^6 = {u7}`."
     # Projectile / garden area quadratic modelling (reject negative root!)
-    w = (k % 6) + 4
-    L = w + 5
+    gap = ((k // 15) % 6) + 3
+    w = (k % 15) + 3
+    L = w + gap
     area = w * L
     qd = q(
-        f"Rectangular Solar Plot #{k} is `5 m` longer than its width `w m` and has area `{area} m^2`. Form and solve `w(w + 5) = {area}`, explaining why one algebraic root is rejected.",
+        f"A rectangular solar array plot is `{gap} m` longer than its width `w m` and has area `{area} m^2`. Form and solve `w(w + {gap}) = {area}`, explaining why one algebraic root is rejected.",
         marks=marks,
     )
-    return qd, f"`w = {w} m`, length `= {L} m` (reject `w = -{L}` since `w > 0`)", f"`w^2 + 5w - {area} = 0 \u21d2 (w - {w})(w + {L}) = 0`; physical length requires `w > 0`."
+    return qd, f"`w = {w} m`, length `= {L} m` (reject `w = -{L}` since `w > 0`)", f"`w^2 + {gap}w - {area} = 0 \u21d2 (w - {w})(w + {L}) = 0`; physical length requires `w > 0`."
 
 
 def _ch07_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1, 2):
         # Exact distance, midpoint & perpendicular bisector!
-        triples = [(6, 8, 10), (8, 6, 10), (10, 24, 26), (6, 8, 10), (12, 16, 20)]
-        dx, dy, dist = triples[k % len(triples)]
-        x1, y1 = -2, 1
+        triples = [(6, 8, 10), (8, 6, 10), (10, 24, 26), (12, 16, 20), (8, 15, 17) * 0 or (16, 12, 20), (6, 8, 10)]
+        dx, dy, dist = [(6, 8, 10), (8, 6, 10), (10, 24, 26), (12, 16, 20), (16, 12, 20), (16, 30, 34)][k % 6]
+        x1, y1 = -4 + ((k // 6) % 7), -2 + ((k // 13) % 6)
         x2, y2 = x1 + dx, y1 + dy
         mx, my = (x1 + x2) // 2, (y1 + y2) // 2
         qd = q(
-            f"Points `A({x1}, {y1})` and `B({x2}, {y2})` lie on Grid #{k}. Calculate the exact length `AB`, the midpoint `M`, and the gradient of the **perpendicular bisector** of `AB`.",
+            f"Points `A({x1}, {y1})` and `B({x2}, {y2})` lie on the coordinate plane. Calculate the exact length `AB`, the midpoint `M`, and the gradient of the **perpendicular bisector** of `AB`.",
             diag_fn=D.linear_graph, diag_h=64,
             diag_kwargs={"xlim": (-4, x2 + 2), "ylim": (-2, y2 + 2), "lines": (), "points": [(x1, y1, "A"), (mx, my, "M"), (x2, y2, "B")]},
             marks=marks,
@@ -475,13 +492,13 @@ def _ch07_item(k, marks=None):
         return qd, f"`AB = {dist}`, `M({mx}, {my})`, `m_\u22a5 = {_fmt_frac(m_perp)}`", f"`AB = \u221a({dx}^2 + {dy}^2) = {dist}`; `M = ({mx},{my})`; `m_{{AB}} = {_fmt_frac(m_ab)} \u21d2 m_\u22a5 = -1/m_{{AB}} = {_fmt_frac(m_perp)}`."
     if v in (3, 4):
         # Equation of line perpendicular to y = mx + c through P
-        m1 = [2, 3, -2, -4, 5][k % 5]
-        px = abs(m1) * ((k % 3) + 1)
-        py = (k % 6) - 1
+        m1 = [2, 3, -2, -3, 4, -4, 5, -5][k % 8]
+        px = abs(m1) * (((k // 8) % 5) + 1)
+        py = ((k // 11) % 11) - 4
         m2 = -Fraction(1, m1)
         c2 = py - m2 * px
         qd = q(
-            f"Find the equation `y = mx + c` of the line **perpendicular** to `y = {m1}x + 4` passing through `P({px}, {py})` (Perpendicular #{k}).",
+            f"Find the equation `y = mx + c` of the line **perpendicular** to `y = {m1}x + 4` passing through `P({px}, {py})`.",
             table_data=(["Given Gradient `m_1`", "Perpendicular `m_2 = -1/m_1`", "Through `P`", "Equation"], [[str(m1), "?", f"({px}, {py})", "?"]]),
             marks=marks,
         )
@@ -489,26 +506,27 @@ def _ch07_item(k, marks=None):
         return qd, f"`{eq}`", f"`m_2 = -1/({m1}) = {_fmt_frac(m2)}`; `{py} = ({_fmt_frac(m2)})({px}) + c \u21d2 c = {int(c2)}` \u2192 `{eq}`."
     if v in (5, 6):
         # Locus constructions & descriptions!
+        d_loc = ((k // 4) % 14) + 2
         loci = [
-            ("equidistant from two fixed beacons `A` and `B`", "The **perpendicular bisector** of segment `AB`"),
-            ("at a constant distance `r = 4 cm` from a fixed mast `O`", "A **circle** of centre `O` and radius `4 cm`"),
-            ("equidistant from two intersecting roads `BA` and `BC`", "The **angle bisector** of `\u2220ABC`"),
-            ("at a constant perpendicular distance `2 cm` from a straightsegment `PQ`", "A **stadium/sausage locus**: two parallel segments `2 cm` from `PQ` capped by two semicircles of radius `2 cm` at `P` and `Q`"),
+            (f"equidistant from two fixed beacons `A(0, 0)` and `B({2*d_loc}, 0)`", f"The **perpendicular bisector** `x = {d_loc}` of segment `AB`"),
+            (f"at a constant distance `r = {d_loc} cm` from a fixed mast `O`", f"A **circle** of centre `O` and radius `{d_loc} cm`"),
+            (f"equidistant from two roads `BA` and `BC` meeting at `{20 + 4 * d_loc}\u00b0`", f"The **angle bisector** of `\u2220ABC` (`{10 + 2 * d_loc}\u00b0` from each road)"),
+            (f"at a constant perpendicular distance `{d_loc} cm` from a straight segment `PQ`", f"A **stadium locus**: two parallel segments `{d_loc} cm` from `PQ` capped by two semicircles of radius `{d_loc} cm` at `P` and `Q`"),
         ]
         cond, ans_l = loci[k % len(loci)]
         qd = q(
-            f"Describe precisely the geometric **locus** of all points `P` in a plane that lie {cond} (Locus #{k}).",
+            f"Describe precisely the geometric **locus** of all points `P` in a plane that lie {cond}.",
             diag_fn=D.compass_construction, diag_h=62,
             diag_kwargs={"kind": "bisector" if k % 2 == 0 else "angle_bisector"},
             marks=marks,
         )
         return qd, ans_l, f"Every point on {ans_l.lower()} satisfies the exact distance constraint."
     # Find missing endpoint B given A and Midpoint M!
-    ax, ay = (k % 5) - 3, (k % 4) + 1
-    mx, my = (k % 4) + 2, -((k % 3) + 1)
+    ax, ay = (k % 9) - 5, ((k // 9) % 8) + 1
+    mx, my = ((k // 5) % 8) + 1, -(((k // 11) % 7) + 1)
     bx, by = 2 * mx - ax, 2 * my - ay
     qd = q(
-        f"`M({mx}, {my})` is the midpoint of segment `AB`, where `A` is `({ax}, {ay})` (Segment #{k}). Find the coordinates of endpoint `B`.",
+        f"`M({mx}, {my})` is the midpoint of segment `AB`, where `A` is `({ax}, {ay})`. Find the coordinates of endpoint `B`.",
         marks=marks,
     )
     return qd, f"`B({bx}, {by})`", f"`x_B = 2({mx}) - ({ax}) = {bx}`, `y_B = 2({my}) - ({ay}) = {by}`."
@@ -516,13 +534,15 @@ def _ch07_item(k, marks=None):
 
 def _ch08_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1, 2):
         # Similar triangles: linear scale factor k, missing length!
-        sf = Fraction((k % 4) + 3, 2)  # 1.5, 2, 2.5, 3
-        a1, b1 = 6, 8
+        sf = Fraction((k % 7) + 3, 2)
+        a1 = 4 + 2 * ((k // 7) % 7)
+        b1 = a1 + 2 * (((k // 13) % 4) + 1)
         a2, b2 = float(a1 * sf), float(b1 * sf)
         qd = q(
-            f"Triangles `ABC` and `DEF` (#{k}) are **similar** (`\u25b3ABC \u223c \u25b3DEF`) with `AB = {a1} cm`, `BC = {b1} cm`, and `DE = {a2:g} cm`. Find the linear scale factor `k` and length `EF`.",
+            f"Triangles `ABC` and `DEF` are **similar** (`\u25b3ABC \u223c \u25b3DEF`) with `AB = {a1} cm`, `BC = {b1} cm`, and `DE = {a2:g} cm`. Find the linear scale factor `k` and length `EF`.",
             diag_fn=D.non_right_trig, diag_h=64,
             diag_kwargs={"mode": "triangle", "sides": (f"{a1} cm", f"{b1} cm", f"k={float(sf):g}"), "angles": ("A", "B", "C")},
             marks=marks,
@@ -530,39 +550,41 @@ def _ch08_item(k, marks=None):
         return qd, f"`k = {float(sf):g}`, `EF = {b2:g} cm`", f"`k = DE / AB = {a2:g}/{a1} = {float(sf):g}`; `EF = {b1} \u00d7 {float(sf):g} = {b2:g} cm`."
     if v in (3, 4):
         # Similar 2D area & 3D volume ratios k^2 and k^3!
-        p, q_r = [(2, 3), (3, 4), (3, 5), (2, 5), (4, 5)][k % 5]
-        a_sm = (p * p) * ((k % 4) + 2)
+        p, q_r = [(2, 3), (3, 4), (3, 5), (2, 5), (4, 5), (3, 7), (2, 7)][k % 7]
+        a_sm = (p * p) * (((k // 7) % 8) + 2)
         a_lg = (a_sm // (p * p)) * (q_r * q_r)
-        v_sm = (p ** 3) * ((k % 3) + 1)
+        v_sm = (p ** 3) * (((k // 11) % 6) + 1)
         v_lg = (v_sm // (p ** 3)) * (q_r ** 3)
         qd = q(
-            f"Two geometrically similar statues (#{k}) have heights in ratio `{p} : {q_r}`. The smaller statue has surface area `{a_sm} cm^2` and volume `{v_sm} cm^3`. Calculate the surface area and volume of the larger statue.",
+            f"Two geometrically similar statues have heights in ratio `{p} : {q_r}`. The smaller statue has surface area `{a_sm} cm^2` and volume `{v_sm} cm^3`. Calculate the surface area and volume of the larger statue.",
             table_data=(["Ratio Type", "Ratio Expression", "Smaller", "Larger"], [["Linear `k`", f"`{p} : {q_r}`", "-", "-"], ["Area `k^2`", f"`{p*p} : {q_r*q_r}`", f"{a_sm} cm\u00b2", "?"], ["Volume `k^3`", f"`{p**3} : {q_r**3}`", f"{v_sm} cm\u00b3", "?"]]),
             marks=marks,
         )
         return qd, f"Area `= {a_lg} cm^2`, Volume `= {v_lg} cm^3`", f"Area scales by `(q/p)^2 = {q_r**2}/{p**2} \u2192 {a_lg} cm^2`; volume scales by `(q/p)^3 = {q_r**3}/{p**3} \u2192 {v_lg} cm^3`."
     if v in (5, 6):
         # Congruence criteria SSS, SAS, ASA/AAS, RHS vs invalid ASS!
+        s_v = ((k // 4) % 12) + 4
+        ang_v = 32 + 3 * ((k // 4) % 13)
         tests = [
-            ("two sides `7 cm, 10 cm` and the **included** angle `48\u00b0`", "`SAS` (Valid congruence criterion)"),
-            ("hypotenuse `13 cm`, right angle `90\u00b0`, and leg `5 cm`", "`RHS` (Valid congruence criterion)"),
-            ("all three interior angles `40\u00b0, 60\u00b0, 80\u00b0`", "`AAA` proves **similarity only**, NOT congruence (scale unknown!)"),
-            ("two sides `8 cm, 6 cm` and a **non-included** acute angle `35\u00b0`", "`ASS/SSA` is **NOT** a valid congruence test (ambiguous two-triangle swing!)"),
+            (f"two sides `{s_v} cm, {s_v+3} cm` and the **included** angle `{ang_v}\u00b0`", "`SAS` (Valid congruence criterion)"),
+            (f"hypotenuse `{s_v+8} cm`, right angle `90\u00b0`, and leg `{s_v} cm`", "`RHS` (Valid congruence criterion)"),
+            (f"all three interior angles `{ang_v}\u00b0, {110-ang_v}\u00b0, 70\u00b0`", "`AAA` proves **similarity only**, NOT congruence (scale unknown!)"),
+            (f"two sides `{s_v+4} cm, {s_v} cm` and a **non-included** acute angle `{ang_v-5}\u00b0`", "`ASS/SSA` is **NOT** a valid congruence test (ambiguous two-triangle swing!)"),
         ]
         desc, verd = tests[k % 4]
         qd = q(
-            f"State whether knowing {desc} (Case #{k}) guarantees triangle **congruence**, naming the valid criterion (`SSS, SAS, ASA, RHS`) or explaining why it fails.",
+            f"State whether knowing {desc} guarantees triangle **congruence**, naming the valid criterion (`SSS, SAS, ASA, RHS`) or explaining why it fails.",
             marks=marks,
         )
         return qd, verd, f"By classical Euclidean triangle rigidity: {verd}."
     # Embedded parallel-line Thales triangle (ADE ~ ABC)
-    ad = (k % 4) + 3
-    db = (k % 3) + 2
+    ad = (k % 7) + 3
+    db = ((k // 7) % 6) + 2
     ab = ad + db
-    de = 6
+    de = 4 + 2 * ((k // 11) % 6)
     bc = Fraction(de * ab, ad)
     qd = q(
-        f"In `\u25b3ABC` (#{k}), `DE \u2225 BC` with `D` on `AB` and `E` on `AC`. Given `AD = {ad} cm`, `DB = {db} cm`, and `DE = {de} cm`, prove `\u25b3ADE \u223c \u25b3ABC` and calculate `BC`.",
+        f"In `\u25b3ABC`, `DE \u2225 BC` with `D` on `AB` and `E` on `AC`. Given `AD = {ad} cm`, `DB = {db} cm`, and `DE = {de} cm`, prove `\u25b3ADE \u223c \u25b3ABC` and calculate `BC`.",
         diag_fn=D.angle_figure, diag_h=62,
         diag_kwargs={"mode": "parallel", "labels": (f"AD={ad}", f"DE={de}")},
         marks=marks,
@@ -572,20 +594,23 @@ def _ch08_item(k, marks=None):
 
 def _ch09_item(k, marks=None):
     v = k % 10
-    triples = [(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (9, 12, 15), (6, 8, 10), (12, 16, 20), (15, 20, 25)]
-    a, b, c = triples[k % len(triples)]
+    k = (k // 10) * 131 + v * 17 + 7
+    base_tr = [(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29), (9, 40, 41)]
+    ba, bb, bc_t = base_tr[k % len(base_tr)]
+    sc_t = ((k // len(base_tr)) % 7) + 1
+    a, b, c = ba * sc_t, bb * sc_t, bc_t * sc_t
     if v in (0, 1, 2):
         find_hyp = (k % 2 == 0)
         if find_hyp:
             qd = q(
-                f"Calculate the hypotenuse `c` of Right Triangle #{k} with perpendicular legs `a = {a} cm` and `b = {b} cm`.",
+                f"Calculate the hypotenuse `c` of a right triangle with perpendicular legs `a = {a} cm` and `b = {b} cm`.",
                 diag_fn=D.right_triangle_trig, diag_h=66,
                 diag_kwargs={"a": f"{a} cm", "b": f"{b} cm", "hyp": "c = ?", "mode": "pythag"},
                 marks=marks,
             )
             return qd, f"`c = {c} cm`", f"`c = \u221a({a}^2 + {b}^2) = \u221a({a*a} + {b*b}) = \u221a{c*c} = {c} cm`."
         qd = q(
-            f"Right Triangle #{k} has hypotenuse `c = {c} cm` and leg `a = {a} cm`. Find the unknown leg `b`.",
+            f"A right triangle has hypotenuse `c = {c} cm` and leg `a = {a} cm`. Find the unknown leg `b`.",
             diag_fn=D.right_triangle_trig, diag_h=66,
             diag_kwargs={"a": f"{a} cm", "b": "b = ?", "hyp": f"{c} cm", "mode": "pythag"},
             marks=marks,
@@ -593,10 +618,12 @@ def _ch09_item(k, marks=None):
         return qd, f"`b = {b} cm`", f"Subtract squares: `b = \u221a({c}^2 - {a}^2) = \u221a({c*c} - {a*a}) = {b} cm`."
     if v in (3, 4, 5):
         # 3D space diagonal of a cuboid d = sqrt(l^2 + w^2 + h^2)
-        quads = [(3, 4, 12, 13), (2, 3, 6, 7), (4, 4, 7, 9), (6, 8, 24, 26), (1, 4, 8, 9), (2, 6, 9, 11)]
-        l, w, h, diag3 = quads[k % len(quads)]
+        quads = [(3, 4, 12, 13), (2, 3, 6, 7), (4, 4, 7, 9), (1, 4, 8, 9), (2, 6, 9, 11), (3, 12, 16, 21), (4, 13, 16, 21)]
+        ql, qw, qh, qd3 = quads[k % len(quads)]
+        qsc = ((k // len(quads)) % 6) + 1
+        l, w, h, diag3 = ql * qsc, qw * qsc, qh * qsc, qd3 * qsc
         qd = q(
-            f"Cuboid Room #{k} measures `l = {l} m`, `w = {w} m`, and `h = {h} m`. Calculate the exact length of its **3D space diagonal** `AG = \u221a(l^2 + w^2 + h^2)`.",
+            f"A rectangular cuboid room measures `l = {l} m`, `w = {w} m`, and `h = {h} m`. Calculate the exact length of its **3D space diagonal** `AG = \u221a(l^2 + w^2 + h^2)`.",
             diag_fn=D.mensuration_shape, diag_h=68,
             diag_kwargs={"kind": "cuboid", "dims": (f"{l} m", f"{w} m", f"{h} m")},
             marks=marks,
@@ -607,7 +634,7 @@ def _ch09_item(k, marks=None):
         is_rt = (k % 2 == 0)
         s1, s2, s3 = (a, b, c) if is_rt else (a, b, c + 1)
         qd = q(
-            f"Use the **converse of Pythagoras' theorem** to test whether a triangle with sides `{s1} cm`, `{s2} cm`, and `{s3} cm` (Frame #{k}) is right-angled, acute-angled, or obtuse-angled.",
+            f"Use the **converse of Pythagoras' theorem** to test whether a triangle with sides `{s1} cm`, `{s2} cm`, and `{s3} cm` is right-angled, acute-angled, or obtuse-angled.",
             table_data=(["`a^2 + b^2`", "`c^2`", "Comparison", "Classification"], [[f"`{s1*s1 + s2*s2}`", f"`{s3*s3}`", "?", "?"]]),
             marks=marks,
         )
@@ -615,19 +642,19 @@ def _ch09_item(k, marks=None):
         return qd, verdict, f"`{s1}^2 + {s2}^2 = {s1*s1+s2*s2}` vs `{s3}^2 = {s3*s3}` \u2192 {verdict}."
     if v == 7:
         # Isosceles triangle altitude & area!
-        half_b, alt, slant = triples[k % 4]
+        half_b, alt, slant = a, b, c
         base = 2 * half_b
         area = half_b * alt
         qd = q(
-            f"Isosceles Roof Gable #{k} has equal sloping sides `{slant} m` and horizontal base `{base} m`. Drop the perpendicular bisector to find its vertical height `h` and area.",
+            f"An isosceles roof gable has equal sloping sides `{slant} m` and horizontal base `{base} m`. Drop the perpendicular bisector to find its vertical height `h` and area.",
             marks=marks,
         )
         return qd, f"`h = {alt} m`, Area `= {area} m^2`", f"Half-base `= {half_b} m`; `h = \u221a({slant}^2 - {half_b}^2) = {alt} m`; `A = (1/2)({base})({alt}) = {area} m^2`."
     # Exact surd hypotenuse
-    p1, p2 = (k % 5) + 2, ((k * 2) % 5) + 3
+    p1, p2 = (k % 13) + 2, ((k // 13) % 13) + 3
     sq = p1 * p1 + p2 * p2
     qd = q(
-        f"Find the hypotenuse of a right triangle with legs `{p1} cm` and `{p2} cm` (#{k}) in **exact surd form** and to `2` d.p.",
+        f"Find the hypotenuse of a right triangle with legs `{p1} cm` and `{p2} cm` in **exact surd form** and to `2` d.p.",
         marks=marks,
     )
     return qd, f"`\u221a{sq} \u2248 {math.sqrt(sq):.2f} cm`", f"`\u221a({p1}^2 + {p2}^2) = \u221a{sq} \u2248 {math.sqrt(sq):.2f} cm`."
@@ -635,6 +662,7 @@ def _ch09_item(k, marks=None):
 
 def _ch10_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1, 2):
         # Find unknown side using sin, cos, or tan!
         ang = 25 + (k * 7) % 45  # 25..69
@@ -643,7 +671,7 @@ def _ch10_item(k, marks=None):
         if mode == 0:
             opp = round(hyp * math.sin(math.radians(ang)), 2)
             qd = q(
-                f"In Right Triangle #{k} (`\u03b8 = {ang}\u00b0`, hypotenuse `= {hyp} cm`), calculate the opposite side `x` to `2` d.p.",
+                f"In the right triangle below (`\u03b8 = {ang}\u00b0`, hypotenuse `= {hyp} cm`), calculate the opposite side `x` to `2` d.p.",
                 diag_fn=D.right_triangle_trig, diag_h=66,
                 diag_kwargs={"a": "adj", "b": "x (opp)", "hyp": f"{hyp} cm", "angle_lbl": f"{ang}\u00b0", "mode": "trig"},
                 marks=marks,
@@ -652,7 +680,7 @@ def _ch10_item(k, marks=None):
         if mode == 1:
             adj = round(hyp * math.cos(math.radians(ang)), 2)
             qd = q(
-                f"In Right Triangle #{k} (`\u03b8 = {ang}\u00b0`, hypotenuse `= {hyp} cm`), calculate the adjacent side `x` to `2` d.p.",
+                f"In the right triangle below (`\u03b8 = {ang}\u00b0`, hypotenuse `= {hyp} cm`), calculate the adjacent side `x` to `2` d.p.",
                 diag_fn=D.right_triangle_trig, diag_h=66,
                 diag_kwargs={"a": "x (adj)", "b": "opp", "hyp": f"{hyp} cm", "angle_lbl": f"{ang}\u00b0", "mode": "trig"},
                 marks=marks,
@@ -661,7 +689,7 @@ def _ch10_item(k, marks=None):
         adj_g = 10 + (k % 9)
         opp_t = round(adj_g * math.tan(math.radians(ang)), 2)
         qd = q(
-            f"From a point `{adj_g} m` horizontally from the base of Tower #{k}, the **angle of elevation** to its top is `{ang}\u00b0`. Find the tower's height to `2` d.p.",
+            f"From a point `{adj_g} m` horizontally from the base of a communications tower, the **angle of elevation** to its top is `{ang}\u00b0`. Find the tower's height to `2` d.p.",
             diag_fn=D.right_triangle_trig, diag_h=66,
             diag_kwargs={"a": f"{adj_g} m", "b": "h = ?", "hyp": "", "angle_lbl": f"{ang}\u00b0", "mode": "trig"},
             marks=marks,
@@ -673,7 +701,7 @@ def _ch10_item(k, marks=None):
         adj = 8 + ((k * 2) % 9)
         theta = round(math.degrees(math.atan2(opp, adj)), 1)
         qd = q(
-            f"Ramp #{k} rises `{opp} m` vertically over `{adj} m` horizontal run. Use inverse tangent (`tan^{{-1}}`) to find its angle of inclination `\u03b8` to `1` d.p.",
+            f"An access ramp rises `{opp} m` vertically over `{adj} m` horizontal run. Use inverse tangent (`tan^{{-1}}`) to find its angle of inclination `\u03b8` to `1` d.p.",
             diag_fn=D.right_triangle_trig, diag_h=62,
             diag_kwargs={"a": f"{adj} m", "b": f"{opp} m", "hyp": "", "angle_lbl": "\u03b8", "mode": "trig"},
             marks=marks,
@@ -681,16 +709,17 @@ def _ch10_item(k, marks=None):
         return qd, f"`\u03b8 \u2248 {theta:.1f}\u00b0`", f"`tan(\u03b8) = {opp}/{adj} \u21d2 \u03b8 = tan^{{-1}}({opp}/{adj}) \u2248 {theta:.1f}\u00b0`."
     if v in (5, 6):
         # Exact trig values at 30, 45, 60 degrees (non-calculator!)
+        m_ex = ((k // 5) % 9) + 2
         exact_bank = [
-            ("`sin(30\u00b0) + cos(60\u00b0)`", "`1`", "`1/2 + 1/2 = 1`"),
-            ("`2 sin(60\u00b0) tan(30\u00b0)`", "`1`", "`2(\u221a3/2)(1/\u221a3) = 1`"),
-            ("`tan(45\u00b0) + 2 cos^2(45\u00b0)`", "`2`", "`1 + 2(1/\u221a2)^2 = 1 + 1 = 2`"),
-            ("`4 sin(60\u00b0)`", "`2\u221a3`", "`4 \u00d7 (\u221a3/2) = 2\u221a3`"),
-            ("`6 cos(30\u00b0) \u00f7 tan(60\u00b0)`", "`3`", "`(3\u221a3) \u00f7 \u221a3 = 3`"),
+            (f"`{m_ex}(sin 30\u00b0 + cos 60\u00b0)`", f"`{m_ex}`", f"`{m_ex}(1/2 + 1/2) = {m_ex}`"),
+            (f"`{2*m_ex} sin(60\u00b0) tan(30\u00b0)`", f"`{m_ex}`", f"`{2*m_ex}(\u221a3/2)(1/\u221a3) = {m_ex}`"),
+            (f"`{m_ex} tan(45\u00b0) + 2 cos^2(45\u00b0)`", f"`{m_ex + 1}`", f"`{m_ex}(1) + 2(1/\u221a2)^2 = {m_ex} + 1 = {m_ex + 1}`"),
+            (f"`{2*m_ex} sin(60\u00b0)`", f"`{m_ex}\u221a3`", f"`{2*m_ex} \u00d7 (\u221a3/2) = {m_ex}\u221a3`"),
+            (f"`{2*m_ex} cos(30\u00b0) \u00f7 tan(60\u00b0)`", f"`{m_ex}`", f"`({m_ex}\u221a3) \u00f7 \u221a3 = {m_ex}`"),
         ]
         ex_q, ex_a, ex_s = exact_bank[k % len(exact_bank)]
         qd = q(
-            f"Using special triangles (`30\u00b0\u201360\u00b0\u201390\u00b0` and `45\u00b0\u201345\u00b0\u201390\u00b0`), evaluate {ex_q} (Exact Trig #{k}, scale `{k%5+1}`) **without a calculator**.",
+            f"Using special triangles (`30\u00b0\u201360\u00b0\u201390\u00b0` and `45\u00b0\u201345\u00b0\u201390\u00b0`), evaluate {ex_q} **without a calculator**.",
             table_data=(["`\u03b8`", "`30\u00b0`", "`45\u00b0`", "`60\u00b0`"], [["`sin \u03b8`", "`1/2`", "`\u221a2/2`", "`\u221a3/2`"]]),
             marks=marks,
         )
@@ -700,7 +729,7 @@ def _ch10_item(k, marks=None):
     dep = 18 + (k * 3) % 25
     horiz = round(cliff / math.tan(math.radians(dep)), 1)
     qd = q(
-        f"From a `{cliff} m`-high cliff (#{k}), the **angle of depression** down to a rescue buoy is `{dep}\u00b0`. Calculate the horizontal sea distance from cliff base to buoy (`1` d.p.).",
+        f"From a `{cliff} m`-high coastal cliff, the **angle of depression** down to a rescue buoy is `{dep}\u00b0`. Calculate the horizontal sea distance from cliff base to buoy (`1` d.p.).",
         marks=marks,
     )
     return qd, f"`{horiz:.1f} m`", f"By alternate interior angles with horizontal, `\u2220` at buoy `= {dep}\u00b0`; `tan({dep}\u00b0) = {cliff}/d \u21d2 d = {cliff}/tan({dep}\u00b0) \u2248 {horiz:.1f} m`."
@@ -708,13 +737,14 @@ def _ch10_item(k, marks=None):
 
 def _ch11_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1, 2):
         # Cumulative frequency ogive!
         c1, c2, c3, c4 = 10, 32, 64, 80
-        shift = (k % 5) * 4
+        shift = (k % 25) * 4
         N = c4 + shift
         qd = q(
-            f"Cumulative Frequency Curve #{k} summarizes `{N}` battery lifetimes (`h`). Explain at which rank (`N/4, N/2, 3N/4`) you read `Q_1`, the median, and `Q_3` on the vertical axis, and why points are plotted at **upper class boundaries**.",
+            f"The cumulative frequency curve below summarizes `{N}` battery lifetimes (`h`). Explain at which rank (`N/4, N/2, 3N/4`) you read `Q_1`, the median, and `Q_3` on the vertical axis, and why points are plotted at **upper class boundaries**.",
             diag_fn=D.cum_freq_curve, diag_h=68,
             diag_kwargs={"xs": (0, 20, 40, 60, 80), "ys": (0, c1 + shift, c2 + shift, c3 + shift, N), "xlab": "Lifetime (h)"},
             marks=marks,
@@ -722,12 +752,12 @@ def _ch11_item(k, marks=None):
         return qd, f"Ranks `{N/4:g}, {N/2:g}, {3*N/4:g}`; cumulative counts items `<` upper boundary", f"`Q_1` at `{N/4:g}`, median at `{N/2:g}`, `Q_3` at `{3*N/4:g}`; cumulative frequency measures all data up to the **end** of each interval."
     if v in (3, 4):
         # Unequal-width histogram: Frequency Density = f / class_width!
-        w1, f1 = 10, 15 + 5 * (k % 4)
-        w2, f2 = 20, 24 + 4 * (k % 5)
+        w1, f1 = 10, 12 + 3 * (k % 11)
+        w2, f2 = 20, 18 + 4 * ((k // 11) % 11)
         fd1 = round(f1 / w1, 2)
         fd2 = round(f2 / w2, 2)
         qd = q(
-            f"In Unequal-Width Histogram #{k}, Class A (`0 \u2264 x < {w1}`) has `f = {f1}` and Class B (`{w1} \u2264 x < {w1+w2}`) has `f = {f2}`. Calculate both **frequency densities** (`FD = f / width`) and identify the true modal class.",
+            f"In the unequal-width histogram below, Class A (`0 \u2264 x < {w1}`) has `f = {f1}` and Class B (`{w1} \u2264 x < {w1+w2}`) has `f = {f2}`. Calculate both **frequency densities** (`FD = f / width`) and identify the true modal class.",
             diag_fn=D.histogram_fd, diag_h=64,
             diag_kwargs={"bins": ((0, w1, fd1), (w1, w1 + w2, fd2), (w1 + w2, w1 + w2 + 30, 0.4))},
             marks=marks,
@@ -744,31 +774,43 @@ def _ch11_item(k, marks=None):
         y_pred = round(slope * x_in + c_lobf, 1)
         pts = [(xm - 4, round(ym - 4 * slope + 1, 1)), (xm - 2, round(ym - 2 * slope - 1, 1)), (xm, ym), (xm + 2, round(ym + 2 * slope + 0.8, 1)), (xm + 4, round(ym + 4 * slope - 0.5, 1))]
         qd = q(
-            f"Bivariate Dataset #{k} has mean point `(x\u0304, y\u0304) = ({xm}, {ym})` and line of best fit `y = {slope:g}x {'+' if c_lobf>=0 else '-'} {abs(c_lobf):g}`. Predict `y` at `x = {x_in}`, and state why predicting at `x = 200` would be unreliable.",
+            f"A bivariate dataset has mean point `(x\u0304, y\u0304) = ({xm}, {ym})` and line of best fit `y = {slope:g}x {'+' if c_lobf>=0 else '-'} {abs(c_lobf):g}`. Predict `y` at `x = {x_in}`, and state why predicting at `x = 200` would be unreliable.",
             diag_fn=D.scatter_plot, diag_h=68,
             diag_kwargs={"pts": pts, "fit": (slope, c_lobf)},
             marks=marks,
         )
         return qd, f"`y \u2248 {y_pred:g}`; `x = 200` is extreme **extrapolation** outside the data range", f"`x = {x_in}` is safe **interpolation** (`{y_pred:g}`), whereas `x = 200` extrapolates far beyond observed `x`, where linearity may break."
     # Correlation != Causation
+    studies = [
+        ("monthly ice-cream sales", "sunburn clinic visits", "eating ice cream causes sunburn", "hot sunny summer weather & UV exposure"),
+        ("coastal sunglasses purchases", "jellyfish sting reports", "wearing sunglasses attracts jellyfish", "warm summer beach attendance"),
+        ("household fan electricity use", "chilled bottled-water sales", "electric fans cause thirst", "high ambient summer temperature"),
+        ("number of firefighters at a blaze", "property repair cost", "sending firefighters increases fire damage", "initial fire size and severity"),
+        ("winter scarf sales", "influenza clinic visits", "woollen scarves transmit influenza", "cold winter weather & indoor crowding"),
+        ("umbrella street sales", "minor road-skid incidents", "opening umbrellas makes roads slippery", "heavy rainfall reducing tyre grip"),
+    ]
+    v_x, v_y, bad_claim, lurk = studies[k % len(studies)]
+    r_val = round(0.74 + 0.02 * ((k // len(studies)) % 11), 2)
+    city = CITIES[k % len(CITIES)]
     qd = q(
-        f"City Study #{k} finds a strong positive correlation (`r \u2248 +0.86`) between monthly ice-cream sales and sunburn clinic visits. Critique the claim that eating ice cream causes sunburn!",
+        f"An observational study in {city} finds a strong positive correlation (`r \u2248 +{r_val:.2f}`) between {v_x} and {v_y}. Critique the claim that {bad_claim}!",
         marks=marks,
     )
-    return qd, "Correlation `\u2260` causation; lurking confounding variable is hot sunny summer weather", "Both variables respond independently to summer solar UV & temperature (**confounding variable**)."
+    return qd, f"Correlation `\u2260` causation; lurking confounding variable is {lurk}", f"Both variables respond independently to {lurk} (**confounding variable**)."
 
 
 def _ch12_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1, 2):
         # Dependent tree diagram WITHOUT replacement!
-        r = (k % 4) + 3
-        b = ((k * 2) % 4) + 2
+        r = (k % 9) + 3
+        b = ((k // 9) % 9) + 2
         n = r + b
         p_rr = Fraction(r * (r - 1), n * (n - 1))
         p_diff = Fraction(2 * r * b, n * (n - 1))
         qd = q(
-            f"Urn #{k} contains `{r}` Red and `{b}` Blue tokens (`{n}` total). Two tokens are drawn at random **without replacement**. Complete the conditional Stage-2 branches and calculate `P(both Red)` and `P(different colours)`.",
+            f"An opaque urn contains `{r}` Red and `{b}` Blue tokens (`{n}` total). Two tokens are drawn at random **without replacement**. Complete the conditional Stage-2 branches and calculate `P(both Red)` and `P(different colours)`.",
             diag_fn=D.tree_diagram, diag_h=72,
             diag_kwargs={"s1": (("R", f"{r}/{n}"), ("B", f"{b}/{n}")), "s2_top": (("R", f"{r-1}/{n-1}"), ("B", f"{b}/{n-1}")), "s2_bot": (("R", f"{r}/{n-1}"), ("B", f"{b-1}/{n-1}"))},
             marks=marks,
@@ -776,15 +818,15 @@ def _ch12_item(k, marks=None):
         return qd, f"`P(RR) = {_fmt_frac(p_rr)}`, `P(diff) = {_fmt_frac(p_diff)}`", f"`P(RR) = ({r}/{n})({r-1}/{n-1}) = {_fmt_frac(p_rr)}`; `P(RB)+P(BR) = 2({r})({b})/({n}\u00d7{n-1}) = {_fmt_frac(p_diff)}`."
     if v in (3, 4, 5):
         # Three-set Venn diagram & conditional P(A | B)!
-        abc = (k % 3) + 2
-        ab, bc, ac = (k % 4) + 2, (k % 3) + 3, (k % 3) + 1
-        ao, bo, co, out = 6 + (k % 5), 5 + (k % 4), 7 + (k % 4), 4
+        abc = (k % 5) + 2
+        ab, bc, ac = ((k // 5) % 6) + 2, ((k // 7) % 5) + 3, ((k // 11) % 5) + 1
+        ao, bo, co, out = 6 + (k % 9), 5 + ((k // 3) % 8), 7 + ((k // 9) % 7), 3 + (k % 5)
         tot = ao + bo + co + ab + bc + ac + abc + out
         nB = bo + ab + bc + abc
         nAB = ab + abc
         p_cond = Fraction(nAB, nB)
         qd = q(
-            f"Three-Set Venn Diagram #{k} (`n(U) = {tot}`) classifies students studying Coding (`A`), Robotics (`B`), and Design (`C`). Find `P(A \u2229 B \u2229 C)` and the **conditional probability** `P(A \u2223 B)`.",
+            f"The three-set Venn diagram below (`n(U) = {tot}`) classifies students studying Coding (`A`), Robotics (`B`), and Design (`C`). Find `P(A \u2229 B \u2229 C)` and the **conditional probability** `P(A \u2223 B)`.",
             diag_fn=D.venn3, diag_h=74,
             diag_kwargs={"labels": ("A", "B", "C"), "counts": tuple(map(str, (ao, bo, co, ab, bc, ac, abc, out)))},
             marks=marks,
@@ -792,24 +834,27 @@ def _ch12_item(k, marks=None):
         return qd, f"`P(A\u2229B\u2229C) = {_fmt_frac(Fraction(abc, tot))}`, `P(A \u2223 B) = {_fmt_frac(p_cond)}`", f"Restrict sample space to circle `B` (`n(B) = {bo}+{ab}+{bc}+{abc} = {nB}`), where `n(A\u2229B) = {ab}+{abc} = {nAB}` \u2192 `{_fmt_frac(p_cond)}`."
     if v in (6, 7):
         # Formal conditional probability formula P(A | B) = P(A n B) / P(B) & independence test!
-        pb = Fraction(2, 5)
-        p_ab = Fraction(1, [5, 10][k % 2])
+        pa = Fraction((k % 5) + 1, 6 + (k % 3))
+        pb = Fraction(((k // 5) % 4) + 1, 5 + ((k // 7) % 4))
+        indep = (k % 2 == 0)
+        p_ab = (pa * pb) if indep else Fraction(max(1, pa.numerator * pb.numerator + 1), pa.denominator * pb.denominator + 2)
+        if p_ab >= min(pa, pb):
+            p_ab = min(pa, pb) * Fraction(1, 3)
+            indep = (p_ab == pa * pb)
         p_a_given_b = p_ab / pb
-        pa = Fraction(1, 2)
-        indep = (p_a_given_b == pa)
         qd = q(
-            f"Events `A` and `B` (#{k}) have `P(A) = 1/2`, `P(B) = 2/5`, and `P(A \u2229 B) = {_fmt_frac(p_ab)}`. Compute `P(A \u2223 B) = P(A \u2229 B)/P(B)` and test formally whether `A` and `B` are **independent**.",
-            table_data=(["`P(A)`", "`P(B)`", "`P(A \u2229 B)`", "`P(A \u2223 B)`"], [["`1/2`", "`2/5`", f"`{_fmt_frac(p_ab)}`", "?"]]),
+            f"Events `A` and `B` have `P(A) = {_fmt_frac(pa)}`, `P(B) = {_fmt_frac(pb)}`, and `P(A \u2229 B) = {_fmt_frac(p_ab)}`. Compute `P(A \u2223 B) = P(A \u2229 B)/P(B)` and test formally whether `A` and `B` are **independent**.",
+            table_data=(["`P(A)`", "`P(B)`", "`P(A \u2229 B)`", "`P(A \u2223 B)`"], [[f"`{_fmt_frac(pa)}`", f"`{_fmt_frac(pb)}`", f"`{_fmt_frac(p_ab)}`", "?"]]),
             marks=marks,
         )
-        verd = "Independent (`P(A\u2223B) = P(A) = 1/2`)" if indep else f"Dependent (`P(A\u2223B) = {_fmt_frac(p_a_given_b)} \u2260 1/2`)"
-        return qd, f"`P(A\u2223B) = {_fmt_frac(p_a_given_b)}`; {verd}", f"`({_fmt_frac(p_ab)}) \u00f7 (2/5) = {_fmt_frac(p_a_given_b)}`; compare against `P(A) = 1/2` \u2192 {verd}."
+        verd = f"Independent (`P(A\u2223B) = P(A) = {_fmt_frac(pa)}`)" if indep else f"Dependent (`P(A\u2223B) = {_fmt_frac(p_a_given_b)} \u2260 {_fmt_frac(pa)}`)"
+        return qd, f"`P(A\u2223B) = {_fmt_frac(p_a_given_b)}`; {verd}", f"`({_fmt_frac(p_ab)}) \u00f7 ({_fmt_frac(pb)}) = {_fmt_frac(p_a_given_b)}`; compare against `P(A) = {_fmt_frac(pa)}` \u2192 {verd}."
     # Algebraic Venn / quadratic probability preview: n sweets, 2 drawn without replacement
-    r = 4 + (k % 3)
-    tot = r + 3 + (k % 3)
+    r = 3 + (k % 12)
+    tot = r + 2 + ((k // 12) % 11)
     pr_same = Fraction(r * (r - 1) + (tot - r) * (tot - r - 1), tot * (tot - 1))
     qd = q(
-        f"Drawer #{k} holds `{r}` black socks and `{tot - r}` white socks (`{tot}` total). Two socks are grabbed in the dark without replacement. Find `P(matching pair of the same colour)`.",
+        f"A dark drawer holds `{r}` black socks and `{tot - r}` white socks (`{tot}` total). Two socks are grabbed in the dark without replacement. Find `P(matching pair of the same colour)`.",
         marks=marks,
     )
     return qd, f"`{_fmt_frac(pr_same)}`", f"`P(BB) + P(WW) = [{r}({r-1}) + {tot-r}({tot-r-1})] / ({tot}\u00d7{tot-1}) = {_fmt_frac(pr_same)}`."
@@ -1203,24 +1248,66 @@ def _make_crit_c(ch, gen_fn):
     ]
     out = []
     for i in range(8):
-        base_q, sa, fs = gen_fn(ch * 1000 + 700 + i)
+        base_q, sa, fs = unique_draw(gen_fn, ch * 1000 + 700 + i)
         nq = dict(base_q)
         nq["q"] = f"{prompts[i]} {base_q['q']}"
         out.append((nq, sa, f"[Criterion C communication & notation] {fs}"))
     return out
 
 
+_BOOK_SEEN_STEMS = set()
+
+
+def _norm_qstem(qd):
+    txt = qd["q"] if isinstance(qd, dict) else str(qd)
+    return " ".join(txt.strip().lower().split())
+
+
+def unique_draw(gen_fn, seed, marks=None):
+    want_vis = False
+    for step in range(600):
+        if step == 0:
+            s = seed
+        elif step < 45:
+            s = seed + step * 10
+        else:
+            s = seed + (step - 44) * 17
+        cand = gen_fn(s, marks=marks)
+        q0 = cand[0]
+        is_vis = isinstance(q0, dict) and ((q0.get("diag_fn") is not None) or (q0.get("table_data") is not None))
+        if step == 0:
+            want_vis = is_vis
+        elif step >= 45 and want_vis and not is_vis and step < 400:
+            continue
+        key = _norm_qstem(q0)
+        if key not in _BOOK_SEEN_STEMS:
+            _BOOK_SEEN_STEMS.add(key)
+            return cand
+    return gen_fn(seed, marks=marks)
+
+
 def _make_exam_qs(ch, gen_fn):
     out = []
     for i in range(9):
-        base_q, sa, fs = gen_fn(ch * 1000 + 800 + i, marks=(2 if i < 5 else 3))
-        nq = dict(base_q)
         if i in (0, 3, 6):
+            base_q, sa, fs = None, None, None
+            for off in range(10):
+                cand_q, _, _ = gen_fn(ch * 1000 + 800 + i * 10 + off, marks=(2 if i < 5 else 3))
+                if cand_q.get("diag_fn") is not None:
+                    base_q, sa, fs = unique_draw(gen_fn, ch * 1000 + 800 + i * 10 + off, marks=(2 if i < 5 else 3))
+                    if base_q.get("diag_fn") is not None:
+                        break
+            if base_q is None:
+                base_q, sa, fs = unique_draw(gen_fn, ch * 1000 + 800 + i, marks=(2 if i < 5 else 3))
+        else:
+            base_q, sa, fs = unique_draw(gen_fn, ch * 1000 + 800 + i, marks=(2 if i < 5 else 3))
+        nq = dict(base_q)
+        if i in (0, 3, 6) and base_q.get("diag_fn") is not None:
             nq["diag_fn"] = D.eassess_panel
             nq["diag_h"] = 72
             nq["diag_kwargs"] = {
                 "title": f"MYP 3 eASSESSMENT SIMULATOR  \u00b7  CH {ch}.{i+1}",
-                "left_fn": base_q.get("diag_fn") or D.linear_graph,
+                "left_fn": base_q["diag_fn"],
                 "left_kw": base_q.get("diag_kwargs") or {},
                 "notes": (f"MYP 3 Ch {ch} Interactive", "Exact form / 3 s.f.", "Justify steps"),
             }
@@ -1230,16 +1317,18 @@ def _make_exam_qs(ch, gen_fn):
 
 
 def build_chapter_qpack(ch, n_wes: int = 6):
+    if ch == 1:
+        _BOOK_SEEN_STEMS.clear()
     gen = CH_GEN_MAP[ch]
     base = ch * 1000
-    warmup = [gen(base + 1 + i) for i in range(5)]
-    try_sets = [[gen(base + 20 + w * 10 + j) for j in range(4)] for w in range(max(n_wes, 6))]
-    core = [gen(base + 100 + i) for i in range(25)]
-    developing = [gen(base + 200 + i) for i in range(20)]
-    challenge = [gen(base + 300 + i) for i in range(15)]
-    mixed = [gen(base + 400 + i) for i in range(20)]
-    applications = [gen(base + 500 + i) for i in range(10)]
-    crit_a = [gen(base + 600 + i) for i in range(10)]
+    warmup = [unique_draw(gen, base + 1 + i) for i in range(5)]
+    try_sets = [[unique_draw(gen, base + 20 + w * 10 + j) for j in range(4)] for w in range(max(n_wes, 6))]
+    core = [unique_draw(gen, base + 100 + i) for i in range(25)]
+    developing = [unique_draw(gen, base + 200 + i) for i in range(20)]
+    challenge = [unique_draw(gen, base + 300 + i) for i in range(15)]
+    mixed = [unique_draw(gen, base + 400 + i) for i in range(20)]
+    applications = [unique_draw(gen, base + 500 + i) for i in range(10)]
+    crit_a = [unique_draw(gen, base + 600 + i) for i in range(10)]
     crit_b = _make_crit_b(ch)
     crit_c = _make_crit_c(ch, gen)
     crit_d = _make_crit_d(ch)
@@ -1248,13 +1337,13 @@ def build_chapter_qpack(ch, n_wes: int = 6):
     marks_pattern = [2, 2, 2, 3, 3, 2, 3, 3]
     unit_test = []
     for idx, mk in enumerate(marks_pattern):
-        qd, sa, fs = gen(base + 900 + idx, marks=mk)
+        qd, sa, fs = unique_draw(gen, base + 900 + idx, marks=mk)
         unit_test.append((qd, sa, f"[{mk} marks: M1 method + A1 accuracy] {fs}"))
 
     spiral = []
     for i in range(10):
         prev_ch = ((i % (ch - 1)) + 1) if ch > 1 else 1
-        sq, s_sa, s_fs = CH_GEN_MAP[prev_ch](prev_ch * 1000 + 950 + ch * 13 + i)
+        sq, s_sa, s_fs = unique_draw(CH_GEN_MAP[prev_ch], prev_ch * 1000 + 950 + ch * 13 + i)
         sq_copy = dict(sq)
         tag = f"[Spiral \u2190 MYP 3 Ch {prev_ch}]" if ch > 1 else "[Spiral \u2190 MYP 2 Foundations]"
         sq_copy["q"] = f"**{tag}** {sq['q']}"

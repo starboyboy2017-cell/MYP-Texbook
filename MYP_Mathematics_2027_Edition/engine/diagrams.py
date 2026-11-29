@@ -115,19 +115,32 @@ def txt(c, x, y, s, sz=7.5, font="Inter", col=INK, align="left"):
 # =====================================================================
 # 1. NUMBER DIAGRAMS (MYP 1-5)
 # =====================================================================
-def abacus_base10(c, x, y, w, h, digits=(3, 0, 4, 8), labels=("10\u00b3", "10\u00b2", "10\u00b9", "10\u2070"),
-                  title="POSITIONAL PLACE-VALUE FRAME"):
-    rect(c, x + 8, y + 4, w - 16, h - 8, fill=SAND, stroke=GOLD_D, lw=0.8, r=4)
-    txt(c, x + w / 2, y + h - 15, title, 6.8, "Inter-Bold", GOLD_D, "center")
-    n = len(digits)
-    rw = (w - 36) / max(1, n)
-    for i, (d, lb) in enumerate(zip(digits, labels)):
-        rx = x + 18 + (i + 0.5) * rw
-        line(c, rx, y + 20, rx, y + h - 22, INK, 1.0)
-        for b in range(min(int(d), 9)):
-            rect(c, rx - 11, y + 23 + b * min(7.5, (h - 46) / 9.0), 22, 6.0,
-                 fill=TERRA, stroke=INK, lw=0.5, r=2)
-        txt(c, rx, y + 9, f"{lb} ({d})", 6.6, "Inter-Bold", INK, "center")
+def place_value_chart(c, x, y, w, h, digits=(3, 0, 4, 8), labels=("10\u00b3", "10\u00b2", "10\u00b9", "10\u2070"),
+                      title="POSITIONAL PLACE-VALUE & POWERS TABLE", base=10):
+    rect(c, x + 6, y + 3, w - 12, h - 6, fill=SAND, stroke=GOLD_D, lw=0.8, r=4)
+    txt(c, x + w / 2, y + h - 13, title, 6.5, "Inter-Bold", GOLD_D, "center")
+    n = max(1, len(digits))
+    gx, gy = x + 14, y + 15
+    gw, gh = w - 28, max(26, h - 32)
+    cw = gw / n
+    rh = gh / 3.0
+    powers = [base ** (n - 1 - i) for i in range(n)]
+    expanded_vals = [int(d) * pw for d, pw in zip(digits, powers)]
+    for i, (d, lb, ev) in enumerate(zip(digits, labels, expanded_vals)):
+        cx0 = gx + i * cw
+        # Top row: positional power header
+        rect(c, cx0 + 1, gy + 2 * rh, cw - 2, rh - 1, fill=GREEN, stroke=RULE, lw=0.5, r=1.5)
+        txt(c, cx0 + cw / 2, gy + 2 * rh + rh * 0.30, str(lb), 6.4, "Inter-Bold", PAPER, "center")
+        # Middle row: digit
+        rect(c, cx0 + 1, gy + rh, cw - 2, rh - 1, fill=PAPER, stroke=GOLD_D, lw=0.6, r=1.5)
+        txt(c, cx0 + cw / 2, gy + rh + rh * 0.28, str(d), 8.2, "Inter-Bold", TERRA, "center")
+        # Bottom row: expanded positional value
+        rect(c, cx0 + 1, gy, cw - 2, rh - 1, fill=GOLD_PALE, stroke=RULE, lw=0.5, r=1.5)
+        txt(c, cx0 + cw / 2, gy + rh * 0.28, f"{ev:,}".replace(",", " "), 6.1, "Inter-Semi", INK, "center")
+    tot = sum(expanded_vals)
+    sum_parts = " + ".join(f"{ev:,}".replace(",", " ") for ev in expanded_vals if ev > 0) or "0"
+    txt(c, x + w / 2, y + 5.5, f"Expanded sum: {sum_parts} = {tot:,}".replace(",", " "),
+        6.1, "Inter-Bold", GREEN, "center")
 
 
 def number_line(c, x, y, w, h, vmin=-5, vmax=5, step=1, marks=((-3, "A"), (2, "B")),
@@ -917,7 +930,8 @@ def histogram_fd(c, x, y, w, h, bins=((0, 10, 1.2), (10, 20, 2.8), (20, 40, 1.6)
 
 def cum_freq_curve(c, x, y, w, h, xs=(0, 10, 20, 30, 40, 50), ys=(0, 6, 22, 46, 56, 60), xlab="x"):
     ox, oy = x + 38, y + 15
-    gw, gh = w - 60, h - 23
+    right_pad = max(24, int(len(str(xlab)) * 4.2) + 12)
+    gw, gh = w - 38 - right_pad, h - 23
     line(c, ox, oy, ox, oy + gh, INK, 0.85)
     line(c, ox, oy, ox + gw, oy, INK, 0.85)
     xmax, ymax = max(xs), max(ys)
@@ -929,7 +943,7 @@ def cum_freq_curve(c, x, y, w, h, xs=(0, 10, 20, 30, 40, 50), ys=(0, 6, 22, 46, 
     my = oy + 0.5 * gh
     line(c, ox, my, ox + gw * 0.55, my, GREEN, 0.8, dash=(3, 2))
     txt(c, ox - 5, oy + gh - 3, str(ymax), 6.2, "Inter", SOFT, "right")
-    txt(c, ox + gw + 6, oy - 2, xlab, 6.4, "Inter-Semi", SOFT)
+    txt(c, ox + gw + 5, oy - 2, xlab, 6.2, "Inter-Semi", SOFT)
 
 
 def scatter_plot(c, x, y, w, h, pts=((1, 2.1), (2, 3.4), (3, 4.2), (4, 5.8), (5, 6.9), (6, 8.1)),
@@ -938,14 +952,49 @@ def scatter_plot(c, x, y, w, h, pts=((1, 2.1), (2, 3.4), (3, 4.2), (4, 5.8), (5,
     gw, gh = w - 64, h - 22
     line(c, ox, oy, ox, oy + gh, INK, 0.85)
     line(c, ox, oy, ox + gw, oy, INK, 0.85)
-    xmax = max(p[0] for p in pts) * 1.15
-    ymax = max(p[1] for p in pts) * 1.15
-    if fit is not None:
-        c0, m0 = fit
-        line(c, ox, oy + c0 / ymax * gh, ox + gw, oy + min(ymax, c0 + m0 * xmax) / ymax * gh,
-             GREEN, 0.95, dash=(4, 2))
+    xs_v = [p[0] for p in pts]
+    ys_v = [p[1] for p in pts]
+    xmin = min(0.0, min(xs_v))
+    xmax = max(xs_v) * 1.15 if max(xs_v) > 0 else 1.0
+    ymin = min(0.0, min(ys_v))
+    ymax = max(ys_v) * 1.15 if max(ys_v) > 0 else 1.0
+    xspan = max(xmax - xmin, 1e-6)
+    yspan = max(ymax - ymin, 1e-6)
+
+    def _map_pt(vx, vy):
+        return ox + (vx - xmin) / xspan * gw, oy + (vy - ymin) / yspan * gh
+
+    if fit is not None and len(pts) >= 2:
+        a, b = fit
+        err_cm = sum((py - (a + b * px)) ** 2 for px, py in pts)
+        err_mc = sum((py - (b + a * px)) ** 2 for px, py in pts)
+        c0, m0 = (a, b) if err_cm <= err_mc else (b, a)
+        x_lo = max(xmin, min(xs_v) - 0.12 * (max(xs_v) - min(xs_v) + 1))
+        x_hi = min(xmax, max(xs_v) + 0.12 * (max(xs_v) - min(xs_v) + 1))
+        # Clip segment endpoints strictly inside [ymin, ymax]
+        seg = []
+        for vx in (x_lo, x_hi):
+            vy = c0 + m0 * vx
+            if ymin <= vy <= ymax:
+                seg.append((vx, vy))
+        if abs(m0) > 1e-9:
+            for vy_b in (ymin, ymax):
+                vx_b = (vy_b - c0) / m0
+                if x_lo <= vx_b <= x_hi:
+                    seg.append((vx_b, vy_b))
+        seg = sorted(set((round(u, 5), round(v, 5)) for u, v in seg))
+        if len(seg) >= 2:
+            p0 = _map_pt(*seg[0])
+            p1 = _map_pt(*seg[-1])
+            c.saveState()
+            pth = c.beginPath()
+            pth.rect(ox, oy, gw, gh)
+            c.clipPath(pth, stroke=0, fill=0)
+            line(c, p0[0], p0[1], p1[0], p1[1], GREEN, 0.95, dash=(4, 2))
+            c.restoreState()
     for vx, vy in pts:
-        dot(c, ox + vx / xmax * gw, oy + vy / ymax * gh, 2.4, fill=TERRA, stroke=INK)
+        px, py = _map_pt(vx, vy)
+        dot(c, px, py, 2.4, fill=TERRA, stroke=INK)
     txt(c, ox + gw + 6, oy - 2, xlab, 6.5, "Inter-Bold", SOFT)
     txt(c, ox - 6, oy + gh - 4, ylab, 6.5, "Inter-Bold", SOFT, "right")
 
@@ -1124,7 +1173,7 @@ def make_dual_opener(left_title, left_fn, left_kw, right_title, right_fn, right_
     return _draw
 
 
-opener_ch01 = make_dual_opener("Positional Base-10 Frame", abacus_base10, dict(digits=(3, 0, 4, 8)),
+opener_ch01 = make_dual_opener("Positional Powers-of-Ten Chart", place_value_chart, dict(digits=(3, 0, 4, 8)),
                                "Rounding & Estimation Scale", number_line, dict(vmin=3000, vmax=3100, step=20, marks=[(3048, "3 048")]))
 opener_ch02 = make_dual_opener("Directed Elevation & Depth", number_line, dict(vmin=-150, vmax=150, step=50, marks=[(-120, "ROV"), (90, "Peak")]),
                                "Zero-Pair Integer Model", integer_chips, dict(pos=5, neg=3))
@@ -1348,7 +1397,14 @@ def select_topic_opener(title, branch, ch=1):
             "Prime & Radical Structure", factor_tree,
             dict(root=72, pair1=(8, 9), leaves=((2, 4), (3, 3))),
         )
-    return opener_ch01
+    if "place value" in t or "number base" in t or "whole number" in t:
+        return opener_ch01
+    return make_dual_opener(
+        "Number Line & Order Structure", number_line,
+        dict(vmin=-5, vmax=5, step=1, marks=[(-3, "A"), (2, "B")]),
+        "Coordinate & Functional Mapping", linear_graph,
+        dict(lines=((1.0, 1.0, "y = x + 1"), (-0.5, 2.0, "y = 2 \u2212 0.5x"))),
+    )
 
 
 # =====================================================================

@@ -17,7 +17,7 @@ SPEC = {
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (sum-and-product search & AC-splitting) & Self-management (re-expansion checking)",
     "intro": (
-        "Extending MYP 2 Chapter 4's single-bracket `HCF` factorisation, Chapter 5 unlocks **products of two "
+        "Extending MYP 2 Chapter 5's single-bracket `HCF` factorisation, Chapter 5 unlocks **products of two "
         "binomials** `(ax + b)(cx + d)`, the three **special quadratic identities** (`(a \u00b1 b)^2` and `a^2 - b^2`), "
         "factorising monic trinomials `x^2 + bx + c`, **non-monic quadratics `ax^2 + bx + c`** by splitting the middle "
         "term (`ac`-method), and simplifying quadratic algebraic fractions."
@@ -209,7 +209,7 @@ SPEC = {
         "Why does substituting `x = 2` or `x = 3` into both your original expression and factored answer guarantee `99.9%` self-checking accuracy?",
         "How did Sophie Germain turn a sum `n^4 + 4` into a *difference* of two squares?",
         "Why can you divide an *equation* `2x^2 - 8 = 0` by `2`, yet NEVER drop `2` from the *expression* `2x^2 - 8`?",
-        "Before we set quadratics equal to `0` in Chapter 6, let's master intersecting linear systems and 2D regions in Chapter 5!",
+        "Before we solve simultaneous systems in Chapter 7 and quadratics in Chapter 8, let's master coordinate distance, perpendicular lines, and loci in Chapter 6!",
     ],
 }
 

@@ -189,7 +189,7 @@ SPEC = {
         "Why is `P(x) \u2261 (x - a)Q(x) + R` one of the most economical proofs in all of school algebra?",
         "How does horizontal asymptote `V_{max}` in enzyme kinetics show why rational functions outperform unbounded polynomials in biology?",
         "Notice how `f(x) = 3 + 1/(x - 2)` was just `1/x` shifted `(2, 3)`—ready to generalise that to EVERY function `y = a f(b(x - h)) + k`?",
-        "Next in Chapter 4: **Function Transformations, Composites `f(g(x))` & Inverses `f^{-1}(x)`**!",
+        "Next in Chapter 6: **Function Transformations, Composites `f(g(x))` & Inverses `f^{-1}(x)`**!",
     ],
 }
 

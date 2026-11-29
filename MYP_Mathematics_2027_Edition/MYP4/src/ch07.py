@@ -29,7 +29,7 @@ SPEC = {
         "Evaluate, graph, and check continuity of **piecewise-defined functions** (shipping tiers, tax brackets, speed profiles).",
         "**`[EXTENDED]`** Sketch `y = |f(x)|` and solve modulus equations `|ax + b| = c` and inequalities `|ax + b| \u2264 c` or `> c`.",
     ],
-    "prior": "MYP 3 Chapters 1 & 6 (Interval notation & parabolas) and MYP 4 Chapters 3 & 4 (Excluded values & vertex form)",
+    "prior": "MYP 3 Chapters 1 & 8 (Interval notation & parabolas) and MYP 4 Chapters 4 & 6 (Excluded values & vertex form)",
     "warmup_diag": lambda c, x, y, w, h: D.func_machine(c, x, y, w, h, op1="x \u2265 2", op2="\u221a(x - 2)", inp="Domain [2,\u221e)", out="Range [0,\u221e)"),
     "warmup_diag_h": 56,
     "explore": {
@@ -187,8 +187,8 @@ SPEC = {
     "reflections": [
         "Why did slicing `f(x) = (x - 3)^2 + 2` at `x \u2265 3` rescue one-to-one invertibility?",
         "Why do progressive income tax functions have a **corner** (change of gradient) at each bracket, yet NO vertical jump?",
-        "How does `|x - \u03bc| \u2264 \u03b4` unify Chapter 1 error bounds with Chapter 7 modulus inequalities?!",
-        "Next in Chapter 6: a visual gallery of **Quadratic, Cubic, Reciprocal, and Exponential Functions & Non-Linear Systems**!",
+        "How does `|x - \u03bc| \u2264 \u03b4` unify Chapter 2 error bounds with Chapter 7 modulus inequalities?!",
+        "Next in Chapter 8: a visual gallery of **Quadratic, Cubic, Reciprocal, and Exponential Functions & Non-Linear Systems**!",
     ],
 }
 

@@ -28,7 +28,7 @@ SPEC = {
         "Formulate and solve simultaneous equations from real-world break-even, mixture, and kinematics problems.",
         "Graph systems of two-variable linear inequalities (`ax + by \u2264 c`) and test corner points of feasible regions.",
     ],
-    "prior": "MYP 2 Chapters 5 & 6 (Linear inequalities & `y = mx + c` straight-line graphs)",
+    "prior": "MYP 2 Chapters 6 & 7 (Linear inequalities & `y = mx + c` straight-line graphs)",
     "warmup_diag": lambda c, x, y, w, h: D.linear_graph(c, x, y, w, h, xlim=(-2, 5), ylim=(-2, 6), lines=((1, 1, "y = x + 1"), (-1, 5, "y = -x + 5")), points=[(2, 3, "(2, 3)")]),
     "warmup_diag_h": 64,
     "explore": {
@@ -185,7 +185,7 @@ SPEC = {
         "Why did adding all three cyclic equations `x+y, y+z, z+x` reveal symmetry that brute-force substitution hides?",
         "How does graphically seeing parallel lines explain why algebra produces `0 = 8`?",
         "Why do optimal solutions of linear resource problems occur at **corner vertices** of the feasible polygon?",
-        "What happens when an equation has `x^2` so its graph bends into a parabola with *two* roots? Onward to Chapter 6!",
+        "What happens when an equation has `x^2` so its graph bends into a parabola with *two* roots? Onward to Chapter 8!",
     ],
 }
 

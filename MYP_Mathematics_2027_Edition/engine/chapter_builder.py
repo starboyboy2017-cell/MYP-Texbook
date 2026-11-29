@@ -40,14 +40,14 @@ def _normalize_spec(s):
             return val
         return default_q
 
-    short_lens = s.get("unit_title", branch)
-    if len(short_lens) > 38:
-        short_lens = short_lens[:36].rsplit(" ", 1)[0] + "\u2026"
+    short_lens = s.get("unit_title", branch).strip()
+    if "(" in short_lens and ")" in short_lens and len(short_lens) > 52:
+        short_lens = short_lens.split("(", 1)[0].strip()
 
     meta = {
         "chapter_no": ch,
         "branch": branch,
-        "kicker": s.get("kicker", f"Branch \u00b7 {branch}")[:54],
+        "kicker": s.get("kicker", f"Branch \u00b7 {branch}"),
         "title": title,
         "title_lines": s.get("title_lines") or _split_title_lines(title),
         "lead": s.get("intro", ""),
@@ -150,8 +150,20 @@ def _normalize_spec(s):
     mps = []
     for mp in s.get("mispractice") or s.get("mispractices", []):
         w = mp["work"]
-        w_list = w if isinstance(w, list) else [w, mp.get("prompt", "Identify the mathematical error and correct it.")]
-        mps.append({"title": mp["title"], "work": w_list, "fix": mp["fix"]})
+        if isinstance(w, (list, tuple)):
+            w_val = list(w)
+            prompts = mp.get("prompts")
+        else:
+            w_val = str(w)
+            hint = mp.get("prompt")
+            prompts = mp.get("prompts") or (
+                [
+                    f"*Diagnostic focus:* {hint}",
+                    "Explain clearly *why* the flawed step is mathematically invalid.",
+                    "Write out a complete, accurate solution.",
+                ] if hint else None
+            )
+        mps.append({"title": mp["title"], "work": w_val, "prompts": prompts, "fix": mp["fix"]})
 
     idu = s.get("idu", ("Sciences & Design", f"Interdisciplinary modelling applying {title}."))
     apps = {
@@ -164,7 +176,7 @@ def _normalize_spec(s):
     }
 
     raw_atl = s.get("atl_focus", "Thinking & Communication Skills")
-    short_atl = raw_atl.split("(")[0].strip()[:34]
+    short_atl = raw_atl.split("(")[0].strip().rstrip("&").strip()
     atl_service = {
         "atl_category": short_atl,
         "atl_title": f"Mastering {short_atl}",
@@ -198,7 +210,14 @@ def _normalize_spec(s):
 
 def default_rubrics(*args):
     """Student-friendly 1-8 IB MYP rubrics tailored to the chapter topic."""
-    topic_label = args[-1] if args else "mathematical"
+    raw_topic = next(
+        (str(a).strip() for a in args if isinstance(a, str) and not str(a).strip().isdigit()),
+        "mathematical",
+    )
+    topic_label = " ".join(
+        w if (any(c.isupper() for c in w[1:]) or (w.isupper() and len(w) >= 2) or any(c.isdigit() for c in w)) else w.lower()
+        for w in raw_topic.split()
+    )
     crit_a = [
         ["1\u20132", f"Selects basic {topic_label} procedures in simple familiar problems and carries them out with occasional arithmetic slips."],
         ["3\u20134", f"Selects appropriate {topic_label} strategies in more complex familiar situations and solves them mostly accurately."],

@@ -29,7 +29,7 @@ SPEC = {
         "**`[EXTENDED]`** Compute 3D magnitudes, distances, and the **scalar product `u \u00b7 v = u_1 v_1 + u_2 v_2 + u_3 v_3 = |u||v|cos \u03b8`** (`u \u22a5 v \u21d4 u \u00b7 v = 0`).",
         "**`[EXTENDED]`** Multiply `2 \u00d7 2` matrices, evaluate `det(M) = ad - bc` (`area scale factor |det M|`) & `M^{-1}`, and map polygons under matrix transformations.",
     ],
-    "prior": "MYP 3–4 Transformations (Reflections, rotations & negative enlargements) & Chapter 8 Cosine Rule",
+    "prior": "MYP 3–4 Transformations (Reflections, rotations & negative enlargements) & Chapter 12 Cosine Rule",
     "warmup_diag": lambda c, x, y, w, h: D.coord_grid(c, x, y, w, h, polygon_pts=[(0, 0), (3, 1), (1, 3)], poly2_pts=[(0, 0), (-1, 3), (-3, 1)]),
     "warmup_diag_h": 58,
     "explore": {
@@ -193,7 +193,7 @@ SPEC = {
         "Why does watching ONLY `(1, 0)` and `(0, 1)` let you write down ANY reflection, rotation, or shear matrix in `5` seconds?",
         "How does Lambert's dot product `n\u0302 \u00b7 l\u0302` shade millions of triangles inside every animated film and video game?",
         "Why do both composite functions `(B \u2218 A)(x)` (`Ch 4`) and composite matrices `BA` (`Ch 9`) act right-to-left?",
-        "Next in Chapter 10: **Standard Deviation, Linear Coding, Correlation, Regression & the Normal Curve**!",
+        "Next in Chapter 14: **Standard Deviation, Linear Coding, Correlation, Regression & the Normal Curve**!",
     ],
 }
 

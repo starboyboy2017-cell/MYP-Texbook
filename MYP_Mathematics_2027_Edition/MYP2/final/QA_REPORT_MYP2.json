@@ -1,20 +1,27 @@
 {
   "level": 2,
-  "pages": 494,
+  "pages": 479,
   "min_pages": 450,
   "chapters": 13,
   "total_questions": 2424,
-  "visual_questions": 1824,
-  "visual_pct": 75.2,
-  "docx_paragraphs": 5625,
-  "docx_tables": 913,
+  "visual_questions": 1826,
+  "visual_pct": 75.3,
+  "print_pdf_mb": 3.76,
+  "screen_pdf_mb": 2.84,
+  "docx_mb": 1.99,
+  "docx_xml_mb": 6.66,
+  "chapter_docx_count": 14,
+  "pdf_bookmarks": 197,
+  "clickable_toc_links": 24,
+  "docx_paragraphs": 6471,
+  "docx_tables": 553,
   "chapter_stats": [
     {
       "chapter": 1,
       "title": "Integers, Divisibility, Prime Factorisation (HCF & LCM) and Rational Numbers",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 69.3
+      "visual_pct": 70.5
     },
     {
       "chapter": 2,
@@ -42,49 +49,49 @@
       "title": "Algebraic Manipulation, Index Laws and Factorising Linear Expressions",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 56.8
+      "visual_pct": 47.2
     },
     {
       "chapter": 6,
       "title": "Multi-Step Linear Equations, Flowcharts, Formulae and Inequalities",
       "worked_examples": 7,
       "questions": 180,
-      "visual_pct": 81.1
+      "visual_pct": 81.7
     },
     {
       "chapter": 7,
       "title": "Linear Sequences (nth Term), Mappings and Straight-Line Graphs (y = mx + c)",
       "worked_examples": 7,
       "questions": 180,
-      "visual_pct": 72.8
+      "visual_pct": 70.6
     },
     {
       "chapter": 8,
       "title": "Geometric Reasoning: Parallel Lines, Triangle Proofs, Constructions and Bearings",
       "worked_examples": 7,
       "questions": 180,
-      "visual_pct": 88.3
+      "visual_pct": 87.2
     },
     {
       "chapter": 9,
       "title": "Circles, Trapezia, Kites and Composite 2D Mensuration",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 81.2
+      "visual_pct": 82.4
     },
     {
       "chapter": 10,
       "title": "3D Solids, Plans & Elevations, Surface Area and Volume of Prisms & Cylinders",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 83.5
+      "visual_pct": 87.5
     },
     {
       "chapter": 11,
       "title": "Geometric Transformations: Translations, Reflections, Rotations and Enlargements",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 70.5
+      "visual_pct": 69.9
     },
     {
       "chapter": 12,
@@ -98,12 +105,11 @@
       "title": "Venn Diagrams, Two-Way Tables, Sample-Space Grids, Tree Diagrams and Experimental Probability",
       "worked_examples": 7,
       "questions": 180,
-      "visual_pct": 82.2
+      "visual_pct": 90.0
     }
   ],
   "errors": [],
   "warnings": [],
   "passed": true,
-  "pdf_mb": 3.82,
-  "docx_mb": 1.69
+  "pdf_mb": 2.84
 }

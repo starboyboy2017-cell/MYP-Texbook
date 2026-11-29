@@ -17,7 +17,7 @@ SPEC = {
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (`[EXTENDED]` geometric-mean altitude proof) & Communication (two-column/paragraph rigour)",
     "intro": (
-        "Advancing from MYP 3 Chapter 8's foundational congruence and positive similarity, Chapter 10 introduces "
+        "Advancing from MYP 3 Chapter 9's foundational congruence and positive similarity, Chapter 10 introduces "
         "**fractional and negative scale-factor enlargements (`k < 0`, pinhole-camera inversion!)** about arbitrary "
         "centres, **multi-step deductive similarity proofs** (`Midsegment Theorem`, **`[EXTENDED]` Right-Triangle "
         "Altitude Geometric Mean `h^2 = pq`**), and **compound `k \u2194 k^2 \u2194 k^3` frustum & liquid-depth problems**."
@@ -28,7 +28,7 @@ SPEC = {
         "**`[EXTENDED]`** Prove `\u25b3ACD \u223c \u25b3CBD \u223c \u25b3ABC` for altitude `CD` onto hypotenuse `AB`, deriving `CD^2 = AD \u00b7 DB` and `AC^2 = AD \u00b7 AB`.",
         "Solve synthesis problems combining `k, k^2,` and `k^3` across nested trapezium strips, conical liquid depths, and frustums.",
     ],
-    "prior": "MYP 2 Chapter 10 (Positive enlargements) and MYP 3 Chapters 8 & 9 (`AA/SAS/SSS` similarity & Pythagoras)",
+    "prior": "MYP 2 Chapter 11 (Positive enlargements) and MYP 3 Chapters 9 & 10 (`AA/SAS/SSS` similarity & Pythagoras)",
     "warmup_diag": lambda c, x, y, w, h: D.angle_figure(c, x, y, w, h, mode="parallel", labels=("AD:AB = p:(p+q)", "Area p\u00b2:(p+q)\u00b2")),
     "warmup_diag_h": 60,
     "explore": {
@@ -211,7 +211,7 @@ SPEC = {
     "reflections": [
         "Why does a conical rain gauge make light `1 mm` drizzle super easy to read at the narrow bottom tip?",
         "How did similarity (`b^2 = pc` + `a^2 = qc`) give a brand-new algebraic proof of Pythagoras' Theorem?!",
-        "Next in Chapter 9: taking right-angled trigonometry into **multi-triangle bearings and 3D planes**!",
+        "Next in Chapter 11: taking right-angled trigonometry into **multi-triangle bearings and 3D planes**!",
         "Notice how every camera lens (`including the human eye!`) forms an enlargement with `k < 0` on the retina!",
     ],
 }

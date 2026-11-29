@@ -28,7 +28,7 @@ SPEC = {
         "Measure, construct, and calculate three-figure bearings (`000\u00b0\u2013360\u00b0` clockwise from North).",
         "Deduce back-bearings (`\u03b8 \u00b1 180\u00b0`) using co-interior and alternate angles between parallel North lines.",
     ],
-    "prior": "MYP 1 Chapter 9 (Parallel lines, triangle/polygon angle sums) and MYP 2 Chapter 1 (Scale drawings)",
+    "prior": "MYP 1 Chapter 9 (Parallel lines, triangle/polygon angle sums) and MYP 2 Chapter 2 (Scale drawings)",
     "warmup_diag": lambda c, x, y, w, h: D.angle_figure(c, x, y, w, h, mode="bearing", labels=("064\u00b0",)),
     "warmup_diag_h": 64,
     "explore": {
@@ -213,7 +213,7 @@ SPEC = {
         "Why does drawing a miniature North arrow at every station make bearing problems visual instead of guesswork?",
         "Why do local harbour charts treat North lines as parallel while trans-oceanic flights must account for Earth's curvature?",
         "How did exterior angles (`+120\u00b0`) solve the regatta triangle in one step?",
-        "How do polygons whose side count `n \u2192 \u221e` lead directly to circles (`2\u03c0r` and `\u03c0r^2`) in Chapter 8?",
+        "How do polygons whose side count `n \u2192 \u221e` lead directly to circles (`2\u03c0r` and `\u03c0r^2`) in Chapter 9?",
     ],
 }
 

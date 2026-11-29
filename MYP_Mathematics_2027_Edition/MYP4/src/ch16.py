@@ -30,15 +30,15 @@ SPEC = {
         "**`[EXTENDED]` Optimizing:** Maximise enclosed garden areas (`L + 2W = F`), fundraising revenues, and minimum-pipe irrigation networks (`MST`).",
         "**Reflecting:** Evaluate post-action percentage reductions, confidence/error bounds, and real-world model limitations (Criterion D Level 7–8!).",
     ],
-    "prior": "Synthesis of MYP 4 Chapters 1–13 (Bounds, Finance, Quadratics, Mensuration, Stratified Sampling, Expected Value & Networks)",
+    "prior": "Synthesis of MYP 4 Chapters 1–15 (Bounds, Finance, Quadratics, Mensuration, Stratified Sampling, Expected Value & Networks)",
     "warmup_diag": lambda c, x, y, w, h: D.linear_graph(c, x, y, w, h, xlim=(0, 8), ylim=(0, 10), lines=((1.25, 0, "Fundraising Revenue"), (0.45, 2.4, "Total Cost"))),
     "warmup_diag_h": 60,
     "explore": {
         "title": "Why Guesswork Wastes Charity Funds—Whereas `15` Minutes of Maths Doubles Impact!",
         "intro": "A student team has `40 m` of wire mesh to fence a rectangular vegetable garden against a long brick school wall (`wall forms one side, mesh forms L + 2W = 40`).",
         "steps": [
-            "Guess #1: make it long and skinny (`W = 4 m, L = 32 m`) \u2192 `Area = 128 m^2`.",
-            "Guess #2: make it a square (`W = 13.33 m, L = 13.33 m`) \u2192 `Area = 177.8 m^2` (better, because `4`-wall squares win in an open field—**WAIT: can we beat a square when ONE side is a free brick wall?!**).",
+            "Trial 1: make it long and skinny (`W = 4 m, L = 32 m`) \u2192 `Area = 128 m^2`.",
+            "Trial 2: make it a square (`W = 13.33 m, L = 13.33 m`) \u2192 `Area = 177.8 m^2` (better, because `4`-wall squares win in an open field—**WAIT: can we beat a square when ONE side is a free brick wall?!**).",
             "Write `A(W) = W(40 - 2W) = -2(W - 10)^2 + 200`! At **`W = 10 m, L = 20 m`**, **`Area = 200 m^2`**—`56%` more food grown with the **exact same `40 m` roll of wire**!",
         ],
         "conjecture": "Against an existing wall (`L + 2W = F`), optimal dimensions satisfy **`L = 2W`** (`width = F/4, length = F/2, max area = F^2/8`)—mathematics turns fixed resources into extra community food!",
@@ -128,7 +128,7 @@ SPEC = {
                 ("`5`-year compounding savings (`0..4` powers of `1.05`)", "`720(1 + 1.05 + 1.05^2 + 1.05^3 + 1.05^4) \u2248 720(5.52563) = $3,978.45 \u21d2 Net = 3978.45 - 960 = $3,018.45`!"),
             ],
             "answer": "`(a) 1.33` years (`16` months); `(b) $3,018.45` net `5`-year saving",
-            "check": "Previews Geometric Series `S_n` in MYP 5 Chapter 5 \u2713!",
+            "check": "Previews Geometric Series `S_n` in MYP 5 Chapter 8 \u2713!",
         },
         {
             "title": "Before-and-After Box-Plot Evaluation of a Zero-Waste Campaign",

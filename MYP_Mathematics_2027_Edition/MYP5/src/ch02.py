@@ -28,7 +28,7 @@ SPEC = {
         "Verify physical formulas and deduce unknown exponents using **SI base-unit dimensional homogeneity** (`m, kg, s, A`).",
         "**`[EXTENDED]`** Model joint variation `z = kx^p / y^q` and recover `(k, n)` from linearised `log(y)` vs `log(x)` plots.",
     ],
-    "prior": "MYP 3 Chapter 4 (Linear proportion `y = kx`, `xy = k`) & MYP 4 Chapter 2 (Fractional indices & bounds)",
+    "prior": "MYP 4 Chapter 3 (Direct & inverse power proportion) & MYP 5 Chapter 1 (Fractional indices & bounds)",
     "warmup_diag": lambda c, x, y, w, h: D.curve_graph(c, x, y, w, h, kind="inv_sq", coeffs=(16,), xlim=(0.5, 6), ylim=(0, 25), label="I = k / d^2"),
     "warmup_diag_h": 58,
     "explore": {
@@ -185,7 +185,7 @@ SPEC = {
         "How does `P = kv^3` explain why engineers build taller wind-turbine towers to capture slightly faster high-altitude winds?",
         "Why is dimensional homogeneity the fastest error-detector you can run during any science or math examination?",
         "How did logarithms transform curved power data into straight-line geometry in Section `1.4`?",
-        "Next in Chapter 2: mastering **logarithms (`log_a` and `ln`) and continuous exponential `e^{kt}` models** in full!",
+        "Next in Chapter 3: mastering **logarithms (`log_a` and `ln`) and continuous exponential `e^{kt}` models** in full!",
     ],
 }
 

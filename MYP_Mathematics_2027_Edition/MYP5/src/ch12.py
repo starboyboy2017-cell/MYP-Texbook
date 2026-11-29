@@ -29,7 +29,7 @@ SPEC = {
         "**`[EXTENDED]`** Convert between degrees and **radians (`\u03c0 rad = 180\u00b0`)**, use unit-circle coordinates `(cos \u03b8, sin \u03b8)`, and compute `s = r\u03b8` & `A = (1/2)r^2\u03b8`.",
         "Model periodic phenomena with `y = a sin(b(x - c)) + d` and `y = a cos(b(x - c)) + d`, and **`[EXTENDED]`** solve trigonometric equations on `[0, 2\u03c0]`.",
     ],
-    "prior": "MYP 4 Chapters 9 & 10 (`SOH-CAH-TOA`, bearings, 3D trig, `sin^2\u03b8 + cos^2\u03b8 = 1` & degree sectors)",
+    "prior": "MYP 4 Chapters 11 & 12 (`SOH-CAH-TOA`, bearings, 3D trig, `sin^2\u03b8 + cos^2\u03b8 = 1` & degree sectors)",
     "warmup_diag": lambda c, x, y, w, h: D.non_right_trig(c, x, y, w, h, mode="triangle", sides=("9 cm", "12 cm", "c = ?"), angles=("64\u00b0", "B", "A")),
     "warmup_diag_h": 58,
     "explore": {
@@ -211,10 +211,10 @@ SPEC = {
         ("Period `P`", "Smallest positive horizontal shift `P > 0` for which `f(t + P) = f(t)` for all `t`."),
     ],
     "reflections": [
-        "How did Chapter 7's Semicircle & Same-Segment theorems reveal the geometric meaning of the Sine Rule ratio `a / sin A = 2R`?",
+        "How did Chapter 11's Semicircle & Same-Segment theorems reveal the geometric meaning of the Sine Rule ratio `a / sin A = 2R`?",
         "Why do calculus and physics use radians (`s = r\u03b8`) universally rather than arbitrary `360` Babylonian degrees?",
         "How can four numbers `(a, b, c, d)` capture the rhythm of ocean tides, seasons, and heartbeats?",
-        "Next in Chapter 9: **Vectors in 2D/3D, the Scalar Product & `2 \u00d7 2` Transformation Matrices**!",
+        "Next in Chapter 13: **Vectors in 2D/3D, the Scalar Product & `2 \u00d7 2` Transformation Matrices**!",
     ],
 }
 

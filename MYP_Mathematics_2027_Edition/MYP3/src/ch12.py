@@ -29,7 +29,7 @@ SPEC = {
         "Use Pythagoras (`l^2 = r^2 + h^2`) to find **slant height `l`** and compute **volume and total surface area of pyramids and cones**.",
         "Calculate **volume and surface area of spheres, solid hemispheres (`3\u03c0r^2`), and composite 3D solids** (`grain silos, capsules, Rocket cones`).",
     ],
-    "prior": "MYP 2 Chapters 8 & 9 (`C = 2\u03c0r, A = \u03c0r^2` & cylinders) and MYP 3 Chapter 10 (Pythagoras)",
+    "prior": "MYP 2 Chapters 9 & 10 (`C = 2\u03c0r, A = \u03c0r^2` & cylinders) and MYP 3 Chapter 10 (Pythagoras)",
     "warmup_diag": lambda c, x, y, w, h: D.mensuration_shape(c, x, y, w, h, kind="cone", dims=("r = 5 cm", "h = 12 cm", "l = 13 cm")),
     "warmup_diag_h": 62,
     "explore": {
@@ -125,7 +125,7 @@ SPEC = {
                 ("Volume `(1/3)\u03c0r^2h` & `TSA = \u03c0r^2 + \u03c0rl`", "`V = (1/3)\u03c0(64)(15) = 320\u03c0 cm^3`; `TSA = 64\u03c0 + \u03c0(8)(17) = 64\u03c0 + 136\u03c0 = 200\u03c0 cm^2`"),
             ],
             "answer": "`V = 320\u03c0 cm^3`, `TSA = 200\u03c0 cm^2`",
-            "check": "Using `h = 15` instead of `l = 17` in `\u03c0rl` is the #1 cone trap—avoided \u2713!",
+            "check": "Using `h = 15` instead of `l = 17` in `\u03c0rl` is the primary cone trap—avoided \u2713!",
         },
         {
             "title": "Square-Based Pyramid Volume & Slant-Face `TSA`",

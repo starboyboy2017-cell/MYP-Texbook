@@ -28,7 +28,7 @@ SPEC = {
         "Determine the equation `y = mx + c` from a graph, gradient + point, or two points, and identify parallel lines (`m_1 = m_2`).",
         "Interpret `m` (unit rate of change) and `c` (initial value at `x = 0`) in real-life linear models.",
     ],
-    "prior": "MYP 1 Chapters 7 & 10 (Arithmetic `n`-th terms & 4-quadrant coordinates) and MYP 2 Chapter 2 (Rates)",
+    "prior": "MYP 1 Chapters 7 & 11 (Arithmetic `n`-th terms & 4-quadrant coordinates) and MYP 2 Chapter 3 (Rates)",
     "warmup_diag": lambda c, x, y, w, h: D.linear_graph(c, x, y, w, h, xlim=(-3, 4), ylim=(-4, 7), lines=((2, 1, "y = 2x + 1"), (-1, 3, "y = -x + 3"))),
     "warmup_diag_h": 64,
     "explore": {
@@ -207,10 +207,10 @@ SPEC = {
         ("Linear model", "Representation `y = mx + c` of a process changing at constant rate `m` from start `c`."),
     ],
     "reflections": [
-        "How does `y = mx + c` unify Chapter 2's direct proportion (`c = 0`) and MYP 1 Chapter 7's arithmetic sequences (`u_n = dn + c`)?",
+        "How does `y = mx + c` unify Chapter 3's direct proportion (`c = 0`) and MYP 1 Chapter 7's arithmetic sequences (`u_n = dn + c`)?",
         "Why is plotting a 3rd check point the best habit in coordinate graphing?",
         "Where do real processes stop being linear (requiring restricted domains like `0 \u2264 t \u2264 30`)?",
-        "How do parallel lines on a coordinate grid connect to parallel-line angle proofs and compass bearings in Chapter 7?",
+        "How do parallel lines on a coordinate grid connect to parallel-line angle proofs and compass bearings in Chapter 8?",
     ],
 }
 

@@ -17,7 +17,7 @@ SPEC = {
     "criteria": "A, B, C, D",
     "atl_focus": "Information-literacy (comparing nominal APR vs Effective Annual Rate) & Self-management",
     "intro": (
-        "Advancing from MYP 3 Chapter 3's introductory compound interest, Chapter 3 builds full Year-4 fluency in "
+        "Advancing from MYP 3 Chapter 4's introductory compound interest, Chapter 3 builds full Year-4 fluency in "
         "**Effective Annual Rates (`EAR`, `[EXTENDED]`)**, **Fisher's exact inflation-adjusted real return**, "
         "**present-value discounting**, **loan amortisation recurrence schedules (`B_{n+1} = B_n(1 + r) - M`)**, and "
         "**`[EXTENDED]` threshold-time problems** (`minimum integer years to double/halve`)."
@@ -28,7 +28,7 @@ SPEC = {
         "Calculate **present value `P = A(1 + r/100)^{-n}`** and exact **Fisher real return `1 + r_{real} = (1 + r_{nom})/(1 + i)`**.",
         "Trace **loan amortisation tables** month-by-month and **`[EXTENDED]`** determine minimum integer periods `n` for target multiples.",
     ],
-    "prior": "MYP 3 Chapter 3 (Compound interest `P(1+r/100)^n`, depreciation & tiered tax) and MYP 4 Chapter 1 (Exponents)",
+    "prior": "MYP 3 Chapter 4 (Compound interest `P(1+r/100)^n`, depreciation & tiered tax) and MYP 4 Chapter 2 (Exponents)",
     "warmup_diag": lambda c, x, y, w, h: D.growth_curve(c, x, y, w, h, p0=2000, rate=0.08, years=10, label="Compound vs Inflation"),
     "warmup_diag_h": 60,
     "explore": {
@@ -83,7 +83,7 @@ SPEC = {
             "title": "Present Value Discounting & Exact Inflation-Adjusted Returns",
             "Badge": "CRITERION A, D  \u2666  MODELS  \u2666  PURCHASING POWER",
             "paragraphs": [
-                "Using negative exponents from Chapter 1, the **present value** needed today to fund future liability `A` in `n` years is **`P = A(1 + r/100)^{-n}`**. When nominal return is `r` and inflation is `i`, exact purchasing power multiplies by **`(1 + r)/(1 + i)`** each year (`naive r - i` is only an approximation!).",
+                "Using negative exponents from Chapter 2, the **present value** needed today to fund future liability `A` in `n` years is **`P = A(1 + r/100)^{-n}`**. When nominal return is `r` and inflation is `i`, exact purchasing power multiplies by **`(1 + r)/(1 + i)`** each year (`naive r - i` is only an approximation!).",
             ],
         },
         {
@@ -226,8 +226,8 @@ SPEC = {
     "reflections": [
         "Why should consumer-protection laws mandate displaying `EAR` alongside every advertised monthly loan rate?",
         "Why did `$80/month` barely dent a `$5,000` debt at `1.5%/month` while `$200/month` crushed it `25\u00d7` faster?",
-        "How does `B_{n+1} = B_n(1 + r) - M` link Chapter 3 directly to Recursive Sequences in Chapter 7 and Annuities in MYP 5?",
-        "Onward to Algebra in Chapter 3: algebraic fractions, rational equations, and rearranging complex formulas!",
+        "How does `B_{n+1} = B_n(1 + r) - M` link Chapter 3 directly to Recursive Sequences in Chapter 9 and Annuities in MYP 5?",
+        "Onward to Algebra in Chapter 4: algebraic fractions, rational equations, and rearranging complex formulas!",
     ],
 }
 

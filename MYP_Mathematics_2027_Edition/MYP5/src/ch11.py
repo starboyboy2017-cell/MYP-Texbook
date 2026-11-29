@@ -28,7 +28,7 @@ SPEC = {
         "**`[EXTENDED]`** Prove and apply the **Alternate Segment Theorem** (`angle between tangent and chord = inscribed angle in alternate segment`).",
         "**`[EXTENDED]`** Prove via `AA` similarity and apply **Intersecting Chords & Secant–Tangent Power of a Point (`PA \u00b7 PB = PC \u00b7 PD = PT^2`)**.",
     ],
-    "prior": "MYP 4 Chapter 8 (Congruence `RHS/SAS/ASA`, `AA` similarity proofs & triangle/polygon angle theorems)",
+    "prior": "MYP 4 Chapter 10 (Congruence, `AA` similarity proofs & introductory circle theorems)",
     "warmup_diag": lambda c, x, y, w, h: D.circle_theorem(c, x, y, w, h, mode="central", labels=("128\u00b0", "64\u00b0")),
     "warmup_diag_h": 60,
     "explore": {
@@ -190,7 +190,7 @@ SPEC = {
         "How did drawing ONE auxiliary line `OP` reveal that four seemingly separate circle theorems are really one theorem?",
         "Why did `18`th-century navigators trust the Same-Segment Theorem with their ships' lives?",
         "How does `PT^2 = h(2R + h)` compute Earth's horizon in one line without Pythagoras expansion?",
-        "Next in Chapter 8: breaking free of `90\u00b0`—**Sine Rule, Cosine Rule, Radians & Periodic Trigonometric Waves**!",
+        "Next in Chapter 12: breaking free of `90\u00b0`—**Sine Rule, Cosine Rule, Radians & Periodic Trigonometric Waves**!",
     ],
 }
 

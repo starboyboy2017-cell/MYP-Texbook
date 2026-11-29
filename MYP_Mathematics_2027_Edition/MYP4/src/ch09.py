@@ -29,7 +29,7 @@ SPEC = {
         "Use `u_n = u_1 r^{n - 1}` (including alternating `r < 0` and algebraic consecutive terms `x - a, x, x + b`) in geometric sequences.",
         "**`[EXTENDED]`** Analyse **affine & coupled recurrences** `u_{n+1} = p u_n + q` (including fixed-point equilibrium `L = pL + q`) and compare growth orders.",
     ],
-    "prior": "MYP 3 Chapter 6 (Introductory second differences & geometric ratio) and MYP 4 Chapters 2 & 4 (Exponentials & quadratics)",
+    "prior": "MYP 3 Chapter 8 (Introductory second differences & geometric ratio) and MYP 4 Chapters 3 & 6 (Exponentials & quadratics)",
     "warmup_diag": lambda c, x, y, w, h: D.tile_pattern(c, x, y, w, h, base=2, add=3, stages=4, title="Term n"),
     "warmup_diag_h": 58,
     "explore": {
@@ -142,7 +142,7 @@ SPEC = {
         },
         {
             "title": "`[EXTENDED]` Proving Exponential Overtakes Quadratic (`2^n` vs `10n^2`)",
-            "problem": "At `n = 5`, `2^5 = 32` looks tiny next to `10(5^2) = 250`. Find the smallest integer `n \ge 5` where `2^n > 10n^2`!",
+            "problem": "At `n = 5`, `2^5 = 32` looks tiny next to `10(5^2) = 250`. Find the smallest integer `n ≥ 5` where `2^n > 10n^2`!",
             "steps": [
                 ("Test `n = 9, 10, 11`", "`n = 9: 512 < 810`; `n = 10: 1024 > 1000`!!"),
             ],
@@ -185,8 +185,8 @@ SPEC = {
     "reflections": [
         "How did shifting `M_n - L` turn a complicated recurrence `M_{n+1} = 0.6 M_n + 120` into a simple geometric sequence?",
         "Why did Thomas Malthus warn about geometric population growth (`r^n`) vs arithmetic resource growth (`dn`)?",
-        "How do we **sum** `u_1 + u_2 + \u22ef + u_n` (and even infinite series `n \u2192 \u221e`!) in MYP 5 Chapter 5?",
-        "Halfway through *MYP Mathematics 4*! Next up: Geometry & Trigonometry in Chapters 8–10!",
+        "How do we **sum** `u_1 + u_2 + \u22ef + u_n` (and even infinite series `n \u2192 \u221e`!) in MYP 5 Chapter 8?",
+        "Halfway through *MYP Mathematics 4*! Next up: Geometry & Trigonometry in Chapters 10–12!",
     ],
 }
 

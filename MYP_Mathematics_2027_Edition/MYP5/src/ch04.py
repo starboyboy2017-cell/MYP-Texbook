@@ -29,7 +29,7 @@ SPEC = {
         "Convert fluently among **standard (`ax^2+bx+c`)**, **factored (`a(x-p)(x-q)`)**, and **vertex (`a(x-h)^2+k`)** parabola forms to model projectiles, suspension cables, and maximum revenue.",
         "Solve **simultaneous linear–quadratic systems** algebraically and graphically (including **`[EXTENDED]` tangency conditions `\u0394 = 0`** and **rational equations**).",
     ],
-    "prior": "MYP 4 Chapters 3–6 (Expansion, quadratic factorisation, parabola graphs) & MYP 5 Chapter 1 (Surds & set intervals)",
+    "prior": "MYP 4 Chapters 4 & 6 (Algebraic fractions, quadratic equations & parabola graphs) & MYP 5 Chapter 1 (Surds & set intervals)",
     "warmup_diag": lambda c, x, y, w, h: D.curve_graph(
         c, x, y, w, h, kind="parabola", coeffs=(1, -4, -5), xlim=(-3, 7), ylim=(-10, 10), label="y = (x - 2)^2 - 9"
     ),

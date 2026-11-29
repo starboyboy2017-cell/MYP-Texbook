@@ -28,7 +28,7 @@ SPEC = {
         "Formulate and solve algebraic **direct proportion** equations `y = kx` and identify their straight-line graphs through `(0, 0)`.",
         "Formulate and solve **inverse proportion** models `xy = k` (`y = k/x`) and recognise their hyperbolic curves.",
     ],
-    "prior": "MYP 2 Chapter 1 (Ratios & proportions) and MYP 1 Chapter 1 (Metric & time conversions)",
+    "prior": "MYP 2 Chapter 2 (Ratios & proportions) and MYP 1 Chapter 1 (Metric & time conversions)",
     "warmup_diag": lambda c, x, y, w, h: D.linear_graph(c, x, y, w, h, xlim=(0, 4), ylim=(0, 200), lines=((50, 0, "d = 50t"),)),
     "warmup_diag_h": 60,
     "explore": {
@@ -219,7 +219,7 @@ SPEC = {
         "What quick real-sense test immediately tells you whether two variables vary directly or inversely?",
         "Why does unit cancellation (`km/h \u00d7 h = km`) catch formula-inversion mistakes before you even touch a calculator?",
         "Where do hyperbolas (`xy = k`) appear in photography, acoustics, or economics?",
-        "How will fractional and negative powers in Chapter 3 connect to `y = kx^{-1}`?",
+        "How will fractional and negative powers in Chapter 4 connect to `y = kx^{-1}`?",
     ],
 }
 

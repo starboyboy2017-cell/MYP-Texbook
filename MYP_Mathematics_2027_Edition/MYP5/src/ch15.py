@@ -32,7 +32,7 @@ SPEC = {
         "**`[EXTENDED]`** Apply **`P(A \u2223 B) = P(A \u2229 B) / P(B)`** across Venn diagrams, two-way tables, and **Bayes' Theorem** partitions, plus series/parallel reliability.",
         "**`[EXTENDED]`** Count sample spaces using `n!`, **permutations `^nP_r`**, **combinations `^nC_r`**, and **`X \u223c B(n, p)`**.",
     ],
-    "prior": "MYP 4 Chapter 12 (2-stage conditional trees, Venn set algebra, De Morgan's laws & expected value `E(X)`)",
+    "prior": "MYP 4 Chapter 14 (2-stage conditional trees, Venn set algebra, De Morgan's laws & expected value `E(X)`)",
     "warmup_diag": lambda c, x, y, w, h: D.tree_diagram(c, x, y, w, h, s1=(("D", "0.02"), ("D'", "0.98")), s2_top=(("+", "0.95"), ("-", "0.05")), s2_bot=(("+", "0.04"), ("-", "0.96"))),
     "warmup_diag_h": 60,
     "explore": {
@@ -227,7 +227,7 @@ SPEC = {
                 ("Take `ln` (`remember ln(0.65) < 0 flips \u2264 to \u2265!`)", "`n \u2265 ln(0.01) / ln(0.65) \u2248 -4.6052 / -0.43078 \u2248 10.69 \u21d2 n = 11` packets!"),
             ],
             "answer": "Minimum `n = 11` packets",
-            "check": "Connects Chapter 2 logarithms (`ln 0.65 < 0`), Chapter 6 inequality sign flip, and Chapter 15 Binomial probability!",
+            "check": "Connects Chapter 3 logarithms (`ln 0.65 < 0`), Chapter 9 inequality sign flip, and Chapter 15 Binomial probability!",
         },
     ],
     "mispractices": [
@@ -236,7 +236,7 @@ SPEC = {
         {"title": "Using `^nP_r` When Order Does NOT Matter (Committees/Handshakes)!", "work": "Counted `^{11}P_4 = 7920` committees instead of `^{11}C_4 = 330`.", "fix": "Ask: *'If I swap Alice and Bob, is it a DIFFERENT outcome?'* Yes \u2192 `P`; No \u2192 `C`."},
         {"title": "Forgetting to Flip `\u2264` to `\u2265` When Dividing by `ln(0.65) < 0`!", "work": "`0.65^n \u2264 0.01 \u21d2 n \u2264 10.69`!", "prompt": "For `0 < q < 1`, **`ln(q) < 0`** is NEGATIVE!", "fix": "Dividing an inequality by `ln(0.65) < 0` reverses `\u2264` to **`\u2265`**."},
         {"title": "Applying Binomial `B(n, p)` to Draws WITHOUT Replacement from a Small Group!", "work": "Used `B(4, 6/11)` for choosing `4` students from `11`.", "prompt": "Without replacement, `p` changes on every draw (`hypergeometric`, use `^6C_k ^5C_{4-k} / ^{11}C_4`)!", "fix": "Verify **independence / constant `p`** before invoking `B(n, p)`."},
-        {"title": "Forgetting `0! = 1` (Writing `0! = 0` and Dividing by Zero)!", "work": "`^6C_6 = 6! / (6! \u00d7 0!) = undefined`!", "fix": "By empty-product definition, **`0! = 1`**, so `^nC_n = ^nC_0 = 1`."},
+        {"title": "Forgetting `0! = 1` (Writing `0! = 0` and Dividing by Zero)!", "work": "`^6C_6 = 6! / (6! \u00d7 0!) = 720 / 0` (division by zero, undefined)!", "fix": "By empty-product definition, **`0! = 1`**, so `^nC_n = ^nC_0 = 1`."},
         {"title": "Excluding `k = 2` When Computing `1 - P(X \u2264 2)` for `P(X \u2265 2)`!", "work": "Wrote `P(X \u2265 2) = 1 - P(X \u2264 2)` (dropped `X = 2`!).", "fix": "Discrete integer complement of `X \u2265 2` is **`X \u2264 1`** (`k = 0, 1`)!"},
         {"title": "Forgetting Internal `k!` Permutations Inside a Glued Block!", "work": "Answered `6! = 720` instead of `6! \u00d7 3! = 4320`.", "fix": "Multiply block arrangements by **`k!`** ways to permute items inside the block."},
     ],
@@ -265,7 +265,7 @@ SPEC = {
         "Why do even experienced doctors misjudge `P(Disease \u2223 +)` until they draw a natural-frequency `10,000`-person tree?",
         "How did `^{23}C_2 = 253` pairs demystify the `23`-person Birthday Paradox?",
         "Notice how `0.65^n \u2264 0.01` wove logarithms, inequalities, and probability into a single thread!",
-        "Next in Chapter 12: crossing the threshold into **Differential Calculus & Rates of Change `[EXTENDED]`**!",
+        "Next in Chapter 16: crossing the threshold into **Differential Calculus & Rates of Change `[EXTENDED]`**!",
     ],
 }
 

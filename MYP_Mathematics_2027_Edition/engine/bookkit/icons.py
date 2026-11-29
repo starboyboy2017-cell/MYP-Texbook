@@ -12,8 +12,16 @@ def draw_icon(c, kind, cx, cy, r, colour):
         c.rect(cx - s, cy - s, 2 * s, 2 * s, stroke=1, fill=0)
         c.line(cx, cy - s, cx, cy + s)
         c.line(cx - s, cy, cx + s, cy)
-        c.circle(cx - s * 0.5, cy + s * 0.5, r * 0.16, stroke=0, fill=1)
-        c.circle(cx + s * 0.5, cy - s * 0.5, r * 0.16, stroke=0, fill=1)
+        q = s * 0.5
+        d = s * 0.22
+        # + in top-left, - in top-right, x in bottom-left, = in bottom-right
+        c.line(cx - q - d, cy + q, cx - q + d, cy + q)
+        c.line(cx - q, cy + q - d, cx - q, cy + q + d)
+        c.line(cx + q - d, cy + q, cx + q + d, cy + q)
+        c.line(cx - q - d * 0.8, cy - q - d * 0.8, cx - q + d * 0.8, cy - q + d * 0.8)
+        c.line(cx - q - d * 0.8, cy - q + d * 0.8, cx - q + d * 0.8, cy - q - d * 0.8)
+        c.line(cx + q - d, cy - q + d * 0.45, cx + q + d, cy - q + d * 0.45)
+        c.line(cx + q - d, cy - q - d * 0.45, cx + q + d, cy - q - d * 0.45)
     elif kind == "branch_algebra":
         c.line(cx - r, cy - r * 0.85, cx + r, cy - r * 0.85)
         c.line(cx - r * 0.8, cy - r, cx - r * 0.8, cy + r)

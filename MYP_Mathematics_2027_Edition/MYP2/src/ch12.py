@@ -17,7 +17,7 @@ SPEC = {
     "criteria": "A, B, C, D",
     "atl_focus": "Information-literacy (outlier-resistant summaries) & Communication (comparative context statements)",
     "intro": (
-        "In MYP 1 Chapter 12 we computed means, medians, modes, and ranges of ungrouped discrete lists. "
+        "In MYP 1 Chapter 13 we computed means, medians, modes, and ranges of ungrouped discrete lists. "
         "Real environmental, medical, and economic datasets often contain hundreds of **continuous** measurements! "
         "Chapter 12 organises data into **back-to-back stem-and-leaf plots**, estimates means from **grouped "
         "continuous intervals** (`\u03a3fm / \u03a3f`), and introduces **quartiles (`Q_1, Q_2, Q_3`)**, the **interquartile "
@@ -29,7 +29,7 @@ SPEC = {
         "Calculate the five-number summary (`Min, Q_1, Median, Q_3, Max`), range, and `IQR = Q_3 - Q_1`, and test formal outliers (`< Q_1 - 1.5\u00b7IQR` or `> Q_3 + 1.5\u00b7IQR`).",
         "Draw and compare parallel box-and-whisker plots in context using **one centre criterion** (`median`) and **one consistency/spread criterion** (`IQR`).",
     ],
-    "prior": "MYP 1 Chapter 12 (Discrete mean `\u03a3fx/\u03a3f`, median & range)",
+    "prior": "MYP 1 Chapter 13 (Discrete mean `\u03a3fx/\u03a3f`, median & range)",
     "warmup_diag": lambda c, x, y, w, h: D.box_plot(c, x, y, w, h, stats=((12, 22, 30, 41, 56, "Group A"), (18, 28, 35, 42, 50, "Group B")), vmin=10, vmax=60),
     "warmup_diag_h": 64,
     "explore": {
@@ -206,7 +206,7 @@ SPEC = {
         "Why do national statistical offices report **median** household income rather than **mean** household income?",
         "Why must a strong comparison always mention BOTH centre and spread?",
         "What information is gained and lost when collapsing `200` raw times into `5` grouped intervals?",
-        "How do multi-stage experiments branch into sample grids and probability trees in Chapter 12?",
+        "How do multi-stage experiments branch into sample grids and probability trees in Chapter 13?",
     ],
 }
 

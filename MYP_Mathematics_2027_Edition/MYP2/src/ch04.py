@@ -33,7 +33,7 @@ SPEC = {
     "warmup_diag_h": 58,
     "explore": {
         "title": "Why Does `2^{-3}` Mean `1/8` and NOT `-8`?",
-        "intro": "Continue the division-by-`2` staircase from MYP 1 Chapter 4 past `2^0 = 1` into negative exponents!",
+        "intro": "Continue the division-by-`2` staircase from MYP 1 Chapter 3 past `2^0 = 1` into negative exponents!",
         "steps": [
             "Write `2^3 = 8`, `2^2 = 4`, `2^1 = 2`, `2^0 = 1`. Divide by `2` three more times to find `2^{-1}`, `2^{-2}`, and `2^{-3}`.",
             "Check the quotient law `2^2 \u00f7 2^5 = 2^{2-5} = 2^{-3}` against cancelling `(2\u00d72)/(2\u00d72\u00d72\u00d72\u00d72) = 1/2^3 = 1/8`.",
@@ -195,7 +195,7 @@ SPEC = {
         "Why did the `$300` bike puzzle produce a `$40` loss instead of `$0` break-even?",
         "How does `a^{-n} = 1/a^n` demonstrate the power of extending index patterns consistently?",
         "Why do scientists report `% error` rather than raw error alone when comparing a `2 cm` cell to a `2 km` bridge?",
-        "How will numerical index laws carry directly into algebraic variables in Chapter 4?",
+        "How will numerical index laws carry directly into algebraic variables in Chapter 5?",
     ],
 }
 

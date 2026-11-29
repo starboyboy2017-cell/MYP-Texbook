@@ -17,7 +17,7 @@ SPEC = {
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (generalising integer laws to rational powers) & Communication (strict scientific form)",
     "intro": (
-        "Picking up directly from MYP 2 Chapter 3's negative integer exponents (`a^{-n} = 1/a^n`), *MYP Mathematics 3* "
+        "Picking up directly from MYP 2 Chapter 4's negative integer exponents (`a^{-n} = 1/a^n`), *MYP Mathematics 3* "
         "opens by asking: **what could `a^{1/2}` or `8^{2/3}` possibly mean?** Requiring the power-of-a-power law "
         "`(a^p)^q = a^{pq}` to stay unbroken forces `a^{1/n} = \u207f\u221aa` and `a^{m/n} = (\u207f\u221aa)^m`! Alongside rational "
         "indices, we master **scientific standard form `A \u00d7 10^n`** (`1 \u2264 A < 10`) and common-base exponential equations."
@@ -28,7 +28,7 @@ SPEC = {
         "Multiply, divide, add, and subtract numbers in standard form (with and without a calculator).",
         "Solve exponential equations (`4^{x-1} = 32`) by rewriting both sides over a common prime base.",
     ],
-    "prior": "MYP 2 Chapters 3 & 4 (Negative integer indices `a^{-n}` and algebraic index laws)",
+    "prior": "MYP 2 Chapters 4 & 5 (Negative integer indices `a^{-n}` and algebraic index laws)",
     "warmup_diag": lambda c, x, y, w, h: D.number_line(c, x, y, w, h, vmin=1, vmax=10, step=3, marks=((3.2, "A = 3.2"),)),
     "warmup_diag_h": 54,
     "explore": {
@@ -179,7 +179,7 @@ SPEC = {
     "reflections": [
         "How did preserving `(a^p)^q = a^{pq}` leave us *zero choice* other than defining `a^{1/n} = \u207f\u221aa`?",
         "Why is writing `3.2 \u00d7 10^{-8} m` far safer against zero-counting errors than `0.000000032 m`?",
-        "When `a^{1/2}` is irrational (`2^{1/2} = \u221a2`), how do we manipulate exact roots symbolically? Welcome to Chapter 2!",
+        "When `a^{1/2}` is irrational (`2^{1/2} = \u221a2`), how do we manipulate exact roots symbolically? Welcome to Chapter 3!",
         "How can standard-form data strengthen your Year 3 MYP Community Project evidence?",
     ],
 }

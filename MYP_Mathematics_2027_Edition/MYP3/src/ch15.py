@@ -81,7 +81,7 @@ SPEC = {
         },
         {
             "num": "15.4",
-            "title": "Stage 4 (`Reflecting`): Pre/Post Impact Evaluation &Honest Limitations",
+            "title": "Stage 4 (`Reflecting`): Pre/Post Impact Evaluation & Honest Limitations",
             "Badge": "CRITERION C, D  \u2666  VALIDITY  \u2666  REFLECTING",
             "paragraphs": [
                 "Measure the **same metric** after your action using the **same sampling protocol**: report **percentage change `((Post - Pre)/Pre) \u00d7 100%`**, compare **parallel box plots or bar charts** (`median + IQR`), and reflect honestly on **confounding variables** (e.g., did rainy weather reduce courtyard litter independently of your campaign?).",

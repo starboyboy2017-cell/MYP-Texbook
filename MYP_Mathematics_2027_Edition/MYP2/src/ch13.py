@@ -28,7 +28,7 @@ SPEC = {
         "Draw and calculate compound probabilities from two-stage **tree diagrams** (with replacement / independent trials, plus previewing without replacement!).",
         "Use `P(at least one) = 1 - P(none)` and design random-digit **Monte Carlo simulations**.",
     ],
-    "prior": "MYP 1 Chapter 13 (Single-stage probability, complements & Venn diagrams) and MYP 1 Chapter 5 (Fraction multiplication)",
+    "prior": "MYP 1 Chapters 12 & 14 (Single-stage probability, complements & Venn diagrams) and MYP 1 Chapter 5 (Fraction multiplication)",
     "warmup_diag": lambda c, x, y, w, h: D.tree_diagram(c, x, y, w, h, s1=(("R", "2/5"), ("B", "3/5")), s2_top=(("R", "2/5"), ("B", "3/5")), s2_bot=(("R", "2/5"), ("B", "3/5"))),
     "warmup_diag_h": 68,
     "explore": {

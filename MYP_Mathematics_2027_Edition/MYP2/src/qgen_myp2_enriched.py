@@ -28,6 +28,7 @@ def _prime_form(n):
 def gen_ch01(k, marks=None):
     """Ch 01: Integers, Divisibility, Prime Factorisation (HCF & LCM) and Rational Numbers."""
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v == 0:
         # BIDMAS with negative powers & absolute value
         a = 12 + 3 * (k % 6)
@@ -36,7 +37,7 @@ def gen_ch01(k, marks=None):
         inside = -a // 3 - b
         val = abs(inside) - (c * c)
         qd = q(
-            f"Evaluate Expression #{k} without a calculator: `|-{a} \u00f7 3 - {b}| - (-{c})^2`.",
+            f"Evaluate without a calculator: `|-{a} \u00f7 3 - {b}| - (-{c})^2`.",
             diag_fn=D.number_line, diag_h=46,
             diag_kwargs={"vmin": -15, "vmax": 15, "step": 5, "marks": ((inside, "P"), (val, "Ans"))},
             marks=marks,
@@ -48,7 +49,7 @@ def gen_ch01(k, marks=None):
         hi = 11 + (k * 5) % 22
         diff = hi - lo
         qd = q(
-            f"Weather Station #{k} records an overnight low of `{lo}\u00b0C` and a daytime high of `+{hi}\u00b0C`. Find the temperature rise `|{hi} - ({lo})|` and the midpoint temperature.",
+            f"An alpine weather station records an overnight low of `{lo}\u00b0C` and a daytime high of `+{hi}\u00b0C`. Find the temperature rise `|{hi} - ({lo})|` and the midpoint temperature.",
             table_data=(["Overnight Low", "Daytime High", "Rise `|\u0394T|`", "Midpoint"], [[f"`{lo}\u00b0C`", f"`+{hi}\u00b0C`", "?", "?"]]),
             marks=marks,
         )
@@ -63,14 +64,21 @@ def gen_ch01(k, marks=None):
         rem = (a + b + c) % 9
         d_dig = (9 - rem) % 9
         qd = q(
-            f"Four-digit code `{a}{b}d{c}` (Item #{k}) is divisible by `9`. Find the missing digit `d \u2208 {{0, 1, \u2026, 8}}`.",
+            f"Four-digit code `{a}{b}d{c}` is divisible by `9`. Find the missing digit `d \u2208 {{0, 1, \u2026, 8}}`.",
             marks=marks,
         )
         return qd, f"`d = {d_dig}`", f"Digit sum `{a} + {b} + d + {c} = {a+b+c} + d` must be a multiple of `9 \u21d2 d = {d_dig}` (`sum = {a+b+c+d_dig}`)."
     if v == 3:
         # Prime-power factorisation + factor tree
         pairs = [
+            (60, (6, 10), ((2, 3), (2, 5))),
             (72, (8, 9), ((2, 4), (3, 3))),
+            (96, (12, 8), ((3, 4), (2, 4))),
+            (126, (14, 9), ((2, 7), (3, 3))),
+            (132, (12, 11), ((3, 4), (11, 1))),
+            (168, (24, 7), ((3, 8), (7, 1))),
+            (200, (20, 10), ((4, 5), (2, 5))),
+            (216, (24, 9), ((3, 8), (3, 3))),
             (84, (12, 7), ((3, 4), (7, 1))),
             (90, (9, 10), ((3, 3), (2, 5))),
             (108, (12, 9), ((3, 4), (3, 3))),
@@ -82,7 +90,7 @@ def gen_ch01(k, marks=None):
         n, p1, lvs = pairs[k % len(pairs)]
         pf = _prime_form(n)
         qd = q(
-            f"Express `{n}` (Item #{k}) uniquely as a product of prime powers in index form.",
+            f"Express `{n}` uniquely as a product of prime powers in index form.",
             diag_fn=D.factor_tree, diag_h=58,
             diag_kwargs={"root": n, "pair1": p1, "leaves": lvs},
             marks=marks,
@@ -99,7 +107,7 @@ def gen_ch01(k, marks=None):
         g = math.gcd(a, b)
         l = (a * b) // g
         qd = q(
-            f"Find `HCF({a}, {b})` and `LCM({a}, {b})` (Set #{k}), and verify that `HCF \u00d7 LCM = {a} \u00d7 {b}`.",
+            f"Find `HCF({a}, {b})` and `LCM({a}, {b})`, and verify that `HCF \u00d7 LCM = {a} \u00d7 {b}`.",
             diag_fn=D.venn2, diag_h=58,
             diag_kwargs={"label_a": str(a), "label_b": str(b), "only_a": str(a // g), "both": f"HCF={g}", "only_b": str(b // g), "outside": f"LCM={l}"},
             marks=marks,
@@ -112,7 +120,7 @@ def gen_ch01(k, marks=None):
         lcm_t = (t1 * t2) // math.gcd(t1, t2)
         hrs, mins = divmod(lcm_t, 60)
         qd = q(
-            f"Two shuttle buses (#{k}) leave Central Station together at `08:00`, returning every `{t1}` minutes and `{t2}` minutes respectively. After how many minutes (and at what clock time) do they next depart together?",
+            f"Two shuttle buses leave Central Station together at `08:00`, returning every `{t1}` minutes and `{t2}` minutes respectively. After how many minutes (and at what clock time) do they next depart together?",
             table_data=(["Route A Period", "Route B Period", "`LCM` (min)", "Next Joint Departure"], [[f"`{t1}` min", f"`{t2}` min", "?", "?"]]),
             marks=marks,
         )
@@ -126,7 +134,7 @@ def gen_ch01(k, marks=None):
         f2 = -Fraction(w2 * d2 + n2, d2)
         res = f1 - f2  # f1 - (-|f2|) = f1 + |f2|
         qd = q(
-            f"Evaluate signed rational expression #{k} as a simplified improper fraction: `-{w1} {n1}/{d1} - (-{w2} {n2}/{d2})`.",
+            f"Evaluate the signed rational expression as a simplified improper fraction: `-{w1} {n1}/{d1} - (-{w2} {n2}/{d2})`.",
             marks=marks,
         )
         return qd, f"`{res.numerator}/{res.denominator}`", f"Improper fractions first: `{f1.numerator}/{f1.denominator} + {-f2.numerator}/{f2.denominator} = {res.numerator}/{res.denominator}`."
@@ -136,12 +144,20 @@ def gen_ch01(k, marks=None):
         f2 = Fraction(-(3 + ((k * 2) % 5)), 4 + ((k * 3) % 5))
         res = f1 / f2
         qd = q(
-            f"Compute exact quotient #{k} in lowest terms: `({f1.numerator}/{f1.denominator}) \u00f7 ({f2.numerator}/{f2.denominator})`.",
+            f"Compute the exact quotient in lowest terms: `({f1.numerator}/{f1.denominator}) \u00f7 ({f2.numerator}/{f2.denominator})`.",
             marks=marks,
         )
         return qd, f"`{res.numerator}/{res.denominator}`", f"`(-) \u00f7 (-) = (+)`: `({abs(f1.numerator)}/{f1.denominator}) \u00d7 ({f2.denominator}/{abs(f2.numerator)}) = {res.numerator}/{res.denominator}`."
     # v == 9: Terminating vs recurring decimal test (with sneaky reducible fraction!)
     cases = [
+        (6, 15, True, "2/5 = 0.4 (`5 = 5^1`)"),
+        (14, 35, True, "2/5 = 0.4 (`factor 7 cancels`)"),
+        (3, 16, True, "3/16 = 0.1875 (`16 = 2^4`)"),
+        (17, 40, True, "17/40 = 0.425 (`40 = 2^3 \u00d7 5`)"),
+        (5, 24, False, "5/24 (`factor 3 remains`)"),
+        (9, 28, False, "9/28 (`factor 7 remains`)"),
+        (19, 30, False, "19/30 (`factor 3 remains`)"),
+        (22, 55, True, "2/5 = 0.4 (`factor 11 cancels`)"),
         (15, 24, True, "5/8 = 0.625 (`8 = 2^3`)"),
         (21, 28, True, "3/4 = 0.75 (`4 = 2^2`)"),
         (9, 40, True, "9/40 = 0.225 (`40 = 2^3 \u00d7 5`)"),
@@ -153,7 +169,7 @@ def gen_ch01(k, marks=None):
     num, den, term, why = cases[k % len(cases)]
     verdict = "Terminating" if term else "Recurring"
     qd = q(
-        f"Without long division, determine whether `{num}/{den}` (Item #{k}) produces a **terminating** or **recurring** decimal, justifying via reduced-denominator primes.",
+        f"Without long division, determine whether `{num}/{den}` produces a **terminating** or **recurring** decimal, justifying via reduced-denominator primes.",
         table_data=(["Fraction", "Lowest Terms", "Denominator Primes", "Decimal Type"], [[f"`{num}/{den}`", "?", "?", "?"]]),
         marks=marks,
     )
@@ -163,22 +179,22 @@ def gen_ch01(k, marks=None):
 def gen_extra_ch03(k, marks=None):
     """Deepened Ch 03.5: Travel graphs & foreign currency conversion."""
     if k % 2 == 0:
-        d = 15 + 5 * (k % 5)
+        d = 12 + 2 * ((k // 2) % 23)
         t_out = 0.5
         t_rest = 0.5
         t_back = 1.0
         v_avg = round((2 * d) / (t_out + t_rest + t_back), 2)
         qd = q(
-            f"Courier #{k} cycles `{d} km` in `30` min, waits `30` min at a depot (`flat segment`), and cycles `{d} km` back in `60` min. Find the outbound speed and whole-journey average speed (`km/h`).",
+            f"A bicycle courier cycles `{d} km` in `30` min, waits `30` min at a depot (`flat segment`), and cycles `{d} km` back in `60` min. Find the outbound speed and whole-journey average speed (`km/h`).",
             table_data=(["Outbound (`0.5 h`)", "Rest (`0.5 h`)", "Return (`1.0 h`)", "Whole-Trip `v_{avg}`"], [[f"`{d} km`", "`0 km`", f"`{d} km`", "?"]]),
             marks=marks,
         )
         return qd, f"Outbound `{2*d} km/h`; average `{v_avg:g} km/h`", f"Outbound `{d}/0.5 = {2*d} km/h`; whole trip `{2*d} / 2.0 = {v_avg:g} km/h`."
-    eur = 150 + 25 * (k % 8)
+    eur = 115 + 15 * ((k // 2) % 29)
     rate = 1.08
     usd = round(eur * rate, 2)
     qd = q(
-        f"At exchange rate `1 EUR = 1.08 USD` (Transaction #{k}), convert `{eur} EUR` into `USD`, and convert `270 USD` back into `EUR`.",
+        f"At exchange rate `1 EUR = 1.08 USD`, convert `{eur} EUR` into `USD`, and convert `270 USD` back into `EUR`.",
         marks=marks,
     )
     return qd, f"`{usd:.2f} USD`; `250 EUR`", f"`{eur} \u00d7 1.08 = {usd:.2f} USD`; `270 \u00f7 1.08 = 250 EUR`."
@@ -186,13 +202,13 @@ def gen_extra_ch03(k, marks=None):
 
 def gen_extra_ch06(k, marks=None):
     """Deepened Ch 06.5: Flowcharts & backtracking inverse machines."""
-    x_v = 3 + (k % 9)
+    x_v = 2 + (k % 23)
     a = 2 + (k % 4)
     b = 3 + ((k * 2) % 5)
     c = 4 + ((k * 3) % 6)
     out_v = a * (x_v + b) - c
     qd = q(
-        f"Flowchart Machine #{k} takes input `x`, adds `{b}`, multiplies by `{a}`, and subtracts `{c}` to output `{out_v}`. Write the algebraic equation and backtrack to find `x`.",
+        f"An algebraic flowchart machine takes input `x`, adds `{b}`, multiplies by `{a}`, and subtracts `{c}` to output `{out_v}`. Write the algebraic equation and backtrack to find `x`.",
         diag_fn=D.flowchart_diagram, diag_h=58,
         diag_kwargs={"start_lbl": "Input x", "step1": f"{a}(x + {b}) - {c}", "decision": f"Output = {out_v}?", "yes_lbl": "Backtrack!", "no_lbl": "Check"},
         marks=marks,
@@ -210,7 +226,7 @@ def gen_extra_ch07(k, marks=None):
     is_mem = (cand - c) % d == 0
     verdict = f"Yes (`n = {(cand-c)//d}`)" if is_mem else "No (`n` is not an integer)"
     qd = q(
-        f"Find the explicit `n`-th term `u_n` of arithmetic sequence #{k}: `{t1}, {t2}, {t3}, \u2026` and test whether `{cand}` is a term.",
+        f"Find the explicit `n`-th term `u_n` of the arithmetic sequence `{t1}, {t2}, {t3}, \u2026` and test whether `{cand}` is a term.",
         table_data=(["`n`", "1", "2", "3", "`n`"], [["`u_n`", str(t1), str(t2), str(t3), "?"]]),
         marks=marks,
     )
@@ -219,11 +235,11 @@ def gen_extra_ch07(k, marks=None):
 
 def gen_extra_ch08(k, marks=None):
     """Deepened Ch 08.5: Isosceles/exterior proofs & compass constructions."""
-    base_ang = 44 + 2 * (k % 16)
+    base_ang = 28 + 2 * (k % 29)
     ext_ang = 180 - base_ang
     apex = 180 - 2 * base_ang
     qd = q(
-        f"In isosceles `\u25b3ABC` (#{k}) with `AB = AC`, side `BC` is extended to `D` with exterior `\u2220ACD = {ext_ang}\u00b0`. Find `\u2220ACB` and apex `\u2220BAC`, and state the locus of points equidistant from `A` and `B`.",
+        f"In isosceles `\u25b3ABC` with `AB = AC`, side `BC` is extended to `D` with exterior `\u2220ACD = {ext_ang}\u00b0`. Find `\u2220ACB` and apex `\u2220BAC`, and state the locus of points equidistant from `A` and `B`.",
         diag_fn=D.compass_construction, diag_h=56,
         diag_kwargs={"kind": "bisector"},
         marks=marks,
@@ -234,10 +250,10 @@ def gen_extra_ch08(k, marks=None):
 def gen_extra_ch12(k, marks=None):
     """Deepened Ch 12.5: Pie-chart angles & census vs biased sample."""
     n_tot = 60
-    fav = 12 + 3 * (k % 9)
+    fav = 6 + 3 * (k % 17)
     ang = (fav * 360) // n_tot
     qd = q(
-        f"In a transport survey (#{k}) of `{n_tot}` commuters, `{fav}` cycle to work. Calculate the pie-chart sector angle for cyclists, and explain why surveying only outside a bike shop creates **sampling bias**.",
+        f"In a transport survey of `{n_tot}` commuters, `{fav}` cycle to work. Calculate the pie-chart sector angle for cyclists, and explain why surveying only outside a bike shop creates **sampling bias**.",
         table_data=(["Sample Size `N`", "Cyclists `f`", "Percentage", "Pie Angle"], [[str(n_tot), str(fav), "?", "?"]]),
         marks=marks,
     )
@@ -246,13 +262,13 @@ def gen_extra_ch12(k, marks=None):
 
 def gen_extra_ch13(k, marks=None):
     """Deepened Ch 13.5: 2-set Venn probability & relative-frequency expected count."""
-    n_u = 40
-    a_only = 9 + (k % 6)
+    n_u = 45 + (k % 19)
+    a_only = 9 + (k % 11)
     both = 5 + (k % 5)
     b_only = 8 + ((k * 2) % 6)
     neither = n_u - (a_only + both + b_only)
     qd = q(
-        f"In a group of `{n_u}` students (Set #{k}), `{a_only + both}` play Chess (`C`), `{b_only + both}` play Robotics (`R`), and `{both}` do both. Find `n(neither)` and `P(C \u222a R)`.",
+        f"In a group of `{n_u}` students, `{a_only + both}` play Chess (`C`), `{b_only + both}` play Robotics (`R`), and `{both}` do both. Find `n(neither)` and `P(C \u222a R)`.",
         diag_fn=D.venn2, diag_h=56,
         diag_kwargs={"label_a": "C", "label_b": "R", "only_a": str(a_only), "both": str(both), "only_b": str(b_only), "outside": str(neither)},
         marks=marks,

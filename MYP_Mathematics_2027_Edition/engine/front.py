@@ -52,26 +52,50 @@ class ContentsFlow(Flow):
         self.entries = entries
         self.h = 0
 
-    def _row_h(self, e):
+    def _wrap_title_lines(self, text, max_w, font="SourceSerif-Semi", size=9.8):
+        words = plain(text).split()
+        if not words:
+            return [""]
+        lines, cur = [], ""
+        for word in words:
+            trial = (cur + " " + word).strip()
+            if typeset.width(trial, font, size) <= max_w:
+                cur = trial
+            else:
+                if cur:
+                    lines.append(cur)
+                cur = word
+        if cur:
+            lines.append(cur)
+        return lines
+
+    def _row_h(self, e, w=None):
         kind = e[0]
         if kind == "branch":
-            return 24
+            return 23.0
         if kind == "chapter":
-            return 20
-        return 15.5
+            max_tw = (w if w else spec.TEXT_W) - 66.0
+            lines = self._wrap_title_lines(e[2], max_tw, "SourceSerif-Semi", 9.8)
+            return 18.5 if len(lines) <= 1 else (18.5 + (len(lines) - 1) * 11.8)
+        return 15.0
 
     def wrap(self, w):
-        self._hs = [self._row_h(e) for e in self.entries]
+        self._w = w
+        self._hs = [self._row_h(e, w) for e in self.entries]
         self.h = sum(self._hs)
         return self.h
 
     def draw(self, c, x, top, w):
         y = top
+        links_list = getattr(c, "_toc_links", None)
+        cur_p0 = c.getPageNumber() - 1
         for e, rh in zip(self.entries, self._hs):
-            kind, ch, title, label, br_name = e
+            kind, ch, title, label, br_name = e[:5]
+            target_phys = e[5] if len(e) > 5 else None
             br = spec.BRANCHES.get(br_name, spec.BRANCHES["Number"])
+            row_top = y
             if kind == "branch":
-                y -= 5
+                y -= 4.5
                 c.saveState()
                 c.setFillColor(br["tint"])
                 c.roundRect(x, y - 14.5, w, 16.5, 2.5, stroke=0, fill=1)
@@ -81,36 +105,59 @@ class ContentsFlow(Flow):
                 icons.draw_icon(c, br["icon"], x + 13, y - 6.2, 4.0, br["dark"])
                 T(c, x + 24, y - 9.0, f"BRANCH  \u00b7  {title.upper()}", "Inter-Bold",
                   6.6, br["dark"], 1.5)
-                y -= 19
+                y = row_top - rh
+                if links_list is not None and target_phys:
+                    links_list.append((cur_p0, x, row_top, x + w, y, target_phys))
             elif kind == "chapter":
-                T(c, x + 4, y - 12.5, str(ch).zfill(2), "Playfair-Bold", 11.8, br["dark"])
-                clean_t = plain(title)
-                disp = clean_t if len(clean_t) <= 64 else clean_t[:62] + "\u2026"
-                T(c, x + 28, y - 12.0, disp, "SourceSerif-Semi", 10.0, spec.INK)
-                tw = typeset.width(disp, "SourceSerif-Semi", 10.0)
+                T(c, x + 4, y - 12.2, str(ch).zfill(2), "Playfair-Bold", 11.4, br["dark"])
+                max_tw = w - 66.0
+                lines = self._wrap_title_lines(title, max_tw, "SourceSerif-Semi", 9.8)
+                ly = y - 11.8
+                for ln in lines:
+                    T(c, x + 28, ly, ln, "SourceSerif-Semi", 9.8, spec.INK)
+                    ly -= 11.8
+                last_ln = lines[-1]
+                last_y = y - 11.8 - (len(lines) - 1) * 11.8
+                tw = typeset.width(last_ln, "SourceSerif-Semi", 9.8)
                 pw = typeset.width(str(label), "Inter-Bold", 7.8)
                 if x + 34 + tw < x + w - pw - 10:
                     c.saveState()
                     c.setStrokeColor(spec.RULE)
                     c.setLineWidth(0.5)
                     c.setDash(0.7, 3.2)
-                    c.line(x + 34 + tw, y - 9.2, x + w - pw - 8, y - 9.2)
+                    c.line(x + 34 + tw, last_y + 2.6, x + w - pw - 8, last_y + 2.6)
                     c.restoreState()
-                T(c, x + w, y - 12.0, str(label), "Inter-Bold", 7.8, br["dark"], 0, "right")
-                y -= 20
+                T(c, x + w, last_y, str(label), "Inter-Bold", 7.8, br["dark"], 0, "right")
+                y = row_top - rh
+                if links_list is not None and target_phys:
+                    links_list.append((cur_p0, x, row_top, x + w, y, target_phys))
             else:
-                T(c, x + 10, y - 10.5, title, "SourceSerif", 9.0, spec.INK_SOFT)
-                T(c, x + w, y - 10.5, str(label), "Inter-Semi", 7.5, spec.INK_MUTE, 0, "right")
-                y -= 15.5
+                T(c, x + 10, y - 10.2, plain(title), "SourceSerif", 9.0, spec.INK_SOFT)
+                pw = typeset.width(str(label), "Inter-Semi", 7.5)
+                tw = typeset.width(plain(title), "SourceSerif", 9.0)
+                if x + 16 + tw < x + w - pw - 10:
+                    c.saveState()
+                    c.setStrokeColor(spec.RULE_SOFT)
+                    c.setLineWidth(0.4)
+                    c.setDash(0.6, 3.4)
+                    c.line(x + 16 + tw, y - 7.8, x + w - pw - 8, y - 7.8)
+                    c.restoreState()
+                T(c, x + w, y - 10.2, str(label), "Inter-Semi", 7.5, spec.INK_MUTE, 0, "right")
+                y = row_top - rh
+                if links_list is not None and target_phys:
+                    links_list.append((cur_p0, x, row_top, x + w, y, target_phys))
 
     def min_split(self):
         return 54
 
     def split(self, w, avail):
-        hs = [self._row_h(e) for e in self.entries]
+        hs = [self._row_h(e, w) for e in self.entries]
         used, cut = 0, 0
-        for h in hs:
+        for i, h in enumerate(hs):
             if used + h > avail:
+                break
+            # Avoid stranding a branch header alone at the bottom of a TOC page
+            if self.entries[i][0] == "branch" and i + 1 < len(hs) and (used + h + hs[i + 1] > avail):
                 break
             used += h
             cut += 1
@@ -119,8 +166,10 @@ class ContentsFlow(Flow):
         return ContentsFlow(self.entries[:cut]), ContentsFlow(self.entries[cut:])
 
 
-def _title_page(bk):
+def _title_page(bk, reg=None):
     bk.new_page("plain")
+    if reg is not None:
+        reg.record("front_meta", 0, "Title page", bk.page_label, "Number")
     c = bk.c
     c.saveState()
     c.setFillColor(spec.CREAM)
@@ -128,7 +177,7 @@ def _title_page(bk):
     c.restoreState()
 
     L, R = 60, spec.PAGE_W - 60
-    _golden_spiral_motif(c, R - 230, 80, 220, 250, spec.GOLD_DEEP, 0.20)
+    _golden_spiral_motif(c, R - 230, 80, 220, 250, spec.GOLD_DEEP, 0.20, bg_col=spec.CREAM)
 
     c.saveState()
     c.setStrokeColor(spec.GOLD)
@@ -174,8 +223,10 @@ def _title_page(bk):
       "Inter-Semi", 6.5, spec.INK_MUTE, 1.6)
 
 
-def _copyright_page(bk):
+def _copyright_page(bk, reg=None):
     bk.new_page("plain")
+    if reg is not None:
+        reg.record("front_meta", 0, "Copyright and credits", bk.page_label, "Number")
     p = Pager(bk, default_wide=True)
     p.add(Heading("Publication & Rights", "Copyright and Credits"))
     p.add(Body(f"**{spec.BOOK_TITLE}** \u2014 **{spec.BOOK_EDITION}** (MYP Level {spec.BOOK_LEVEL})", space_before=4))
@@ -213,7 +264,7 @@ def _how_to_use(bk, reg):
     p = Pager(bk, default_wide=True)
     p.add(Heading("Student & Teacher Guide", "How to Use This Book"))
     p.add(Body(f"Welcome to **{spec.BOOK_TITLE} ({spec.BOOK_EDITION})**! This flagship coursebook "
-               "combines deep conceptual inquiry with over **1,500 graded, visual, and exam-ready "
+               "combines deep conceptual inquiry with over **2,400 graded, visual, and exam-ready "
                "problems** so that you understand *why* every mathematical principle works and "
                "develop effortless fluency."))
 
@@ -225,7 +276,7 @@ def _how_to_use(bk, reg):
             ["02", "Before You Start", "Diagnostic warm-up linking directly to earlier chapters and prior books in the MYP 1\u20135 series."],
             ["03", "Explore", "Guided discovery investigation where you uncover the mathematical pattern before formal naming."],
             ["04", "Learn (6+ Worked Examples)", "Crystal-clear explanations, *Why It Works* proofs, *Did You Know?* notes, and **6+ graded Worked Examples**, each followed by a *Try It Yourself* drill."],
-            ["05", "Practice (Core/Dev/Chal/Mixed)", "**25+ Core**, **20+ Developing**, **15+ Challenge**, and **20+ Mixed Practice** questions\u2014with **over 40% visual figures and tables**."],
+            ["05", "Practice (Core/Dev/Chal/Mixed)", "**25+ Core**, **20+ Developing**, **15+ Challenge**, and **20+ Mixed Practice** questions\u2014with **over 65% visual figures and tables**."],
             ["06", "Mispractice (8 Items)", "*Spot the Mistake* cards diagnosing authentic student misconceptions line by line."],
             ["07", "Applications (10+ Questions)", "Contextual real-world problem solving plus links across Sciences, Design, Humanities, and Arts."],
             ["08", "ATL & Community Engagement", "Explicit IB Approaches to Learning strategies and Service as Action / Community Engagement projects."],
@@ -257,8 +308,8 @@ def _how_to_use(bk, reg):
 
 
 def build_front(bk, reg):
-    _title_page(bk)
-    _copyright_page(bk)
+    _title_page(bk, reg)
+    _copyright_page(bk, reg)
     _how_to_use(bk, reg)
 
     bk.part_label = "Front Matter \u00b7 Contents"

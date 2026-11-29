@@ -32,7 +32,7 @@ SPEC = {
         "Interpret **Pearson's `r`**, fit least-squares regression `y = a + bx` through **`(x\u0304, y\u0304)`**, analyse **residuals `e = y - y\u0302`**, and critique extrapolation/causation.",
         "**`[EXTENDED]`** Standardise observations via **`z = (x - \u03bc)/\u03c3`** and model bell-shaped populations with **`X \u223c N(\u03bc, \u03c3^2)` (`68\u201395\u201399.7%` rule)**.",
     ],
-    "prior": "MYP 4 Chapter 11 (Stratified sampling, Tukey outlier fences, histograms & cumulative frequency)",
+    "prior": "MYP 4 Chapter 13 (Stratified sampling, Tukey outlier fences, histograms & cumulative frequency)",
     "warmup_diag": lambda c, x, y, w, h: D.scatter_plot(c, x, y, w, h, pts=((1, 2.3), (2, 3.8), (3, 5.1), (4, 6.9), (5, 8.2), (6, 9.7)), fit=(0.8, 1.5), xlab="x", ylab="y"),
     "warmup_diag_h": 58,
     "explore": {
@@ -243,7 +243,7 @@ SPEC = {
         "Why is plotting residuals `e_i = y_i - y\u0302_i` often more revealing than staring at the original scatter plot?",
         "How does `N(\u03bc, \u03c3^2)` explain why a seemingly modest shift in global mean temperature triggers dramatic surges in tail extremes?",
         "Why must every Criterion D statistics report distinguish **correlation** from **causation**?",
-        "Next in Chapter 11: **Bayes Trees, Reliability Networks, Permutations `^nP_r`, Combinations `^nC_r` & the Binomial Distribution**!",
+        "Next in Chapter 15: **Bayes Trees, Reliability Networks, Permutations `^nP_r`, Combinations `^nC_r` & the Binomial Distribution**!",
     ],
 }
 

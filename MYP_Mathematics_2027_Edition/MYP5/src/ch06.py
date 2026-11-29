@@ -28,7 +28,7 @@ SPEC = {
         "**`[EXTENDED]`** Apply the **Horizontal Line Test** to determine one-to-one invertibility and restrict domains of quadratics (`x \u2265 h`).",
         "**`[EXTENDED]`** Derive `f^{-1}(x)` for linear, rational, exponential/logarithmic, and domain-restricted quadratic functions, using `Dom(f^{-1}) = Ran(f)` and reflection in `y = x`.",
     ],
-    "prior": "MYP 4 Chapter 5 (Function notation, domain, range & modulus) & MYP 5 Chapter 2 (`e^x` and `ln x` as inverses)",
+    "prior": "MYP 4 Chapter 7 (Function notation, domain, range & modulus) & MYP 5 Chapter 3 (`e^x` and `ln x` as inverses)",
     "warmup_diag": lambda c, x, y, w, h: D.linear_graph(c, x, y, w, h, xlim=(-5, 6), ylim=(-5, 6), lines=((2.0, -2.0, "y = f(x)"), (0.5, 1.0, "y = f^-1(x)"), (1.0, 0.0, "y = x"))),
     "warmup_diag_h": 58,
     "explore": {
@@ -210,7 +210,7 @@ SPEC = {
         "Why does setting the input bracket `b(x - h)` equal to the old `x_0` clarify every horizontal transformation instantly?",
         "Why must encryption functions in cybersecurity ALWAYS be one-to-one (`bijective`) on their message domain?",
         "How did `Dom(f^{-1}) = Ran(f)` rescue the minus sign in `3 - \u221a(x - 2)`?",
-        "Next in Chapter 5: summing finite and **infinite** sequences—**Series, Sigma `\u03a3` Notation, `S_\u221e`, and Annuities**!",
+        "Next in Chapter 7: **Number Sequences: Arithmetic, Quadratic, Geometric & Financial Recurrences**!",
     ],
 }
 

@@ -188,7 +188,7 @@ SPEC = {
         "Why does substituting a quick test number like `x = 2` catch almost every illegal cancellation mistake instantly?",
         "How are expanding and factorising two directions along the exact same area model?",
         "Why is forgetting `+ 1` in `5x + 5 = 5(x + 1)` so easy unless you re-expand to check?",
-        "How will clearing fraction denominators help us solve multi-step equations and inequalities in Chapter 5?",
+        "How will clearing fraction denominators help us solve multi-step equations and inequalities in Chapter 6?",
     ],
 }
 

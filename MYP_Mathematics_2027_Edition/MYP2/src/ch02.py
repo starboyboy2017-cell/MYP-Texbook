@@ -17,7 +17,7 @@ SPEC = {
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (transfer across linear & area scales) & Communication (scale notation)",
     "intro": (
-        "Building directly on MYP 1 Chapter 6's two-part ratios, MYP 2 opens by extending proportional "
+        "Building directly on MYP 1 Chapter 6's two-part ratios, Chapter 2 extends proportional "
         "reasoning to three-part and chained ratios (`A : B` combined with `B : C`), algebraic proportions "
         "`a/b = c/d`, and `1 : n` topographic maps and architectural blueprints\u2014including the crucial "
         "discovery that scaling lengths by `n` scales areas by `n^2` and volumes by `n^3`."
@@ -199,7 +199,7 @@ SPEC = {
         "Why does squaring the linear scale factor (`n^2`) surprise people when estimating paint, turf, or flood area from a blueprint?",
         "Where did drawing a bar model clarify a share-difference problem faster than guessing equations?",
         "How do cartographers choose between `1 : 2,500` street plans and `1 : 1,000,000` aviation charts?",
-        "How will linear scaling connect to rates and direct proportion `y = kx` in Chapter 2?",
+        "How will linear scaling connect to rates and direct proportion `y = kx` in Chapter 3?",
     ],
 }
 

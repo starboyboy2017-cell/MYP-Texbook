@@ -17,7 +17,7 @@ SPEC = {
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (orthogonal N/E components & 3D dihedral slices) & Self-management (guard digits!)",
     "intro": (
-        "Building on MYP 3 Chapter 10's single right-triangle `SOH-CAH-TOA`, Chapter 11 tackles **coupled "
+        "Building on MYP 3 Chapter 11's single right-triangle `SOH-CAH-TOA`, Chapter 11 tackles **coupled "
         "two-triangle elevation/depression systems** (`inaccessible mountain bases`), **multi-leg bearing courses** "
         "resolved into North/South and East/West components, **Pythagorean trigonometric identities**, and "
         "**`[EXTENDED]` 3D trigonometry**—distinguishing **line–plane inclination angles** from **plane–plane "
@@ -29,7 +29,7 @@ SPEC = {
         "Prove and apply the fundamental acute identities `tan \u03b8 \u2261 sin \u03b8 / cos \u03b8` and `sin^2\u03b8 + cos^2\u03b8 \u2261 1`.",
         "**`[EXTENDED]`** Calculate **line–plane angles** and **dihedral angles between two planes** (`sloping pyramid face vs base`).",
     ],
-    "prior": "MYP 3 Chapters 9 & 10 (3D Pythagoras, `SOH-CAH-TOA`, exact surds & single-triangle elevation)",
+    "prior": "MYP 3 Chapters 10 & 11 (3D Pythagoras, `SOH-CAH-TOA`, exact surds & single-triangle elevation)",
     "warmup_diag": lambda c, x, y, w, h: D.mensuration_shape(c, x, y, w, h, kind="cuboid", dims=("12 cm", "9 cm", "8 cm")),
     "warmup_diag_h": 60,
     "explore": {
@@ -211,8 +211,8 @@ SPEC = {
     "reflections": [
         "Why did traversing diagonally across a `20\u00b0` slope tame the incline down to `8\u00b0`?",
         "How did resolving bearings into `(East, North)` save us from drawing complicated obtuse triangles?",
-        "Next in Chapter 10: **Circular Arcs, Sectors, Chord Segments, Cones, Spheres & 3D Frustums**!",
-        "And in MYP 5 Chapter 8, we unlock non-right scalene triangles directly via the **Sine & Cosine Rules**!",
+        "Next in Chapter 12: **Circular Arcs, Sectors, Chord Segments, Cones, Spheres & 3D Frustums**!",
+        "And in MYP 5 Chapter 11, we unlock non-right scalene triangles directly via the **Sine & Cosine Rules**!",
     ],
 }
 

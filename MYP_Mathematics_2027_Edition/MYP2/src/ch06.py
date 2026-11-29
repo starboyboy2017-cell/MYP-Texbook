@@ -27,7 +27,7 @@ SPEC = {
         "Represent inequalities on number lines using open circles (`<, >`) and closed circles (`\u2264, \u2265`).",
         "Solve linear and double inequalities (`a < mx + c \u2264 b`), reversing the inequality sign whenever multiplying or dividing by a negative number.",
     ],
-    "prior": "MYP 1 Chapter 8 (Two-step inverse balance) and MYP 2 Chapter 4 (Algebraic fractions & brackets)",
+    "prior": "MYP 1 Chapter 8 (Two-step inverse balance) and MYP 2 Chapter 5 (Algebraic fractions & brackets)",
     "warmup_diag": lambda c, x, y, w, h: D.balance_scale(c, x, y, w, h, left_lbl="5x + 3", right_lbl="2x + 18"),
     "warmup_diag_h": 60,
     "explore": {
@@ -212,7 +212,7 @@ SPEC = {
         "Why does testing one single number inside your shaded ray (`x = 0` or `x = 10`) immediately verify whether your inequality points the right way?",
         "Why must safety limits (`n \u2264 24.8` people) round **down** to `24` even though `24.8` rounds to `25` to nearest integer?",
         "How is changing the subject of `y = mx + c` to `x = (y - c)/m` inverting a function machine?",
-        "How do two-variable equations `y = mx + c` become straight lines across the plane in Chapter 6?",
+        "How do two-variable equations `y = mx + c` become straight lines across the plane in Chapter 7?",
     ],
 }
 

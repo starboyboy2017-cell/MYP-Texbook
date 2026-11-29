@@ -1,13 +1,20 @@
 {
   "level": 1,
-  "pages": 507,
+  "pages": 505,
   "min_pages": 460,
   "chapters": 14,
   "total_questions": 2588,
-  "visual_questions": 1739,
-  "visual_pct": 67.2,
-  "docx_paragraphs": 5825,
-  "docx_tables": 885,
+  "visual_questions": 1741,
+  "visual_pct": 67.3,
+  "print_pdf_mb": 4.02,
+  "screen_pdf_mb": 3.04,
+  "docx_mb": 2.27,
+  "docx_xml_mb": 6.73,
+  "chapter_docx_count": 15,
+  "pdf_bookmarks": 207,
+  "clickable_toc_links": 25,
+  "docx_paragraphs": 6774,
+  "docx_tables": 537,
   "chapter_stats": [
     {
       "chapter": 1,
@@ -35,14 +42,14 @@
       "title": "Factors, Multiples and Prime Factorisation",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 59.1
+      "visual_pct": 55.7
     },
     {
       "chapter": 5,
       "title": "Fractions, Decimals and Rational Operations",
       "worked_examples": 7,
       "questions": 180,
-      "visual_pct": 52.8
+      "visual_pct": 52.2
     },
     {
       "chapter": 6,
@@ -56,28 +63,28 @@
       "title": "Patterns, Flowcharts, Sequences and Generalisation",
       "worked_examples": 7,
       "questions": 180,
-      "visual_pct": 73.3
+      "visual_pct": 72.8
     },
     {
       "chapter": 8,
       "title": "Algebraic Expressions, Equations and Formulae",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 66.5
+      "visual_pct": 65.9
     },
     {
       "chapter": 9,
       "title": "Angles, Polygons and Geometric Constructions",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 72.2
+      "visual_pct": 71.6
     },
     {
       "chapter": 10,
       "title": "Perimeter, Area, 3D Solids, Nets, Surface Area and Volume",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 93.2
+      "visual_pct": 92.6
     },
     {
       "chapter": 11,
@@ -98,19 +105,18 @@
       "title": "Data Management, Averages, Pictograms and Line Graphs",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 80.1
+      "visual_pct": 79.5
     },
     {
       "chapter": 14,
       "title": "Chance, Sample Spaces and Introductory Probability",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 64.2
+      "visual_pct": 72.2
     }
   ],
   "errors": [],
   "warnings": [],
   "passed": true,
-  "pdf_mb": 4.01,
-  "docx_mb": 2.12
+  "pdf_mb": 3.04
 }

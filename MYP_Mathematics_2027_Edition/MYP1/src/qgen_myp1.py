@@ -7,12 +7,16 @@ from helpers import q
 CITIES = [
     "Porto-Novo", "Nairobi", "Quito", "Osaka", "Geneva", "Singapore", "Accra", "Lima",
     "Montreal", "Auckland", "Helsinki", "Cairo", "Kigali", "Lisbon", "Bogota", "Seoul",
-    "Dakar", "Jakarta", "Prague", "dublin".capitalize(), "Amman", "Tunis", "Santiago", "Hanoi",
+    "Dakar", "Jakarta", "Prague", "Dublin", "Amman", "Tunis", "Santiago", "Hanoi",
+    "Tallinn", "Bergen", "Lyon", "Perth", "Zurich", "Valletta", "Ottawa", "kampala".capitalize(),
+    "Lusaka", "Muscat", "Reykjavik", "Suva", "Gaborone",
 ]
 NAMES = [
     "Amina", "Kofi", "Mateo", "Yuki", "Lina", "Tariq", "Zuri", "Noah",
     "Mei", "Lucas", "Priya", "Idris", "Elena", "Samir", "Chloe", "Kwame",
-    "Sofia", "malik".capitalize(), "Hana", "Diego", "Nadia", "Ethan", "fatima".capitalize(), "Leo",
+    "Sofia", "Malik", "Hana", "Diego", "Nadia", "Ethan", "Fatima", "Leo",
+    "Asha", "omar".capitalize(), "Clara", "Rohan", "Sora", "Tendai", "Eva", "Kenji",
+    "Zainab", "hugo".capitalize(), "Ananya", "Darius", "Leila", "felix".capitalize(), "Mina", "jaime".capitalize(), "Noor",
 ]
 
 
@@ -50,6 +54,7 @@ def _fmt_frac(fr):
 
 def _ch01_item(k, marks=None):
     variant = k % 10
+    k = (k // 10) * 131 + variant * 17 + 7
     city = CITIES[k % len(CITIES)]
     name = NAMES[(k * 3) % len(NAMES)]
     if variant == 0:
@@ -60,9 +65,9 @@ def _ch01_item(k, marks=None):
         val = d3 * 1000 + d2 * 100 + d1 * 10 + d0
         exp_str = f"{d3}\u00d710^3 + {d2}\u00d710^2 + {d1}\u00d710^1 + {d0}\u00d710^0"
         qd = q(
-            f"Read the base-10 place-value abacus recorded at the {city} census desk (Item #{k}) and write the number both in standard numerals and in expanded power-of-ten form.",
-            diag_fn=D.abacus_base10, diag_h=64,
-            diag_kwargs={"digits": (d3, d2, d1, d0), "title": f"ABACUS REGISTER #{k}"},
+            f"Read the base-10 positional place-value chart recorded by {name} at the {city} census desk and write the number both in standard numerals and in expanded power-of-ten form.",
+            diag_fn=D.place_value_chart, diag_h=64,
+            diag_kwargs={"digits": (d3, d2, d1, d0), "title": "POSITIONAL PLACE-VALUE REGISTER"},
             marks=marks,
         )
         return qd, f"`{val:,}` = `{exp_str}`", f"Read thousands `{d3}`, hundreds `{d2}`, tens `{d1}`, ones `{d0}` \u2192 `{val:,}` (`{exp_str}`)."
@@ -75,7 +80,7 @@ def _ch01_item(k, marks=None):
         val = round(float(s_num), 2)
         ans = f"{val:.2f}"
         qd = q(
-            f"A laboratory balance in {city} displays `{s_num} g` for Sample #{k}. Round this mass to `2` decimal places and state the place value of the digit `{t2}`.",
+            f"A laboratory balance in {city} displays `{s_num} g`. Round this mass to `2` decimal places and state the place value of the digit `{t2}`.",
             diag_fn=D.bounds_interval, diag_h=56,
             diag_kwargs={"center": ans, "lo": f"{val - 0.005:.3f}", "hi": f"{val + 0.005:.3f}", "unit": "g"},
             marks=marks,
@@ -89,7 +94,7 @@ def _ch01_item(k, marks=None):
         rb = round(b, -1)
         est = ra * rb
         qd = q(
-            f"{name} orders `{b}` solar study lamps at `${a}` each for {city} Community School (Order #{k}). Round each number to `1` significant figure to estimate the bill, then compute the exact cost.",
+            f"{name} orders `{b}` solar study lamps at `${a}` each for {city} Community School. Round each number to `1` significant figure to estimate the bill, then compute the exact cost.",
             marks=marks,
         )
         return qd, f"Estimate `${est:,}`; Exact `${exact:,}`", f"1 s.f. rounding gives `{ra} \u00d7 {rb} = ${est:,}` [M1]; exact product `{a} \u00d7 {b} = ${exact:,}` [A1]."
@@ -98,7 +103,7 @@ def _ch01_item(k, marks=None):
         m_val = int(round(km_val * 1000))
         cm_val = m_val * 100
         qd = q(
-            f"Convert a cycling trail segment of `{km_val} km` near {city} (Segment #{k}) into metres (`m`) and into centimetres (`cm`).",
+            f"Convert a cycling trail segment of `{km_val} km` near {city} into metres (`m`) and into centimetres (`cm`).",
             table_data=(["Unit", "Conversion Factor", "Trail Segment Value"], [["Kilometres", "\u00d7 1", f"{km_val} km"], ["Metres", "\u00d7 1,000", "? m"], ["Centimetres", "\u00d7 100,000", "? cm"]]),
             marks=marks,
         )
@@ -114,7 +119,7 @@ def _ch01_item(k, marks=None):
         dep_s = f"{dep_h:02d}:{dep_m:02d}"
         arr_s = f"{arr_h:02d}:{arr_m:02d}"
         qd = q(
-            f"Express Train #{k} departs {city} Central at `{dep_s}` (24-hour clock) and travels for `{dur_h} hours {dur_m} minutes`. Find its scheduled arrival time in 24-hour format.",
+            f"An express train departs {city} Central at `{dep_s}` (24-hour clock) and travels for `{dur_h} hours {dur_m} minutes`. Find its scheduled arrival time in 24-hour format.",
             marks=marks,
         )
         return qd, f"`{arr_s}`", f"Add minutes: `{dep_m} + {dur_m} = {dep_m + dur_m}` min (`{(dep_m+dur_m)//60}` h `{(dep_m+dur_m)%60}` min). Add hours: `{dep_h} + {dur_h} + {(dep_m+dur_m)//60} = {arr_h:02d}:{arr_m:02d}`."
@@ -122,7 +127,7 @@ def _ch01_item(k, marks=None):
         n_mil = (k * 17 + 34) * 1000 + ((k * 9) % 900 + 100)
         r_10k = round(n_mil, -4)
         qd = q(
-            f"The annual rainwater harvest in {city} Basin #{k} is `{n_mil:,}` litres. Round this quantity to the nearest `10,000` litres and write the rounded value in words.",
+            f"The annual rainwater harvest in the {city} reservoir basin is `{n_mil:,}` litres. Round this quantity to the nearest `10,000` litres and write the rounded value in words.",
             marks=marks,
         )
         return qd, f"`{r_10k:,}` litres", f"Inspect the thousands digit of `{n_mil:,}`; rounding to the nearest `10,000` yields `{r_10k:,}` litres."
@@ -131,7 +136,7 @@ def _ch01_item(k, marks=None):
         p_a = base_v + 2
         p_b = base_v + 7
         qd = q(
-            f"Identify the values marked `A` and `B` on the calibrated decimal/integer scale below (Scale #{k}) and calculate their midpoint `(A + B) \u00f7 2`.",
+            f"Identify the values marked `A` and `B` on the calibrated scale from `{base_v}` to `{base_v + 10}` below and calculate their midpoint `(A + B) \u00f7 2`.",
             diag_fn=D.number_line, diag_h=54,
             diag_kwargs={"vmin": base_v, "vmax": base_v + 10, "step": 1, "marks": ((p_a, "A"), (p_b, "B"))},
             marks=marks,
@@ -144,7 +149,7 @@ def _ch01_item(k, marks=None):
         tot_g = g_per * packs
         tot_kg = tot_g / 1000
         qd = q(
-            f"{name} packs `{packs}` grain pouches of `{g_per} g` each into Crate #{k}. Express the total net mass in kilograms (`kg`) as an exact decimal.",
+            f"{name} packs `{packs}` grain pouches of `{g_per} g` each into a shipping crate. Express the total net mass in kilograms (`kg`) as an exact decimal.",
             marks=marks,
         )
         return qd, f"`{tot_kg:.3f} kg`".rstrip("0").rstrip(".") + (" kg" if False else ""), f"`{packs} \u00d7 {g_per} = {tot_g:,} g`; divide by `1,000` \u2192 `{tot_g/1000:g} kg`."
@@ -154,7 +159,7 @@ def _ch01_item(k, marks=None):
         d_list = [f"{b}.0{k%7+2}", f"{b}.{k%7+2}0", f"{b}.0{k%7+1}9", f"{b}.{k%7+1}9"]
         vals = sorted(d_list, key=float)
         qd = q(
-            f"Arrange the four timing measurements (Trial #{k}) in ascending order from smallest to largest: `{', '.join(d_list)}`.",
+            f"Arrange the four timing measurements in ascending order from smallest to largest: `{', '.join(d_list)}`.",
             marks=marks,
         )
         return qd, "`" + " < ".join(vals) + "`", f"Align decimal places to thousandths and compare left-to-right: `{' < '.join(vals)}`."
@@ -163,7 +168,7 @@ def _ch01_item(k, marks=None):
     ones = 11 + (k * 3) % 47
     tot = 60 * sixties + ones
     qd = q(
-        f"In Babylonian base-60 positional notation, Tablet #{k} shows `{sixties}` in the sixties place (`60^1`) and `{ones}` in the units place (`60^0`). Convert this value into modern base-10 numerals.",
+        f"In Babylonian base-60 positional notation, a clay tablet in {city} Museum shows `{sixties}` in the sixties place (`60^1`) and `{ones}` in the units place (`60^0`). Convert this value into modern base-10 numerals.",
         table_data=(["Place (`60^1`)", "Place (`60^0`)", "Base-10 Equivalent"], [[str(sixties), str(ones), "?"]]),
         marks=marks,
     )
@@ -172,6 +177,7 @@ def _ch01_item(k, marks=None):
 
 def _ch02_item(k, marks=None):
     variant = k % 10
+    k = (k // 10) * 131 + variant * 17 + 7
     city = CITIES[k % len(CITIES)]
     if variant == 0:
         pos = (k % 7) + 2
@@ -180,9 +186,9 @@ def _ch02_item(k, marks=None):
             neg += 2
         res = pos - neg
         qd = q(
-            f"Write the addition calculation modelled by the signed integer counters in Tray #{k} and find the resulting integer after cancelling all zero pairs.",
+            f"Write the addition calculation modelled by `+{pos}` positive and `-{neg}` negative counters in the tray below and find the resulting integer after cancelling all zero pairs.",
             diag_fn=D.integer_chips, diag_h=62,
-            diag_kwargs={"pos": pos, "neg": neg, "caption": f"Tray #{k}: +{pos} and -{neg}"},
+            diag_kwargs={"pos": pos, "neg": neg, "caption": f"Zero-pair model: +{pos} and -{neg}"},
             marks=marks,
         )
         return qd, f"`(+{pos}) + (-{neg}) = {res}`", f"`{min(pos, neg)}` zero pairs cancel to `0`, leaving `{res}`."
@@ -191,7 +197,7 @@ def _ch02_item(k, marks=None):
         jump = (k * 2) % 9 + 3
         end = start + jump
         qd = q(
-            f"Starting at `{start}` on Number Line #{k}, apply the directed jump `+{jump}` and state the landing coordinate.",
+            f"Starting at `{start}` on the number line, apply the directed jump `+{jump}` and state the landing coordinate.",
             diag_fn=D.number_line, diag_h=58,
             diag_kwargs={"vmin": -9, "vmax": 9, "step": 2, "marks": ((start, "Start"), (end, "End")), "jumps": ((start, end, f"+{jump}"),)},
             marks=marks,
@@ -202,7 +208,7 @@ def _ch02_item(k, marks=None):
         b = -(((k * 5) % 13) + 2)
         res = a - b
         qd = q(
-            f"Evaluate `{a} - ({b})` (Item #{k}) by rewriting subtraction of a negative integer as addition of its additive inverse.",
+            f"Evaluate `{a} - ({b})` by rewriting subtraction of a negative integer as addition of its additive inverse.",
             marks=marks,
         )
         return qd, f"`{res}`", f"Subtracting `{b}` adds `{-b}`: `{a} + {-b} = {res}`."
@@ -211,8 +217,8 @@ def _ch02_item(k, marks=None):
         t_noon = ((k * 3) % 14) + 4 + 0.5 * ((k + 1) % 2)
         rise = t_noon - t_night
         qd = q(
-            f"At {city} Alpine Station #{k}, the midnight temperature was `{t_night:g}\u00b0C` and the noon temperature was `+{t_noon:g}\u00b0C`. Calculate the temperature rise from midnight to noon.",
-            table_data=(["Station", "Midnight (\u00b0C)", "Noon (\u00b0C)", "Change (\u00b0C)"], [[f"{city} #{k}", f"{t_night:g}", f"+{t_noon:g}", "?"]]),
+            f"At the {city} alpine weather station, the midnight temperature was `{t_night:g}\u00b0C` and the noon temperature was `+{t_noon:g}\u00b0C`. Calculate the temperature rise from midnight to noon.",
+            table_data=(["Station", "Midnight (\u00b0C)", "Noon (\u00b0C)", "Change (\u00b0C)"], [[f"{city} Station", f"{t_night:g}", f"+{t_noon:g}", "?"]]),
             marks=marks,
         )
         return qd, f"`+{rise:g}\u00b0C`", f"`T_{{noon}} - T_{{night}} = {t_noon:g} - ({t_night:g}) = {t_noon:g} + {-t_night:g} = +{rise:g}\u00b0C`."
@@ -222,7 +228,7 @@ def _ch02_item(k, marks=None):
         c_val = -((k % 5) + 2)
         prod = a * b * c_val
         qd = q(
-            f"Calculate the signed product `({a}) \u00d7 ({b}) \u00d7 ({c_val})` (Set #{k}), justifying the sign of your final answer.",
+            f"Calculate the signed product `({a}) \u00d7 ({b}) \u00d7 ({c_val})`, justifying the sign of your final answer.",
             marks=marks,
         )
         return qd, f"`{prod}`", f"`({a}) \u00d7 ({b}) = {a*b}` (negative \u00d7 positive = negative); `({a*b}) \u00d7 ({c_val}) = {prod}` (two negatives give positive)."
@@ -232,7 +238,7 @@ def _ch02_item(k, marks=None):
         num = q_ans * div
         res = num // div
         qd = q(
-            f"Evaluate `{num} \u00f7 ({div}) - {k % 7 + 2}` (Expression #{k}), following the order of operations carefully.",
+            f"Evaluate `{num} \u00f7 ({div}) - {k % 7 + 2}`, following the order of operations carefully.",
             marks=marks,
         )
         final = res - (k % 7 + 2)
@@ -242,7 +248,7 @@ def _ch02_item(k, marks=None):
         elev_b = 85 + (k * 7) % 260
         diff = elev_b - elev_a
         qd = q(
-            f"Submersible Probe #{k} ascends from `{elev_a} m` (below sea level) to a drone dock at `+{elev_b} m`. Find the total vertical change in metres.",
+            f"A submersible research probe ascends from `{elev_a} m` (below sea level) to a drone dock at `+{elev_b} m`. Find the total vertical change in metres.",
             marks=marks,
         )
         return qd, f"`{diff} m`", f"Vertical change `= +{elev_b} - ({elev_a}) = {elev_b} + {-elev_a} = {diff} m`."
@@ -251,7 +257,7 @@ def _ch02_item(k, marks=None):
         y = (k % 6) + 2
         val = x * x - 3 * x * y
         qd = q(
-            f"Given `x = {x}` and `y = {y}` (Pair #{k}), evaluate `x^2 - 3xy` showing each signed substitution step.",
+            f"Given `x = {x}` and `y = {y}`, evaluate `x^2 - 3xy` showing each signed substitution step.",
             marks=marks,
         )
         return qd, f"`{val}`", f"`x^2 = ({x})^2 = {x*x}`; `-3xy = -3({x})({y}) = {-3*x*y}`; sum `= {x*x} + {-3*x*y} = {val}`."
@@ -260,7 +266,7 @@ def _ch02_item(k, marks=None):
         b = round(2.5 + 0.4 * ((k * 2) % 8), 1)
         res = round(a - b, 1)
         qd = q(
-            f"Calculate `{a} - {b}` on a decimal number line (Item #{k}) and state whether the result lies to the left or right of `{int(a) - 2}`.",
+            f"Calculate `{a} - {b}` on a decimal number line and state whether the result lies to the left or right of `{int(a) - 2}`.",
             diag_fn=D.number_line, diag_h=54,
             diag_kwargs={"vmin": -8, "vmax": 4, "step": 2, "marks": ((a, f"{a}"), (res, "Ans"))},
             marks=marks,
@@ -273,7 +279,7 @@ def _ch02_item(k, marks=None):
     wd = 95 + 15 * ((k * 3) % 7)
     fin = bal0 + dep - wd
     qd = q(
-        f"Cooperative Account #{k} in {city} opens at `${bal0}`, receives a deposit of `+${dep}`, and pays an invoice of `-${wd}`. Find the closing directed balance.",
+        f"A cooperative account in {city} opens at `${bal0}`, receives a deposit of `+${dep}`, and pays an invoice of `-${wd}`. Find the closing directed balance.",
         table_data=(["Opening", "Deposit", "Invoice", "Closing Balance"], [[f"${bal0}", f"+${dep}", f"-${wd}", "?"]]),
         marks=marks,
     )
@@ -282,12 +288,13 @@ def _ch02_item(k, marks=None):
 
 def _ch03_item(k, marks=None):
     variant = k % 10
+    k = (k // 10) * 131 + variant * 17 + 7
     if variant == 0:
         n = (k % 5) + 2
         sq = n * n
         cb = n * n * n
         qd = q(
-            f"Using the geometric square and cube array for `n = {n}` (Model #{k}, multiplier `+{k%4 + 1}`), evaluate `{n}^2 + {n}^3 + {k%4 + 1}`.",
+            f"Using the geometric square and cube array for `n = {n}` with additive offset `+{k%4 + 1}`, evaluate `{n}^2 + {n}^3 + {k%4 + 1}`.",
             diag_fn=D.power_visual, diag_h=62,
             diag_kwargs={"n": n, "show_cube": True},
             marks=marks,
@@ -301,7 +308,7 @@ def _ch03_item(k, marks=None):
         e3 = (k % 3) + 1
         res_e = e1 + e2 - e3
         qd = q(
-            f"Simplify `({base}^{e1} \u00d7 {base}^{e2}) \u00f7 {base}^{e3}` (Index Set #{k}), leaving your answer in index form `{base}^k`.",
+            f"Simplify `({base}^{e1} \u00d7 {base}^{e2}) \u00f7 {base}^{e3}`, leaving your answer in index form `{base}^k`.",
             table_data=(["Base", "Numerator Product", "Divisor", "Simplified Index Form"], [[str(base), f"{base}^{e1} \u00d7 {base}^{e2}", f"{base}^{e3}", "?"]]),
             marks=marks,
         )
@@ -311,7 +318,7 @@ def _ch03_item(k, marks=None):
         m = (k % 4) + 2
         n = ((k * 2) % 3) + 2
         qd = q(
-            f"Apply the power-of-a-power law and zero-exponent law to simplify `({base}^{m})^{n} + ({k + 7})^0` (Item #{k}) as `a^p + 1`.",
+            f"Apply the power-of-a-power law and zero-exponent law to simplify `({base}^{m})^{n} + ({k + 7})^0` as `a^p + 1`.",
             marks=marks,
         )
         return qd, f"`{base}^{m*n} + 1`", f"`({base}^{m})^{n} = {base}^{{{m}\u00d7{n}}} = {base}^{m*n}` and `({k+7})^0 = 1`."
@@ -320,7 +327,7 @@ def _ch03_item(k, marks=None):
         c1 = (k % 5) + 2
         val = s1 + c1
         qd = q(
-            f"Evaluate `\u221a{s1*s1} + \u221b{c1**3}` (Root Pair #{k}) without a calculator.",
+            f"Evaluate `\u221a{s1*s1} + \u221b{c1**3}` without a calculator.",
             marks=marks,
         )
         return qd, f"`{val}`", f"`\u221a{s1*s1} = {s1}` and `\u221b{c1**3} = {c1}`, so `{s1} + {c1} = {val}`."
@@ -329,7 +336,7 @@ def _ch03_item(k, marks=None):
         m = (k % 10) + 3
         non_sq = m * m + (k % (2 * m - 1)) + 1
         qd = q(
-            f"Locate `\u221a{non_sq}` between two consecutive integers `m` and `m + 1` on Number Line #{k}, and state which integer it is closer to.",
+            f"Locate `\u221a{non_sq}` between two consecutive integers `m` and `m + 1` on the number line, and state which integer it is closer to.",
             diag_fn=D.number_line, diag_h=54,
             diag_kwargs={"vmin": m - 1, "vmax": m + 2, "step": 1, "marks": ((math.sqrt(non_sq), f"\u221a{non_sq}"),)},
             marks=marks,
@@ -342,7 +349,7 @@ def _ch03_item(k, marks=None):
         c_v = (k % 5) + 2
         res = a * (b ** 2 + c_v) - 2 ** 3
         qd = q(
-            f"Evaluate `{a} \u00d7 ({b}^2 + {c_v}) - 2^3` (BIDMAS Drill #{k}), showing every stage of the hierarchy of operations.",
+            f"Evaluate `{a} \u00d7 ({b}^2 + {c_v}) - 2^3`, showing every stage of the hierarchy of operations.",
             marks=marks,
         )
         return qd, f"`{res}`", f"Brackets & powers first: `{b}^2 + {c_v} = {b*b + c_v}` and `2^3 = 8`; multiply `{a} \u00d7 {b*b+c_v} = {a*(b*b+c_v)}`; subtract `8` \u2192 `{res}`."
@@ -357,7 +364,7 @@ def _ch03_item(k, marks=None):
         num_exact = s_base ** 2 + b_add
         ans = num_exact // den
         qd = q(
-            f"Treat the fraction bar as a grouping symbol to calculate `({s_base}^2 + {b_add}) / {den}` (Item #{k}).",
+            f"Treat the fraction bar as a grouping symbol to calculate `({s_base}^2 + {b_add}) / {den}`.",
             marks=marks,
         )
         return qd, f"`{ans}`", f"Numerator `{s_base}^2 + {b_add} = {s_base**2} + {b_add} = {num_exact}`; divide by `{den}` \u2192 `{ans}`."
@@ -367,7 +374,7 @@ def _ch03_item(k, marks=None):
         p_odd = 3
         val = (neg_b ** p_even) + (neg_b ** p_odd)
         qd = q(
-            f"Distinguish brackets carefully to evaluate `({neg_b})^2 + ({neg_b})^3 + {k % 9}` (Signed Power #{k}).",
+            f"Distinguish brackets carefully to evaluate `({neg_b})^2 + ({neg_b})^3 + {k % 9}`.",
             marks=marks,
         )
         tot = val + (k % 9)
@@ -377,7 +384,7 @@ def _ch03_item(k, marks=None):
         mult = [2, 3][k % 2]
         cells = mult ** gen
         qd = q(
-            f"In Culture Dish #{k}, a single cell divides into `{mult}` daughter cells every hour. How many cells exist after `{gen}` hours? Represent both as a power and as a whole number.",
+            f"In a laboratory culture dish, a single cell divides into `{mult}` daughter cells every hour. How many cells exist after `{gen}` hours? Represent both as a power and as a whole number.",
             table_data=(["Hour `t`", "0", "1", "2", f"{gen}"], [["Cell Count", "1", str(mult), str(mult**2), "?"]]),
             marks=marks,
         )
@@ -386,7 +393,7 @@ def _ch03_item(k, marks=None):
     area = side * side
     perim = 4 * side
     qd = q(
-        f"A square courtyard tile (Design #{k}) has area `{area} cm^2`. Find its side length `\u221a{area}` and its perimeter.",
+        f"A square courtyard tile has area `{area} cm^2`. Find its side length `\u221a{area}` and its perimeter.",
         diag_fn=D.power_visual, diag_h=58,
         diag_kwargs={"n": min(5, side), "show_cube": False},
         marks=marks,
@@ -396,6 +403,7 @@ def _ch03_item(k, marks=None):
 
 def _ch04_item(k, marks=None):
     variant = k % 10
+    k = (k // 10) * 131 + variant * 17 + 7
     p_choices = [(6, 10, (2, 3), (2, 5)), (6, 14, (2, 3), (2, 7)), (9, 10, (3, 3), (2, 5)),
                  (4, 15, (2, 2), (3, 5)), (6, 15, (2, 3), (3, 5)), (8, 9, (2, 4), (3, 3)),
                  (10, 14, (2, 5), (2, 7)), (12, 15, (3, 4), (3, 5))]
@@ -405,7 +413,7 @@ def _ch04_item(k, marks=None):
         root = b1 * b2 * scale
         pf_s = _fmt_pf(root)
         qd = q(
-            f"Complete the prime factorisation of `{root}` (Factor Tree #{k}), writing your final answer in canonical index form.",
+            f"Complete the prime factorisation of `{root}`, writing your final answer in canonical index form.",
             diag_fn=D.factor_tree, diag_h=68,
             diag_kwargs={"root": b1 * b2, "pair1": (b1, b2), "leaves": (lv1, lv2)},
             marks=marks,
@@ -419,7 +427,7 @@ def _ch04_item(k, marks=None):
         g = math.gcd(a, b)
         l = (a * b) // g
         qd = q(
-            f"Use a prime-factor Venn diagram (Pair #{k}) to find both `HCF({a}, {b})` and `LCM({a}, {b})`, and verify that `HCF \u00d7 LCM = {a} \u00d7 {b}`.",
+            f"Use a prime-factor Venn diagram to find both `HCF({a}, {b})` and `LCM({a}, {b})`, and verify that `HCF \u00d7 LCM = {a} \u00d7 {b}`.",
             diag_fn=D.venn2, diag_h=68,
             diag_kwargs={"label_a": f"{a}", "label_b": f"{b}", "only_a": str(a // g), "both": str(g), "only_b": str(b // g), "outside": "1", "u_label": "Primes"},
             marks=marks,
@@ -433,7 +441,7 @@ def _ch04_item(k, marks=None):
         div3 = (n_val % 3 == 0)
         div9 = (n_val % 9 == 0)
         qd = q(
-            f"Without performing long division, test whether `{n_val}` (Serial #{k}) is divisible by `3` and whether it is divisible by `9`, justifying via its digit sum.",
+            f"Without performing long division, test whether `{n_val}` is divisible by `3` and whether it is divisible by `9`, justifying via its digit sum.",
             marks=marks,
         )
         ans = f"Digit sum `= {s_dig}`: div by 3 is `{'Yes' if div3 else 'No'}`, div by 9 is `{'Yes' if div9 else 'No'}`"
@@ -443,7 +451,7 @@ def _ch04_item(k, marks=None):
         t2 = 9 + 3 * ((k * 2) % 6)
         lcm_v = (t1 * t2) // math.gcd(t1, t2)
         qd = q(
-            f"Two coastal beacons at Harbour #{k} flash every `{t1}` seconds and every `{t2}` seconds respectively. If they flash together at `08:00:00`, after how many seconds will they next flash simultaneously?",
+            f"Two coastal beacons at a coastal harbour flash every `{t1}` seconds and every `{t2}` seconds respectively. If they flash together at `08:00:00`, after how many seconds will they next flash simultaneously?",
             marks=marks,
         )
         return qd, f"`{lcm_v}` seconds", f"`LCM({t1}, {t2}) = ({t1} \u00d7 {t2}) / HCF({t1},{t2}) = {lcm_v}` seconds."
@@ -453,7 +461,7 @@ def _ch04_item(k, marks=None):
         hcf_v = math.gcd(w, ln)
         tiles = (w // hcf_v) * (ln // hcf_v)
         qd = q(
-            f"A rectangular solar panel frame (#{k}) measures `{w} cm` by `{ln} cm` and is tiled completely with identical largest-possible square cells without cutting. Find the side length of each square cell and the total number of cells.",
+            f"A rectangular solar panel frame measures `{w} cm` by `{ln} cm` and is tiled completely with identical largest-possible square cells without cutting. Find the side length of each square cell and the total number of cells.",
             table_data=(["Frame Width", "Frame Length", "Max Square Side (`HCF`)", "Total Cells"], [[f"{w} cm", f"{ln} cm", "? cm", "?"]]),
             marks=marks,
         )
@@ -468,7 +476,7 @@ def _ch04_item(k, marks=None):
                 mult *= p_f
         root = int(math.isqrt(n_val * mult))
         qd = q(
-            f"Use prime factorisation to find the smallest positive integer `m` such that `{n_val} \u00d7 m` (Puzzle #{k}) is a perfect square, and state `\u221a({n_val}m)`.",
+            f"Use prime factorisation to find the smallest positive integer `m` such that `{n_val} \u00d7 m` is a perfect square, and state `\u221a({n_val}m)`.",
             marks=marks,
         )
         return qd, f"`m = {mult}`, `\u221a({n_val}m) = {root}`", f"`{n_val} = {_fmt_pf(n_val)}`. Pair all odd exponents by multiplying by `m = {mult}` \u2192 `{n_val*mult} = {root}^2`."
@@ -477,7 +485,7 @@ def _ch04_item(k, marks=None):
         hi = lo + 10
         primes = [x for x in range(lo, hi + 1) if all(x % d != 0 for d in range(2, int(math.isqrt(x)) + 1))]
         qd = q(
-            f"List all prime numbers in the closed interval `[{lo}, {hi}]` (Sieve Window #{k}) and calculate their sum.",
+            f"List all prime numbers in the closed interval `[{lo}, {hi}]` and calculate their sum.",
             marks=marks,
         )
         p_str = ", ".join(map(str, primes)) if primes else "None"
@@ -488,7 +496,7 @@ def _ch04_item(k, marks=None):
     for e in pf.values():
         num_div *= (e + 1)
     qd = q(
-        f"Express `{n_f}` (Number #{k}) in prime-power form and determine the total number of positive factors of `{n_f}`.",
+        f"Express `{n_f}` in prime-power form and determine the total number of positive factors of `{n_f}`.",
         marks=marks,
     )
     return qd, f"`{_fmt_pf(n_f)}`; `{num_div}` factors", f"`{n_f} = {_fmt_pf(n_f)}`; divisor count `= " + " \u00d7 ".join(f"({e}+1)" for e in pf.values()) + f" = {num_div}`."
@@ -496,13 +504,14 @@ def _ch04_item(k, marks=None):
 
 def _ch05_item(k, marks=None):
     variant = k % 10
+    k = (k // 10) * 131 + variant * 17 + 7
     dens = [3, 4, 5, 6, 8, 9, 10, 12]
     if variant == 0:
         d = dens[k % 6]
         num = (k % (d - 1)) + 1
         mult = (k % 3) + 2
         qd = q(
-            f"Inspect the aligned fraction strips (Diagram #{k}) showing `{num}/{d}` and an equivalent fraction partitioned `/{d*mult}`, then calculate `{num}/{d} + 1/{d*mult}` in simplest form.",
+            f"Inspect the aligned fraction strips showing `{num}/{d}` and an equivalent fraction partitioned `/{d*mult}`, then calculate `{num}/{d} + 1/{d*mult}` in simplest form.",
             diag_fn=D.fraction_strip, diag_h=60,
             diag_kwargs={"rows": ((num, d, f"{num}/{d}"), (num * mult, d * mult, f"{num*mult}/{d*mult}"))},
             marks=marks,
@@ -516,7 +525,7 @@ def _ch05_item(k, marks=None):
         b_n = ((k * 2) % (b_d - 1)) + 1
         res = Fraction(a_n, a_d) * Fraction(b_n, b_d)
         qd = q(
-            f"Use the rectangular area-overlap grid (Model #{k}) to find the product `({a_n}/{a_d}) \u00d7 ({b_n}/{b_d})` in lowest terms.",
+            f"Use the rectangular area-overlap grid to find the product `({a_n}/{a_d}) \u00d7 ({b_n}/{b_d})` in lowest terms.",
             diag_fn=D.fraction_grid, diag_h=66,
             diag_kwargs={"a": (a_n, a_d), "b": (b_n, b_d)},
             marks=marks,
@@ -527,7 +536,7 @@ def _ch05_item(k, marks=None):
         f2 = Fraction(((k * 3) % 4) + 1, [5, 6, 9, 10][(k + 1) % 4])
         res = f1 + f2
         qd = q(
-            f"Calculate `{_fmt_frac(f1)} + {_fmt_frac(f2)}` (Sum #{k}), expressing your answer as a simplified fraction.",
+            f"Calculate `{_fmt_frac(f1)} + {_fmt_frac(f2)}`, expressing your answer as a simplified fraction.",
             diag_fn=D.fraction_strip, diag_h=56,
             diag_kwargs={"rows": ((min(f1.numerator, f1.denominator), f1.denominator, _fmt_frac(f1)), (min(f2.numerator, f2.denominator), f2.denominator, _fmt_frac(f2)))},
             marks=marks,
@@ -543,7 +552,7 @@ def _ch05_item(k, marks=None):
             f1 += 2
         res = f1 - f2
         qd = q(
-            f"Evaluate the mixed-number difference `{f1.numerator//4} {f1.numerator%4}/4 - {f2.numerator//6} {f2.numerator%6}/6` (Item #{k}), giving your answer in simplest form.",
+            f"Evaluate the mixed-number difference `{f1.numerator//4} {f1.numerator%4}/4 - {f2.numerator//6} {f2.numerator%6}/6`, giving your answer in simplest form.",
             marks=marks,
         )
         return qd, f"`{_fmt_frac(res)}`", f"Convert to improper fractions: `{_fmt_frac(f1)} - {_fmt_frac(f2)} = {_fmt_frac(res)}`."
@@ -552,7 +561,7 @@ def _ch05_item(k, marks=None):
         f2 = Fraction(((k * 2) % 5) + 2, [4, 7, 8, 10][(k + 2) % 4])
         res = f1 / f2
         qd = q(
-            f"Divide `{_fmt_frac(f1)} \u00f7 {_fmt_frac(f2)}` (Quotient #{k}) by multiplying by the reciprocal, and simplify fully.",
+            f"Divide `{_fmt_frac(f1)} \u00f7 {_fmt_frac(f2)}` by multiplying by the reciprocal, and simplify fully.",
             marks=marks,
         )
         return qd, f"`{_fmt_frac(res)}`", f"Multiply by reciprocal `{f2.denominator}/{f2.numerator}`: `({_fmt_frac(f1)}) \u00d7 ({f2.denominator}/{f2.numerator}) = {_fmt_frac(res)}`."
@@ -563,7 +572,7 @@ def _ch05_item(k, marks=None):
         pf = _prime_factors_dict(fr.denominator)
         terminates = set(pf.keys()).issubset({2, 5})
         qd = q(
-            f"Simplify `{num}/{den}` (Fraction #{k}) and use the prime factors of its simplified denominator to prove whether its decimal expansion terminates or recurs.",
+            f"Simplify `{num}/{den}` and use the prime factors of its simplified denominator to prove whether its decimal expansion terminates or recurs.",
             marks=marks,
         )
         verdict = "Terminates" if terminates else "Recurs"
@@ -574,7 +583,7 @@ def _ch05_item(k, marks=None):
         f_b = Fraction(2, 5) if (tot % 5 == 0) else Fraction(1, 6)
         rem = (1 - f_a - f_b) * tot
         qd = q(
-            f"A community orchard in {CITIES[k % len(CITIES)]} harvests `{tot} kg` of mangoes (Batch #{k}). `{_fmt_frac(f_a)}` goes to school lunches and `{_fmt_frac(f_b)}` is dried. How many kilograms remain for market sale?",
+            f"A community orchard in {CITIES[k % len(CITIES)]} harvests `{tot} kg` of mangoes. `{_fmt_frac(f_a)}` goes to school lunches and `{_fmt_frac(f_b)}` is dried. How many kilograms remain for market sale?",
             diag_fn=D.bar_model, diag_h=56,
             diag_kwargs={"parts": ((f"{_fmt_frac(f_a)}", 3), (f"{_fmt_frac(f_b)}", 2), ("Market ?", 3)), "total_lbl": f"Total = {tot} kg"},
             marks=marks,
@@ -585,7 +594,7 @@ def _ch05_item(k, marks=None):
         b = round(0.4 + 0.2 * ((k * 3) % 7), 1)
         prod = round(a * b, 4)
         qd = q(
-            f"Compute the exact decimal product `{a} \u00d7 {b}` (Item #{k}) without a calculator.",
+            f"Compute the exact decimal product `{a} \u00d7 {b}` without a calculator.",
             marks=marks,
         )
         return qd, f"`{prod:g}`", f"Multiply integers `{int(round(a*100))} \u00d7 {int(round(b*10))} = {int(round(a*b*1000))}`, then place `3` decimal digits \u2192 `{prod:g}`."
@@ -595,7 +604,7 @@ def _ch05_item(k, marks=None):
         div = round(0.2 * ((k % 4) + 2), 1)
         dividend = round(q_exact * div, 2)
         qd = q(
-            f"Rewrite `{dividend:g} \u00f7 {div:g}` (Division #{k}) with an integer divisor by scaling numerator and denominator by `10`, then state the exact quotient.",
+            f"Rewrite `{dividend:g} \u00f7 {div:g}` with an integer divisor by scaling numerator and denominator by `10`, then state the exact quotient.",
             marks=marks,
         )
         return qd, f"`{q_exact:g}`", f"Multiply both by `10`: `{dividend*10:g} \u00f7 {int(round(div*10))} = {q_exact:g}`."
@@ -604,7 +613,7 @@ def _ch05_item(k, marks=None):
     f2 = Fraction((k % 4) + 3, 4)
     mid = (f1 + f2) / 2
     qd = q(
-        f"Points `P = {_fmt_frac(f1)}` and `Q = {_fmt_frac(f2)}` are plotted on Number Line #{k}. Find the exact fraction halfway between `P` and `Q`.",
+        f"Points `P = {_fmt_frac(f1)}` and `Q = {_fmt_frac(f2)}` are plotted on the number line. Find the exact fraction halfway between `P` and `Q`.",
         diag_fn=D.number_line, diag_h=54,
         diag_kwargs={"vmin": 0, "vmax": 2, "step": 1, "marks": ((float(f1), "P"), (float(f2), "Q"))},
         marks=marks,
@@ -614,6 +623,7 @@ def _ch05_item(k, marks=None):
 
 def _ch06_item(k, marks=None):
     variant = k % 10
+    k = (k // 10) * 131 + variant * 17 + 7
     city = CITIES[k % len(CITIES)]
     if variant == 0:
         r1 = (k % 4) + 2
@@ -624,7 +634,7 @@ def _ch06_item(k, marks=None):
         tot = (r1 + r2) * unit_v
         s1, s2 = r1 * unit_v, r2 * unit_v
         qd = q(
-            f"Divide `${tot}` between Project Alpha and Project Beta in the ratio `{r1} : {r2}` using Bar Model #{k}.",
+            f"Divide `${tot}` between Project Alpha and Project Beta in the ratio `{r1} : {r2}` using the bar model below.",
             diag_fn=D.bar_model, diag_h=58,
             diag_kwargs={"parts": ((f"{r1} parts", r1), (f"{r2} parts", r2)), "total_lbl": f"Total = ${tot}"},
             marks=marks,
@@ -635,7 +645,7 @@ def _ch06_item(k, marks=None):
         qty = 40 * ((k % 9) + 2)
         val = Fraction(pct * qty, 100)
         qd = q(
-            f"Calculate `{pct}%` of `{qty} L` of purified water in Tank #{k}, and express `{pct}%` as a simplified fraction.",
+            f"Calculate `{pct}%` of `{qty} L` of purified water in a storage tank, and express `{pct}%` as a simplified fraction.",
             diag_fn=D.fraction_strip, diag_h=54,
             diag_kwargs={"rows": ((pct // 5, 20, f"{pct}%"),)},
             marks=marks,
@@ -650,7 +660,7 @@ def _ch06_item(k, marks=None):
         new_v = orig * mult
         word = "increased" if inc else "discounted"
         qd = q(
-            f"A scientific calculator priced at `${orig}` in {city} Store #{k} is {word} by `{pct}%`. State the single decimal multiplier and compute the new price.",
+            f"A scientific calculator priced at `${orig}` in a {city} electronics store is {word} by `{pct}%`. State the single decimal multiplier and compute the new price.",
             marks=marks,
         )
         return qd, f"Multiplier `{float(mult):.2f}`; `${_fmt_frac(new_v)}`", f"Multiplier `= 1 {'+' if inc else '-'} {pct}/100 = {float(mult):.2f}`; `${orig} \u00d7 {float(mult):.2f} = ${_fmt_frac(new_v)}`."
@@ -660,7 +670,7 @@ def _ch06_item(k, marks=None):
         num = (k * 3) % (den - 3) + 3
         pct = Fraction(num * 100, den)
         qd = q(
-            f"In Eco-Audit #{k}, `{num}` out of `{den}` classrooms achieved zero plastic waste. Express this proportion as a simplified fraction, a decimal, and a percentage.",
+            f"In a school sustainability audit, `{num}` out of `{den}` classrooms achieved zero plastic waste. Express this proportion as a simplified fraction, a decimal, and a percentage.",
             table_data=(["Fraction", "Decimal", "Percentage"], [[f"{num}/{den} = ?", "?", "? %"]]),
             marks=marks,
         )
@@ -671,7 +681,7 @@ def _ch06_item(k, marks=None):
         a, b = g * ((k % 4) + 2), g * (((k * 2) % 5) + 3)
         gg = math.gcd(a, b)
         qd = q(
-            f"Simplify the ratio `{a} : {b}` (Mixture #{k}) to its simplest integer form.",
+            f"Simplify the ratio `{a} : {b}` to its simplest integer form.",
             marks=marks,
         )
         return qd, f"`{a//gg} : {b//gg}`", f"Divide both parts by `HCF({a}, {b}) = {gg}` \u2192 `{a//gg} : {b//gg}`."
@@ -682,7 +692,7 @@ def _ch06_item(k, marks=None):
         serv1 = serv0 + (k % 5) + 2
         flour1 = (flour0 // serv0) * serv1
         qd = q(
-            f"A bakery recipe in {city} (Card #{k}) uses `{flour0} g` of millet flour for `{serv0}` loaves. Using the unitary method, find the flour required for `{serv1}` loaves.",
+            f"A bakery recipe in {city} uses `{flour0} g` of millet flour for `{serv0}` loaves. Using the unitary method, find the flour required for `{serv1}` loaves.",
             marks=marks,
         )
         return qd, f"`{flour1} g`", f"`1` loaf uses `{flour0} \u00f7 {serv0} = {flour0//serv0} g`; `{serv1}` loaves use `{serv1} \u00d7 {flour0//serv0} = {flour1} g`."
@@ -694,7 +704,7 @@ def _ch06_item(k, marks=None):
         s1 = p1 * one_part
         s2 = p2 * one_part
         qd = q(
-            f"Bronze Alloy #{k} mixes copper and tin in the ratio `{p1} : {p2}`. If `{s1} g` of copper is used, find the mass of tin required and the total mass of the alloy.",
+            f"A bronze alloy casting mixes copper and tin in the ratio `{p1} : {p2}`. If `{s1} g` of copper is used, find the mass of tin required and the total mass of the alloy.",
             diag_fn=D.bar_model, diag_h=56,
             diag_kwargs={"parts": ((f"Cu: {p1}p = {s1}g", p1), (f"Sn: {p2}p = ?", p2)), "total_lbl": "Total alloy = ?"},
             marks=marks,
@@ -707,7 +717,7 @@ def _ch06_item(k, marks=None):
         new_v = old_v + diff
         pct_c = Fraction(diff * 100, old_v)
         qd = q(
-            f"Ridership on {city} Tram Line #{k} rose from `{old_v}` to `{new_v}` passengers per hour. Calculate the percentage increase.",
+            f"Ridership on the {city} tramway rose from `{old_v}` to `{new_v}` passengers per hour. Calculate the percentage increase.",
             marks=marks,
         )
         return qd, f"`{float(pct_c):g}%`", f"Increase `= {new_v} - {old_v} = {diff}`; percentage increase `= ({diff}/{old_v}) \u00d7 100% = {float(pct_c):g}%`."
@@ -718,7 +728,7 @@ def _ch06_item(k, marks=None):
         m_in_cm = m_v * 100
         gg = math.gcd(cm_v, m_in_cm)
         qd = q(
-            f"Write the scale comparison `{cm_v} cm : {m_v} m` (Plan #{k}) as a unit-free ratio in simplest integer form.",
+            f"Write the scale comparison `{cm_v} cm : {m_v} m` as a unit-free ratio in simplest integer form.",
             marks=marks,
         )
         return qd, f"`{cm_v//gg} : {m_in_cm//gg}`", f"Convert `{m_v} m = {m_in_cm} cm` \u2192 `{cm_v} : {m_in_cm}`; divide by `{gg}` \u2192 `{cm_v//gg} : {m_in_cm//gg}`."
@@ -726,7 +736,7 @@ def _ch06_item(k, marks=None):
     pct = [15, 20, 25, 30, 35, 40][k % 6]
     deg = Fraction(pct * 360, 100)
     qd = q(
-        f"In Budget Pie Chart #{k}, renewable energy receives `{pct}%` of total funding. Calculate the exact sector angle (in degrees) representing this share.",
+        f"In a {city} municipal budget pie chart, renewable energy receives `{pct}%` of total funding. Calculate the exact sector angle (in degrees) representing this share.",
         diag_fn=D.pie_chart, diag_h=64,
         diag_kwargs={"slices": (("Solar", int(deg)), ("Other", 360 - int(deg)))},
         marks=marks,
@@ -736,6 +746,7 @@ def _ch06_item(k, marks=None):
 
 def _ch07_item(k, marks=None):
     variant = k % 10
+    k = (k // 10) * 131 + variant * 17 + 7
     if variant in (0, 1):
         base = (k % 4) + 1
         add = ((k * 2) % 5) + 2
@@ -744,9 +755,9 @@ def _ch07_item(k, marks=None):
         c_const = base - add
         rule = f"{add}n {'+' if c_const >= 0 else '-'} {abs(c_const)}" if c_const != 0 else f"{add}n"
         qd = q(
-            f"Study Growing Tile Pattern #{k} (`Stage 1 = {base}`, adding `{add}` tiles per stage). Find the algebraic `n`-th term formula `u_n` and calculate the number of tiles in Stage `{n_ask}`.",
+            f"Study the growing tile pattern (`Stage 1 = {base}`, adding `{add}` tiles per stage). Find the algebraic `n`-th term formula `u_n` and calculate the number of tiles in Stage `{n_ask}`.",
             diag_fn=D.tile_pattern, diag_h=62,
-            diag_kwargs={"base": base, "add": add, "stages": 3, "title": f"P#{k} S"},
+            diag_kwargs={"base": base, "add": add, "stages": 3, "title": "Stage "},
             marks=marks,
         )
         return qd, f"`u_n = {rule}`; `u_{{{n_ask}}} = {u_ask}`", f"Common difference `d = {add}`, first term `u_1 = {base}` \u2192 `u_n = {base} + {add}(n-1) = {rule}`; for `n = {n_ask}`, `u_{{{n_ask}}} = {u_ask}`."
@@ -758,7 +769,7 @@ def _ch07_item(k, marks=None):
         op2_s = f"+ {c_v}" if c_v >= 0 else f"- {abs(c_v)}"
         expr_s = f"{m}x {op2_s}" if c_v != 0 else f"{m}x"
         qd = q(
-            f"Two-Step Function Machine #{k} multiplies an input `x` by `{m}` and then applies `{op2_s}`. State the algebraic output for `x`, evaluate the output when `x = {inp_v}`, and find the input that produces `{out_v + 2*m}`.",
+            f"A two-step function machine multiplies an input `x` by `{m}` and then applies `{op2_s}`. State the algebraic output for `x`, evaluate the output when `x = {inp_v}`, and find the input that produces `{out_v + 2*m}`.",
             diag_fn=D.func_machine, diag_h=54,
             diag_kwargs={"op1": f"\u00d7 {m}", "op2": op2_s, "inp": "x", "out": expr_s},
             marks=marks,
@@ -773,7 +784,7 @@ def _ch07_item(k, marks=None):
         n_zero_check = (u1 // abs(d)) + 2
         u_n_val = u1 + (n_zero_check - 1) * d
         qd = q(
-            f"Find the `n`-th term of the decreasing arithmetic sequence `{terms[0]}, {terms[1]}, {terms[2]}, {terms[3]}, \u2026` (Sequence #{k}) and calculate term `u_{{{n_zero_check}}}`.",
+            f"Find the `n`-th term of the decreasing arithmetic sequence `{terms[0]}, {terms[1]}, {terms[2]}, {terms[3]}, \u2026` and calculate term `u_{{{n_zero_check}}}`.",
             table_data=(["Position `n`", "1", "2", "3", "4", str(n_zero_check)], [["Term `u_n`", str(terms[0]), str(terms[1]), str(terms[2]), str(terms[3]), "?"]]),
             marks=marks,
         )
@@ -786,7 +797,7 @@ def _ch07_item(k, marks=None):
         n_true = 14 + (k % 12)
         target = a * n_true + b if good else a * n_true + b + 1
         qd = q(
-            f"A linear sequence (Set #{k}) has `n`-th term `u_n = {a}n + {b}`. Determine algebraically whether `{target}` is a term of this sequence, justifying your decision.",
+            f"A linear sequence has `n`-th term `u_n = {a}n + {b}`. Determine algebraically whether `{target}` is a term of this sequence, justifying your decision.",
             marks=marks,
         )
         if good:
@@ -797,7 +808,7 @@ def _ch07_item(k, marks=None):
         n_v = 8 + (k % 13)
         t_v = n_v * (n_v + 1) // 2
         qd = q(
-            f"The triangular numbers `T_n = 1, 3, 6, 10, \u2026` satisfy `T_n = n(n + 1)/2`. Calculate `T_{{{n_v}}}` and verify that `T_{{{n_v}}} + T_{{{n_v + 1}}} = ({n_v + 1})^2` (Item #{k}).",
+            f"The triangular numbers `T_n = 1, 3, 6, 10, \u2026` satisfy `T_n = n(n + 1)/2`. Calculate `T_{{{n_v}}}` and verify that `T_{{{n_v}}} + T_{{{n_v + 1}}} = ({n_v + 1})^2`.",
             marks=marks,
         )
         t_next = (n_v + 1) * (n_v + 2) // 2
@@ -810,7 +821,7 @@ def _ch07_item(k, marks=None):
         for _ in range(5):
             seq.append(seq[-1] + seq[-2])
         qd = q(
-            f"In Lucas-type Sequence #{k}, each term from the third onwards equals the sum of the two preceding terms: `{seq[0]}, {seq[1]}, {seq[2]}, {seq[3]}, \u2026`. Find the `6`th and `7`th terms.",
+            f"In a Lucas-type additive sequence, each term from the third onwards equals the sum of the two preceding terms: `{seq[0]}, {seq[1]}, {seq[2]}, {seq[3]}, \u2026`. Find the `6`th and `7`th terms.",
             marks=marks,
         )
         return qd, f"`u_6 = {seq[5]}`, `u_7 = {seq[6]}`", f"`u_5 = {seq[2]}+{seq[3]} = {seq[4]}`; `u_6 = {seq[3]}+{seq[4]} = {seq[5]}`; `u_7 = {seq[4]}+{seq[5]} = {seq[6]}`."
@@ -820,7 +831,7 @@ def _ch07_item(k, marks=None):
         lbl = f"y = {m}x {'+' if c_v >= 0 else '-'} {abs(c_v)}" if c_v != 0 else f"y = {m}x"
         pts = [(n_i, m * n_i + c_v, f"n={n_i}") for n_i in (1, 2, 3)]
         qd = q(
-            f"Plot and interpret the sequence points `(n, u_n)` for `u_n = {m}n {'+' if c_v>=0 else '-'} {abs(c_v)}` shown on Graph #{k}. Find `u_{{12}}` and explain why the points are collinear.",
+            f"Plot and interpret the sequence points `(n, u_n)` for `u_n = {m}n {'+' if c_v>=0 else '-'} {abs(c_v)}` shown on the coordinate grid. Find `u_{{12}}` and explain why the points are collinear.",
             diag_fn=D.linear_graph, diag_h=68,
             diag_kwargs={"xlim": (0, 5), "ylim": (-2, 14), "lines": ((m, c_v, lbl),), "points": pts},
             marks=marks,
@@ -833,7 +844,7 @@ def _ch07_item(k, marks=None):
     n_t = 5 + (k % 3)
     val = a0 * (r ** (n_t - 1))
     qd = q(
-        f"Describe the term-to-term multiplier of the geometric pattern `{a0}, {a0*r}, {a0*r*r}, \u2026` (Pattern #{k}) and calculate its `{n_t}`-th term.",
+        f"Describe the term-to-term multiplier of the geometric pattern `{a0}, {a0*r}, {a0*r*r}, \u2026` and calculate its `{n_t}`-th term.",
         marks=marks,
     )
     return qd, f"Multiply by `{r}`; `u_{{{n_t}}} = {val}`", f"Common ratio `r = {r}`; `u_{{{n_t}}} = {a0} \u00d7 {r}^{n_t - 1} = {val}`."
@@ -841,13 +852,14 @@ def _ch07_item(k, marks=None):
 
 def _ch08_item(k, marks=None):
     variant = k % 10
+    k = (k // 10) * 131 + variant * 17 + 7
     if variant in (0, 1):
         a = (k % 5) + 2
         x_sol = (k % 9) + 2
         b = ((k * 3) % 8) + 1
         rhs = a * x_sol + b
         qd = q(
-            f"Balance Scale #{k} models the linear equation `{a}x + {b} = {rhs}` in equilibrium. Solve for `x` by applying inverse operations to both pans and verify by substitution.",
+            f"The two-pan balance scale below models the linear equation `{a}x + {b} = {rhs}` in equilibrium. Solve for `x` by applying inverse operations to both pans and verify by substitution.",
             diag_fn=D.balance_scale, diag_h=62,
             diag_kwargs={"left_lbl": f"{a}x + {b}", "right_lbl": f"{rhs}"},
             marks=marks,
@@ -859,7 +871,7 @@ def _ch08_item(k, marks=None):
         sign = "+" if k % 2 == 0 else "-"
         c_term = coef * k_in if sign == "+" else -coef * k_in
         qd = q(
-            f"Use Area Model #{k} to expand `{coef}(x {sign} {k_in})` and then evaluate your expanded expression when `x = {(k % 5) + 4}`.",
+            f"Use the rectangular area model below to expand `{coef}(x {sign} {k_in})` and then evaluate your expanded expression when `x = {(k % 5) + 4}`.",
             diag_fn=D.area_brackets, diag_h=58,
             diag_kwargs={"top_terms": ("x", f"{sign} {k_in}"), "side_terms": (f"{coef}",), "cells": ((f"{coef}x", f"{c_term:+d}"),)},
             marks=marks,
@@ -874,7 +886,7 @@ def _ch08_item(k, marks=None):
         b1, b2 = ((k * 3) % 7) + 2, -((k % 5) + 3)
         ca, cb = a1 + a2, b1 + b2
         qd = q(
-            f"Simplify `{a1}m + {b1}n {a2:+d}m {b2:+d}n` (Expression #{k}) by collecting like terms.",
+            f"Simplify `{a1}m + {b1}n {a2:+d}m {b2:+d}n` by collecting like terms.",
             marks=marks,
         )
         res_s = f"{ca}m {'+' if cb >= 0 else '-'} {abs(cb)}n" if cb != 0 else f"{ca}m"
@@ -888,7 +900,7 @@ def _ch08_item(k, marks=None):
         cx = a + c_v
         cc = a * b - c_v * d
         qd = q(
-            f"Expand and simplify `{a}(x + {b}) + {c_v}(x - {d})` (Algebraic Sum #{k}).",
+            f"Expand and simplify `{a}(x + {b}) + {c_v}(x - {d})`.",
             marks=marks,
         )
         ans_s = f"{cx}x {'+' if cc >= 0 else '-'} {abs(cc)}" if cc != 0 else f"{cx}x"
@@ -901,7 +913,7 @@ def _ch08_item(k, marks=None):
         x_sol = b * c_v - a
         op_s = f"+ {a}" if a >= 0 else f"- {abs(a)}"
         qd = q(
-            f"Solve the equation `(x {op_s}) / {b} = {c_v}` (Equation #{k}), showing both inverse steps.",
+            f"Solve the equation `(x {op_s}) / {b} = {c_v}`, showing both inverse steps.",
             marks=marks,
         )
         return qd, f"`x = {x_sol}`", f"Multiply both sides by `{b}`: `x {op_s} = {b*c_v}`; isolate `x = {b*c_v} - ({a}) = {x_sol}`."
@@ -912,7 +924,7 @@ def _ch08_item(k, marks=None):
         t = (k % 6) + 3
         s_val = u * t + Fraction(acc * t * t, 2)
         qd = q(
-            f"Using the kinematics formula `s = ut + (1/2)at^2` (Run #{k}), calculate displacement `s` when `u = {u} m/s`, `a = {acc} m/s^2`, and `t = {t} s`.",
+            f"Using the kinematics formula `s = ut + (1/2)at^2`, calculate displacement `s` when `u = {u} m/s`, `a = {acc} m/s^2`, and `t = {t} s`.",
             table_data=(["`u (m/s)`", "`a (m/s^2)`", "`t (s)`", "`s (m)`"], [[str(u), str(acc), str(t), "?"]]),
             marks=marks,
         )
@@ -923,7 +935,7 @@ def _ch08_item(k, marks=None):
         extra = (k % 5) + 2
         perim = 2 * (x_v + (x_v + extra))
         qd = q(
-            f"Rectangle #{k} has width `w cm`, length `(w + {extra}) cm`, and perimeter `{perim} cm`. Form an algebraic equation in `w` and solve it to find both dimensions.",
+            f"A rectangle has width `w cm`, length `(w + {extra}) cm`, and perimeter `{perim} cm`. Form an algebraic equation in `w` and solve it to find both dimensions.",
             diag_fn=D.mensuration_shape, diag_h=60,
             diag_kwargs={"kind": "parallelogram", "dims": (f"w + {extra}", f"w", f"P = {perim}")},
             marks=marks,
@@ -934,7 +946,7 @@ def _ch08_item(k, marks=None):
     q_v = (k % 5) + 3
     num = p_v * p_v + 2 * q_v
     qd = q(
-        f"Substitute `p = {p_v}` and `q = {q_v}` into `E = p^2 + 2q - pq` (Set #{k}) and evaluate `E`.",
+        f"Substitute `p = {p_v}` and `q = {q_v}` into `E = p^2 + 2q - pq` and evaluate `E`.",
         marks=marks,
     )
     val = num - p_v * q_v
@@ -943,11 +955,12 @@ def _ch08_item(k, marks=None):
 
 def _ch09_item(k, marks=None):
     variant = k % 10
+    k = (k // 10) * 131 + variant * 17 + 7
     if variant == 0:
         a = 38 + (k * 7) % 105
         x_v = 180 - a
         qd = q(
-            f"Find angle `x` on the straight line in Figure #{k}, stating the exact geometric reason.",
+            f"Find angle `x` adjacent to `{a}°` on the straight line in the figure below, stating the exact geometric reason.",
             diag_fn=D.angle_figure, diag_h=62,
             diag_kwargs={"mode": "line", "labels": (f"{a}\u00b0", "x"), "split_deg": min(140, max(40, x_v))},
             marks=marks,
@@ -957,7 +970,7 @@ def _ch09_item(k, marks=None):
         a = 44 + (k * 5) % 88
         supp = 180 - a
         qd = q(
-            f"Two straight lines intersect in Figure #{k} with one angle equal to `{a}\u00b0`. Find the vertically opposite angle `x` and the adjacent obtuse/acute angle `y`.",
+            f"Two straight lines intersect in the figure below with one angle equal to `{a}\u00b0`. Find the vertically opposite angle `x` and the adjacent obtuse/acute angle `y`.",
             diag_fn=D.angle_figure, diag_h=62,
             diag_kwargs={"mode": "vert", "labels": (f"{a}\u00b0", "x")},
             marks=marks,
@@ -967,7 +980,7 @@ def _ch09_item(k, marks=None):
         a = 48 + (k * 6) % 76
         co_int = 180 - a
         qd = q(
-            f"A transversal crosses two parallel rails in Diagram #{k}, forming an interior angle of `{a}\u00b0`. Find the alternate interior angle `x` and the co-interior angle `z`, naming each parallel-line theorem.",
+            f"A transversal crosses two parallel rails in the diagram below, forming an interior angle of `{a}\u00b0`. Find the alternate interior angle `x` and the co-interior angle `z`, naming each parallel-line theorem.",
             diag_fn=D.angle_figure, diag_h=66,
             diag_kwargs={"mode": "parallel", "labels": (f"{a}\u00b0", "x")},
             marks=marks,
@@ -979,7 +992,7 @@ def _ch09_item(k, marks=None):
         ext = a1 + a2
         third = 180 - ext
         qd = q(
-            f"In Triangle #{k}, two interior angles measure `{a1}\u00b0` and `{a2}\u00b0`. Calculate the third interior angle and the exterior angle adjacent to that third vertex.",
+            f"In a triangle, two interior angles measure `{a1}\u00b0` and `{a2}\u00b0`. Calculate the third interior angle and the exterior angle adjacent to that third vertex.",
             diag_fn=D.angle_figure, diag_h=62,
             diag_kwargs={"mode": "ext_angle", "labels": (f"{a1}\u00b0", f"{a2}\u00b0", "ext")},
             marks=marks,
@@ -990,7 +1003,7 @@ def _ch09_item(k, marks=None):
         vertex = 24 + 4 * (k % 28)
         base_ang = (180 - vertex) // 2
         qd = q(
-            f"Isosceles Triangle #{k} has apex angle `{vertex}\u00b0` between its two equal sides. Find each base angle.",
+            f"An isosceles triangle has apex angle `{vertex}\u00b0` between its two equal sides. Find each base angle.",
             marks=marks,
         )
         return qd, f"`{base_ang}\u00b0`", f"Base angles are equal: `(180\u00b0 - {vertex}\u00b0) \u00f7 2 = {180 - vertex}\u00b0 \u00f7 2 = {base_ang}\u00b0`."
@@ -1000,7 +1013,7 @@ def _ch09_item(k, marks=None):
         each_int = Fraction(sum_int, n_sides)
         each_ext = Fraction(360, n_sides)
         qd = q(
-            f"For a regular `{n_sides}`-sided polygon (Polygon #{k}), calculate the sum of all interior angles, one exterior angle, and one interior angle.",
+            f"For a regular `{n_sides}`-sided polygon, calculate the sum of all interior angles, one exterior angle, and one interior angle.",
             table_data=(["Sides `n`", "Interior Sum `(n-2)\u00d7180\u00b0`", "Each Exterior", "Each Interior"], [[str(n_sides), "?", "?", "?"]]),
             marks=marks,
         )
@@ -1011,7 +1024,7 @@ def _ch09_item(k, marks=None):
         c1, c2 = 2, 3
         const = 180 - (c1 + c2) * x_v
         qd = q(
-            f"Two supplementary angles on a straight line measure `({c1}x)\u00b0` and `({c2}x {'+' if const>=0 else '-'} {abs(const)})\u00b0` (Item #{k}). Form an equation to find `x` and state both angles.",
+            f"Two supplementary angles on a straight line measure `({c1}x)\u00b0` and `({c2}x {'+' if const>=0 else '-'} {abs(const)})\u00b0`. Form an equation to find `x` and state both angles.",
             marks=marks,
         )
         return qd, f"`x = {x_v}`; angles `{c1*x_v}\u00b0` and `{180 - c1*x_v}\u00b0`", f"`{c1}x + {c2}x + ({const}) = 180 \u21d2 5x = {180 - const} \u21d2 x = {x_v}`; angles `{c1*x_v}\u00b0` and `{180 - c1*x_v}\u00b0`."
@@ -1019,7 +1032,7 @@ def _ch09_item(k, marks=None):
         seg_len = 6 + 2 * (k % 8)
         half = seg_len // 2
         qd = q(
-            f"Compass Construction #{k} shows the perpendicular bisector of segment `AB` of length `{seg_len} cm` intersecting `AB` at `M`. State `AM`, angle `PMA` (for any point `P` on the bisector), and explain why `PA = PB`.",
+            f"The compass-and-straightedge construction below shows the perpendicular bisector of segment `AB` of length `{seg_len} cm` intersecting `AB` at `M`. State `AM`, angle `PMA` (for any point `P` on the bisector), and explain why `PA = PB`.",
             diag_fn=D.compass_construction, diag_h=68,
             diag_kwargs={"kind": "bisector"},
             marks=marks,
@@ -1031,7 +1044,7 @@ def _ch09_item(k, marks=None):
     a3 = 65 + (k * 3) % 45
     a4 = 360 - (a1 + a2 + a3)
     qd = q(
-        f"Four rays meet at a point `O` (Vertex #{k}), forming angles of `{a1}\u00b0`, `{a2}\u00b0`, `{a3}\u00b0`, and `w`. Calculate `w`.",
+        f"Four rays meet at a point `O`, forming angles of `{a1}\u00b0`, `{a2}\u00b0`, `{a3}\u00b0`, and `w`. Calculate `w`.",
         marks=marks,
     )
     return qd, f"`w = {a4}\u00b0`", f"Angles around a point sum to `360\u00b0`: `w = 360\u00b0 - ({a1} + {a2} + {a3})\u00b0 = {a4}\u00b0`."
@@ -1039,6 +1052,7 @@ def _ch09_item(k, marks=None):
 
 def _ch10_item(k, marks=None):
     variant = k % 10
+    k = (k // 10) * 131 + variant * 17 + 7
     if variant in (0, 1):
         ax = -((k % 4) + 1)
         ay = (k % 3) + 1
@@ -1048,7 +1062,7 @@ def _ch10_item(k, marks=None):
         area = w * h
         perim = 2 * (w + h)
         qd = q(
-            f"Rectangle `ABCD` is plotted on the 4-quadrant Cartesian plane (Grid #{k}) with vertices `{pts_poly[0]}, {pts_poly[1]}, {pts_poly[2]}, {pts_poly[3]}`. Calculate its perimeter, area, and the coordinates of `A` after reflection in the `y`-axis.",
+            f"Rectangle `ABCD` is plotted on the 4-quadrant Cartesian plane with vertices `{pts_poly[0]}, {pts_poly[1]}, {pts_poly[2]}, {pts_poly[3]}`. Calculate its perimeter, area, and the coordinates of `A` after reflection in the `y`-axis.",
             diag_fn=D.coord_grid, diag_h=72,
             diag_kwargs={"xlim": (-5, 5), "ylim": (-4, 4), "polygon_pts": pts_poly, "points": [(ax, ay, "A"), (-ax, ay, "A'")], "mirror_axis": "y"},
             marks=marks,
@@ -1062,7 +1076,7 @@ def _ch10_item(k, marks=None):
         area = W * h1 + w1 * (H - h1)
         perim = 2 * (W + H)
         qd = q(
-            f"Calculate both the total area and the outer perimeter of the compound L-shaped courtyard (Plan #{k}) with outer width `{W} m`, outer height `{H} m`, left arm width `{w1} m`, and bottom strip height `{h1} m`.",
+            f"Calculate both the total area and the outer perimeter of the compound L-shaped courtyard with outer width `{W} m`, outer height `{H} m`, left arm width `{w1} m`, and bottom strip height `{h1} m`.",
             diag_fn=D.mensuration_shape, diag_h=68,
             diag_kwargs={"kind": "L_shape", "dims": (f"{W} m", f"{H} m", f"{w1} m", f"{h1} m")},
             marks=marks,
@@ -1075,7 +1089,7 @@ def _ch10_item(k, marks=None):
         area = base * ht
         perim = 2 * (base + sl)
         qd = q(
-            f"Parallelogram Tile #{k} has base `{base} cm`, perpendicular height `{ht} cm`, and slant side `{sl} cm`. Find its area and its perimeter, explaining clearly which length is used in each.",
+            f"A parallelogram floor tile has base `{base} cm`, perpendicular height `{ht} cm`, and slant side `{sl} cm`. Find its area and its perimeter, explaining clearly which length is used in each.",
             diag_fn=D.mensuration_shape, diag_h=62,
             diag_kwargs={"kind": "parallelogram", "dims": (f"{base} cm", f"{ht} cm", f"{sl} cm")},
             marks=marks,
@@ -1086,7 +1100,7 @@ def _ch10_item(k, marks=None):
         ht = 4 + 2 * ((k * 2) % 7)
         area = (base * ht) // 2
         qd = q(
-            f"Triangle Sail #{k} has base `{base} m` and perpendicular altitude `{ht} m`. Calculate its area.",
+            f"A triangular sail has base `{base} m` and perpendicular altitude `{ht} m`. Calculate its area.",
             diag_fn=D.mensuration_shape, diag_h=60,
             diag_kwargs={"kind": "triangle", "dims": (f"{base} m", f"{ht} m")},
             marks=marks,
@@ -1099,7 +1113,7 @@ def _ch10_item(k, marks=None):
         sa = 2 * (ln * w + ln * h + w * h)
         vol = ln * w * h
         qd = q(
-            f"A rectangular rainwater tank (Net #{k}) has length `{ln} m`, width `{w} m`, and height `{h} m`. Calculate its total external surface area and its volume (in `m^3` and litres).",
+            f"A rectangular rainwater tank has length `{ln} m`, width `{w} m`, and height `{h} m`. Calculate its total external surface area and its volume (in `m^3` and litres).",
             diag_fn=D.mensuration_shape, diag_h=64,
             diag_kwargs={"kind": "net_cuboid", "dims": (f"{ln}m", f"{w}m", f"{h}m")},
             marks=marks,
@@ -1112,7 +1126,7 @@ def _ch10_item(k, marks=None):
         cross = (b * ht) // 2
         vol = cross * length
         qd = q(
-            f"Triangular Prism Roof-Beam #{k} has a triangular cross-section of base `{b} cm` and height `{ht} cm`, extruded along a length of `{length} cm`. Find its volume.",
+            f"A triangular-prism roof beam has a triangular cross-section of base `{b} cm` and height `{ht} cm`, extruded along a length of `{length} cm`. Find its volume.",
             diag_fn=D.mensuration_shape, diag_h=64,
             diag_kwargs={"kind": "tri_prism", "dims": (f"{b} cm", f"{ht} cm", f"{length} cm")},
             marks=marks,
@@ -1127,7 +1141,7 @@ def _ch10_item(k, marks=None):
         ]
         sname, lines_s, rot_s = shapes[k % len(shapes)]
         qd = q(
-            f"For a **{sname}** (Symmetry Card #{k}, side scale `{k % 9 + 3} cm`), state the number of lines of reflection symmetry and the order of rotational symmetry.",
+            f"For a **{sname}** of side scale `{k % 29 + 3} cm`, state the number of lines of reflection symmetry and the order of rotational symmetry.",
             marks=marks,
         )
         return qd, f"`{lines_s}` lines; rotational order `{rot_s}`", f"A {sname} maps onto itself across `{lines_s}` mirror axes and `{rot_s}` times in a full `360\u00b0` turn."
@@ -1136,7 +1150,7 @@ def _ch10_item(k, marks=None):
     x2, y2 = (k % 6) + 4, -((k % 5) + 4)
     mx, my = (x1 + x2) / 2, (y1 + y2) / 2
     qd = q(
-        f"State the quadrants containing `P({x1}, {y1})` and `Q({x2}, {y2})` (Pair #{k}), and find the coordinates of their midpoint `M`.",
+        f"State the quadrants containing `P({x1}, {y1})` and `Q({x2}, {y2})`, and find the coordinates of their midpoint `M`.",
         marks=marks,
     )
     return qd, f"`P` in QII, `Q` in QIV; `M = ({mx:g}, {my:g})`", f"`P(-,+)` lies in Quadrant II, `Q(+,-)` lies in Quadrant IV; `M = (({x1}+{x2})/2, ({y1}+{y2})/2) = ({mx:g}, {my:g})`."
@@ -1144,6 +1158,7 @@ def _ch10_item(k, marks=None):
 
 def _ch11_item(k, marks=None):
     variant = k % 10
+    k = (k // 10) * 131 + variant * 17 + 7
     city = CITIES[k % len(CITIES)]
     if variant in (0, 1):
         only_a = 6 + (k % 11)
@@ -1153,7 +1168,7 @@ def _ch11_item(k, marks=None):
         tot = only_a + both + only_b + out
         union_v = only_a + both + only_b
         qd = q(
-            f"Venn Diagram #{k} summarizes `{tot}` students in {city} surveyed on Coding Club (`C`) and Robotics (`R`). Find `n(C)`, `n(C \u2229 R)`, `n(C \u222a R)`, and `n((C \u222a R)')`.",
+            f"The Venn diagram below summarizes `{tot}` students in {city} surveyed on Coding Club (`C`) and Robotics (`R`). Find `n(C)`, `n(C \u2229 R)`, `n(C \u222a R)`, and `n((C \u222a R)')`.",
             diag_fn=D.venn2, diag_h=68,
             diag_kwargs={"label_a": "C", "label_b": "R", "only_a": str(only_a), "both": str(both), "only_b": str(only_b), "outside": str(out), "u_label": f"U ({tot})"},
             marks=marks,
@@ -1167,7 +1182,7 @@ def _ch11_item(k, marks=None):
         out = 3 + (k % 5)
         tot = na + nb - both + out
         qd = q(
-            f"In a group of `{tot}` learners (Survey #{k}), `{na}` play football (`F`), `{nb}` play basketball (`B`), and `{out}` play neither. Use inclusion\u2013exclusion to find `n(F \u2229 B)`.",
+            f"In a group of `{tot}` learners, `{na}` play football (`F`), `{nb}` play basketball (`B`), and `{out}` play neither. Use inclusion\u2013exclusion to find `n(F \u2229 B)`.",
             marks=marks,
         )
         return qd, f"`n(F \u2229 B) = {both}`", f"`n(F \u222a B) = {tot} - {out} = {tot - out}`; `n(F \u2229 B) = n(F) + n(B) - n(F \u222a B) = {na} + {nb} - {tot - out} = {both}`."
@@ -1179,7 +1194,7 @@ def _ch11_item(k, marks=None):
         tot = v1 + v2 + v3 + v4
         mean_v = Fraction(tot, 4)
         qd = q(
-            f"Bar Chart #{k} shows books borrowed across four genres in {city} Library (`Sci = {v1}`, `Fic = {v2}`, `Hist = {v3}`, `Art = {v4}`). Find the total borrowings, the mode genre, and the mean per genre.",
+            f"The bar chart below shows books borrowed across four genres in {city} Library (`Sci = {v1}`, `Fic = {v2}`, `Hist = {v3}`, `Art = {v4}`). Find the total borrowings, the mode genre, and the mean per genre.",
             diag_fn=D.bar_chart, diag_h=68,
             diag_kwargs={"cats": ("Sci", "Fic", "Hist", "Art"), "vals": (v1, v2, v3, v4), "y_max": 20, "y_step": 5},
             marks=marks,
@@ -1193,9 +1208,9 @@ def _ch11_item(k, marks=None):
         s_tot = sum(data)
         med = (data[(n_tot - 1)//2] + data[n_tot//2]) / 2
         qd = q(
-            f"From Dot Plot #{k} showing goals scored per match, determine the number of matches `n`, the mode, the median, and the exact mean.",
+            f"From the dot plot below showing goals scored per match (counts `{c0}, {c1}, {c2}, {c3}, {c4}` for `0–4` goals), determine the number of matches `n`, the mode, the median, and the exact mean.",
             diag_fn=D.dot_plot, diag_h=62,
-            diag_kwargs={"data_counts": ((0, c0), (1, c1), (2, c2), (3, c3), (4, c4)), "axis_label": f"Goals (#{k})"},
+            diag_kwargs={"data_counts": ((0, c0), (1, c1), (2, c2), (3, c3), (4, c4)), "axis_label": "Goals Scored"},
             marks=marks,
         )
         mean_f = Fraction(s_tot, n_tot)
@@ -1208,7 +1223,7 @@ def _ch11_item(k, marks=None):
         med_v = arr[3]
         rng_v = arr[-1] - arr[0]
         qd = q(
-            f"Calculate the mean, median, mode, and range of Data Set #{k}: `{', '.join(map(str, arr))}`.",
+            f"Calculate the mean, median, mode, and range of the dataset `{', '.join(map(str, arr))}`.",
             marks=marks,
         )
         return qd, f"Mean `= {mean_v}`, Median `= {med_v}`, Mode `= {base+2}`, Range `= {rng_v}`", f"Sum `= {sum(arr)}`, `{sum(arr)}/7 = {mean_v}`; 4th value `= {med_v}`; repeated value `= {base+2}`; `{arr[-1]} - {arr[0]} = {rng_v}`."
@@ -1219,7 +1234,7 @@ def _ch11_item(k, marks=None):
         m_new = m_prev + 2
         fifth = 5 * m_new - 4 * m_prev
         qd = q(
-            f"The mean score of `4` quizzes (Student #{k}) is `{m_prev}`. What score must be achieved on the `5`th quiz to raise the overall mean to `{m_new}`?",
+            f"The mean score of `4` quizzes is `{m_prev}`. What score must be achieved on the `5`th quiz to raise the overall mean to `{m_new}`?",
             marks=marks,
         )
         return qd, f"`{fifth}`", f"Original total `= 4 \u00d7 {m_prev} = {4*m_prev}`; required 5-quiz total `= 5 \u00d7 {m_new} = {5*m_new}`; 5th score `= {5*m_new} - {4*m_prev} = {fifth}`."
@@ -1229,7 +1244,7 @@ def _ch11_item(k, marks=None):
         ang = [60, 75, 90, 105, 120, 135, 150][k % 7]
         freq = (ang * tot_n) // 360
         qd = q(
-            f"In a survey of `{tot_n}` commuters in {city} (Chart #{k}), the Cycling sector has central angle `{ang}\u00b0`. Calculate how many commuters cycle.",
+            f"In a survey of `{tot_n}` commuters in {city}, the Cycling sector has central angle `{ang}\u00b0`. Calculate how many commuters cycle.",
             diag_fn=D.pie_chart, diag_h=64,
             diag_kwargs={"slices": (("Cycle", ang), ("Bus", 140), ("Walk", 220 - ang if 220 - ang > 20 else 70))},
             marks=marks,
@@ -1244,7 +1259,7 @@ def _ch11_item(k, marks=None):
         inter = sorted(A & B)
         comp_u = sorted(U - (A | B))
         qd = q(
-            f"Let `U = {{1, 2, \u2026, {top_u}}}`, `A = {{even numbers in U}}`, and `B = {{multiples of 3 in U}}` (Set #{k}). List the elements of `A \u2229 B` and `(A \u222a B)'`.",
+            f"Let `U = {{1, 2, \u2026, {top_u}}}`, `A = {{even numbers in U}}`, and `B = {{multiples of 3 in U}}`. List the elements of `A \u2229 B` and `(A \u222a B)'`.",
             marks=marks,
         )
         return qd, f"`A \u2229 B = {{{', '.join(map(str, inter))}}}`, `(A \u222a B)' = {{{', '.join(map(str, comp_u))}}}`", f"Multiples of `6` give `A \u2229 B = {{{', '.join(map(str, inter))}}}`; numbers coprime to `6` in `U` give `(A \u222a B)' = {{{', '.join(map(str, comp_u))}}}`."
@@ -1253,7 +1268,7 @@ def _ch11_item(k, marks=None):
     va, vb = y0 + 4, y0 + 8
     ratio_true = Fraction(vb, va)
     qd = q(
-        f"Bar Graph #{k} starts its vertical axis at `{y0}` instead of `0`, making Brand B (`{vb}`) look twice as tall as Brand A (`{va}`). Calculate the true ratio `Brand B : Brand A` and explain why truncating the axis misleads readers.",
+        f"A promotional bar graph starts its vertical axis at `{y0}` instead of `0`, making Brand B (`{vb}`) look twice as tall as Brand A (`{va}`). Calculate the true ratio `Brand B : Brand A` and explain why truncating the axis misleads readers.",
         table_data=(["Brand", "True Value", "Bar Height Above Baseline"], [["Brand A", str(va), str(va - y0)], ["Brand B", str(vb), str(vb - y0)]]),
         marks=marks,
     )
@@ -1262,6 +1277,7 @@ def _ch11_item(k, marks=None):
 
 def _ch12_item(k, marks=None):
     variant = k % 10
+    k = (k // 10) * 131 + variant * 17 + 7
     city = CITIES[k % len(CITIES)]
     if variant in (0, 1):
         n_sec = [6, 8][k % 2]
@@ -1271,7 +1287,7 @@ def _ch12_item(k, marks=None):
         pa = Fraction(a_cnt, n_sec)
         p_not_a = 1 - pa
         qd = q(
-            f"Fair Spinner #{k} is divided into `{n_sec}` equal sectors `{secs}`. Find `P(A)`, `P(C)`, and `P(A')` in simplest fraction form.",
+            f"A fair game spinner is divided into `{n_sec}` equal sectors `{secs}`. Find `P(A)`, `P(C)`, and `P(A')` in simplest fraction form.",
             diag_fn=D.spinner, diag_h=68,
             diag_kwargs={"sectors": secs},
             marks=marks,
@@ -1296,7 +1312,7 @@ def _ch12_item(k, marks=None):
         pr = Fraction(r, tot)
         p_not_g = Fraction(r + b, tot)
         qd = q(
-            f"Opaque Bag #{k} contains `{r}` red, `{b}` blue, and `{g}` green counters. One counter is drawn at random. Find `P(red)` and `P(not green)`.",
+            f"An opaque bag contains `{r}` red, `{b}` blue, and `{g}` green counters. One counter is drawn at random. Find `P(red)` and `P(not green)`.",
             marks=marks,
         )
         return qd, f"`P(red) = {_fmt_frac(pr)}`, `P(not green) = {_fmt_frac(p_not_g)}`", f"Total `n(S) = {r}+{b}+{g} = {tot}`; `P(red) = {r}/{tot} = {_fmt_frac(pr)}`; `P(not green) = ({r}+{b})/{tot} = {_fmt_frac(p_not_g)}`."
@@ -1308,7 +1324,7 @@ def _ch12_item(k, marks=None):
         future = 400 + 100 * (k % 5)
         exp_c = rf * future
         qd = q(
-            f"In `{trials}` spins of Biased Wheel #{k} in {city}, sector Gold appeared `{hits}` times. Calculate the experimental relative frequency of Gold and estimate how many times Gold will appear in `{future}` future spins.",
+            f"In `{trials}` spins of a biased carnival wheel in {city}, sector Gold appeared `{hits}` times. Calculate the experimental relative frequency of Gold and estimate how many times Gold will appear in `{future}` future spins.",
             diag_fn=D.rel_freq_graph, diag_h=64,
             diag_kwargs={"trials": (20, 40, 60, 80, 100), "freqs": (0.45, 0.38, round(float(rf)+0.03, 2), round(float(rf)-0.01, 2), round(float(rf), 2)), "target": round(float(rf), 2)},
             marks=marks,
@@ -1324,7 +1340,7 @@ def _ch12_item(k, marks=None):
         p_both = Fraction(a11, tot)
         p_row1 = Fraction(a11 + a12, tot)
         qd = q(
-            f"Two-Way Table #{k} classifies `{tot}` eco-club members by Grade and Workshop choice. If one member is chosen at random, find `P(MYP 1 and Solar)` and `P(MYP 1)`.",
+            f"The two-way contingency table below classifies `{tot}` eco-club members by Grade and Workshop choice. If one member is chosen at random, find `P(MYP 1 and Solar)` and `P(MYP 1)`.",
             table_data=(["Group", "Solar", "Hydro", "Total"], [["MYP 1", str(a11), str(a12), str(a11+a12)], ["MYP 2", str(a21), str(a22), str(a21+a22)], ["Total", str(a11+a21), str(a12+a22), str(tot)]]),
             marks=marks,
         )
@@ -1339,7 +1355,7 @@ def _ch12_item(k, marks=None):
         p_int = Fraction(bo, tot)
         p_uni = Fraction(oa + bo + ob, tot)
         qd = q(
-            f"A student is picked at random from the `{tot}` students in Venn Diagram #{k}. Find `P(A \u2229 B)` and `P(A \u222a B)` in simplest form.",
+            f"A student is picked at random from `{tot}` students (`{oa}` in `A` only, `{bo}` in both, `{ob}` in `B` only) in the Venn diagram below. Find `P(A \u2229 B)` and `P(A \u222a B)` in simplest form.",
             diag_fn=D.venn2, diag_h=64,
             diag_kwargs={"label_a": "A", "label_b": "B", "only_a": str(oa), "both": str(bo), "only_b": str(ob), "outside": str(ou), "u_label": f"U={tot}"},
             marks=marks,
@@ -1353,7 +1369,7 @@ def _ch12_item(k, marks=None):
         n_games = 200
         exp3 = int(round(p3 * n_games))
         qd = q(
-            f"A board game token (Set #{k}) can land on **Advance** (`P = {p1}`), **Hold** (`P = {p2}`), or **Bonus** (`P = x`). Find `x` and the expected number of **Bonus** landings in `{n_games}` turns.",
+            f"A board game token can land on **Advance** (`P = {p1}`), **Hold** (`P = {p2}`), or **Bonus** (`P = x`). Find `x` and the expected number of **Bonus** landings in `{n_games}` turns.",
             marks=marks,
         )
         return qd, f"`x = {p3:g}`; Expected `= {exp3}`", f"Exhaustive probabilities sum to `1`: `x = 1 - ({p1} + {p2}) = {p3:g}`; `{n_games} \u00d7 {p3:g} = {exp3}`."
@@ -1363,7 +1379,7 @@ def _ch12_item(k, marks=None):
         primes = [x for x in range(2, top_c + 1) if all(x % d != 0 for d in range(2, int(math.isqrt(x)) + 1))]
         pr = Fraction(len(primes), top_c)
         qd = q(
-            f"Cards numbered `1` to `{top_c}` are shuffled (Deck #{k}) and one card is drawn at random. Find `P(prime number)` in lowest terms.",
+            f"Cards numbered `1` to `{top_c}` are shuffled and one card is drawn at random. Find `P(prime number)` in lowest terms.",
             marks=marks,
         )
         return qd, f"`{_fmt_frac(pr)}` (`{len(primes)}/{top_c}`)", f"Primes in `1..{top_c}` are `{primes}` (`{len(primes)}` cards, noting `1` is not prime) \u2192 `{len(primes)}/{top_c} = {_fmt_frac(pr)}`."
@@ -1377,7 +1393,7 @@ def _ch12_item(k, marks=None):
     pay = (n_pl * win_sectors // tot_sectors) * prize
     net = rev - pay
     qd = q(
-        f"Charity Booth #{k} charges `${ticket}` per spin on a fair `{tot_sectors}`-sector wheel with `{win_sectors}` winning sectors paying `${prize}` each. Over `{n_pl}` players, find the expected charity surplus and state whether the game is mathematically fair.",
+        f"A charity fair booth charges `${ticket}` per spin on a fair `{tot_sectors}`-sector wheel with `{win_sectors}` winning sectors paying `${prize}` each. Over `{n_pl}` players, find the expected charity surplus and state whether the game is mathematically fair.",
         marks=marks,
     )
     fair_s = "Fair (zero surplus)" if net == 0 else (f"Unfair in charity's favour (+${net})" if net > 0 else f"Unfair in player's favour (${net})")
@@ -1441,7 +1457,7 @@ def _make_crit_b(ch):
             "(a) Record the four results, the number of `9`s in each, and the digit sum of each result.\n"
             "(b) Predict the number of digits and the digit sum of `10^n - 1` for any positive integer `n`.\n"
             "(c) Verify your formula for `n = 6` and explain using place-value regrouping why subtracting `1` from `10^n` always produces `n` nines.",
-            diag_fn=D.abacus_base10, diag_h=58, diag_kwargs={"digits": (0, 9, 9, 9), "title": "10^3 - 1 = 999"},
+            diag_fn=D.place_value_chart, diag_h=58, diag_kwargs={"digits": (0, 9, 9, 9), "title": "10^3 - 1 = 999"},
         )
         s2 = "Values `9, 99, 999, 9999` with digit sums `9, 18, 27, 36`; general rule: `10^n - 1` has `n` nines and digit sum `9n`; for `n=6`, `999,999` has digit sum `54 = 9\u00d76`; regrouping `10^n` cascades across all `n` columns."
         return [(q1, "`9(A - B)`", s1), (q2, "Digit sum `= 9n`", s2)]
@@ -1771,7 +1787,7 @@ def _make_crit_c(ch, gen_fn):
     out = []
     for i in range(8):
         seed = ch * 1000 + 700 + i
-        base_q, sa, fs = gen_fn(seed)
+        base_q, sa, fs = unique_draw(gen_fn, seed)
         new_q = dict(base_q)
         new_q["q"] = f"{prompts[i]} {base_q['q']}"
         out.append((new_q, sa, f"[Notation & Justification communicated clearly] {fs}"))
@@ -1783,14 +1799,19 @@ def _make_exam_qs(ch, gen_fn):
     out = []
     for i in range(9):
         seed = ch * 1000 + 800 + i
-        base_q, sa, fs = gen_fn(seed, marks=(2 if i < 5 else 3))
+        base_q, sa, fs = unique_draw(gen_fn, seed, marks=(2 if i < 5 else 3))
         new_q = dict(base_q)
         if i in (0, 3, 6):
             new_q["diag_fn"] = D.eassess_panel
             new_q["diag_h"] = 72
             new_q["diag_kwargs"] = {
                 "title": f"MYP eASSESSMENT MEDIA PANEL  \u00b7  CH {ch} ITEM {i+1}",
-                "left_fn": base_q.get("diag_fn") or D.bar_model,
+                "left_fn": base_q.get("diag_fn") or {
+                    1: D.place_value_chart, 2: D.number_line, 3: D.power_visual, 4: D.factor_tree,
+                    5: D.fraction_strip, 6: D.bar_model, 7: D.func_machine, 8: D.balance_scale,
+                    9: D.angle_figure, 10: D.mensuration_shape, 11: D.coord_grid, 12: D.venn2,
+                    13: D.bar_chart, 14: D.spinner,
+                }.get(ch, D.bar_model),
                 "left_kw": base_q.get("diag_kwargs") or {},
                 "notes": (f"Task {ch}.{i+1} interactive view", "Record exact notation", "Check units & accuracy"),
             }
@@ -1799,19 +1820,53 @@ def _make_exam_qs(ch, gen_fn):
     return out
 
 
+_BOOK_SEEN_STEMS = set()
+
+
+def _norm_qstem(qd):
+    txt = qd["q"] if isinstance(qd, dict) else str(qd)
+    return " ".join(txt.strip().lower().split())
+
+
+def unique_draw(gen_fn, seed, marks=None):
+    """Draw a mathematically distinct item while preserving visual density."""
+    want_vis = False
+    for step in range(500):
+        if step == 0:
+            s = seed
+        elif step < 40:
+            s = seed + step * 10
+        else:
+            s = seed + (step - 39) * 17
+        cand = gen_fn(s, marks=marks)
+        q0 = cand[0]
+        is_vis = isinstance(q0, dict) and ((q0.get("diag_fn") is not None) or (q0.get("table_data") is not None))
+        if step == 0:
+            want_vis = is_vis
+        elif step >= 40 and want_vis and not is_vis and step < 340:
+            continue
+        key = _norm_qstem(q0)
+        if key not in _BOOK_SEEN_STEMS:
+            _BOOK_SEEN_STEMS.add(key)
+            return cand
+    return gen_fn(seed, marks=marks)
+
+
 def build_chapter_qpack(ch, n_wes=6):
     """Assemble all computationally verified question & worked-solution sets for Chapter `ch` (1..14)."""
+    if ch == 1:
+        _BOOK_SEEN_STEMS.clear()
     gen = CH_GEN_MAP[ch]
     base = ch * 1000
 
-    warmup = [gen(base + 1 + i) for i in range(5)]
-    try_sets = [[gen(base + 20 + w * 10 + j) for j in range(4)] for w in range(n_wes)]
-    core = [gen(base + 100 + i) for i in range(25)]
-    developing = [gen(base + 200 + i) for i in range(20)]
-    challenge = [gen(base + 300 + i) for i in range(15)]
-    mixed = [gen(base + 400 + i) for i in range(20)]
-    applications = [gen(base + 500 + i) for i in range(10)]
-    crit_a = [gen(base + 600 + i) for i in range(10)]
+    warmup = [unique_draw(gen, base + 1 + i) for i in range(5)]
+    try_sets = [[unique_draw(gen, base + 20 + w * 10 + j) for j in range(4)] for w in range(n_wes)]
+    core = [unique_draw(gen, base + 100 + i) for i in range(25)]
+    developing = [unique_draw(gen, base + 200 + i) for i in range(20)]
+    challenge = [unique_draw(gen, base + 300 + i) for i in range(15)]
+    mixed = [unique_draw(gen, base + 400 + i) for i in range(20)]
+    applications = [unique_draw(gen, base + 500 + i) for i in range(10)]
+    crit_a = [unique_draw(gen, base + 600 + i) for i in range(10)]
     crit_b = _make_crit_b(ch)
     crit_c = _make_crit_c(ch, gen)
     crit_d = _make_crit_d(ch)
@@ -1820,7 +1875,7 @@ def build_chapter_qpack(ch, n_wes=6):
     marks_pattern = [2, 2, 2, 3, 3, 2, 3, 3]  # Total = 20 marks!
     unit_test = []
     for idx, mk in enumerate(marks_pattern):
-        qd, sa, fs = gen(base + 900 + idx, marks=mk)
+        qd, sa, fs = unique_draw(gen, base + 900 + idx, marks=mk)
         unit_test.append((qd, sa, f"[{mk} marks: M1 method + A1 accuracy] {fs}"))
 
     # Spiral review: draws across Chapters 1..ch (and foundational PYP numeracy for Ch 1)
@@ -1828,7 +1883,7 @@ def build_chapter_qpack(ch, n_wes=6):
     for i in range(10):
         prev_ch = ((i % ch) + 1) if ch > 1 else 1
         p_gen = CH_GEN_MAP[prev_ch]
-        sq, s_sa, s_fs = p_gen(prev_ch * 1000 + 950 + ch * 11 + i)
+        sq, s_sa, s_fs = unique_draw(p_gen, prev_ch * 1000 + 950 + ch * 11 + i)
         sq_copy = dict(sq)
         tag = f"[Spiral \u2190 Ch {prev_ch}]" if ch > 1 else "[Spiral \u2190 PYP Numeracy]"
         sq_copy["q"] = f"**{tag}** {sq['q']}"

@@ -28,7 +28,7 @@ SPEC = {
         "Prove parity, consecutive-integer, and divisibility theorems algebraically using `2n`, `2n + 1`, and factorised forms.",
         "**`[EXTENDED]`** Propagate upper and lower bounds through non-linear formulas (`P = V^2/R`, `T = 2\u03c0\u221a(L/g)`) and state answers to the **most accurate agreed precision**.",
     ],
-    "prior": "MYP 3 Chapters 1 & 2 (Fractional indices `a^{m/n}`, surd rules & single-step rounding intervals)",
+    "prior": "MYP 3 Chapters 2 & 3 (Fractional indices `a^{m/n}`, surd rules & single-step rounding intervals)",
     "warmup_diag": lambda c, x, y, w, h: D.bounds_interval(c, x, y, w, h, center="12.0 V", lo="11.5 V", hi="12.5 V", unit=""),
     "warmup_diag_h": 58,
     "explore": {
@@ -211,7 +211,7 @@ SPEC = {
         "Why must 'any two odd integers' use `2m + 1` and `2n + 1` rather than `2n + 1` and `2n + 3`?",
         "How does reporting `a = 24 m/s^2` (`agreed precision of LB and UB`) model intellectual honesty in science?",
         "How do common-base exponential equations prepare us for Continuous Growth & Logarithms in MYP 5?",
-        "Next in Chapter 2: putting exponential multipliers to work across Effective Annual Rates, inflation, and loan amortisation!",
+        "Next in Chapter 3: putting exponential multipliers to work across Effective Annual Rates, inflation, and loan amortisation!",
     ],
 }
 

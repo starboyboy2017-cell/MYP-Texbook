@@ -28,7 +28,7 @@ SPEC = {
         "**`[EXTENDED]`** Solve quadratic and factored polynomial inequalities via roots, parabola sketches, and sign tables.",
         "**`[EXTENDED]`** Solve rational inequalities `P(x)/Q(x) \u2264 k` by bringing ALL terms to one side over a common denominator (`Q(x) \u2260 0`).",
     ],
-    "prior": "MYP 3 Chapter 9 (1D linear inequalities & simultaneous lines) & MYP 4 Chapters 4–5 (Quadratics & modulus inequalities)",
+    "prior": "MYP 4 Chapters 5–7 (Linear inequalities, quadratics & modulus inequalities)",
     "warmup_diag": lambda c, x, y, w, h: D.linear_graph(c, x, y, w, h, xlim=(0, 10), ylim=(0, 12), lines=((-1, 8, "x + y = 8"), (-2, 12, "2x + y = 12")), shade_region=[(0, 0), (6, 0), (4, 4), (0, 8)]),
     "warmup_diag_h": 58,
     "explore": {
@@ -187,8 +187,8 @@ SPEC = {
     "reflections": [
         "Why did George Dantzig's `1947` Linear Programming revolution transform airlines, supply chains, and food aid worldwide?",
         "Why is `(x + 5)/(x - 1) \u2265 3` the ultimate litmus test of algebraic discipline (`never multiplying by unknown sign`)?",
-        "How does `\u0394 < 0` connect Chapter 9 inequalities back to Chapter 3–4 polynomial geometry?",
-        "Next in Chapter 7: entering Euclidean elegance—**Circle Theorems & Formal Deductive Geometric Proof**!",
+        "How does `\u0394 < 0` connect Chapter 9 inequalities back to Chapters 4–5 polynomial geometry?",
+        "Next in Chapter 10: **Coordinate Geometry, Similarity Scale Factors, 3D Mensuration & 3D Trigonometry**!",
     ],
 }
 

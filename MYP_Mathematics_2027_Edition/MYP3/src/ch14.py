@@ -28,7 +28,7 @@ SPEC = {
         "Test formal statistical **independence** via `P(A \u2223 B) = P(A)` \u21d4 `P(A \u2229 B) = P(A)P(B)`.",
         "Solve **dependent (without-replacement) tree diagrams**, including reverse conditional `'given second outcome'` problems.",
     ],
-    "prior": "MYP 1 Chapter 11 (2-set Venns) and MYP 2 Chapter 14 (Independent tree diagrams)",
+    "prior": "MYP 1 Chapter 12 (2-set Venns) and MYP 2 Chapter 13 (Independent tree diagrams)",
     "warmup_diag": lambda c, x, y, w, h: D.venn3(c, x, y, w, h, labels=("A", "B", "C"), counts=("6", "5", "7", "3", "4", "2", "3", "5")),
     "warmup_diag_h": 70,
     "explore": {
@@ -198,7 +198,7 @@ SPEC = {
     ],
     "reflections": [
         "Why did Monty Hall baffle even seasoned mathematicians until conditional trees made `1/3` vs `2/3` undeniable?",
-        "How did 'Hannah's Sweets' unite Chapter 14 conditional trees with Chapter 6 quadratic equations?",
+        "How did 'Hannah's Sweets' unite Chapter 14 conditional trees with Chapter 8 quadratic equations?",
         "Why is knowing the difference between `P(Positive \u2223 Sick)` and `P(Sick \u2223 Positive)` life-changing for doctors and patients?",
         "Congratulations on completing *MYP Mathematics 3*! You are now ready for **MYP 4 & 5 Standard and `[EXTENDED]` Mathematics**!",
     ],

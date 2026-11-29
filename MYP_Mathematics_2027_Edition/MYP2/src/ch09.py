@@ -28,7 +28,7 @@ SPEC = {
         "Calculate perimeters (including straight closing edges!) and areas of semicircles, quarter-circles, and annuli `\u03c0(R^2 - r^2)`.",
         "Work backwards from a given area or circumference to find unknown radii, diameters, or heights.",
     ],
-    "prior": "MYP 1 Chapter 10 (Parallelograms & triangles) and MYP 2 Chapter 5 (Rearranging formulae)",
+    "prior": "MYP 1 Chapter 10 (Parallelograms & triangles) and MYP 2 Chapter 6 (Rearranging formulae)",
     "warmup_diag": lambda c, x, y, w, h: D.mensuration_shape(c, x, y, w, h, kind="circle", dims=("r = 7 cm",)),
     "warmup_diag_h": 62,
     "explore": {
@@ -187,7 +187,7 @@ SPEC = {
         "Why did `r` cancel completely in both the `400 m` athletics lane stagger and the Rope-Around-Earth paradox?",
         "How did slicing a circle into sectors turn `\u03c0r^2` from a memorised rule into something you can *see*?",
         "When is exact `\u03c0` form (`36\u03c0`) superior to `113.1`, and when does a builder need `113.1 cm`?",
-        "How does extruding a circle (`\u03c0r^2`) or trapezium (`(1/2)(a+b)h`) straight upward create 3D cylinders and prisms in Chapter 9?",
+        "How does extruding a circle (`\u03c0r^2`) or trapezium (`(1/2)(a+b)h`) straight upward create 3D cylinders and prisms in Chapter 10?",
     ],
 }
 

@@ -28,7 +28,7 @@ SPEC = {
         "Estimate grouped means `\u03a3(f m)/\u03a3f` and read quartiles/percentiles/interpercentile ranges off **cumulative frequency curves**.",
         "**`[EXTENDED]`** Construct and interpolate **unequal-width histograms** (`FD = f/w`, `Area = f`, including estimating medians/counts across partial bars).",
     ],
-    "prior": "MYP 2 Chapter 13 (Box plots & grouped tables) and MYP 3 Chapter 13 (Introductory ogives & frequency density)",
+    "prior": "MYP 2 Chapter 12 (Box plots & grouped tables) and MYP 3 Chapter 13 (Introductory ogives & frequency density)",
     "warmup_diag": lambda c, x, y, w, h: D.box_plot(c, x, y, w, h, stats=((14, 22, 27, 34, 46, "Clinic A"), (18, 25, 31, 37, 49, "Clinic B")), vmin=10, vmax=55),
     "warmup_diag_h": 60,
     "explore": {
@@ -199,7 +199,7 @@ SPEC = {
     },
     "applications_title": "Election Polling, Clinical-Trial Stratification, Epidemiological Outlier Detection & Income Skewness",
     "idu": ("Individuals & Societies (Psychology / Economics)", "Explaining why national statistical agencies report **median** household income rather than **mean** income (`right-skewed billionaire tail`), and designing unbiased psychology experiments."),
-    "service": "Community Project: Designing a stratified student/parent needs-assessment survey (`Chapter 14`!).",
+    "service": "Community Project: Designing a stratified student/parent needs-assessment survey (`Chapter 16`!).",
     "rubrics": default_rubrics(11, "Stratified Poll Audit & Skewed Income Density Analysis"),
     "summary": [
         "Stratified sample quota: **`n_i = (N_i / N) \u00d7 n`** (`check \u03a3n_i = n`); large `n` never fixes selection bias.",
@@ -216,8 +216,8 @@ SPEC = {
     "reflections": [
         "Why should Abraham Wald's returning-bombers story be taught to every data scientist, doctor, and business leader?",
         "Why do newspapers say 'average house price' (`mean`) vs 'typical household income' (`median`)?",
-        "Next in Chapter 12: **Diagnostic Bayes Trees, Expected Payoffs & `[EXTENDED]` Quadratic Probability Algebra**!",
-        "And in MYP 5 Chapter 10, we add **Standard Deviation `\u03c3` and Pearson's Regression `r`**!",
+        "Next in Chapter 14: **Diagnostic Bayes Trees, Expected Payoffs & `[EXTENDED]` Quadratic Probability Algebra**!",
+        "And in MYP 5 Chapter 14, we add **Standard Deviation `\u03c3` and Pearson's Regression `r`**!",
     ],
 }
 

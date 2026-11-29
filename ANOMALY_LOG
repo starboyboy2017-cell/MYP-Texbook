@@ -1,0 +1,172 @@
+# ANOMALY_LOG — MYP Mathematics 1–5 (2027 Edition) Quality Correction Pass
+
+**Author:** Sadikou Moukoddim  
+**Series:** *MYP Mathematics 1–5 — Student Coursebook (2027 Edition)*  
+**Branch:** `arena/734d2210-myp-texbook` (baseline commit `f4ebd54`)  
+
+---
+
+## Part I — Pre-Fix Root-Cause Diagnosis (Step 1 Audit)
+
+### 1. Heavy / Slow File Diagnostics & Missing Navigation (Problem 1)
+
+| Book | Baseline Pages | Baseline PDF | PDF Bookmarks | Clickable TOC Links | PDF Alpha Transparency Pages | Baseline `.docx` | `.docx` Raw `word/document.xml` | `.docx` `<w:tbl>` Tables | `.docx` Embedded PNGs |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **MYP 1** | 507 | 4.01 MB | 0 | 0 | 3 | 2.12 MB | 16.18 MB | 885 | 707 (1.41 MB) |
+| **MYP 2** | 494 | 3.82 MB | 0 | 0 | 3 | 1.69 MB | 16.18 MB | 913 | 577 (1.02 MB) |
+| **MYP 3** | 534 | 4.02 MB | 0 | 0 | 3 | 1.65 MB | 18.53 MB | 1,075 | 481 (0.92 MB) |
+| **MYP 4** | 570 | 4.86 MB | 0 | 0 | 3 | 2.10 MB | 20.85 MB | 1,010 | 741 (1.27 MB) |
+| **MYP 5** | 715 | 6.26 MB | 0 | 0 | 3 | 3.31 MB | 24.27 MB | 1,426 | 1,252 (2.19 MB) |
+
+**Root causes identified:**
+1. **`.docx` XML & Table Bloat (`engine/bookkit/docx_export.py`):**
+   - Every callout box, Inquiry panel, Learning Objectives panel, Worked Example, Spot-the-Mistake card, and all 75 chapters' Complete Answers & Worked Solutions were wrapped in single-cell or multi-page `<w:tbl>` Word tables (`885–1,426` tables per book), triggering slow $O(N^2)$ Word table pagination.
+   - `_add_rich_runs()` wrote explicit direct formatting (`font.name`, `font.size`, `font.color.rgb`, `bold`, `italic`) onto **200,000+ individual text runs**, inflating `word/document.xml` to `16.2–24.3 MB` of raw XML per volume.
+   - Duplicate figure renders produced separate embedded `word/media/imageN.png` files because fresh `io.BytesIO(png)` wrappers bypassed image stream reuse, and no per-chapter `.docx` split was provided for instant chapter-level editing.
+2. **PDF Font Embedding, Stream Overhead, Transparency & Navigation (`engine/runner.py`, `engine/bookkit/plates.py`, `engine/front.py`):**
+   - ReportLab output was saved directly without post-pass OpenType/TrueType glyph subsetting (`subset_fonts()`), stream garbage-collection (`garbage=4`), or compressed PDF 1.5+ object streams (`use_objstms=1`), leaving ~24–28% avoidable font/object overhead.
+   - `_golden_spiral_motif` in `plates.py:13-14` called `setStrokeAlpha` / `setFillAlpha`, creating PDF transparency groups that force full-page RGBA compositing buffers in PDF viewers.
+   - `runner.py` and `front.py` recorded display page labels (`iii`, `1`, `39`) for visual printing only — **0 PDF Outline Bookmarks** (`toc=0`) and **0 clickable internal TOC hyperlinks** (`links=0`) were emitted, and separate **Print PDF** vs **Screen PDF** editions were not produced.
+
+---
+
+### 2. Stray Generator Codes, Markdown & LaTeX Leaks (Problem 2)
+
+| Anomaly Type | Root-Cause Location | Affected Books & Counts |
+| :--- | :--- | :--- |
+| **`#101` / `#1001` / `#11414` item seed codes** | `MYP{1..5}/src/qgen_myp{1..5}.py` and `qgen_myp{1..5}_enriched.py` appended `(#{seed})` or `(Item #{seed})` to generated practice/review/exam stems (`f"... (#{seed})"`). | **MYP 1:** 2,637 hits · **MYP 2:** 2,404 hits · **MYP 3:** 2,637 hits · **MYP 4:** 3,056 hits · **MYP 5:** 3,189 hits (**13,923 total leaked codes** across PDFs and `.docx` files). |
+| **Raw `**` bold markdown leak** | `engine/bookkit/markup.py:67` used `r"\*\*([^*]+)\*\*"` which fails whenever `*italic*` is nested inside `**bold**` (e.g. `**Chapter 2 (*Directed Numbers...*)**` in `MYP1/src/ch01.py..ch09.py` `next_note` and `summary`). | **MYP 1:** 20 leaked `**` tokens across chapter-closing notes & summaries. |
+| **Raw `` ` `` backtick math leak** | `engine/bookkit/blocks.py:588` rendered `PracticeTier` right-hand subtitle via `self.tsub.upper()` without stripping markup via `plain()`, leaking backticks in `prereq_ref`. | **MYP 2:** 2 hits (p. 369) · **MYP 3:** 6 hits (pp. 35, 182, 313). |
+| **Raw `\ge` LaTeX command leak** | `MYP4/src/ch09.py` (Sequences & Series) contained literal `\ge` instead of Unicode `≥` (`\u2265`). | **MYP 4:** 1 hit (p. 253) + `.docx`. |
+| **Raw ASCII `\` set-difference leak** | `MYP5/src/ch01.py` & `qgen_myp5_enriched.py` wrote ASCII `\` for set difference (`R \ Q`, `A \ B`) instead of Unicode set-minus `∖` (`\u2216`). | **MYP 5:** 4 hits (pp. 10, 15) + `.docx`. |
+| **Ambiguous `"None = ..."` token in Venn counts** | `MYP3/src/ch01.py` & `MYP4/src/ch01.py` wrote `None = 45 - 43 = 2` for complement outside sets $A \cup B$. | **MYP 3:** p. 13 · **MYP 4:** p. 15 (replace with mathematical `"Neither = 45 - 43 = 2"`). |
+
+---
+
+### 3. Abacus Content & Abacus-Like Icons (Problem 3)
+
+| Location | Finding | Action |
+| :--- | :--- | :--- |
+| **`MYP1/src/ch01.py` (`lines 30, 31, 36, 43, 48, 78`)** | Chapter 1 (*Whole Numbers, Place Value and Number Bases*) used an abacus (`abacus_base10`) in `opener_ch01`, Stage 03 Explore (*"Explore — Building Numbers on a Place-Value Abacus"*), Figure captions, Worked Example 1.1, and Glossary (`Place-Value Abacus`). | Replace **100%** of abacus boxes, activities, figures, worked-example references, and glossary rows with pure **Positional Place-Value & Powers-of-Ten Chart** representations (`place_value_chart`). **0 abacus mentions retained** anywhere in the 5 books. |
+| **`MYP1/src/qgen_myp1.py` (`lines 63–65, 1444`)** | Practice/warm-up stems asked *"Read the base-10 place-value abacus shown..."* and rendered `D.abacus_base10`. | Replace stems and diagrams with **Positional Place-Value Table / Expanded Powers-of-Ten Chart** problems (`D.place_value_chart`). |
+| **`engine/diagrams.py` (`lines 118, 1127, 1351`)** | Defined `abacus_base10`, called it inside `opener_ch01`, and used `opener_ch01` as the default fallback in `select_topic_opener()` (causing non-matching chapters to inherit an abacus plate if keywords missed). | Replace `abacus_base10` with rod/bead-free `place_value_chart`, redesign `opener_ch01` around Hindu–Arabic powers-of-ten & multi-base positional grids, and route `select_topic_opener` fallback to pure coordinate/number-line visuals. |
+| **`engine/bookkit/icons.py` (`lines 10–16`)** | `branch_number` icon drew a square frame with horizontal wires and sliding beads (an abacus icon!) on every front cover, Number chapter opener, and Number running/branch badge across **all 5 books**. | Replace `branch_number` icon with a clean geometric four-operations / positional-grid emblem (`+ − × ÷` quadrant badge) — eliminating abacus iconography across all 5 books. |
+
+---
+
+### 4. Layout, Truncation, Diagram, Cross-Reference & Pedagogical Anomalies (Problem 4)
+
+1. **Mid-Word Ellipsis Truncations (`…`) Across All 5 Books (`1,667` total occurrences):**
+   - **Table of Contents (`engine/front.py:82`):** `clean_t[:62] + "…"` chopped long chapter titles mid-word (`Ra…`, `Pro…`, `Inequali…`, `Transformati…`). *Fix:* Wrap long TOC chapter titles cleanly across two lines with right-aligned leader dots and page numbers.
+   - **Worked Example & Spot-the-Mistake Headers (`engine/bookkit/blocks.py:378, 676`):** `ts[:52] + "…"` and `hdr[:72] + "…"` chopped titles mid-word (`24-HOUR TIMET…`, `INSTEAD OF…`). *Fix:* Wrap/auto-scale header titles at clean word boundaries so full titles display without mid-word cuts.
+   - **Running Headers (`engine/bookkit/book.py:121`) & Index Entries (`engine/back.py:35`):** Hard character slicing chopped words mid-syllable (`Transformati…`). *Fix:* Trim or scale cleanly on whole-word boundaries / concise chapter header titles.
+2. **`Spot the Mistake` (`MispracticeCard`) Prompt-as-Work Bug (`engine/chapter_builder.py:165`):**
+   - For single-string `mp["work"]` entries across MYP 1–5, `_normalize_spec()` constructed `w_list = [w, mp.get("prompt")]`, causing `MispracticeCard` to print the teacher's diagnostic hint labeled as `"Line 2:"` inside the student's flawed working box! *Fix:* Keep student work pure inside the flawed-work box and pass `mp["prompt"]` as a dedicated diagnostic prompt/focus question.
+3. **Mismatched `eassess_panel` Fallback Diagram (`MYP1..3/src/qgen_myp1..3.py`):**
+   - In `qgen_myp1.py:1793`, `qgen_myp2.py:1347`, and `qgen_myp3.py:1223`, `eassess_panel` defaulted `left_fn` to `D.abacus_base10` or `D.RightTriangle` even on Algebra/Statistics chapters. *Fix:* Select a branch/chapter-authentic mathematical diagram (`number_line`, `linear_graph`, `right_triangle`, `grouped_bars` / `box_plot`) per chapter.
+4. **Stale `"Next in Chapter X"` Cross-References After Phase-3 Chapter Insertions (`38` chapters across MYP 1–5):**
+   - **MYP 1:** `ch10, ch12, ch13` title/alignment refinements.
+   - **MYP 2:** `ch01`–`ch12` (`12` chapters pointed to pre-insertion chapter numbers `Chapter 2..12` instead of `Chapter 3..13`).
+   - **MYP 3:** `ch01, ch03, ch04, ch05, ch07, ch08, ch10, ch11, ch13` (`9` chapters pointed to pre-insertion chapter numbers).
+   - **MYP 4:** `ch01, ch02, ch03, ch04, ch05, ch07, ch08, ch12, ch14` (`9` chapters pointed to pre-insertion chapter numbers).
+   - **MYP 5:** `ch02, ch03, ch05, ch06, ch08, ch09, ch11, ch12, ch13, ch14, ch15, ch16` (`12` chapters pointed to pre-insertion chapter numbers).
+5. **Identity & Series Metadata Check:**
+   - Verified `Sadikou Moukoddim`, `2027 Edition`, and `MYP Mathematics {1..5}` across `spec.py`, `plates.py`, `front.py`, and `docx_export.py`; back-cover bullet in `plates.py:249` still understated `"Over 1,500 verified questions per book with 40%+ visual diagrams"` (update to accurate `"Over 2,400 verified questions per book with 60%+ visual diagrams"`).
+
+---
+
+## Part II — Per-Book Resolution Log (Populated as MYP 1 → MYP 5 Complete)
+
+### MYP Mathematics 1 (14 Chapters · 505 Pages · 2,588 Questions · 0 QA Errors)
+- **Performance & Navigation (Problem 1):**
+  - Screen PDF reduced **`4.01 MB` → `3.04 MB` (`-24.2%`)** via glyph subsetting (`subset_fonts()`), stream garbage-collection, compressed object streams, and removal of all alpha transparency groups (`alpha_gstates: 3 → 0`).
+  - Print PDF emitted at **`4.02 MB`** (`MYP_Mathematics_1_2027_Edition_Print.pdf`) with embedded subsetted fonts and full vector precision.
+  - Added **`207` hierarchical PDF Outline Bookmarks** (Front Matter, 4 Branches, 14 Chapters, all Sections `1.1`–`14.4`, Cumulative Reviews, Mock Exams, Formula Bank, Chapter Solution Sets, Glossary, Index, Covers) and **`25` clickable internal TOC links**.
+  - `.docx` `word/document.xml` reduced **`16.18 MB` → `6.73 MB` (`-58.4%`)** and `<w:tbl>` count reduced **`885` → `537`** using reusable Word paragraph/character styles (`Heading 1–3`, `MYP_Callout_*`, `MYP_Question`, `MYP_AnswerSec`, `MYP_Math`) + SHA1-deduplicated 24-colour PNGs, plus **`15` per-chapter/back-matter `.docx` files (`119–287 KB`)** in `MYP1/final/chapters/`.
+- **Stray Codes & Markup Leaks Fixed (Problem 2):**
+  - Eliminated all **`2,637` `#` seed codes** (`Item #101`, `Sample #101`, `Order #101`, `P#101`, etc.) across `MYP1/src/qgen_myp1.py` and `qgen_myp1_enriched.py`, remapping generator seeds (`(k // 10) * 131 + variant * 17 + 7`) and adding `unique_draw` so all `2,588` questions remain 100% distinct (`0` duplicates).
+  - Fixed all **`20` raw `**` leaks** (`**Chapter 2 (*Directed...*)**` and `**Euclid's *Elements***`) in `engine/bookkit/markup.py` and `docx_export.py`.
+- **Abacus Removal (Problem 3):**
+  - Removed **all `28` pages of abacus references/diagrams/icons**: replaced `abacus_base10` in `engine/diagrams.py`, `MYP1/src/ch01.py` (Opener, Before You Start, Stage 03 Explore, Worked Example 1.1), and `MYP1/src/qgen_myp1.py` (`_ch01_item`, Criterion B2) with pure **Positional Place-Value & Powers-of-Ten Charts** (`place_value_chart`), and replaced the `branch_number` icon in `engine/bookkit/icons.py`. **0 abacus occurrences** remain anywhere in MYP 1.
+- **Layout, Graphics & Pedagogical Fixes (Problem 4):**
+  - Eliminated all mid-word `…` truncations across TOC, chapter-opener kickers & Global Context boxes (`plates.py`, `chapter_builder.py`), running headers (`book.py`), Worked Examples, *Spot the Mistake* cards, and wrapped 2-line Subject Index entries (`back.py`).
+  - Fixed *Spot the Mistake* prompt-as-`Line 2:` bug (`chapter_builder.py`), `default_rubrics` topic capitalisation, Ch 11 reflection mirror-axis indicator on `x = 1`, `"A"` vs `"An"` article before vowel-initial polygon names, and chapter-matched `eassess_panel` diagrams.
+
+### MYP Mathematics 2 (13 Chapters · 479 Pages · 2,424 Questions · 0 QA Errors)
+- **Performance & Navigation (Problem 1):**
+  - Screen PDF reduced **`3.82 MB` → `2.84 MB` (`-25.7%`)** with `subset_fonts()`, `0` alpha transparency groups, **`197` hierarchical PDF Outline Bookmarks**, and **`24` clickable internal TOC links**.
+  - Print PDF emitted at **`3.76 MB`** (`MYP_Mathematics_2_2027_Edition_Print.pdf`).
+  - `.docx` `word/document.xml` reduced **`16.18 MB` → `6.65 MB` (`-58.9%`)** and `<w:tbl>` count reduced **`913` → `553` (`-39.4%`)**, plus **`14` per-chapter/back-matter `.docx` files (`122–351 KB`)** in `MYP2/final/chapters/`.
+- **Stray Codes & Markup Leaks Fixed (Problem 2):**
+  - Eliminated all **`2,404` `#` seed codes** across `MYP2/src/qgen_myp2.py` (`77` generator stem templates) and `qgen_myp2_enriched.py`, widened Ch 4 & Ch 11 parameter domains, and added visual-preserving `unique_draw` across `qgen_myp2.py` & `book_extras.py` (`0` duplicates across all `2,424` questions).
+  - Replaced `**None** (∅)` with `**No invariant points** (∅)` in `MYP2/src/ch11.py` and fixed all `` ` `` backtick leaks (from `0` leaked markdown/LaTeX/`#`/`None` symbols across PDF & `.docx`).
+- **Abacus Removal (Problem 3):**
+  - Verified **`0` abacus references or icons** across all `479` pages, covers, headers, TOC, glossary, index, and `.docx` files.
+- **Layout, Graphics, Cross-References & Pedagogical Fixes (Problem 4):**
+  - Updated all **`12` shifted chapter cross-references** (`ch02.py`–`ch13.py`) so every *Before You Start* prerequisite link and *Look Ahead* note references the exact 13-chapter MYP 2 & 14-chapter MYP 1 sequence.
+  - Fixed `default_rubrics(ch_int, topic_str)` in `engine/chapter_builder.py` (which previously rendered `"Uses limited 1 notation..."` when `args[0]` was the integer chapter number!), fixed Ch 11 reflection mirror-axis indicator (`mirror_axis` only drawn on `y = x`), matched every `eassess_panel` to a real visual diagram from its own chapter, and verified **`0` word-attached `…` layout truncations** across all `479` pages (down from `380`).
+
+### MYP Mathematics 3 (15 Chapters · 529 Pages · 2,768 Questions · 0 QA Errors)
+- **Performance & Navigation (Problem 1):**
+  - Screen PDF reduced **`4.02 MB` → `3.02 MB` (`-24.9%`)** with `subset_fonts()`, `0` alpha transparency groups, **`222` hierarchical PDF Outline Bookmarks**, and **`26` clickable internal TOC links**.
+  - Print PDF emitted at **`4.00 MB`** (`MYP_Mathematics_3_2027_Edition_Print.pdf`).
+  - `.docx` `word/document.xml` reduced **`18.53 MB` → `7.74 MB` (`-58.2%`)** and `<w:tbl>` count reduced **`1,075` → `758` (`-29.5%`)**, plus **`16` per-chapter/back-matter `.docx` files (`110–233 KB`)** in `MYP3/final/chapters/`.
+- **Stray Codes & Markup Leaks Fixed (Problem 2):**
+  - Eliminated all **`2,637` `#` seed codes** across `MYP3/src/qgen_myp3.py`, `qgen_myp3_enriched.py`, `ch06.py`, and `ch12.py`; widened parameter pools across all 15 chapters and added `unique_draw` so all `2,768` questions are 100% distinct (`0` duplicates).
+  - Replaced `None =` with `Neither =` in `MYP3/src/ch01.py`, normalized accidental double backticks `` ``...`` `` in `markup.py` and `docx_export.py` (which previously caused `2` leaked `**` tokens in Mock Exam mark schemes), and verified **`0` leaked `#`/markdown/LaTeX/`None` symbols** across both PDF and `.docx`.
+- **Abacus Removal (Problem 3):**
+  - Verified **`0` abacus references or icons** across all `529` pages and `.docx` files.
+- **Layout, Graphics, Cross-References & Pedagogical Fixes (Problem 4):**
+  - Fixed **`D.scatter_plot` regression-line overflow bug** in `engine/diagrams.py` (where `(slope, intercept)` vs `(intercept, slope)` parameter order previously caused negative-intercept lines of best fit to draw outside the plot box across adjacent question text!), added card-level vector clipping guards in `engine/bookkit/blocks.py` (`PracticeTier.draw` and `Figure.draw`), and widened `cum_freq_curve` right-label padding so `"Lifetime (h)"` stays cleanly inside its card.
+  - Updated all **`13` shifted chapter cross-references** (`ch02.py`–`ch14.py`), fixed `&Honest` → `& Honest` spacing in `ch15.py`, added a transposition step table in Ch 5 (`visual_pct: 67.7%`), and verified **`0` word-attached `…` layout truncations** across all `529` pages (down from `281`).
+
+### MYP Mathematics 4 (16 Chapters · 574 Pages · 3,092 Questions · 0 QA Errors)
+- **Performance & Navigation (Problem 1):**
+  - Screen PDF reduced **`4.86 MB` → `3.76 MB` (`-22.6%`)** with `subset_fonts()`, `0` alpha transparency groups, **`242` hierarchical PDF Outline Bookmarks**, and **`29` clickable internal TOC links**.
+  - Print PDF emitted at **`4.95 MB`** (`MYP_Mathematics_4_2027_Edition_Print.pdf`).
+  - `.docx` `word/document.xml` reduced **`20.85 MB` → `7.47 MB` (`-64.2%`)** via compact style IDs + inline Unicode superscript/subscript math glyphs, and `<w:tbl>` count reduced **`1,010` → `499` (`-50.6%`)**, plus **`17` per-chapter/back-matter `.docx` files (`95–383 KB`)** in `MYP4/final/chapters/`.
+- **Stray Codes & Markup Leaks Fixed (Problem 2):**
+  - Eliminated all **`3,056` `#` seed codes** across `MYP4/src/qgen_myp4.py`, `qgen_myp4_enriched.py`, `ch12.py`, and `ch16.py`; widened narrow modulo parameter domains across all 16 chapters and added visual-preserving `unique_draw` so all `3,092` questions are 100% distinct (`0` duplicates).
+  - Replaced raw LaTeX `n \ge 5` with Unicode `n ≥ 5` in `MYP4/src/ch09.py`, replaced `None = 60 - 57 = 3` with `Neither = 60 - 57 = 3` in `MYP4/src/ch01.py`, and verified **`0` leaked `#`/markdown/LaTeX/`None` symbols** across both PDF and `.docx`.
+- **Abacus Removal (Problem 3):**
+  - Verified **`0` abacus references or icons** across all `574` pages and `.docx` files.
+- **Layout, Graphics, Cross-References & Pedagogical Fixes (Problem 4):**
+  - Updated all **`16` chapters' internal MYP 4 & cross-volume MYP 2/3/5 chapter references** (`ch01.py`–`ch16.py`) to match the 75-chapter (`14+13+15+16+17`) sequence, matched every `eassess_panel` to a real visual diagram from its own chapter (`visual_pct: 72.2%`), and verified **`0` word-attached `…` layout truncations** across all `574` pages (down from `319`).
+
+### MYP Mathematics 5 (17 Chapters · 705 Pages · 3,296 Questions · 0 QA Errors)
+- **Performance & Navigation (Problem 1):**
+  - Screen PDF reduced **`6.26 MB` → `4.83 MB` (`-22.8%`)** with `subset_fonts()`, `0` alpha transparency groups, **`259` hierarchical PDF Outline Bookmarks**, and **`30` clickable internal TOC links**.
+  - Print PDF emitted at **`6.33 MB`** (`MYP_Mathematics_5_2027_Edition_Print.pdf`).
+  - `.docx` reduced **`3.31 MB` → `2.84 MB` (`-14.2%`)**, `word/document.xml` reduced **`24.27 MB` → `7.90 MB` (`-67.4%`)** via reusable `MYP_Table` XML styling, compact character/paragraph style IDs, and single-run Unicode math Answer Key paragraphs, and `<w:tbl>` count reduced **`1,426` → `987` (`-30.8%`)**, plus **`18` per-chapter/back-matter `.docx` files (`115–281 KB`)** in `MYP5/final/chapters/`.
+- **Stray Codes & Markup Leaks Fixed (Problem 2):**
+  - Eliminated all **`3,189` `#` seed codes** (`({uid})`, `trial #`, `#1`) across `MYP5/src/qgen_myp5.py`, `qgen_myp5_enriched.py`, and `ch08.py`; widened Ch 12 & Ch 15 parameter pools and wired global stem deduplication (`draw_unique_ch`) across `qgen_myp5.py` & `book_extras.py` so all `3,296` questions are 100% distinct (`0` duplicates).
+  - Replaced ASCII `\` set-minus with mathematical Unicode `∖` (`U+2216`) in `MYP5/src/ch01.py` & `qgen_myp5_enriched.py`, clarified `= 720 / 0 (division by zero, undefined)` in `ch15.py` and `Variables Unspecified` in `ch17.py`, and verified **`0` leaked `#`/markdown/LaTeX/`None` symbols** across both PDF and `.docx`.
+- **Abacus Removal (Problem 3):**
+  - Verified **`0` abacus references or icons** across all `705` pages and `.docx` files.
+- **Layout, Graphics, Cross-References & Pedagogical Fixes (Problem 4):**
+  - Updated all **`15` shifted internal MYP 5 & cross-volume MYP 4 chapter references** (`ch02.py`–`ch16.py`), matched every `eassess_panel` to a real visual diagram from its own chapter (`visual_pct: 88.9%`), fixed multi-page Subject Index right-margin clearance in `engine/back.py` so long single-line index entries wrap cleanly above comma-separated page lists, and verified **`0` word-attached `…` layout truncations** across all `705` pages (down from `590`).
+
+---
+
+## Part III — Final 5-Volume Before-vs-After Verification Summary
+
+| Metric | MYP 1 | MYP 2 | MYP 3 | MYP 4 | MYP 5 | Series Total |
+|---|---:|---:|---:|---:|---:|---:|
+| **Chapters** | `14` | `13` | `15` | `16` | `17` | **`75`** |
+| **Pages** | `505` | `479` | `529` | `574` | `705` | **`2,792`** |
+| **Unique Verified Questions** | `2,588` | `2,424` | `2,768` | `3,092` | `3,296` | **`14,168` (`0` dups)** |
+| **Visual Questions (`%`)** | `1,741` (`67.3%`) | `1,826` (`75.3%`) | `1,874` (`67.7%`) | `2,232` (`72.2%`) | `2,930` (`88.9%`) | **`10,603` (`74.8%`)** |
+| **PDF Size (Before → Screen)** | `4.01 → 3.04 MB` | `3.82 → 2.84 MB` | `4.02 → 3.02 MB` | `4.86 → 3.76 MB` | `6.26 → 4.83 MB` | **`22.97 → 17.49 MB` (`-23.9%`)** |
+| **Print PDF Size** | `4.02 MB` | `3.76 MB` | `4.00 MB` | `4.95 MB` | `6.33 MB` | **`23.06 MB`** |
+| **PDF Bookmarks / TOC Links** | `207` / `25` | `197` / `24` | `222` / `26` | `242` / `29` | `259` / `30` | **`1,127` / `134`** |
+| **PDF Alpha Transparency** | `3 → 0` | `3 → 0` | `3 → 0` | `3 → 0` | `3 → 0` | **`0`** |
+| **`.docx` `document.xml` (Before → After)** | `16.18 → 6.73 MB` | `16.18 → 6.66 MB` | `18.53 → 7.74 MB` | `20.85 → 7.47 MB` | `24.27 → 7.90 MB` | **`96.01 → 36.50 MB` (`-62.0%`)** |
+| **`.docx` `<w:tbl>` Count (Before → After)** | `885 → 537` | `913 → 553` | `1,075 → 758` | `1,010 → 499` | `1,426 → 987` | **`5,309 → 3,334` (`-37.2%`)** |
+| **Full `.docx` + Per-Chapter `.docx`** | `2.27 MB` + `15` | `1.99 MB` + `14` | `2.02 MB` + `16` | `2.35 MB` + `17` | `2.84 MB` + `18` | **`11.47 MB` + `80` files** |
+| **Stray `#` Codes (Before → After)** | `2,637 → 0` | `2,404 → 0` | `2,637 → 0` | `3,056 → 0` | `3,189 → 0` | **`13,923 → 0`** |
+| **Abacus Pages (Before → After)** | `28 → 0` | `0 → 0` | `0 → 0` | `0 → 0` | `0 → 0` | **`0`** |
+| **Layout `…` Truncations (Before → After)** | `97 → 0` | `380 → 0` | `281 → 0` | `319 → 0` | `590 → 0` | **`1,667 → 0`** |
+| **Automated QA Errors** | **`0`** | **`0`** | **`0`** | **`0`** | **`0`** | **`0`** |
+
+
+

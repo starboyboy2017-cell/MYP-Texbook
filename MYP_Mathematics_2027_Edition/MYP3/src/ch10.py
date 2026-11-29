@@ -29,7 +29,7 @@ SPEC = {
         "Calculate altitudes and areas of isosceles/equilateral triangles, circle chords, and tangent segments.",
         "Solve **3D Pythagoras** problems: cuboid space diagonals `d = \u221a(l^2 + w^2 + h^2)` and cone/pyramid vertical vs slant heights.",
     ],
-    "prior": "MYP 3 Chapters 2, 7 & 8 (Surds, 2D distance formula & similar triangles)",
+    "prior": "MYP 3 Chapters 3, 6 & 9 (Surds, 2D distance formula & similar triangles)",
     "warmup_diag": lambda c, x, y, w, h: D.right_triangle_trig(c, x, y, w, h, a="5 cm", b="12 cm", hyp="c = 13 cm", mode="pythag"),
     "warmup_diag_h": 64,
     "explore": {
@@ -186,8 +186,8 @@ SPEC = {
     "reflections": [
         "Why did Henry Perigal and Bhaskara's dissection proofs convince you visually in seconds?",
         "How does `d = \u221a(l^2 + w^2 + h^2)` generalise seamlessly to `n` dimensions in data science?!",
-        "Pythagoras links **three sides** of a right triangle—what if you know **one side and one acute angle `\u03b8`**? Welcome to **Trigonometry** in Chapter 10!",
-        "Notice how Chapter 8 similarity (`AA`) is the exact reason `sin \u03b8, cos \u03b8, tan \u03b8` depend only on `\u03b8`!",
+        "Pythagoras links **three sides** of a right triangle—what if you know **one side and one acute angle `\u03b8`**? Welcome to **Trigonometry** in Chapter 11!",
+        "Notice how Chapter 9 similarity (`AA`) is the exact reason `sin \u03b8, cos \u03b8, tan \u03b8` depend only on `\u03b8`!",
     ],
 }
 

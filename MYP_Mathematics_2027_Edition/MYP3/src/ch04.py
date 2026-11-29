@@ -28,7 +28,7 @@ SPEC = {
         "Calculate **progressive marginal income tax** across multi-band brackets.",
         "Convert international currencies incorporating percentage commissions and bank buy/sell spreads.",
     ],
-    "prior": "MYP 2 Chapter 4 (Multipliers, reverse `%` & simple interest) and MYP 3 Chapter 1 (Exponents)",
+    "prior": "MYP 2 Chapter 4 (Multipliers, reverse `%` & simple interest) and MYP 3 Chapter 2 (Exponents)",
     "warmup_diag": lambda c, x, y, w, h: D.growth_curve(c, x, y, w, h, p0=1000, rate=0.10, years=8, label="Compound 1.10^n vs Simple"),
     "warmup_diag_h": 62,
     "explore": {
@@ -205,8 +205,8 @@ SPEC = {
     "reflections": [
         "Why did Albert Einstein's popular quote dub compound interest a 'wonder' for savers yet a trap on `22%` credit-card debt?",
         "Why is debunking the 'moving into a higher tax bracket lowers net pay' myth vital civic literacy?",
-        "How did Chapter 1's fractional exponent `^{1/n}` solve for unknown compound interest rates `r`?",
-        "Now into Algebra: how do `2 \u00d7 2` area rectangles expand and factorise quadratics in Chapter 4?",
+        "How did Chapter 2's fractional exponent `^{1/n}` solve for unknown compound interest rates `r`?",
+        "Now into Algebra: how do `2 \u00d7 2` area rectangles expand and factorise quadratics in Chapter 5?",
     ],
 }
 

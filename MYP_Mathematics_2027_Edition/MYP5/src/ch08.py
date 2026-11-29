@@ -140,7 +140,7 @@ SPEC = {
                 ("Apply finite geometric formula", "`S_8 = 6(2^8 - 1)/(2 - 1) = 6(255) = 1530`"),
             ],
             "answer": "`1530`",
-            "check": "`N = 12 - 5 + 1 = 8` (NOT `7`!) is the #1 Sigma trap on IB papers!",
+            "check": "`N = 12 - 5 + 1 = 8` (NOT `7`!) is the most common Sigma trap on IB papers!",
         },
         {
             "title": "Retirement Savings Annuity via Geometric Series",
@@ -188,7 +188,7 @@ SPEC = {
         "How does the Koch Snowflake (`infinite perimeter wrapping finite area 8/5`) challenge everyday geometric intuition?",
         "Why is checking `|r| < 1` BEFORE writing `S_\u221e = u_1 / (1 - r)` non-negotiable in higher mathematics?",
         "How does the Keynesian multiplier `1 / (1 - MPC)` turn pure geometric series into macroeconomic policy?",
-        "Next in Chapter 6: **Systems of Inequalities, Linear Programming & `[EXTENDED]` Non-Linear Sign-Chart Inequalities**!",
+        "Next in Chapter 9: **Systems of Inequalities, Linear Programming & `[EXTENDED]` Non-Linear Sign-Chart Inequalities**!",
     ],
 }
 

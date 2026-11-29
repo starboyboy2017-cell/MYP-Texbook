@@ -214,8 +214,8 @@ SPEC = {
     "reflections": [
         "Why did John Napier's `1614` invention of logarithms double the working lifetime of astronomers overnight (`turning multiplication into addition`)?",
         "Why does ocean `pH` dropping by `'just 0.1'` alarm marine chemists (`+26%` `[H^+]` increase!)?",
-        "How do `y = e^x` and `y = ln x` preview general inverse functions `f^{-1}(x)` in Chapter 4?",
-        "Next in Chapter 3: **`[EXTENDED]` Polynomial division, the Remainder & Factor Theorems, and Rational Functions**!",
+        "How do `y = e^x` and `y = ln x` preview general inverse functions `f^{-1}(x)` in Chapter 6?",
+        "Next in Chapter 4: **Algebraic Fractions, Quadratic Equations, Parabola Models & Non-Linear Systems**!",
     ],
 }
 

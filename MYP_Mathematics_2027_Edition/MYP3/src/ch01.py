@@ -145,7 +145,7 @@ SPEC = {
             "problem": "In `U` (`45` students): `n(M)=22, n(P)=20, n(C)=19`, `n(M\u2229P)=8, n(P\u2229C)=7, n(M\u2229C)=6`, and `n(M\u2229P\u2229C)=3`. Find `(a)` Maths only and `(b)` none of the three.",
             "steps": [
                 ("Subtract `3` from pairwise overlaps", "`M\u2229P only = 5`, `P\u2229C only = 4`, `M\u2229C only = 3`"),
-                ("Solo regions & outside", "`M only = 22 - (5+3+3) = 11`; `P only = 20 - (5+3+4) = 8`; `C only = 19 - (3+3+4) = 9`; `Union = 11+8+9+5+4+3+3 = 43 \u21d2 None = 45 - 43 = 2`"),
+                ("Solo regions & outside", "`M only = 22 - (5+3+3) = 11`; `P only = 20 - (5+3+4) = 8`; `C only = 19 - (3+3+4) = 9`; `Union = 11+8+9+5+4+3+3 = 43 \u21d2 Neither = 45 - 43 = 2`"),
             ],
             "answer": "`(a) 11`, `(b) 2`",
             "check": "`22 + 20 + 19 - 8 - 7 - 6 + 3 = 43` \u2713!",
