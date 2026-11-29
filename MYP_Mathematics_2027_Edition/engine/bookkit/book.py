@@ -1,0 +1,165 @@
+"""Book container with branch colour thumb-tabs, running heads, and folios."""
+from reportlab.pdfgen import canvas as rl_canvas
+from . import spec, typeset, icons
+from .markup import plain
+from .flow import Frame
+
+ROMAN = ["", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi",
+         "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii", "xix", "xx",
+         "xxi", "xxii", "xxiii", "xxiv"]
+
+
+class Book:
+    def __init__(self, path, title="", author="", subject=""):
+        from . import fonts
+        fonts.register()
+        self.c = rl_canvas.Canvas(path, pagesize=(spec.PAGE_W, spec.PAGE_H),
+                                  initialFontName="SourceSerif", initialFontSize=10)
+        self.canvas = self.c
+        self.c.setTitle(title or spec.BOOK_TITLE)
+        self.c.setAuthor(author or spec.BOOK_AUTHOR)
+        self.c.setSubject(subject or spec.BOOK_SUBTITLE)
+        self.c.setCreator(f"{spec.BOOK_TITLE} - {spec.BOOK_EDITION} ({spec.BOOK_AUTHOR})")
+        self.pages = 0
+        self.numbering = "roman"
+        self.arabic_start = 0
+        self.branch_name = "Number"
+        self.part_label = ""
+        self.chapter_label = ""
+        self.frames = []
+        self.margin_frame = None
+        self.full_width = spec.TEXT_W
+        self.main_w = spec.TEXT_W
+        self.page_label = ""
+        self.page_empty = False
+        self.labels = {}
+        self.suppress_marks = False
+
+    def start_frontmatter(self):
+        self.numbering = "roman"
+
+    def start_mainmatter(self):
+        self.start_body()
+
+    def start_body(self):
+        self.numbering = "arabic"
+        self.arabic_start = self.pages + 1
+
+    def label_for(self, physical=None):
+        p = physical if physical is not None else self.pages
+        if self.numbering == "arabic":
+            return str(p - self.arabic_start + 1)
+        return ROMAN[p] if p < len(ROMAN) else str(p)
+
+    def _margins(self):
+        if self.pages % 2 == 1:
+            return spec.MARGIN_INNER, spec.MARGIN_OUTER
+        return spec.MARGIN_OUTER, spec.MARGIN_INNER
+
+    def apply_layout(self, template):
+        self.template = template
+        left = self.left
+        top = spec.PAGE_H - spec.MARGIN_TOP
+        bottom = spec.MARGIN_BOTTOM
+        h = top - bottom
+        self.margin_frame = None
+        if template in ("wide", "plain", "body", "body1"):
+            self.full_width = spec.TEXT_W
+            self.main_w = spec.TEXT_W
+            self.frames = [Frame(left, bottom, spec.TEXT_W, h, 0)]
+        else:
+            self.frames = []
+        return self
+
+    def new_page(self, template="wide"):
+        if self.pages:
+            self.c.showPage()
+        self.pages += 1
+        self.page_empty = True
+        self.page_label = self.label_for()
+        self.labels[self.pages] = self.page_label
+        left, right = self._margins()
+        self.left, self.right = left, right
+        top = spec.PAGE_H - spec.MARGIN_TOP
+        bottom = spec.MARGIN_BOTTOM
+        h = top - bottom
+        self.template = template
+        self.margin_frame = None
+
+        if template in ("wide", "body", "body1"):
+            self.full_width = spec.TEXT_W
+            self.main_w = spec.TEXT_W
+            self.frames = [Frame(left, bottom, spec.TEXT_W, h, 0)]
+            self._running_head()
+        elif template == "plain":
+            self.full_width = spec.TEXT_W
+            self.main_w = spec.TEXT_W
+            self.frames = [Frame(left, bottom, spec.TEXT_W, h, 0)]
+        else:
+            self.frames = []
+        return self
+
+    def _running_head(self):
+        if self.suppress_marks:
+            return
+        c = self.c
+        br = spec.BRANCHES.get(self.branch_name, spec.BRANCHES["Number"])
+        base = spec.HEAD_TEXT_Y
+        c.saveState()
+        # Outer-edge branch thumb tab
+        recto = self.pages % 2 == 1
+        tab_x = spec.PAGE_W - 10 if recto else 0
+        c.setFillColor(br["dark"])
+        c.rect(tab_x, base - 7, 10, 18, stroke=0, fill=1)
+
+        if self.part_label:
+            icons.draw_icon(c, br["icon"], self.left + 4.5, base + 2.4, 3.8, br["dark"])
+            typeset.draw(c, self.left + 13, base, plain(self.part_label).upper(),
+                         "Inter-Semi", 6.3, br["dark"], 1.45)
+        if self.chapter_label:
+            ch_txt = plain(self.chapter_label)
+            max_ch_w = spec.TEXT_W - 220
+            if c.stringWidth(ch_txt, "SourceSerifItalic", 7.8) > max_ch_w:
+                while len(ch_txt) > 12 and c.stringWidth(ch_txt + "\u2026", "SourceSerifItalic", 7.8) > max_ch_w:
+                    ch_txt = ch_txt[:-1].rstrip()
+                ch_txt = ch_txt + "\u2026"
+            typeset.draw(c, spec.PAGE_W - self.right, base, ch_txt,
+                         "SourceSerifItalic", 7.8, spec.INK_MUTE, 0, "right")
+        c.setStrokeColor(br["edge"])
+        c.setLineWidth(0.55)
+        c.line(self.left, spec.HEAD_RULE_Y + 3, spec.PAGE_W - self.right, spec.HEAD_RULE_Y + 3)
+        c.restoreState()
+        self._folio(br)
+
+    def _folio(self, br):
+        c = self.c
+        recto = self.pages % 2 == 1
+        foot_txt = f"{spec.BOOK_TITLE.upper()}  \u00b7  {spec.BOOK_EDITION.upper()}  \u00b7  {spec.BOOK_AUTHOR.upper()}"
+        c.saveState()
+        if recto:
+            typeset.draw(c, spec.PAGE_W - self.right, spec.FOLIO_Y, self.page_label,
+                         "Inter-Semi", 8.0, br["dark"], 0, "right")
+            typeset.draw(c, self.left, spec.FOLIO_Y, foot_txt, "Inter", 6.2, spec.INK_MUTE, 1.15)
+        else:
+            typeset.draw(c, self.left, spec.FOLIO_Y, self.page_label,
+                         "Inter-Semi", 8.0, br["dark"], 0)
+            typeset.draw(c, spec.PAGE_W - self.right, spec.FOLIO_Y, foot_txt,
+                         "Inter", 6.2, spec.INK_MUTE, 1.15, "right")
+        c.setStrokeColor(spec.RULE_SOFT)
+        c.setLineWidth(0.5)
+        c.line(self.left, spec.FOLIO_Y + 11, spec.PAGE_W - self.right, spec.FOLIO_Y + 11)
+        c.restoreState()
+
+    def save(self):
+        self.c.showPage()
+        self.c.save()
+        return self.pages
+
+
+class Registry:
+    def __init__(self):
+        self.entries = []
+
+    def record(self, kind, ch, title, page_label, branch="Number"):
+        self.entries.append((kind, ch, title, page_label, branch))
+

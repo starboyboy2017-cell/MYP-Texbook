@@ -1,5 +1,7 @@
 .venv/
 build/.tmp/
 output/*.tmp
-__pycache__/
 output/guides-enseignant/*.tmp
+__pycache__/
+*.py[cod]
+.DS_Store
