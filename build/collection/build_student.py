@@ -37,11 +37,18 @@ def character_drawing(name, height_pt):
 
 # ---------------- cover ----------------
 def cover_painter(lvl, kind="student"):
+    if kind == "method":
+        lvl = dict(lvl); lvl["n"] = 6
     dom = LEVEL_DOM[lvl["n"]]
     light = theme.ACCENT_LIGHT[lvl["n"]]
-    level_label = f"NIVEAU {lvl['n']}"
-    cls_line = f"{lvl['classe_en']} · {lvl['classe_bj']}"
-    age_line = lvl["age"]
+    if kind == "method":
+        level_label = "GUIDE"
+        cls_line = "Méthodologique général · General methodology"
+        age_line = "Enseignants, directeurs, parents · Teachers, leaders, parents"
+    else:
+        level_label = f"NIVEAU {lvl['n']}"
+        cls_line = f"{lvl['classe_en']} · {lvl['classe_bj']}"
+        age_line = lvl["age"]
     def on_page(canv, doc):
         W, H = A4
         canv.saveState()
@@ -53,7 +60,7 @@ def cover_painter(lvl, kind="student"):
         # kind eyebrow
         canv.setFillColor(HexColor("#22303A"))
         canv.setFont("Sans-Bold", 10.5)
-        eyebrow = "GUIDE DE L'ENSEIGNANT · TEACHER GUIDE" if kind == "guide" else "MANUEL SCOLAIRE · STUDENT BOOK"
+        eyebrow = {"guide": "GUIDE DE L'ENSEIGNANT · TEACHER GUIDE", "method": "GUIDE MÉTHODOLOGIQUE · METHODOLOGY GUIDE"}.get(kind, "MANUEL SCOLAIRE · STUDENT BOOK")
         canv.drawCentredString(W/2, H*0.4885, spaced_caps(eyebrow))
         # reserved logo box
         canv.setStrokeColor(INK); canv.setLineWidth(1.2); canv.setDash(4,3)
@@ -85,7 +92,7 @@ def cover_painter(lvl, kind="student"):
         tw = 400.0
         sc = tw / d.width
         d.scale(sc, sc)
-        renderPDF.draw(d, canv, (W-tw)/2, H*0.105)
+        renderPDF.draw(d, canv, (W-tw)/2, H*0.075)
         # characters along the bottom
         n = lvl["n"]
         cast = ["senami","dossou","maya","zan"] if n >= 2 else ["senami","dossou","maya","zan"]
@@ -99,9 +106,9 @@ def cover_painter(lvl, kind="student"):
             renderPDF.draw(d, canv, x - d.width/2, 26)
         # author line
         canv.setFillColor(INK); canv.setFont("Sans-Bold", 13.5)
-        canv.drawCentredString(W/2, 148, spaced_caps("MOUKODDIM SADIKOU"))
+        canv.drawCentredString(W/2, 240, spaced_caps("MOUKODDIM SADIKOU"))
         canv.setFont("Serif-Italic", 8.5)
-        canv.drawCentredString(W/2, 133, "Mathematics and abacus Teacher")
+        canv.drawCentredString(W/2, 226, "Mathematics and abacus Teacher")
         canv.setFont("Mono", 8)
         canv.drawString(34, 24, "FR | EN — Bilingue")
         canv.drawRightString(W-34, 24, "2026")
@@ -109,10 +116,15 @@ def cover_painter(lvl, kind="student"):
     return on_page
 
 def back_cover_painter(lvl, kind="student"):
+    if kind == "method":
+        lvl = dict(lvl); lvl["n"] = 6
     dom = LEVEL_DOM[lvl["n"]]
     if kind == "guide":
         blurb_fr = "Le guide de l'enseignant : plan de chaque leçon, erreurs fréquentes et remédiation, différenciation, questions à poser, corrigés intégraux, test de placement et suivi de classe. Bilingue FR/EN — un ouvrage indépendant."
         blurb_en = "The teacher guide: every lesson planned — common errors and fixes, differentiation, questions to ask, complete answer keys, placement test and class tracking. Bilingual FR/EN — an independent publication."
+    elif kind == "method":
+        blurb_fr = "Le Guide méthodologique général : la philosophie, la séquence Touche → Vois → Calcule, la progression verrouillée, l'évaluation, l'anzan, la compétition, l'alignement des programmes et l'organisation d'un centre. Bilingue FR/EN."
+        blurb_en = "The General Methodology Guide: the philosophy, the Touch it → See it → Solve it sequence, the locked progression, assessment, anzan, competition, curriculum alignment and how to run a centre. Bilingual FR/EN."
     else:
         blurb_fr = "Apprends le calcul mental avec l'abacus : technique après technique, du premier geste jusqu'à la vitesse. Bilingue FR/EN, aligné sur les programmes du Bénin (équivalents NCERT) et le MYP — un ouvrage indépendant."
         blurb_en = "Learn mental arithmetic with the abacus: technique by technique, from the first gesture to full speed. Bilingual FR/EN, aligned to the Bénin curriculum (NCERT equivalents) and the MYP — an independent publication."
