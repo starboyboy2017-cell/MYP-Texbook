@@ -1,0 +1,17 @@
+{
+ "niveau": 4,
+ "fichier": "Abacus-Mental-Math-N04-Student-Book.pdf",
+ "pages": 276,
+ "exercices_par_categorie": {
+  "lesson": 1536,
+  "unit_test": 180,
+  "revision": 720,
+  "general": 150,
+  "passerelle": 505,
+  "end": 40,
+  "mock": 100,
+  "mathlink": 288,
+  "flash": 480
+ },
+ "exercices_total": 3999
+}

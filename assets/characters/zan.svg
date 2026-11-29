@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240">
+  <!-- Zan — mascot « Étincelle d'anzan ». Original character, Abacus Mental Math collection. -->
+  <g stroke="#22303A" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- antenna -->
+    <line x1="100" y1="88" x2="100" y2="52"/>
+    <circle cx="100" cy="44" r="9" fill="#C8442C"/>
+    <circle cx="100" cy="44" r="2.4" fill="#F5E9D0" stroke="none"/>
+    <!-- sparkles -->
+    <path d="M66 46 L66 58 M60 52 L72 52" stroke-width="3"/>
+    <path d="M138 60 L138 72 M132 66 L144 66" stroke-width="3"/>
+    <!-- body: abacus frame -->
+    <rect x="46" y="86" width="108" height="92" rx="16" fill="#F2A104"/>
+    <!-- rods -->
+    <line x1="76" y1="92" x2="76" y2="172" stroke="#8A6B12" stroke-width="3"/>
+    <line x1="100" y1="92" x2="100" y2="172" stroke="#8A6B12" stroke-width="3"/>
+    <line x1="124" y1="92" x2="124" y2="172" stroke="#8A6B12" stroke-width="3"/>
+    <!-- reckoning bar -->
+    <line x1="50" y1="126" x2="154" y2="126" stroke="#3F4A3C" stroke-width="6"/>
+    <!-- beads -->
+    <path d="M67 118 Q76 112.5 85 118 Z" fill="#C8442C" stroke-width="2"/>
+    <ellipse cx="100" cy="112" rx="8.6" ry="4.4" fill="#C8442C" stroke-width="2"/>
+    <ellipse cx="124" cy="118" rx="8.6" ry="4.4" fill="#C8442C" stroke-width="2"/>
+    <ellipse cx="76" cy="138" rx="8.6" ry="4.4" fill="#155E75" stroke-width="2"/>
+    <ellipse cx="76" cy="152" rx="8.6" ry="4.4" fill="#155E75" stroke-width="2"/>
+    <ellipse cx="100" cy="134" rx="8.6" ry="4.4" fill="#155E75" stroke-width="2"/>
+    <ellipse cx="100" cy="150" rx="8.6" ry="4.4" fill="#155E75" stroke-width="2"/>
+    <ellipse cx="100" cy="166" rx="8.6" ry="4.4" fill="#155E75" stroke-width="2"/>
+    <ellipse cx="124" cy="138" rx="8.6" ry="4.4" fill="#155E75" stroke-width="2"/>
+    <!-- eyes (on the frame, above the bar) -->
+    <circle cx="88" cy="101" r="5.6" fill="#FFFFFF" stroke="#22303A" stroke-width="2"/>
+    <circle cx="116" cy="101" r="5.6" fill="#FFFFFF" stroke="#22303A" stroke-width="2"/>
+    <circle cx="89.4" cy="101.6" r="1.7" fill="#22303A" stroke="none"/>
+    <circle cx="117.4" cy="101.6" r="1.7" fill="#22303A" stroke="none"/>
+    <!-- arms akimbo -->
+    <path d="M46 120 L24 132 L38 150" fill="none"/>
+    <path d="M154 120 L176 132 L162 150" fill="none"/>
+    <!-- legs + shoes -->
+    <path d="M82 178 L82 202" stroke-width="9" stroke="#F2A104"/>
+    <path d="M118 178 L118 202" stroke-width="9" stroke="#F2A104"/>
+    <path d="M72 204 L92 204" stroke-width="8" stroke="#22303A"/>
+    <path d="M108 204 L128 204" stroke-width="8" stroke="#22303A"/>
+  </g>
+</svg>

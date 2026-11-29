@@ -1,0 +1,17 @@
+{
+ "niveau": 9,
+ "fichier": "Abacus-Mental-Math-N09-Student-Book.pdf",
+ "pages": 253,
+ "exercices_par_categorie": {
+  "lesson": 1360,
+  "unit_test": 160,
+  "revision": 640,
+  "general": 300,
+  "passerelle": 505,
+  "end": 40,
+  "mock": 100,
+  "mathlink": 240,
+  "flash": 400
+ },
+ "exercices_total": 3745
+}
