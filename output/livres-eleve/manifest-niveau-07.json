@@ -1,0 +1,17 @@
+{
+ "niveau": 7,
+ "fichier": "Abacus-Mental-Math-N07-Student-Book.pdf",
+ "pages": 252,
+ "exercices_par_categorie": {
+  "lesson": 1368,
+  "unit_test": 160,
+  "revision": 640,
+  "general": 350,
+  "passerelle": 505,
+  "end": 40,
+  "mock": 100,
+  "mathlink": 246,
+  "flash": 410
+ },
+ "exercices_total": 3819
+}

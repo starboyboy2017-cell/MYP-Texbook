@@ -81,14 +81,15 @@ def _rod_x(i):
 def _heaven_y(active):
     return BAR_Y - 32 if active else TOP + 22
 
-def abacus_svg(number, rods=17, show_value=False, title=None, width=None):
+def abacus_svg(number, rods=17, show_value=False, title=None, width=None, bg=None):
     state, units = state_for(number, rods)
     nd = rods - 1 - units
     total_w = int(40 * 2 + rods * W_ROD)
     height = BOTTOM + 58
     p = []
     p.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{total_w}" height="{height}" viewBox="0 0 {total_w} {height}" font-family="DejaVu Sans, sans-serif">')
-    p.append(f'<rect x="0" y="0" width="{total_w}" height="{height}" fill="{BG}"/>')
+    if bg:
+        p.append(f'<rect x="0" y="0" width="{total_w}" height="{height}" fill="{bg}"/>')
     # frame
     p.append(f'<rect x="14" y="{TOP-14}" width="{total_w-28}" height="{BOTTOM-TOP+34}" rx="14" fill="{FRAME_TOP}" stroke="{FRAME}" stroke-width="4"/>')
     p.append(f'<rect x="14" y="{BAR_Y-7}" width="{total_w-28}" height="14" fill="{BAR}"/>')
