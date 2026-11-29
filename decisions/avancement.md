@@ -1,5 +1,5 @@
 # Avancement — collection Abacus Mental Math
-Branch: arena/7c87e701-myp-texbook · updated 29/11/2026 (production continue, autorisée sans feu vert)
+Branch: arena/7c87e701-myp-texbook · updated 29/11/2026 (guides ✅ commit 392380b) (production continue, autorisée sans feu vert)
 
 ## Règles communes
 Charte (`decisions/charte-graphique.md`), glossaire (`decisions/glossaire.csv`), moteur d'exercices script-vérifiés (`build/collection/excore.py` — simulation tige par tige Petits/Grands Amis), IDs `N{nn}-U{uu}-L{ll}-{E|C|D}{ii}`, 40/40/20 paliers, FR à gauche / EN sous chaque FR, British English, aucun logo tant que l'auteur ne l'a pas fourni (Q4).
@@ -13,12 +13,12 @@ Charte (`decisions/charte-graphique.md`), glossaire (`decisions/glossaire.csv`),
 - [x] Référentiels : statuts tels que la matrice (à vérifier / équivalent / 2004–2021 + « à réviser » réforme 2025-2026)
 
 ## En cours / à faire
-- [ ] **Les 10 guides enseignant (PDF, ≥ 100 pp)** — fiches de cours (plan 40 min, erreurs fréquentes + remédiation, différenciation, questions), corrigés COMPLETS (tous les IDs), test de placement + corrigé + tableau palier→module, suivi de classe, corrigés des épreuves blanches, calendrier de compétition 8–12 semaines + fiche organisateur
+- [x] **Les 10 guides enseignant (PDF, ≥ 100 pp)** — commit 392380b : N01 131 · N02 145 · N03 149 · N04 151 · N05 149 · N06 147 · N07 134 · N08 135 · N09 132 · N10 131 → **1 404 pages**. Fiches de cours (plan 40 min, erreurs fréquentes + remédiation, différenciation, questions, esprit du geste, Lien maths, exemple, vigilance, jeu), corrigés COMPLETS (tous les IDs) + anzan, test de placement corrigé, suivi de classe, séance de rattrapage, calendrier compétition 12 semaines + fiche organisateur, front matter (gouvernance, calendrier annuel, lettre parents, réunion parents, références officielles S-01…S-18)
 - [ ] **Guide méthodologique général** (40–60 pp)
 - [ ] **Générateur de sujets de compétition** (CLI N{n} --count --seed + règles, fiche organisateur, calendrier 8–12 semaines, certificats)
 - [ ] **Épreuves blanches** 2 par livre (déjà dans les livres ; corrigés dans les guides)
 - [ ] Versions Word (.docx) des 20 documents
-- [ ] QA final global (recount, IDs uniques, recompute answers, parité FR/EN, B&W) + rapport final dans la conversation
+- [ ] QA final global (recount, IDs uniques, recompute answers, parité FR/EN, B&W, raster overflow) + rapport final dans la conversation
 - [ ] Aucune mention d'approbation/certification ; pas d'e-mail (Q6)
 
 ## État détaillé des pages (livres élève, 29/11 2026)
