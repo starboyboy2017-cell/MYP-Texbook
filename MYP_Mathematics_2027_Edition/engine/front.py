@@ -1,0 +1,272 @@
+"""Shared Front Matter for MYP Mathematics 1-5 (2027 Flagship Edition)."""
+from bookkit import spec, typeset, icons
+from bookkit.blocks import Panel, DataTable, H3, Body
+from bookkit.flow import Flow, Pager, Spacer
+from bookkit.markup import plain
+from bookkit.plates import _golden_spiral_motif
+
+T = typeset.draw
+CONTENTS_ENTRIES = None
+
+
+class Heading(Flow):
+    def __init__(self, kicker, title, space_before=0):
+        self.kicker, self.title = kicker, title
+        self.space_before = space_before
+        self.h = 0
+
+    def wrap(self, w):
+        words = plain(self.title).split()
+        lines, cur = [], ""
+        for word in words:
+            trial = (cur + " " + word).strip()
+            if typeset.width(trial, "Playfair-Med", spec.SZ_FM_TITLE) <= w:
+                cur = trial
+            else:
+                if cur:
+                    lines.append(cur)
+                cur = word
+        if cur:
+            lines.append(cur)
+        self._lines = lines
+        self.h = 26 + len(lines) * 28 + 8
+        return self.h
+
+    def draw(self, c, x, top, w):
+        T(c, x, top - 8, self.kicker.upper(), "Inter-Bold", 6.8, spec.GOLD_DEEP, 2.0)
+        yy = top - 31
+        for ln in self._lines:
+            T(c, x, yy, ln, "Playfair-Med", spec.SZ_FM_TITLE, spec.GREEN)
+            yy -= 28
+        c.saveState()
+        c.setStrokeColor(spec.GOLD)
+        c.setLineWidth(0.95)
+        c.line(x, yy + 14, x + 84, yy + 14)
+        c.restoreState()
+
+
+class ContentsFlow(Flow):
+    splittable = True
+
+    def __init__(self, entries):
+        self.entries = entries
+        self.h = 0
+
+    def _row_h(self, e):
+        kind = e[0]
+        if kind == "branch":
+            return 24
+        if kind == "chapter":
+            return 20
+        return 15.5
+
+    def wrap(self, w):
+        self._hs = [self._row_h(e) for e in self.entries]
+        self.h = sum(self._hs)
+        return self.h
+
+    def draw(self, c, x, top, w):
+        y = top
+        for e, rh in zip(self.entries, self._hs):
+            kind, ch, title, label, br_name = e
+            br = spec.BRANCHES.get(br_name, spec.BRANCHES["Number"])
+            if kind == "branch":
+                y -= 5
+                c.saveState()
+                c.setFillColor(br["tint"])
+                c.roundRect(x, y - 14.5, w, 16.5, 2.5, stroke=0, fill=1)
+                c.setFillColor(br["dark"])
+                c.rect(x, y - 14.5, 3.5, 16.5, stroke=0, fill=1)
+                c.restoreState()
+                icons.draw_icon(c, br["icon"], x + 13, y - 6.2, 4.0, br["dark"])
+                T(c, x + 24, y - 9.0, f"BRANCH  \u00b7  {title.upper()}", "Inter-Bold",
+                  6.6, br["dark"], 1.5)
+                y -= 19
+            elif kind == "chapter":
+                T(c, x + 4, y - 12.5, str(ch).zfill(2), "Playfair-Bold", 11.8, br["dark"])
+                clean_t = plain(title)
+                disp = clean_t if len(clean_t) <= 64 else clean_t[:62] + "\u2026"
+                T(c, x + 28, y - 12.0, disp, "SourceSerif-Semi", 10.0, spec.INK)
+                tw = typeset.width(disp, "SourceSerif-Semi", 10.0)
+                pw = typeset.width(str(label), "Inter-Bold", 7.8)
+                if x + 34 + tw < x + w - pw - 10:
+                    c.saveState()
+                    c.setStrokeColor(spec.RULE)
+                    c.setLineWidth(0.5)
+                    c.setDash(0.7, 3.2)
+                    c.line(x + 34 + tw, y - 9.2, x + w - pw - 8, y - 9.2)
+                    c.restoreState()
+                T(c, x + w, y - 12.0, str(label), "Inter-Bold", 7.8, br["dark"], 0, "right")
+                y -= 20
+            else:
+                T(c, x + 10, y - 10.5, title, "SourceSerif", 9.0, spec.INK_SOFT)
+                T(c, x + w, y - 10.5, str(label), "Inter-Semi", 7.5, spec.INK_MUTE, 0, "right")
+                y -= 15.5
+
+    def min_split(self):
+        return 54
+
+    def split(self, w, avail):
+        hs = [self._row_h(e) for e in self.entries]
+        used, cut = 0, 0
+        for h in hs:
+            if used + h > avail:
+                break
+            used += h
+            cut += 1
+        if cut < 1 or cut >= len(self.entries):
+            return None
+        return ContentsFlow(self.entries[:cut]), ContentsFlow(self.entries[cut:])
+
+
+def _title_page(bk):
+    bk.new_page("plain")
+    c = bk.c
+    c.saveState()
+    c.setFillColor(spec.CREAM)
+    c.rect(0, 0, spec.PAGE_W, spec.PAGE_H, stroke=0, fill=1)
+    c.restoreState()
+
+    L, R = 60, spec.PAGE_W - 60
+    _golden_spiral_motif(c, R - 230, 80, 220, 250, spec.GOLD_DEEP, 0.20)
+
+    c.saveState()
+    c.setStrokeColor(spec.GOLD)
+    c.setLineWidth(0.75)
+    c.line(L, spec.PAGE_H - 60, R, spec.PAGE_H - 60)
+    c.line(L, 58, R, spec.PAGE_H - 783.89 if False else 58)
+    c.restoreState()
+
+    T(c, L, spec.PAGE_H - 84, "INTERNATIONAL BACCALAUREATE  \u00b7  MIDDLE YEARS PROGRAMME",
+      "Inter-Semi", 7.0, spec.GOLD_DEEP, 2.0)
+    T(c, L, spec.PAGE_H - 99, f"MYP LEVEL {spec.BOOK_LEVEL}  \u00b7  MATHEMATICS SERIES (BOOKS 1\u20135)",
+      "Inter-Semi", 6.6, spec.INK_MUTE, 1.8)
+
+    T(c, L, 618, spec.BOOK_TITLE, "Playfair-Display", 46, spec.GREEN, 0.2)
+    T(c, L, 582, "Student Coursebook", "Playfair-Med", 19.5, spec.GREEN_MID)
+    c.saveState()
+    c.setStrokeColor(spec.GOLD)
+    c.setLineWidth(1.1)
+    c.line(L, 562, L + 160, 562)
+    c.restoreState()
+
+    sub_lines = [
+        plain(spec.BOOK_SUBTITLE) + ".",
+        "Comprehensive inquiry, visual proofs, graded practice & examination mastery across",
+        "Number, Algebra, Geometry and Trigonometry, and Statistics and Probability.",
+        "Aligned with the IB MYP Mathematics Guide and the 2027 Enhanced MYP framework.",
+    ]
+    y = 536
+    for ln in sub_lines:
+        T(c, L, y, ln, "SourceSerif", 10.3, spec.INK_SOFT)
+        y -= 15.8
+
+    c.saveState()
+    c.setFillColor(spec.GREEN)
+    c.roundRect(L, 424, 134, 24, 3.0, stroke=0, fill=1)
+    c.restoreState()
+    T(c, L + 67, 433, spec.BOOK_EDITION.upper(), "Inter-Bold", 8.0, spec.GOLD, 1.8, "center")
+
+    T(c, L, 224, spec.BOOK_AUTHOR, "Playfair-Med", 22.0, spec.GREEN, 0.2)
+    T(c, L, 203, "AUTHOR  \u00b7  MATHEMATICS EDUCATOR & CURRICULUM DESIGNER",
+      "Inter-Semi", 6.6, spec.GOLD_DEEP, 1.8)
+    T(c, L, 74, f"{spec.BOOK_TITLE.upper()}  \u00b7  {spec.BOOK_EDITION.upper()}  \u00b7  MYP LEVEL {spec.BOOK_LEVEL}",
+      "Inter-Semi", 6.5, spec.INK_MUTE, 1.6)
+
+
+def _copyright_page(bk):
+    bk.new_page("plain")
+    p = Pager(bk, default_wide=True)
+    p.add(Heading("Publication & Rights", "Copyright and Credits"))
+    p.add(Body(f"**{spec.BOOK_TITLE}** \u2014 **{spec.BOOK_EDITION}** (MYP Level {spec.BOOK_LEVEL})", space_before=4))
+    p.add(Body(f"**Author:** {spec.BOOK_AUTHOR}"))
+    p.add(Body("Copyright \u00a9 2027 Sadikou Moukoddim. All rights reserved. No part of this "
+               "publication may be reproduced, stored in a retrieval system, or transmitted in "
+               "any form or by any means\u2014electronic, mechanical, photocopying, recording, or "
+               "otherwise\u2014without prior written permission of the author, except for brief "
+               "quotations in educational reviews and classroom projection by teachers using this "
+               "coursebook with their students.", space_before=4))
+    p.add(H3("IB Independence Disclaimer", colour=spec.GREEN))
+    p.add(Body("This book is an independent educational publication created to support students "
+               "and teachers working within the International Baccalaureate Middle Years Programme "
+               "(MYP). It has been developed independently from and is **not** published by, "
+               "sponsored by, endorsed by, or affiliated with the International Baccalaureate "
+               "Organization (IBO). *IB*, *IBO*, and *MYP* are registered trademarks of the "
+               "International Baccalaureate Organization. Teachers and coordinators should always "
+               "consult the current official IB *MYP Mathematics Guide* and *Enhancing the MYP* "
+               "(2027) programme documentation for authoritative regulations."))
+    p.add(H3("Originality, Computational Verification & Typography", colour=spec.GREEN))
+    p.add(Body("Every explanation, proof demonstration, worked example, graded exercise, "
+               "misconception task, Criteria A\u2013D task, eAssessment item, Unit Test, Mock Exam, "
+               "and programmatic vector figure in this volume is original work authored for the "
+               "2027 Flagship Edition by Sadikou Moukoddim. Every numerical and algebraic answer "
+               "and worked solution has been verified computationally via Python and SymPy. "
+               "Typeset in **Playfair Display**, **Source Serif 4**, **Inter** (SIL OFL 1.1), and "
+               "**DejaVu Sans** mathematical symbols."))
+
+
+def _how_to_use(bk, reg):
+    bk.part_label = "Front Matter \u00b7 Orientation"
+    bk.chapter_label = "How to Use This Book"
+    bk.new_page("wide")
+    reg.record("front", 0, "How to use this book", bk.page_label, "Number")
+    p = Pager(bk, default_wide=True)
+    p.add(Heading("Student & Teacher Guide", "How to Use This Book"))
+    p.add(Body(f"Welcome to **{spec.BOOK_TITLE} ({spec.BOOK_EDITION})**! This flagship coursebook "
+               "combines deep conceptual inquiry with over **1,500 graded, visual, and exam-ready "
+               "problems** so that you understand *why* every mathematical principle works and "
+               "develop effortless fluency."))
+
+    p.add(H3("1. Every Chapter Follows the Complete 10-Stage Inquiry Journey", colour=spec.GREEN))
+    p.add(DataTable(
+        ["Stage", "Component", "What You Will Do"],
+        [
+            ["01", "Opening Spread & Inquiry", "Statement of Inquiry, Key & Related/Specified Concepts, Global Context, Factual/Conceptual/Debatable questions & Learning Objectives."],
+            ["02", "Before You Start", "Diagnostic warm-up linking directly to earlier chapters and prior books in the MYP 1\u20135 series."],
+            ["03", "Explore", "Guided discovery investigation where you uncover the mathematical pattern before formal naming."],
+            ["04", "Learn (6+ Worked Examples)", "Crystal-clear explanations, *Why It Works* proofs, *Did You Know?* notes, and **6+ graded Worked Examples**, each followed by a *Try It Yourself* drill."],
+            ["05", "Practice (Core/Dev/Chal/Mixed)", "**25+ Core**, **20+ Developing**, **15+ Challenge**, and **20+ Mixed Practice** questions\u2014with **over 40% visual figures and tables**."],
+            ["06", "Mispractice (8 Items)", "*Spot the Mistake* cards diagnosing authentic student misconceptions line by line."],
+            ["07", "Applications (10+ Questions)", "Contextual real-world problem solving plus links across Sciences, Design, Humanities, and Arts."],
+            ["08", "ATL & Community Engagement", "Explicit IB Approaches to Learning strategies and Service as Action / Community Engagement projects."],
+            ["09", "Criteria A\u2013D, eAssessment & Test", "Dedicated **Criteria A, B, C, and D sets** (each with a `1\u20138` rubric), **eAssessment questions**, and a **20-mark Unit Test**."],
+            ["10", "Summary, Glossary & Spiral Review", "Key takeaways, vocabulary glossary, reflection prompts, and **10 Spiral Review questions** on earlier topics."],
+        ],
+        widths=[0.38, 1.32, 3.05], font_size=7.9
+    ))
+
+    p.add(H3("2. IB MYP Assessment Criteria A\u2013D & Command Terms", colour=spec.GREEN))
+    p.add(Panel("criteria", title="The Four Assessment Criteria (Each Marked 0\u20138, Total /32)",
+                items=[
+                    "**Criterion A \u00b7 Knowing and understanding:** Select appropriate mathematics and solve familiar and unfamiliar problems accurately.",
+                    "**Criterion B \u00b7 Investigating patterns:** Explore examples systematically, describe general rules, and verify/justify/prove why they hold.",
+                    "**Criterion C \u00b7 Communicating:** Use accurate notation, multiple representations, and complete, concise logical lines of reasoning.",
+                    "**Criterion D \u00b7 Applying mathematics in real-life contexts:** Identify relevant variables, build & solve a model, justify accuracy, and evaluate real-life validity.",
+                ]))
+    p.add(DataTable(
+        ["Command Term", "Required Action", "Command Term", "Required Action"],
+        [
+            ["State / Write down", "Give the answer directly; minimal working required.", "Explain", "Give a detailed account with mathematical reasons ('because...')."],
+            ["Calculate / Find", "Obtain a numerical/algebraic answer showing clear stages.", "Justify / Prove", "Provide valid mathematical reasons or formal deductive steps."],
+            ["Show that", "Display every step leading to the given result without jumping.", "Verify", "Confirm a general rule holds on a new specific case."],
+            ["Estimate", "Approximate sensibly to check reasonableness.", "Construct / Draw", "Create an accurate labelled geometric figure, table, or graph."],
+            ["Describe", "State a precise verbal or algebraic rule for a pattern/process.", "Evaluate", "Appraise strengths/limitations (or compute an expression's value)."],
+        ],
+        widths=[0.95, 1.45, 0.95, 1.45], font_size=7.7
+    ))
+
+
+def build_front(bk, reg):
+    _title_page(bk)
+    _copyright_page(bk)
+    _how_to_use(bk, reg)
+
+    bk.part_label = "Front Matter \u00b7 Contents"
+    bk.chapter_label = "Table of Contents"
+    bk.new_page("wide")
+    reg.record("front_toc", 0, "Contents", bk.page_label, "Number")
+    p = Pager(bk, default_wide=True)
+    p.add(Heading("Overview of the Course", "Contents"))
+    p.add(Spacer(5))
+    if CONTENTS_ENTRIES:
+        p.add(ContentsFlow(CONTENTS_ENTRIES))

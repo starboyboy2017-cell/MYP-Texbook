@@ -1,0 +1,130 @@
+{
+  "level": 4,
+  "pages": 570,
+  "min_pages": 460,
+  "chapters": 16,
+  "total_questions": 3092,
+  "visual_questions": 2128,
+  "visual_pct": 68.8,
+  "docx_paragraphs": 6853,
+  "docx_tables": 1010,
+  "chapter_stats": [
+    {
+      "chapter": 1,
+      "title": "Number Systems, Sets, Interval Notation and Venn Diagrams",
+      "worked_examples": 7,
+      "questions": 188,
+      "visual_pct": 84.0
+    },
+    {
+      "chapter": 2,
+      "title": "Indices, Standard Form, Surds, Bounds and Algebraic Number Proof",
+      "worked_examples": 7,
+      "questions": 188,
+      "visual_pct": 43.1
+    },
+    {
+      "chapter": 3,
+      "title": "Direct & Inverse Proportion, Financial Mathematics and Exponential Growth",
+      "worked_examples": 8,
+      "questions": 192,
+      "visual_pct": 70.3
+    },
+    {
+      "chapter": 4,
+      "title": "Algebraic Fractions, Rational Expressions and Complex Formulae",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 57.1
+    },
+    {
+      "chapter": 5,
+      "title": "Coordinate Geometry, Linear Functions, Simultaneous Equations and Inequalities",
+      "worked_examples": 7,
+      "questions": 188,
+      "visual_pct": 61.2
+    },
+    {
+      "chapter": 6,
+      "title": "Quadratic Equations: Factorising, Completing the Square & Quadratic Formula",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 56.0
+    },
+    {
+      "chapter": 7,
+      "title": "Functions, Domain, Range and Piecewise/Modulus Models",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 81.5
+    },
+    {
+      "chapter": 8,
+      "title": "Quadratic, Cubic, Reciprocal and Exponential Functions & Graphs",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 81.5
+    },
+    {
+      "chapter": 9,
+      "title": "Arithmetic, Quadratic and Geometric Sequences",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 64.7
+    },
+    {
+      "chapter": 10,
+      "title": "Deductive Geometry, Similarity Scale Factors and Circle Theorems",
+      "worked_examples": 7,
+      "questions": 188,
+      "visual_pct": 80.9
+    },
+    {
+      "chapter": 11,
+      "title": "Right & Non-Right Trigonometry, Bearings and 3D Problems",
+      "worked_examples": 7,
+      "questions": 188,
+      "visual_pct": 48.9
+    },
+    {
+      "chapter": 12,
+      "title": "Circular Arcs, Sectors, Segments and Frustums / Composite 3D Solids",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 79.3
+    },
+    {
+      "chapter": 13,
+      "title": "Sampling, Box Plots, Cumulative Frequency, Histograms and Bivariate Scatter",
+      "worked_examples": 7,
+      "questions": 188,
+      "visual_pct": 80.3
+    },
+    {
+      "chapter": 14,
+      "title": "Probability: Sample Spaces, Venn & Tree Diagrams, Conditional Events and Expectation",
+      "worked_examples": 7,
+      "questions": 188,
+      "visual_pct": 65.4
+    },
+    {
+      "chapter": 15,
+      "title": "Algorithms, Flowcharts, Networks and Graph Theory [EXTENDED]",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 65.2
+    },
+    {
+      "chapter": 16,
+      "title": "The MYP Community Project: Sampling, Optimization and Sustainable Action",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 79.3
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "passed": true,
+  "pdf_mb": 4.86,
+  "docx_mb": 2.1
+}
