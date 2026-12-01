@@ -12,12 +12,18 @@ SPEC = {
     "kicker": "PROBABILITY  \u00b7  STANDARD & [EXTENDED]  \u00b7  GRIDS, VENNS, TREES, BAYES & E(X)",
     "key_concept": "Logic",
     "related_concepts": "Systems, Models, Validity",
-    "global_context": "Fairness and development",
-    "soi": "Partitioning sample spaces across Bayes trees, algebraic Venn systems, and expected-value distributions exposes hidden base-rate fallacies and defines mathematical fairness.",
+    "global_context": "Identities and relationships",
+    "exploration": "moral reasoning and ethical judgment",
+    "soi": "Bayesian tree logic and expected-value models expose base-rate fallacies across uncertain systems, strengthening valid and ethical judgment.",
+    "factual": "How do Bayes diagnostic trees, `P(A | B)` independence tests, expected value `E(X)`, and quadratic multi-stage probability equations operate?",
+    "conceptual": "Why can a `99%` accurate test still produce mostly false positives when the underlying base rate in the population system is rare?",
+    "debatable": "Is commercial gambling ethically acceptable when `E(X) < 0` guarantees long-run player loss by mathematical design?",
+    "concept_link": "Conditional **logic** and expected-value **models** audit uncertain **systems**, proving the **validity** or fallacy of intuitive risk claims.",
+    "gc_link": "Linked to **Identities and relationships** (*moral reasoning and ethical judgment*), diagnostic screening, insurance pricing, and fair games hinge on conditional expectation.",
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (base-rate fallacy in rare-disease screening!) & Thinking (`[EXTENDED]` quadratic probability)",
     "intro": (
-        "Building on MYP 3 Chapter 12's conditional probability `P(A \u2223 B)` and `3`-set Venns, Chapter 14 steps up "
+        "Building on MYP 3 Chapter 14's conditional probability `P(A \u2223 B)` and `3`-set Venns, Chapter 14 steps up "
         "to **medical/forensic diagnostic Bayes trees** (`sensitivity`, `specificity`, and the shocking **base-rate "
         "paradox**!), **discrete expected value `E(X) = \u03a3 x P(X = x)` & fair games**, **algebraic Venn systems**, "
         "and **`[EXTENDED]` non-replacement probability equations leading to quadratics**."
@@ -28,7 +34,7 @@ SPEC = {
         "Solve **algebraic `2`- and `3`-set Venn equations** using inclusion–exclusion, De Morgan's laws `(A \u222a B)' = A' \u2229 B'`, and independence.",
         "**`[EXTENDED]`** Form and solve **quadratic equations arising from dependent sampling without replacement**.",
     ],
-    "prior": "MYP 3 Chapter 14 (`P(A \u2223 B)`, dependent trees & `3`-set Venns) and MYP 4 Chapter 4 (Quadratics)",
+    "prior": "MYP 3 Chapter 14 (`P(A \u2223 B)`, dependent trees & `3`-set Venns) and MYP 4 Chapter 6 (Quadratics)",
     "warmup_diag": lambda c, x, y, w, h: D.tree_diagram(c, x, y, w, h, s1=(("D", "0.01"), ("D'", "0.99")), s2_top=(("+", "0.99"), ("-", "0.01")), s2_bot=(("+", "0.05"), ("-", "0.95"))),
     "warmup_diag_h": 64,
     "explore": {
@@ -201,7 +207,7 @@ SPEC = {
     },
     "applications_title": "Medical Screening Protocols, Actuarial Climate Insurance, Spam Filters (`Naive Bayes`) & Quality Control",
     "idu": ("Sciences (Public Health Epidemiology) & Economics", "Designing two-stage HIV/cancer screening protocols and climate catastrophe-insurance pools."),
-    "service": "Community Project: Designing transparent charity-raffle prize structures with guaranteed positive surplus (`Chapter 14`).",
+    "service": "Community Project: Designing transparent charity-raffle prize structures with guaranteed positive surplus (`Chapter 16`).",
     "rubrics": default_rubrics(12, "Two-Stage Medical Screening & Actuarial Storm Pool"),
     "summary": [
         "Law of Total Probability & Bayes: `P(D \u2223 +) = P(D)P(+ \u2223 D) / [P(D)P(+ \u2223 D) + P(D')P(+ \u2223 D')]`.",
@@ -218,7 +224,7 @@ SPEC = {
     "reflections": [
         "Why does ordering a second independent test transform `P(D \u2223 +) = 16.7%` into `P(D \u2223 ++) > 79%`?",
         "How does `E(Claim) = $350` explain why insurance benefits BOTH the homeowner (avoiding ruin) AND the mutual pool?",
-        "Next in Chapter 13: **`[EXTENDED]` Algorithms, Flowcharts, Eulerian Networks, Minimum Spanning Trees & Shortest Paths**!",
+        "Next in Chapter 15: **`[EXTENDED]` Algorithms, Flowcharts, Eulerian Networks, Minimum Spanning Trees & Shortest Paths**!",
         "Notice how spam filters on your email (`Gmail!`) use this exact Chapter 14 Bayes formula on word frequencies!",
     ],
 }

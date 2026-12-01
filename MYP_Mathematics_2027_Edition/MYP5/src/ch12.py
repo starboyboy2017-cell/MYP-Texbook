@@ -11,9 +11,15 @@ SPEC = {
     "title": "Sine & Cosine Rules, Bearings, Unit Circle, Radians and Trigonometric Identities [EXTENDED]",
     "kicker": "GEOMETRY & TRIGONOMETRY  \u00b7  STANDARD & [EXTENDED]  \u00b7  SINE/COSINE RULES, RADIANS & IDENTITIES",
     "key_concept": "Relationships",
-    "related_concepts": "Space, Change, Generalization",
+    "related_concepts": "Space, Change, Models",
     "global_context": "Orientation in space and time",
-    "soi": "Extending trigonometry beyond right triangles and onto the unit circle unifies spatial surveying with rhythmic periodic phenomena across nature.",
+    "exploration": "scale, duration, frequency and variability",
+    "soi": "Extending trigonometry onto the radian unit circle links spatial triangle relationships to periodic wave models of changing frequency and natural variability.",
+    "factual": "How do the Sine/Cosine Rules, radian arc/sector formulas, unit-circle symmetries, `A sin(B(x - C)) + D` wave models, and trigonometric identities work?",
+    "conceptual": "Why does defining angle in radians (`θ = s / r`) make circular motion on the unit circle generate smooth periodic wave relationships across time?",
+    "debatable": "Should science and secondary mathematics replace `360°` Babylonian degrees entirely with natural dimensionless radians?",
+    "concept_link": "Unit-circle coordinates bridge static **space** and rhythmic **change**, turning trigonometric **relationships** into universal harmonic **models**.",
+    "gc_link": "Connected to **Orientation in space and time** (*scale, duration, frequency and variability*), tides, daylight hours, acoustic pitch, and AC power follow sinusoidal waves.",
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (testing the `[EXTENDED]` SSA ambiguous obtuse solution `180\u00b0 - \u03b8`) & Transfer (tidal/climate waves)",
     "intro": (
@@ -29,7 +35,7 @@ SPEC = {
         "**`[EXTENDED]`** Convert between degrees and **radians (`\u03c0 rad = 180\u00b0`)**, use unit-circle coordinates `(cos \u03b8, sin \u03b8)`, and compute `s = r\u03b8` & `A = (1/2)r^2\u03b8`.",
         "Model periodic phenomena with `y = a sin(b(x - c)) + d` and `y = a cos(b(x - c)) + d`, and **`[EXTENDED]`** solve trigonometric equations on `[0, 2\u03c0]`.",
     ],
-    "prior": "MYP 4 Chapters 9 & 10 (`SOH-CAH-TOA`, bearings, 3D trig, `sin^2\u03b8 + cos^2\u03b8 = 1` & degree sectors)",
+    "prior": "MYP 4 Chapters 11 & 12 (`SOH-CAH-TOA`, bearings, 3D trig, `sin^2\u03b8 + cos^2\u03b8 = 1` & degree sectors)",
     "warmup_diag": lambda c, x, y, w, h: D.non_right_trig(c, x, y, w, h, mode="triangle", sides=("9 cm", "12 cm", "c = ?"), angles=("64\u00b0", "B", "A")),
     "warmup_diag_h": 58,
     "explore": {
@@ -211,10 +217,10 @@ SPEC = {
         ("Period `P`", "Smallest positive horizontal shift `P > 0` for which `f(t + P) = f(t)` for all `t`."),
     ],
     "reflections": [
-        "How did Chapter 7's Semicircle & Same-Segment theorems reveal the geometric meaning of the Sine Rule ratio `a / sin A = 2R`?",
+        "How did Chapter 11's Semicircle & Same-Segment theorems reveal the geometric meaning of the Sine Rule ratio `a / sin A = 2R`?",
         "Why do calculus and physics use radians (`s = r\u03b8`) universally rather than arbitrary `360` Babylonian degrees?",
         "How can four numbers `(a, b, c, d)` capture the rhythm of ocean tides, seasons, and heartbeats?",
-        "Next in Chapter 9: **Vectors in 2D/3D, the Scalar Product & `2 \u00d7 2` Transformation Matrices**!",
+        "Next in Chapter 13: **Vectors in 2D/3D, the Scalar Product & `2 \u00d7 2` Transformation Matrices**!",
     ],
 }
 

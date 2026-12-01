@@ -13,7 +13,13 @@ SPEC = {
     "key_concept": "Form",
     "related_concepts": "Equivalence, Approximation, Validity",
     "global_context": "Scientific and technical innovation",
-    "soi": "Distinguishing exact irrational surds from continuous measurement error intervals (`LB \u2264 x < UB`) lets mathematicians preserve infinite precision in theory and bound worst-case tolerances in engineering.",
+    "exploration": "modernization, industrialization and engineering",
+    "soi": "Distinguishing equivalent radical forms from continuous approximation bounds ensures structural validity in precision engineering.",
+    "factual": "How do we simplify surds, rationalise denominators, and calculate upper and lower bounds `LB ≤ x < UB` across operations?",
+    "conceptual": "Why does dividing a maximum upper bound by a minimum lower bound determine the worst-case tolerance of an engineered quotient?",
+    "debatable": "In modern industrial engineering, do exact irrational surd forms ever matter on the factory floor, or do error intervals rule everything?",
+    "concept_link": "Exact surd **forms** preserve algebraic **equivalence**, whereas half-unit bounds quantify **approximation** limits to certify engineering **validity**.",
+    "gc_link": "Connected to **Scientific and technical innovation** (*modernization, industrialization and engineering*), machining tolerances and safety factors depend on worst-case bounds.",
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (worst-case `UB/LB` division pairing) & Communication (conjugate rationalisation)",
     "intro": (
@@ -28,7 +34,7 @@ SPEC = {
         "Rationalise denominators of the form `k/\u221ap` and `k/(a \u00b1 \u221ap)` using **conjugate pairs**.",
         "Write continuous error intervals `LB \u2264 x < UB` and calculate worst-case bounds of `x \u00b1 y`, `xy`, and `x/y`.",
     ],
-    "prior": "MYP 2 Chapter 3 (Significant figures & `%` error) and MYP 3 Chapter 1 (`a^{1/2} = \u221aa`)",
+    "prior": "MYP 2 Chapter 4 (Significant figures & `%` error) and MYP 3 Chapter 2 (`a^{1/2} = \u221aa`)",
     "warmup_diag": lambda c, x, y, w, h: D.bounds_interval(c, x, y, w, h, center="12.4", lo="12.35", hi="12.45", unit="m"),
     "warmup_diag_h": 58,
     "explore": {
@@ -185,7 +191,7 @@ SPEC = {
         "Why was Hippasus' ancient discovery that `\u221a2` is irrational such a philosophical shock to the Pythagoreans?",
         "Why do subtraction and division require pairing `UB` with `LB` rather than `UB` with `UB`?",
         "How does agreeing-digits checking between `LB` and `UB` justify final significant figures scientifically?",
-        "How do exponential multipliers `(1 \u00b1 r/100)^n` power compound finance in Chapter 3?",
+        "How do exponential multipliers `(1 \u00b1 r/100)^n` power compound finance in Chapter 4?",
     ],
 }
 

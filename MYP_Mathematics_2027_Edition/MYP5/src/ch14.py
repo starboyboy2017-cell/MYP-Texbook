@@ -11,9 +11,15 @@ SPEC = {
     "title": "Univariate Continuous Data, Box Plots, Cumulative Frequency, Standard Deviation and Regression",
     "kicker": "STATISTICS & PROBABILITY  \u00b7  STANDARD & [EXTENDED]  \u00b7  BOX PLOTS, OGIVES, SD & REGRESSION",
     "key_concept": "Relationships",
-    "related_concepts": "Validity, Approximation, Change",
+    "related_concepts": "Validity, Approximation, Models",
     "global_context": "Globalization and sustainability",
-    "soi": "Univariate summaries, cumulative distributions, standard deviation, and least-squares regression quantify variability and predictive trends while demanding critical scrutiny of sampling bias, outliers, extrapolation, and causation.",
+    "exploration": "data-driven decision-making",
+    "soi": "Standard deviation, least-squares regression approximations, and normal models test the statistical validity of bivariate relationships for global data-driven decision-making.",
+    "factual": "How do standard deviation `σ`, linear coding, Pearson's `r`, least-squares regression `ŷ = a + bx`, residual plots, and normal `z`-scores analyse data?",
+    "conceptual": "Why can Pearson's `r` sit near `+1` even when a curved residual pattern proves that a linear regression model lacks structural validity?",
+    "debatable": "In global climate and public-health policy, how does a small shift in normal mean `μ` trigger disproportionate surges in extreme tail events?",
+    "concept_link": "Pairing regression **approximations** and normal **models** with residual diagnostics protects the **validity** of inferred bivariate **relationships**.",
+    "gc_link": "Anchored in **Globalization and sustainability** (*data-driven decision-making*), epidemiology, quality control, and climate-anomaly tracking depend on `σ`, `r`, and `z`-scores.",
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (sampling bias, outlier fences, correlation vs causation & residual diagnostics) & Information literacy",
     "intro": (
@@ -32,7 +38,7 @@ SPEC = {
         "Interpret **Pearson's `r`**, fit least-squares regression `y = a + bx` through **`(x\u0304, y\u0304)`**, analyse **residuals `e = y - y\u0302`**, and critique extrapolation/causation.",
         "**`[EXTENDED]`** Standardise observations via **`z = (x - \u03bc)/\u03c3`** and model bell-shaped populations with **`X \u223c N(\u03bc, \u03c3^2)` (`68\u201395\u201399.7%` rule)**.",
     ],
-    "prior": "MYP 4 Chapter 11 (Stratified sampling, Tukey outlier fences, histograms & cumulative frequency)",
+    "prior": "MYP 4 Chapter 13 (Stratified sampling, Tukey outlier fences, histograms & cumulative frequency)",
     "warmup_diag": lambda c, x, y, w, h: D.scatter_plot(c, x, y, w, h, pts=((1, 2.3), (2, 3.8), (3, 5.1), (4, 6.9), (5, 8.2), (6, 9.7)), fit=(0.8, 1.5), xlab="x", ylab="y"),
     "warmup_diag_h": 58,
     "explore": {
@@ -243,7 +249,7 @@ SPEC = {
         "Why is plotting residuals `e_i = y_i - y\u0302_i` often more revealing than staring at the original scatter plot?",
         "How does `N(\u03bc, \u03c3^2)` explain why a seemingly modest shift in global mean temperature triggers dramatic surges in tail extremes?",
         "Why must every Criterion D statistics report distinguish **correlation** from **causation**?",
-        "Next in Chapter 11: **Bayes Trees, Reliability Networks, Permutations `^nP_r`, Combinations `^nC_r` & the Binomial Distribution**!",
+        "Next in Chapter 15: **Bayes Trees, Reliability Networks, Permutations `^nP_r`, Combinations `^nC_r` & the Binomial Distribution**!",
     ],
 }
 

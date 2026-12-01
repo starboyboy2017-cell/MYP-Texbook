@@ -10,10 +10,16 @@ SPEC = {
     "unit_title": "Discrete Growth Laws, Difference Operators & Recurrence Systems",
     "title": "Arithmetic, Quadratic and Geometric Sequences",
     "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  ARITHMETIC, QUADRATIC, GEOMETRIC & RECURSIVE",
-    "key_concept": "Form",
-    "related_concepts": "Patterns, Generalization, Justification",
+    "key_concept": "Relationships",
+    "related_concepts": "Patterns, Generalization, Change",
     "global_context": "Globalization and sustainability",
-    "soi": "Discrete sequences encode constant addition, constant acceleration, or constant multiplication—revealing why exponential processes inevitably outstrip linear and polynomial resources.",
+    "exploration": "population and demography",
+    "soi": "Generalizing arithmetic, quadratic, and geometric patterns clarifies how additive, accelerating, and compounding relationships of change shape demographic futures.",
+    "factual": "How are explicit and recursive formulas derived for arithmetic (`u_1 + (n-1)d`), quadratic (`an^2 + bn + c`), and geometric (`u_1 r^{n-1}`) sequences?",
+    "conceptual": "Why must any geometric sequence with `r > 1` eventually overtake every linear and quadratic generalization no matter how small its starting term?",
+    "debatable": "Does Malthus's comparison between geometric population growth and arithmetic resource growth remain relevant to modern global demography?",
+    "concept_link": "Difference and ratio **patterns** drive explicit `n`th-term **generalizations**, contrasting linear, polynomial, and exponential **relationships** of **change**.",
+    "gc_link": "Anchored in **Globalization and sustainability** (*population and demography*), recurrence models project urbanisation, resource demand, and ecological carrying capacity.",
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (explicit `u_n` vs recursive `u_{n+1}` models) & Critical-thinking (Malthusian growth comparison)",
     "intro": (
@@ -29,7 +35,7 @@ SPEC = {
         "Use `u_n = u_1 r^{n - 1}` (including alternating `r < 0` and algebraic consecutive terms `x - a, x, x + b`) in geometric sequences.",
         "**`[EXTENDED]`** Analyse **affine & coupled recurrences** `u_{n+1} = p u_n + q` (including fixed-point equilibrium `L = pL + q`) and compare growth orders.",
     ],
-    "prior": "MYP 3 Chapter 6 (Introductory second differences & geometric ratio) and MYP 4 Chapters 2 & 4 (Exponentials & quadratics)",
+    "prior": "MYP 3 Chapter 8 (Introductory second differences & geometric ratio) and MYP 4 Chapters 3 & 6 (Exponentials & quadratics)",
     "warmup_diag": lambda c, x, y, w, h: D.tile_pattern(c, x, y, w, h, base=2, add=3, stages=4, title="Term n"),
     "warmup_diag_h": 58,
     "explore": {
@@ -142,7 +148,7 @@ SPEC = {
         },
         {
             "title": "`[EXTENDED]` Proving Exponential Overtakes Quadratic (`2^n` vs `10n^2`)",
-            "problem": "At `n = 5`, `2^5 = 32` looks tiny next to `10(5^2) = 250`. Find the smallest integer `n \ge 5` where `2^n > 10n^2`!",
+            "problem": "At `n = 5`, `2^5 = 32` looks tiny next to `10(5^2) = 250`. Find the smallest integer `n ≥ 5` where `2^n > 10n^2`!",
             "steps": [
                 ("Test `n = 9, 10, 11`", "`n = 9: 512 < 810`; `n = 10: 1024 > 1000`!!"),
             ],
@@ -185,8 +191,8 @@ SPEC = {
     "reflections": [
         "How did shifting `M_n - L` turn a complicated recurrence `M_{n+1} = 0.6 M_n + 120` into a simple geometric sequence?",
         "Why did Thomas Malthus warn about geometric population growth (`r^n`) vs arithmetic resource growth (`dn`)?",
-        "How do we **sum** `u_1 + u_2 + \u22ef + u_n` (and even infinite series `n \u2192 \u221e`!) in MYP 5 Chapter 5?",
-        "Halfway through *MYP Mathematics 4*! Next up: Geometry & Trigonometry in Chapters 8–10!",
+        "How do we **sum** `u_1 + u_2 + \u22ef + u_n` (and even infinite series `n \u2192 \u221e`!) in MYP 5 Chapter 8?",
+        "Halfway through *MYP Mathematics 4*! Next up: Geometry & Trigonometry in Chapters 10–12!",
     ],
 }
 

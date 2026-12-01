@@ -10,10 +10,16 @@ SPEC = {
     "unit_title": "Exact Real Structure, Error Propagation & Deductive Number Proof",
     "title": "Indices, Standard Form, Surds, Bounds and Algebraic Number Proof",
     "kicker": "NUMBER  \u00b7  STANDARD & [EXTENDED]  \u00b7  INDICES, STANDARD FORM, SURDS & BOUNDS",
-    "key_concept": "Form",
-    "related_concepts": "Equivalence, Approximation, Justification",
+    "key_concept": "Logic",
+    "related_concepts": "Equivalence, Approximation, Validity",
     "global_context": "Scientific and technical innovation",
-    "soi": "Equivalent radical, exponential, and interval forms preserve mathematical precision while deductive algebraic proof establishes universal truths across all integers.",
+    "exploration": "opportunity, risk, consequences and responsibility",
+    "soi": "Deductive algebraic logic proves universal equivalences while propagated approximation bounds quantify engineering risk and valid safety margins.",
+    "factual": "How do fractional exponents, conjugate surd rationalisation, standard form, propagated error bounds, and parity proofs `(2k, 2k+1)` work?",
+    "conceptual": "Why can empirical examples suggest a number conjecture, yet only deductive algebraic logic establish its validity across infinitely many integers?",
+    "debatable": "When engineering tolerances carry life-critical consequences, how wide a worst-case approximation bound should responsible designers demand?",
+    "concept_link": "Algebraic proof uses deductive **logic** to guarantee **validity** and radical **equivalence**, while interval arithmetic bounds **approximation** error.",
+    "gc_link": "Connected to **Scientific and technical innovation** (*opportunity, risk, consequences and responsibility*), error propagation governs spacecraft, dosage, and bridge safety.",
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (deductive proof vs finite examples) & Communication (`[EXTENDED]` bound accuracy)",
     "intro": (
@@ -28,7 +34,7 @@ SPEC = {
         "Prove parity, consecutive-integer, and divisibility theorems algebraically using `2n`, `2n + 1`, and factorised forms.",
         "**`[EXTENDED]`** Propagate upper and lower bounds through non-linear formulas (`P = V^2/R`, `T = 2\u03c0\u221a(L/g)`) and state answers to the **most accurate agreed precision**.",
     ],
-    "prior": "MYP 3 Chapters 1 & 2 (Fractional indices `a^{m/n}`, surd rules & single-step rounding intervals)",
+    "prior": "MYP 3 Chapters 2 & 3 (Fractional indices `a^{m/n}`, surd rules & single-step rounding intervals)",
     "warmup_diag": lambda c, x, y, w, h: D.bounds_interval(c, x, y, w, h, center="12.0 V", lo="11.5 V", hi="12.5 V", unit=""),
     "warmup_diag_h": 58,
     "explore": {
@@ -70,7 +76,7 @@ SPEC = {
         {
             "num": "2.3",
             "title": "Deductive Algebraic Number Proofs (Parity, Consecutive & Multiples)",
-            "Badge": "CRITERION B, C  \u2666  JUSTIFICATION  \u2666  PROOF",
+            "Badge": "CRITERION B, C  \u2666  VALIDITY  \u2666  PROOF",
             "paragraphs": [
                 "Standard proof representations over `n \u2208 \u2124`:\n"
                 "\u2022 **Any even / odd integer:** `2n` / `2n + 1` (**two independent** evens/odds require **two letters** `2m` and `2n`!).\n"
@@ -211,7 +217,7 @@ SPEC = {
         "Why must 'any two odd integers' use `2m + 1` and `2n + 1` rather than `2n + 1` and `2n + 3`?",
         "How does reporting `a = 24 m/s^2` (`agreed precision of LB and UB`) model intellectual honesty in science?",
         "How do common-base exponential equations prepare us for Continuous Growth & Logarithms in MYP 5?",
-        "Next in Chapter 2: putting exponential multipliers to work across Effective Annual Rates, inflation, and loan amortisation!",
+        "Next in Chapter 3: putting exponential multipliers to work across Effective Annual Rates, inflation, and loan amortisation!",
     ],
 }
 

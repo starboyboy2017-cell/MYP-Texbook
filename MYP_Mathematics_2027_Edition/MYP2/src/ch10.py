@@ -11,13 +11,19 @@ SPEC = {
     "title": "3D Solids, Plans & Elevations, Surface Area and Volume of Prisms & Cylinders",
     "kicker": "GEOMETRY  \u00b7  EULER'S FORMULA, PLANS/ELEVATIONS & CYLINDERS",
     "key_concept": "Form",
-    "related_concepts": "Space, Representation, Measurement",
-    "global_context": "Scientific and technical innovation",
-    "soi": "Two-dimensional nets and orthogonal projections (`plan`, `front`, `side`) completely encode three-dimensional solids, unlocking exact surface-area and extrusion-volume calculations.",
+    "related_concepts": "Space, Representation, Quantity",
+    "global_context": "Globalization and sustainability",
+    "exploration": "urban planning, strategy and infrastructure",
+    "soi": "Orthogonal 2D representations and nets encode three-dimensional solid forms, enabling accurate material and capacity quantities in urban infrastructure.",
+    "factual": "How do plans, elevations, isometric views, and nets determine the surface area, volume, and liquid capacity of prisms and cylinders?",
+    "conceptual": "Why does multiplying any constant cross-sectional area by perpendicular length capture the exact spatial volume quantity of every prism and cylinder?",
+    "debatable": "In dense urban infrastructure, should water tanks prioritise cylindrical strength and material efficiency over rectangular space-packing?",
+    "concept_link": "Plans, elevations, and nets translate 3D **space** into flat **representations** so engineers can calculate exact surface and capacity **quantities** for any solid **form**.",
+    "gc_link": "Connected to **Globalization and sustainability** (*urban planning, strategy and infrastructure*), rainwater cisterns, tunnels, and modular buildings depend on 3D mensuration.",
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (2D \u2194 3D spatial visualisation) & Self-management (systematic face accounting)",
     "intro": (
-        "Extending Chapter 8's 2D circles and trapezia into 3D space, Chapter 10 explores convex polyhedra "
+        "Extending Chapter 9's 2D circles and trapezia into 3D space, Chapter 10 explores convex polyhedra "
         "through **Euler's topological invariant (`V - E + F = 2`)**, translates between isometric 3D drawings and "
         "architectural **plan, front, and side elevations**, and derives the surface area (`2\u03c0r^2 + 2\u03c0rh`) and "
         "volume (`\u03c0r^2h`) of **cylinders** and general prisms."
@@ -28,7 +34,7 @@ SPEC = {
         "Calculate the total surface area of general prisms (`2 A_{base} + P_{base} \u00b7 L`) and closed/open cylinders (`2\u03c0r^2 + 2\u03c0rh`).",
         "Compute volumes and capacities of cylinders (`V = \u03c0r^2h`), trapezoidal prisms, and composite 3D solids/pipes.",
     ],
-    "prior": "MYP 1 Chapter 10 (Cuboids & triangular prisms) and MYP 2 Chapter 8 (`2\u03c0r`, `\u03c0r^2`, trapezia)",
+    "prior": "MYP 1 Chapter 10 (Cuboids & triangular prisms) and MYP 2 Chapter 9 (`2\u03c0r`, `\u03c0r^2`, trapezia)",
     "warmup_diag": lambda c, x, y, w, h: D.mensuration_shape(c, x, y, w, h, kind="cylinder", dims=("r = 4 cm", "h = 10 cm")),
     "warmup_diag_h": 64,
     "explore": {
@@ -71,7 +77,7 @@ SPEC = {
         {
             "num": "10.3",
             "title": "Surface Area of General Prisms & Cylinders (`2\u03c0r^2 + 2\u03c0rh`)",
-            "Badge": "CRITERION A, C  \u2666  MEASUREMENT  \u2666  NETS",
+            "Badge": "CRITERION A, C  \u2666  QUANTITY  \u2666  NETS",
             "paragraphs": [
                 "Unrolling all lateral rectangles of **any** right prism side-by-side forms one giant rectangle of width `P_{base}` (perimeter of the cross-section!) and height `L`: `TSA_{prism} = 2 A_{base} + P_{base} \u00d7 L`.",
                 "For a cylinder (`A_{base} = \u03c0r^2`, `P_{base} = 2\u03c0r`, length `h`), that same master formula immediately gives `TSA_{closed} = 2\u03c0r^2 + 2\u03c0rh`! Read context carefully: an **open-top cup** has only **one** base (`\u03c0r^2 + 2\u03c0rh`), and an **open pipe** has **neither** (`CSA = 2\u03c0rh`).",
@@ -80,10 +86,10 @@ SPEC = {
         {
             "num": "10.4",
             "title": "Volume of Cylinders (`\u03c0r^2h`), Trapezoidal Prisms & Hollow Pipes",
-            "Badge": "CRITERION A, D  \u2666  MEASUREMENT  \u2666  EXTRUSION",
+            "Badge": "CRITERION A, D  \u2666  QUANTITY  \u2666  EXTRUSION",
             "paragraphs": [
                 "Just like any uniform cross-section solid, extruding a circle of area `\u03c0r^2` through perpendicular height `h` sweeps out volume **`V = A_{cross} \u00d7 h = \u03c0r^2h`**.",
-                "For a **hollow cylindrical pipe** (outer radius `R`, inner bore radius `r`, length `L`), extruding Chapter 8's annulus gives `V_{metal} = \u03c0(R^2 - r^2)L`.",
+                "For a **hollow cylindrical pipe** (outer radius `R`, inner bore radius `r`, length `L`), extruding Chapter 9's annulus gives `V_{metal} = \u03c0(R^2 - r^2)L`.",
             ],
         },
     ],
@@ -188,7 +194,7 @@ SPEC = {
         "How does `TSA = 2 A_{base} + P_{base} \u00d7 L` unify triangular prisms, trapezoidal prisms, and cylinders into one single idea?",
         "Why does slicing a solid in half **increase** its surface area ratio (`+` new cut face) while halving its volume?",
         "Why did `V - E + F = 2` stay `2` even after slicing all `8` corners off a cube?",
-        "How do rigid motions and enlargements transform shapes on coordinate grids in Chapter 10?",
+        "How do rigid motions and enlargements transform shapes on coordinate grids in Chapter 11?",
     ],
 }
 

@@ -1,5 +1,5 @@
 """Back-Matter Flagship Suite for MYP Mathematics 1: 4 Cumulative Reviews, 2 Full Mock Exams, Formula Bank & Verified Mark Schemes."""
-from qgen_myp1 import CH_GEN_MAP
+from qgen_myp1 import CH_GEN_MAP, unique_draw
 from chapter_builder import _fmt_short_block, _fmt_full_block
 
 
@@ -7,7 +7,7 @@ def _build_cum_review(idx, title, chapters_covered, branch, ch_list):
     items = []
     for j in range(20):
         ch = ch_list[j % len(ch_list)]
-        qd, sa, fs = CH_GEN_MAP[ch](ch * 10000 + idx * 100 + j)
+        qd, sa, fs = unique_draw(CH_GEN_MAP[ch], ch * 10000 + idx * 100 + j)
         qcopy = dict(qd)
         qcopy["q"] = f"**[Cumulative {idx}.{j+1}]** {qd['q']}"
         items.append((qcopy, sa, fs))
@@ -25,7 +25,7 @@ def _build_mock_exam(idx, title, duration_min, instructions, seed_offset):
     items = []
     for j, mk in enumerate(marks_list):
         ch = (j + (idx - 1) * 5) % 14 + 1
-        qd, sa, fs = CH_GEN_MAP[ch](ch * 20000 + seed_offset + j, marks=mk)
+        qd, sa, fs = unique_draw(CH_GEN_MAP[ch], ch * 20000 + seed_offset + j, marks=mk)
         qcopy = dict(qd)
         qcopy["q"] = f"**[Mock {idx} \u00b7 Q{j+1}]** {qd['q']}"
         items.append((qcopy, sa, f"[{mk} marks] {fs}"))

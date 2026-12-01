@@ -10,10 +10,16 @@ SPEC = {
     "unit_title": "Higher-Degree Polynomial Structure, Division Theorems & Rational Asymptotes",
     "title": "Polynomials, Remainder & Factor Theorems and Rational Functions [EXTENDED]",
     "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  POLYNOMIALS & RATIONAL FUNCTIONS",
-    "key_concept": "Form",
+    "key_concept": "Logic",
     "related_concepts": "Equivalence, Patterns, Representation",
-    "global_context": "Scientific and technical innovation",
-    "soi": "Factorised and quotient-remainder representations reveal the roots, multiplicities, and asymptotic boundaries of higher-degree and rational models.",
+    "global_context": "Personal and cultural expression",
+    "exploration": "metacognition and abstract thinking",
+    "soi": "Euclidean division logic connects algebraic factor equivalence to the root multiplicities and asymptotic patterns of polynomial and rational representations.",
+    "factual": "How do polynomial division, the Remainder and Factor Theorems, repeated-root tangency, and rational asymptotes (`(ax+b)/(cx+d)`) behave?",
+    "conceptual": "Why does the identity `P(x) ≡ (x - a)Q(x) + R` logically prove `P(a) = R` in a single substitution without performing long division?",
+    "debatable": "Why does polynomial root-finding succeed by radicals up to degree four yet logically become impossible for general degree five and higher?",
+    "concept_link": "Division **logic** links factorised **equivalence** to visual root-and-asymptote **patterns** across higher-degree curve **representations**.",
+    "gc_link": "Within **Personal and cultural expression** (*metacognition and abstract thinking*), reasoning from `P(a) = 0` to global curve shape exemplifies abstract mathematical elegance.",
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (connecting algebraic Remainder Theorem `P(a)` to division identity) & Organisation",
     "intro": (
@@ -189,7 +195,7 @@ SPEC = {
         "Why is `P(x) \u2261 (x - a)Q(x) + R` one of the most economical proofs in all of school algebra?",
         "How does horizontal asymptote `V_{max}` in enzyme kinetics show why rational functions outperform unbounded polynomials in biology?",
         "Notice how `f(x) = 3 + 1/(x - 2)` was just `1/x` shifted `(2, 3)`—ready to generalise that to EVERY function `y = a f(b(x - h)) + k`?",
-        "Next in Chapter 4: **Function Transformations, Composites `f(g(x))` & Inverses `f^{-1}(x)`**!",
+        "Next in Chapter 6: **Function Transformations, Composites `f(g(x))` & Inverses `f^{-1}(x)`**!",
     ],
 }
 

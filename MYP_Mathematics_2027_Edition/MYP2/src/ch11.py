@@ -13,7 +13,13 @@ SPEC = {
     "key_concept": "Relationships",
     "related_concepts": "Change, Space, Equivalence",
     "global_context": "Personal and cultural expression",
-    "soi": "Coordinate transformations classify geometric change into rigid motions that preserve congruence and enlargements that preserve similarity while scaling length by `k` and area by `k^2`.",
+    "exploration": "products, systems and institutions",
+    "soi": "Coordinate transformations classify geometric change across space, distinguishing congruent equivalence from proportional scaling in graphic design systems.",
+    "factual": "How are translations, reflections, rotations, positive enlargements, and combined transformations executed on the coordinate plane?",
+    "conceptual": "Why do rigid motions preserve full length-and-angle equivalence whereas enlargements change lengths by `k` and spatial areas by `k^2`?",
+    "debatable": "Does algorithmic symmetry in modern logo and product design enhance human creativity or make visual culture overly uniform?",
+    "concept_link": "Tracking vertex coordinates clarifies **relationships** of spatial **change**, separating isometric **equivalence** from similarity scaling across **space**.",
+    "gc_link": "Through **Personal and cultural expression** (*products, systems and institutions*), vector icons, cultural motifs, and animation engines rely on transformation rules.",
     "criteria": "A, B, C, D",
     "atl_focus": "Communication (full transformation specification) & Creative-thinking (composite friezes)",
     "intro": (
@@ -28,7 +34,7 @@ SPEC = {
         "Perform and describe **rotations** (`90\u00b0` clockwise/anticlockwise, `180\u00b0`) about `(0, 0)` or any centre `(a, b)`.",
         "Perform and describe positive-factor **enlargements** (`k > 0`, including `0 < k < 1` reductions) from a centre `C` and apply `A' = k^2 A`.",
     ],
-    "prior": "MYP 1 Chapter 11 (Coordinate quadrants & axis reflections) and MYP 2 Chapter 1 (`k^2` area scaling)",
+    "prior": "MYP 1 Chapter 11 (Coordinate quadrants & axis reflections) and MYP 2 Chapter 2 (`k^2` area scaling)",
     "warmup_diag": lambda c, x, y, w, h: D.coord_grid(c, x, y, w, h, xlim=(-5, 5), ylim=(-4, 4), polygon_pts=[(-4, 1), (-2, 1), (-3, 3)], poly2_pts=[(1, -2), (3, -2), (2, 0)]),
     "warmup_diag_h": 68,
     "explore": {
@@ -162,7 +168,7 @@ SPEC = {
         "title": "Fixed (Invariant) Points of Transformations",
         "problem": "Which points in the plane stay **completely unmoved** (`P' = P`) under: (a) translation by `(3, -1)`, (b) reflection in `y = x`, (c) rotation `90\u00b0` about `(2, -4)`, and (d) enlargement `k = 3` about `(5, 1)`?",
         "hint": "Set image equal to original in each case!",
-        "solution_outline": "(a) **None** (`\u2205`); (b) **Every point on the mirror line `y = x`**; (c) **Only the centre `(2, -4)`**; (d) **Only the centre `(5, 1)`**!",
+        "solution_outline": "(a) **No invariant points** (`\u2205`); (b) **Every point on the mirror line `y = x`**; (c) **Only the centre `(2, -4)`**; (d) **Only the centre `(5, 1)`**!",
     },
     "applications_title": "2D Game Engines, Cultural Textile Friezes, Crystallography & Optical Projection",
     "idu": ("Arts & Design (Digital Media)", "Coding SVG coordinate transformation scripts to generate West African Adinkra and Islamic geometric wallpaper groups."),
@@ -185,7 +191,7 @@ SPEC = {
         "Why does checking clockwise vs anticlockwise vertex order (`A \u2192 B \u2192 C`) immediately distinguish a reflection from a rotation?",
         "How did vector steps from `C(a, b)` unify non-origin rotations and non-origin enlargements?",
         "Why do mathematicians still call `k = 0.5` an 'enlargement'?",
-        "How do summary quantiles (`Q_1, median, Q_3`) compress large continuous datasets in Chapter 11?",
+        "How do summary quantiles (`Q_1, median, Q_3`) compress large continuous datasets in Chapter 12?",
     ],
 }
 

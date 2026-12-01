@@ -10,14 +10,20 @@ SPEC = {
     "unit_title": "Distribution Shape, Quartiles & Robust Comparison",
     "title": "Sampling, Categorical Graphs, Grouped Data, Stem-and-Leaf and Box Plots",
     "kicker": "STATISTICS  \u00b7  GROUPED MEAN, STEM-LEAF, QUARTILES & BOX PLOTS",
-    "key_concept": "Form",
-    "related_concepts": "Representation, Approximation, Justification",
-    "global_context": "Fairness and development",
-    "soi": "Five-number summaries, interquartile ranges, and grouped frequency models reveal both typical performance and inequality/spread across populations without being distorted by outliers.",
+    "key_concept": "Relationships",
+    "related_concepts": "Representation, Approximation, Validity",
+    "global_context": "Identities and relationships",
+    "exploration": "physical, psychological and social development; transitions",
+    "soi": "Unbiased samples, quartile representations, and grouped-data approximations protect the validity of relationships compared across adolescent development.",
+    "factual": "How do census-versus-sample designs, stem-and-leaf plots, grouped frequency tables, quartiles, IQR, and box plots summarise data?",
+    "conceptual": "Why do median and interquartile range preserve comparative validity better than the mean when skewed data contain extreme outliers?",
+    "debatable": "Can grouped midpoint approximations and five-number summaries ever tell the full story of student growth and well-being?",
+    "concept_link": "Box-plot **representations** and grouped midpoint **approximations** safeguard statistical **validity** when comparing real population **relationships**.",
+    "gc_link": "Anchored in **Identities and relationships** (*physical, psychological and social development; transitions*), growth, sleep, and study surveys require fair, outlier-resistant summaries.",
     "criteria": "A, B, C, D",
     "atl_focus": "Information-literacy (outlier-resistant summaries) & Communication (comparative context statements)",
     "intro": (
-        "In MYP 1 Chapter 12 we computed means, medians, modes, and ranges of ungrouped discrete lists. "
+        "In MYP 1 Chapter 13 we computed means, medians, modes, and ranges of ungrouped discrete lists. "
         "Real environmental, medical, and economic datasets often contain hundreds of **continuous** measurements! "
         "Chapter 12 organises data into **back-to-back stem-and-leaf plots**, estimates means from **grouped "
         "continuous intervals** (`\u03a3fm / \u03a3f`), and introduces **quartiles (`Q_1, Q_2, Q_3`)**, the **interquartile "
@@ -29,7 +35,7 @@ SPEC = {
         "Calculate the five-number summary (`Min, Q_1, Median, Q_3, Max`), range, and `IQR = Q_3 - Q_1`, and test formal outliers (`< Q_1 - 1.5\u00b7IQR` or `> Q_3 + 1.5\u00b7IQR`).",
         "Draw and compare parallel box-and-whisker plots in context using **one centre criterion** (`median`) and **one consistency/spread criterion** (`IQR`).",
     ],
-    "prior": "MYP 1 Chapter 12 (Discrete mean `\u03a3fx/\u03a3f`, median & range)",
+    "prior": "MYP 1 Chapter 13 (Discrete mean `\u03a3fx/\u03a3f`, median & range)",
     "warmup_diag": lambda c, x, y, w, h: D.box_plot(c, x, y, w, h, stats=((12, 22, 30, 41, 56, "Group A"), (18, 28, 35, 42, 50, "Group B")), vmin=10, vmax=60),
     "warmup_diag_h": 64,
     "explore": {
@@ -76,7 +82,7 @@ SPEC = {
         {
             "num": "12.4",
             "title": "Box-and-Whisker Plots & Two-Part Contextual Comparisons",
-            "Badge": "CRITERION C, D  \u2666  JUSTIFICATION  \u2666  COMPARISON",
+            "Badge": "CRITERION C, D  \u2666  VALIDITY  \u2666  COMPARISON",
             "paragraphs": [
                 "A **box-and-whisker plot** graphs `(Min, Q_1, Median, Q_3, Max)` over a uniform number line. Remember: a **wider** quarter section does NOT contain *more* items\u2014every quarter (`Min\u2013Q_1`, `Q_1\u2013Q_2`, `Q_2\u2013Q_3`, `Q_3\u2013Max`) holds **`25%` of the dataset**, simply spread out more thinly!",
                 "**Exam Gold Standard for Comparing Two Distributions:** Always write (1) a **centre** comparison in context (*'Battery B lasted longer on average because its median `42 h > 35 h`'*), AND (2) a **spread/consistency** comparison in context (*'Battery A was more consistent/reliable because its `IQR = 6 h < 14 h`'*).",
@@ -206,7 +212,7 @@ SPEC = {
         "Why do national statistical offices report **median** household income rather than **mean** household income?",
         "Why must a strong comparison always mention BOTH centre and spread?",
         "What information is gained and lost when collapsing `200` raw times into `5` grouped intervals?",
-        "How do multi-stage experiments branch into sample grids and probability trees in Chapter 12?",
+        "How do multi-stage experiments branch into sample grids and probability trees in Chapter 13?",
     ],
 }
 

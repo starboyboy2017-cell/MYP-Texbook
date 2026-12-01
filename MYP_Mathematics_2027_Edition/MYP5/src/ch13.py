@@ -11,9 +11,15 @@ SPEC = {
     "title": "Vectors in 2D/3D and 2x2 Transformation Matrices",
     "kicker": "GEOMETRY & TRIGONOMETRY  \u00b7  STANDARD & [EXTENDED]  \u00b7  VECTORS & MATRICES",
     "key_concept": "Form",
-    "related_concepts": "Space, Representation, Equivalence",
+    "related_concepts": "Space, Representation, Systems",
     "global_context": "Scientific and technical innovation",
-    "soi": "Vectors and matrices encode spatial magnitude, direction, and linear geometric transformations as compact algebraic operations.",
+    "exploration": "digital life, virtual environments and the Information Age",
+    "soi": "Vector and matrix forms provide compact algebraic representations that drive spatial motion, lighting, and linear transformation systems in virtual environments.",
+    "factual": "How do 2D/3D vectors, collinearity ratios, the scalar product `a · b = |a||b| cos θ`, and `2 × 2` transformation matrices, determinants, and inverses operate?",
+    "conceptual": "Why do the images of just two basis vectors `(1, 0)` and `(0, 1)` completely determine every linear matrix transformation and its area scale `|det M|`?",
+    "debatable": "As real-time 3D matrix engines construct lifelike virtual environments, how blurred will the boundary between simulated and physical space become?",
+    "concept_link": "Column vectors and `2 × 2` matrix **forms** give 3D **space** and coupled linear **systems** a unified, GPU-ready algebraic **representation**.",
+    "gc_link": "Within **Scientific and technical innovation** (*digital life, virtual environments and the Information Age*), dot-product shading and matrix pipelines render every 3D scene.",
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (proving collinearity via `PQ = k QR` & tracking non-commutative matrix order `BA` vs `AB`)",
     "intro": (
@@ -29,7 +35,7 @@ SPEC = {
         "**`[EXTENDED]`** Compute 3D magnitudes, distances, and the **scalar product `u \u00b7 v = u_1 v_1 + u_2 v_2 + u_3 v_3 = |u||v|cos \u03b8`** (`u \u22a5 v \u21d4 u \u00b7 v = 0`).",
         "**`[EXTENDED]`** Multiply `2 \u00d7 2` matrices, evaluate `det(M) = ad - bc` (`area scale factor |det M|`) & `M^{-1}`, and map polygons under matrix transformations.",
     ],
-    "prior": "MYP 3–4 Transformations (Reflections, rotations & negative enlargements) & Chapter 8 Cosine Rule",
+    "prior": "MYP 3–4 Transformations (Reflections, rotations & negative enlargements) & Chapter 12 Cosine Rule",
     "warmup_diag": lambda c, x, y, w, h: D.coord_grid(c, x, y, w, h, polygon_pts=[(0, 0), (3, 1), (1, 3)], poly2_pts=[(0, 0), (-1, 3), (-3, 1)]),
     "warmup_diag_h": 58,
     "explore": {
@@ -193,7 +199,7 @@ SPEC = {
         "Why does watching ONLY `(1, 0)` and `(0, 1)` let you write down ANY reflection, rotation, or shear matrix in `5` seconds?",
         "How does Lambert's dot product `n\u0302 \u00b7 l\u0302` shade millions of triangles inside every animated film and video game?",
         "Why do both composite functions `(B \u2218 A)(x)` (`Ch 4`) and composite matrices `BA` (`Ch 9`) act right-to-left?",
-        "Next in Chapter 10: **Standard Deviation, Linear Coding, Correlation, Regression & the Normal Curve**!",
+        "Next in Chapter 14: **Standard Deviation, Linear Coding, Correlation, Regression & the Normal Curve**!",
     ],
 }
 

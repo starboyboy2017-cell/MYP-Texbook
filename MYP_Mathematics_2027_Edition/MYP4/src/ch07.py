@@ -10,10 +10,16 @@ SPEC = {
     "unit_title": "Mappings, Maximal Domains, Restricted Ranges & Modulus Algebra",
     "title": "Functions, Domain, Range and Piecewise/Modulus Models",
     "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  f(x), DOMAIN, RANGE & |x|",
-    "key_concept": "Relationships",
+    "key_concept": "Form",
     "related_concepts": "Models, Representation, Systems",
-    "global_context": "Orientation in space and time",
-    "soi": "Formal function notation pairs every permissible input in a domain with a unique output in a range, allowing multi-rule tariffs and modulus symmetries to be modelled cleanly.",
+    "global_context": "Fairness and development",
+    "exploration": "inequality, difference and inclusion",
+    "soi": "Piecewise, modulus, and domain-restricted function forms give multi-rule representations to transparent mathematical models of fair tax and utility systems.",
+    "factual": "What defines a formal function mapping, maximal domain and range, piecewise rule, and absolute-value graph or equation `|ax + b| = c`?",
+    "conceptual": "Why must progressive tax brackets and utility tariffs be written as continuous piecewise function forms rather than single-rate jumps?",
+    "debatable": "Do tiered piecewise pricing systems promote fairness and inclusion for low-income households, or create confusing complexity?",
+    "concept_link": "Function notation, domains, and piecewise **forms** provide exact symbolic and graphical **representations** for multi-rule real-world **models** and **systems**.",
+    "gc_link": "Linked to **Fairness and development** (*inequality, difference and inclusion*), progressive tax schedules and lifeline water tariffs rely on continuous piecewise design.",
     "criteria": "A, B, C, D",
     "atl_focus": "Communication (interval & set-builder notation) & Critical-thinking (range over restricted domains!)",
     "intro": (
@@ -29,7 +35,7 @@ SPEC = {
         "Evaluate, graph, and check continuity of **piecewise-defined functions** (shipping tiers, tax brackets, speed profiles).",
         "**`[EXTENDED]`** Sketch `y = |f(x)|` and solve modulus equations `|ax + b| = c` and inequalities `|ax + b| \u2264 c` or `> c`.",
     ],
-    "prior": "MYP 3 Chapters 1 & 6 (Interval notation & parabolas) and MYP 4 Chapters 3 & 4 (Excluded values & vertex form)",
+    "prior": "MYP 3 Chapters 1 & 8 (Interval notation & parabolas) and MYP 4 Chapters 4 & 6 (Excluded values & vertex form)",
     "warmup_diag": lambda c, x, y, w, h: D.func_machine(c, x, y, w, h, op1="x \u2265 2", op2="\u221a(x - 2)", inp="Domain [2,\u221e)", out="Range [0,\u221e)"),
     "warmup_diag_h": 56,
     "explore": {
@@ -187,8 +193,8 @@ SPEC = {
     "reflections": [
         "Why did slicing `f(x) = (x - 3)^2 + 2` at `x \u2265 3` rescue one-to-one invertibility?",
         "Why do progressive income tax functions have a **corner** (change of gradient) at each bracket, yet NO vertical jump?",
-        "How does `|x - \u03bc| \u2264 \u03b4` unify Chapter 1 error bounds with Chapter 7 modulus inequalities?!",
-        "Next in Chapter 6: a visual gallery of **Quadratic, Cubic, Reciprocal, and Exponential Functions & Non-Linear Systems**!",
+        "How does `|x - \u03bc| \u2264 \u03b4` unify Chapter 2 error bounds with Chapter 7 modulus inequalities?!",
+        "Next in Chapter 8: a visual gallery of **Quadratic, Cubic, Reciprocal, and Exponential Functions & Non-Linear Systems**!",
     ],
 }
 

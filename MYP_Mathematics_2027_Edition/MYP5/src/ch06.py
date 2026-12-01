@@ -13,7 +13,13 @@ SPEC = {
     "key_concept": "Relationships",
     "related_concepts": "Change, Representation, Equivalence",
     "global_context": "Identities and relationships",
-    "soi": "Transformations, compositions, and inverses organise whole families of functions through geometric symmetries and reversible mappings.",
+    "exploration": "identity formation; self-esteem; status; roles and role models",
+    "soi": "Transformations, compositions, and inverse symmetries organize functional relationships through equivalent algebraic and geometric representations of reversible change.",
+    "factual": "How do maximal domains/ranges, combined transformations `a f(b(x - h)) + k`, composite pipelines `(f ∘ g)(x)`, and inverse reflections `f^{-1}(x)` work?",
+    "conceptual": "Why do input changes inside `f(b(x - h))` act inversely along the horizontal axis, and why does `y = x` reflection require one-to-one bijectivity?",
+    "debatable": "In digital identity verification, why must cryptographic one-way functions be easy to compute forward yet practically non-invertible without a key?",
+    "concept_link": "Mapping pipelines and `y = x` symmetry reveal **relationships** of **change** and inverse **equivalence** across algebraic and graphical **representations**.",
+    "gc_link": "Linked to **Identities and relationships** (*identity formation; self-esteem; status; roles and role models*), bijective encodings protect digital identities and reversible credentials.",
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (inside-x inverse horizontal operations vs outside-y direct operations) & Communication",
     "intro": (
@@ -28,7 +34,7 @@ SPEC = {
         "**`[EXTENDED]`** Apply the **Horizontal Line Test** to determine one-to-one invertibility and restrict domains of quadratics (`x \u2265 h`).",
         "**`[EXTENDED]`** Derive `f^{-1}(x)` for linear, rational, exponential/logarithmic, and domain-restricted quadratic functions, using `Dom(f^{-1}) = Ran(f)` and reflection in `y = x`.",
     ],
-    "prior": "MYP 4 Chapter 5 (Function notation, domain, range & modulus) & MYP 5 Chapter 2 (`e^x` and `ln x` as inverses)",
+    "prior": "MYP 4 Chapter 7 (Function notation, domain, range & modulus) & MYP 5 Chapter 3 (`e^x` and `ln x` as inverses)",
     "warmup_diag": lambda c, x, y, w, h: D.linear_graph(c, x, y, w, h, xlim=(-5, 6), ylim=(-5, 6), lines=((2.0, -2.0, "y = f(x)"), (0.5, 1.0, "y = f^-1(x)"), (1.0, 0.0, "y = x"))),
     "warmup_diag_h": 58,
     "explore": {
@@ -210,7 +216,7 @@ SPEC = {
         "Why does setting the input bracket `b(x - h)` equal to the old `x_0` clarify every horizontal transformation instantly?",
         "Why must encryption functions in cybersecurity ALWAYS be one-to-one (`bijective`) on their message domain?",
         "How did `Dom(f^{-1}) = Ran(f)` rescue the minus sign in `3 - \u221a(x - 2)`?",
-        "Next in Chapter 5: summing finite and **infinite** sequences—**Series, Sigma `\u03a3` Notation, `S_\u221e`, and Annuities**!",
+        "Next in Chapter 7: **Number Sequences: Arithmetic, Quadratic, Geometric & Financial Recurrences**!",
     ],
 }
 

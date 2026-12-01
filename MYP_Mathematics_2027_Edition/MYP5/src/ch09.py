@@ -10,10 +10,16 @@ SPEC = {
     "unit_title": "Feasible Regions, Linear Programming & Non-Linear Sign-Chart Inequalities",
     "title": "Linear Inequalities, Linear Programming [EXTENDED] and Non-Linear Inequalities",
     "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  INEQUALITIES, LINEAR PROGRAMMING & SIGN CHARTS",
-    "key_concept": "Systems",
-    "related_concepts": "Models, Validity, Representation",
-    "global_context": "Fairness and development",
-    "soi": "Systems of inequalities carve out feasible decision regions whose extreme boundary vertices and sign-change roots determine optimal real-world allocations.",
+    "key_concept": "Logic",
+    "related_concepts": "Systems, Models, Validity",
+    "global_context": "Globalization and sustainability",
+    "exploration": "consumption, conservation, natural resources and public goods",
+    "soi": "Inequality systems and sign-chart logic carve out valid feasible models whose boundary vertices optimize scarce natural resources and public goods.",
+    "factual": "How do feasible polygons, objective-line vertex testing in linear programming, and factored quadratic or rational sign charts solve inequalities?",
+    "conceptual": "Why may we never multiply a rational inequality `(x + a)/(x - b) ≥ c` by an expression of unknown sign, and why do linear optima sit at vertices?",
+    "debatable": "When humanitarian or environmental linear-programming models yield fractional optima, how should planners balance mathematical optimality against real integer constraints?",
+    "concept_link": "Constraint **logic** and sign analysis safeguard solution **validity** across coupled inequality **systems** and resource-optimization **models**.",
+    "gc_link": "Within **Globalization and sustainability** (*consumption, conservation, natural resources and public goods*), linear programming allocates clean energy, water, and emergency food aid.",
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (never cross-multiplying rational inequalities by expressions of unknown sign!) & Organisation",
     "intro": (
@@ -28,7 +34,7 @@ SPEC = {
         "**`[EXTENDED]`** Solve quadratic and factored polynomial inequalities via roots, parabola sketches, and sign tables.",
         "**`[EXTENDED]`** Solve rational inequalities `P(x)/Q(x) \u2264 k` by bringing ALL terms to one side over a common denominator (`Q(x) \u2260 0`).",
     ],
-    "prior": "MYP 3 Chapter 9 (1D linear inequalities & simultaneous lines) & MYP 4 Chapters 4–5 (Quadratics & modulus inequalities)",
+    "prior": "MYP 4 Chapters 5–7 (Linear inequalities, quadratics & modulus inequalities)",
     "warmup_diag": lambda c, x, y, w, h: D.linear_graph(c, x, y, w, h, xlim=(0, 10), ylim=(0, 12), lines=((-1, 8, "x + y = 8"), (-2, 12, "2x + y = 12")), shade_region=[(0, 0), (6, 0), (4, 4), (0, 8)]),
     "warmup_diag_h": 58,
     "explore": {
@@ -187,8 +193,8 @@ SPEC = {
     "reflections": [
         "Why did George Dantzig's `1947` Linear Programming revolution transform airlines, supply chains, and food aid worldwide?",
         "Why is `(x + 5)/(x - 1) \u2265 3` the ultimate litmus test of algebraic discipline (`never multiplying by unknown sign`)?",
-        "How does `\u0394 < 0` connect Chapter 9 inequalities back to Chapter 3–4 polynomial geometry?",
-        "Next in Chapter 7: entering Euclidean elegance—**Circle Theorems & Formal Deductive Geometric Proof**!",
+        "How does `\u0394 < 0` connect Chapter 9 inequalities back to Chapters 4–5 polynomial geometry?",
+        "Next in Chapter 10: **Coordinate Geometry, Similarity Scale Factors, 3D Mensuration & 3D Trigonometry**!",
     ],
 }
 

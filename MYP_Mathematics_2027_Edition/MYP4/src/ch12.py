@@ -11,13 +11,19 @@ SPEC = {
     "title": "Circular Arcs, Sectors, Segments and Frustums / Composite 3D Solids",
     "kicker": "GEOMETRY  \u00b7  STANDARD & [EXTENDED]  \u00b7  SECTORS, SEGMENTS, CONES, SPHERES & FRUSTUMS",
     "key_concept": "Form",
-    "related_concepts": "Measurement, Space, Approximation",
-    "global_context": "Globalization and sustainability",
-    "soi": "Proportional angular slices, Archimedes' sphere-cylinder ratio (`2 : 3`), and similarity dissections govern the exact area and capacity of curved architectural and industrial forms.",
+    "related_concepts": "Space, Approximation, Quantity",
+    "global_context": "Orientation in space and time",
+    "exploration": "natural and human landscapes and resources",
+    "soi": "Decomposing circular segments, frustums, and composite solid forms yields exact and approximated spatial quantities for reservoirs and built landscapes.",
+    "factual": "How are minor/major sector areas, chord segment areas (`1/2 r^2(θ_rad - sin θ)`), frustum volumes/areas, and composite solid capacities computed?",
+    "conceptual": "Why must subtracting a smaller similar cone from a full cone always yield the exact frustum volume without needing calculus?",
+    "debatable": "In civic architecture and water storage, when should curved frustum and dome forms be chosen over simpler flat-sided prisms?",
+    "concept_link": "Similarity subtraction and sector dissection analyse curved **forms** in **space**, balancing exact `π`/surd **quantities** against practical decimal **approximations**.",
+    "gc_link": "Connected to **Orientation in space and time** (*natural and human landscapes and resources*), dams, hoppers, amphitheatres, and cisterns rely on curved 3D mensuration.",
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (rolling a sector into a cone!) & Self-management (tracking exposed faces on composite solids)",
     "intro": (
-        "Extending MYP 2 Chapters 8–9's full circles, prisms, and cylinders, Chapter 12 masters **minor & major "
+        "Extending MYP 2 Chapters 9–10's full circles, prisms, and cylinders, Chapter 12 masters **minor & major "
         "circular arcs and sectors**, **`[EXTENDED]` chord-bounded circular segments** (`Sector - 1/2 r^2 sin \u03b8`), "
         "the magic origami link rolling a **flat sector into a 3D cone (`2\u03c0r_{cone} = arc length`!)**, "
         "**pyramids, cones, spheres (`4\u03c0r^2`, `(4/3)\u03c0r^3`), hemispheres (`TSA = 3\u03c0r^2`!)**, **frustums**, "
@@ -29,7 +35,7 @@ SPEC = {
         "Derive `CSA_{cone} = \u03c0rl` by unrolling a cone into a sector, and calculate `SA` & `V` of pyramids, cones, spheres, and hemispheres.",
         "Find volumes and surface areas of **frustums** and **composite 3D solids** (capsules, silos) and solve **recasting / rising-water** problems.",
     ],
-    "prior": "MYP 2 Chapters 8 & 9 (Circles & cylinders) and MYP 4 Chapters 8 & 9 (`k^3` similarity & trigonometry)",
+    "prior": "MYP 2 Chapters 9 & 10 (Circles & cylinders) and MYP 4 Chapters 10 & 11 (`k^3` similarity & trigonometry)",
     "warmup_diag": lambda c, x, y, w, h: D.mensuration_shape(c, x, y, w, h, kind="sector", dims=("r = 10 cm", "\u03b8 = 108\u00b0")),
     "warmup_diag_h": 58,
     "explore": {
@@ -46,7 +52,7 @@ SPEC = {
         {
             "num": "12.1",
             "title": "Circular Arcs, Sectors & `[EXTENDED]` Chord-Bounded Segments",
-            "Badge": "CRITERION A, C  \u2666  MEASUREMENT  \u2666  STANDARD & [EXTENDED]",
+            "Badge": "CRITERION A, C  \u2666  QUANTITY  \u2666  STANDARD & [EXTENDED]",
             "paragraphs": [
                 "A sector of central angle `\u03b8\u00b0` is fraction `\u03b8 / 360` of a circle: **`Arc = (\u03b8/360) \u00d7 2\u03c0r`**, **`Perimeter = Arc + 2r`** (never forget the two straight radii!), and **`Area_{sector} = (\u03b8/360) \u00d7 \u03c0r^2`**.",
                 "**`[EXTENDED]` Circular Segment:** Slicing off isosceles `\u25b3OAB` (legs `r, r`, included angle `\u03b8`, exact area **`(1/2)r^2 sin \u03b8`** by dropping altitude `r cos(\u03b8/2)` onto `r sin(\u03b8/2)`!) leaves **`Area_{segment} = (\u03b8/360)\u03c0r^2 - (1/2)r^2 sin \u03b8`** and chord **`AB = 2r sin(\u03b8/2)`**!",
@@ -157,7 +163,7 @@ SPEC = {
         {"title": "Forgetting `+ 2r` in Sector Perimeter (or `+ Chord AB` in Segment Perimeter)!", "work": "Gave arc length alone as perimeter.", "prompt": "A perimeter must **close** the boundary!", "fix": "Sector `= Arc + 2r`; Segment `= Arc + 2r sin(\u03b8/2)`."},
         {"title": "Thinking Sector Radius `R` Becomes Cone BASE Radius `r` When Rolled Up!", "work": "Set `r_{cone} = 15 cm` from a `15 cm` paper sector.", "prompt": "Fold a sticky note—the sector's radius runs from apex to rim (**slant `l`**)!", "fix": "`l_{cone} = R_{sector}` and `r_{cone} = (\u03b8/360) R_{sector}`!"},
         {"title": "Using `(4/3)\u03c0r^2` (`Squared Instead of Cubed`!) for Sphere Volume", "work": "Dimensional mismatch `cm^2` for a volume!", "prompt": "Check powers of `r`: **Lengths `r^1`**, **Areas `r^2`**, **Volumes `r^3`**!", "fix": "Dimensional check catches `r^2` vs `r^3` typos instantly."},
-        {"title": "Using Diameter `d` Instead of Radius `r = d/2` in `(4/3)\u03c0r^3` (`8\u00d7` Too Big!)", "work": "Sphere diameter `10 cm \u21d2 (4/3)\u03c0(10^3)` (`8\u00d7` overestimate!).", "prompt": "Halving `d` first is Lesson #1 on every exam!", "fix": "Underline `'diameter'` and write `r = 5 cm` immediately."},
+        {"title": "Using Diameter `d` Instead of Radius `r = d/2` in `(4/3)\u03c0r^3` (`8\u00d7` Too Big!)", "work": "Sphere diameter `10 cm \u21d2 (4/3)\u03c0(10^3)` (`8\u00d7` overestimate!).", "prompt": "Halving `d` first is Lesson most common on every exam!", "fix": "Underline `'diameter'` and write `r = 5 cm` immediately."},
         {"title": "Replacing `\u03c0` With `3.14` Before Cancelling `\u03c0` in Recasting Equations", "work": "Introduced `2.998 cm` rounding error on exact `3 cm` answer.", "fix": "Keep `\u03c0` as a symbol until the final step!"},
     ],
     "challenge_spotlight": {
@@ -185,8 +191,8 @@ SPEC = {
     "reflections": [
         "Why did Archimedes consider `V_{cyl} : V_{sphere} : V_{cone} = 3 : 2 : 1` the crown jewel of his life's work?",
         "How does checking powers of `r` (`r^1` length, `r^2` area, `r^3` volume) protect you from formula memory slips?",
-        "Now into Statistics & Probability (Chapters 11–12): **Stratified Sampling, Outlier Fences, Density Histograms & Conditional Bayes Trees**!",
-        "And notice how Chapter 10's cistern/packaging optimization flows right into Chapter 14's Community Project!",
+        "Now into Statistics & Probability (Chapters 13–14): **Stratified Sampling, Outlier Fences, Density Histograms & Conditional Bayes Trees**!",
+        "And notice how Chapter 12's cistern/packaging optimization flows right into Chapter 16's Community Project!",
     ],
 }
 

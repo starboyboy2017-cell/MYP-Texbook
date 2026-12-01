@@ -11,13 +11,19 @@ SPEC = {
     "title": "Quadratic Equations: Factorising, Completing the Square & Quadratic Formula",
     "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  VERTEX FORM, FORMULA & \u0394",
     "key_concept": "Logic",
-    "related_concepts": "Equivalence, Generalization, Justification",
-    "global_context": "Scientific and technical innovation",
-    "soi": "Al-Khwarizmi's geometric square-completion transforms any quadratic `ax^2 + bx + c` into vertex form, proving the universal quadratic formula and encoding root multiplicity inside `\u0394 = b^2 - 4ac`.",
+    "related_concepts": "Equivalence, Generalization, Representation",
+    "global_context": "Personal and cultural expression",
+    "exploration": "histories of ideas, fields and disciplines",
+    "soi": "Through completing-the-square logic, geometric area representations generalize into the universal quadratic formula and discriminant equivalence across mathematical history.",
+    "factual": "How do factorisation, completing the square, the quadratic formula, the discriminant `Δ = b^2 - 4ac`, and disguised substitutions solve quadratics?",
+    "conceptual": "Why does completing the square on general `ax^2 + bx + c = 0` logically prove both the quadratic formula and the three root regimes of `Δ`?",
+    "debatable": "Did Al-Khwarizmi's geometric square-completion express the logic of quadratics more intuitively than modern symbolic manipulation?",
+    "concept_link": "Completing-the-square **logic** links vertex and standard **representations** by **equivalence**, yielding one universal **generalization** for all quadratics.",
+    "gc_link": "Exploring **Personal and cultural expression** (*histories of ideas, fields and disciplines*), Babylonian tables, Islamic geometry, and modern symbolism converged on `Δ`.",
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (proving the quadratic formula deductively) & Self-management (choosing the fastest method)",
     "intro": (
-        "In MYP 3 Chapters 4 & 6 you solved factorisable quadratics. What when `x^2 + 6x - 4 = 0` has **irrational** "
+        "In MYP 3 Chapters 5 & 8 you solved factorisable quadratics. What when `x^2 + 6x - 4 = 0` has **irrational** "
         "roots? Around 820 CE in Baghdad, Muhammad ibn Musa al-Khwarizmi literally **completed a geometric square** "
         "to solve every quadratic! Chapter 6 masters **completing the square** (`(x + h)^2 + k` and **`[EXTENDED]`** "
         "`a(x - h)^2 + k`), **proves the Quadratic Formula from scratch**, analyses the **discriminant `\u0394 = b^2 - 4ac`**, "
@@ -29,7 +35,7 @@ SPEC = {
         "Use the **discriminant `\u0394 = b^2 - 4ac`** to classify roots (`\u0394 > 0`, `\u0394 = 0`, `\u0394 < 0`) and **`[EXTENDED]`** solve parameter problems.",
         "**`[EXTENDED]`** Recognise and solve **disguised quadratics** (`x^4 + px^2 + q = 0`, `x - 5\u221ax + 6 = 0`, `2^{2x} - 5\u00b72^x + 4 = 0`).",
     ],
-    "prior": "MYP 3 Chapters 2, 4 & 6 (Surds, quadratic factorisation & parabola graphs)",
+    "prior": "MYP 3 Chapters 3, 5 & 8 (Surds, quadratic factorisation & parabola graphs)",
     "warmup_diag": lambda c, x, y, w, h: D.area_brackets(c, x, y, w, h, top_terms=("x", "+ 3"), side_terms=("x", "+ 3"), cells=(("x\u00b2", "3x"), ("3x", "+ 9!"))),
     "warmup_diag_h": 58,
     "explore": {
@@ -186,7 +192,7 @@ SPEC = {
     "reflections": [
         "How did Al-Khwarizmi's visual `(x + b/(2a))^2` square turn a seemingly mysterious formula into pure geometry?",
         "Why does vertex form `a(x - h)^2 + k` find global maxima and minima instantly without needing calculus?",
-        "How does `(x - h)^2 \u2265 0` dictate the **Range** of a quadratic function? Let's formalise **Functions, Domain & Range** in Chapter 5!",
+        "How does `(x - h)^2 \u2265 0` dictate the **Range** of a quadratic function? Let's formalise **Functions, Domain & Range** in Chapter 7!",
         "Notice how Vieta's `\u03b1 + \u03b2 = -b/a` also confirms the axis of symmetry `x = (\u03b1 + \u03b2)/2 = -b/(2a)`!",
     ],
 }

@@ -13,7 +13,13 @@ SPEC = {
     "key_concept": "Logic",
     "related_concepts": "Systems, Models, Simplification",
     "global_context": "Scientific and technical innovation",
-    "soi": "Step-by-step deterministic algorithms and abstract vertex-edge networks reduce sprawling logistical, routing, and telecommunication systems to provably optimal structures.",
+    "exploration": "digital life, virtual environments and the Information Age",
+    "soi": "Deterministic algorithmic logic and vertex-edge network models achieve dramatic simplification across routing and communication systems in the Information Age.",
+    "factual": "How do flowchart trace tables, Eulerian degree rules, Kruskal/Prim minimum spanning trees, and Dijkstra's shortest-path algorithm work?",
+    "conceptual": "Why does greedy cycle-free edge selection in Kruskal's algorithm logically guarantee a minimum-weight spanning tree for every connected network?",
+    "debatable": "As routing and scheduling algorithms govern digital life, should critical public network models be legally required to be open and auditable?",
+    "concept_link": "Abstracting maps into graph **models** uses algorithmic **logic** and structural **simplification** to optimise complex **systems**.",
+    "gc_link": "Within **Scientific and technical innovation** (*digital life, virtual environments and the Information Age*), packet routing, fibre grids, and logistics run on graph theory.",
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (algorithmic trace invariants & greedy MST optimality) & Digital-literacy",
     "intro": (
@@ -30,7 +36,7 @@ SPEC = {
         "**`[EXTENDED]`** Find **Minimum Spanning Trees (`MST`)** of weighted networks (`|V| - 1` edges) using **Kruskal's** and **Prim's** greedy algorithms.",
         "**`[EXTENDED]`** Determine **shortest paths** across weighted networks using **Dijkstra's labelling algorithm**.",
     ],
-    "prior": "MYP 1 Chapter 4 (`HCF/LCM`), MYP 2 Chapter 9 (Euler's `V - E + F = 2`), and MYP 4 Chapter 7 (Iteration)",
+    "prior": "MYP 1 Chapter 4 (`HCF/LCM`), MYP 2 Chapter 10 (Euler's `V - E + F = 2`), and MYP 4 Chapter 9 (Iteration)",
     "warmup_diag": lambda c, x, y, w, h: D.network_graph(c, x, y, w, h),
     "warmup_diag_h": 62,
     "explore": {
@@ -186,7 +192,7 @@ SPEC = {
     "reflections": [
         "How incredible is it that snowplough routing (`Eulerian`) takes milliseconds while delivery-van routing (`Hamiltonian`) is a `$1,000,000` open problem?",
         "Why did Kruskal and Prim ALWAYS produce the exact same minimum total weight on every network?",
-        "Now let's put ALL `13` chapters of *MYP Mathematics 4* into action in Chapter 14: **The MYP Community Project**!",
+        "Now let's put ALL `15` chapters of *MYP Mathematics 4* into action in Chapter 16: **The MYP Community Project**!",
         "You'll use stratified sampling (`Ch 11`), quadratic/mensuration optimization (`Ch 4, 10`), finance (`Ch 2`), and networks (`Ch 13`) together!",
     ],
 }

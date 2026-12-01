@@ -1,5 +1,6 @@
 """Full-page plates: Front Cover, Chapter Opening Spread Plate, and Back Cover."""
 import math
+from reportlab.lib.colors import Color
 from reportlab.platypus import Paragraph
 from . import spec, typeset, icons
 from .markup import inline, plain, style
@@ -7,14 +8,20 @@ from .markup import inline, plain, style
 T = typeset.draw
 
 
-def _golden_spiral_motif(c, x, y, w, h, stroke_col, alpha=0.22):
+def _blend_color(bg, fg, alpha):
+    return Color(
+        (1.0 - alpha) * bg.red + alpha * fg.red,
+        (1.0 - alpha) * bg.green + alpha * fg.green,
+        (1.0 - alpha) * bg.blue + alpha * fg.blue,
+    )
+
+
+def _golden_spiral_motif(c, x, y, w, h, stroke_col, alpha=0.22, bg_col=None):
+    # Pre-blend onto opaque background colour so zero PDF transparency groups are emitted
+    col = _blend_color(bg_col or spec.GREEN, stroke_col, alpha)
     c.saveState()
-    try:
-        c.setStrokeAlpha(alpha)
-        c.setFillAlpha(alpha)
-    except Exception:
-        pass
-    c.setStrokeColor(stroke_col)
+    c.setStrokeColor(col)
+    c.setFillColor(col)
     c.setLineWidth(0.55)
     # Subtle coordinate grid
     steps = 10
@@ -144,13 +151,27 @@ def chapter_opener(c, meta):
     ch_s = f"{meta['chapter_no']:02d}"
     T(c, L, H - 122, ch_s, "Playfair-Bold", 48, spec.GOLD)
     kicker = meta.get("kicker", meta["branch"]).upper()
-    trk = 1.6 if typeset.width(kicker, "Inter-Semi", 6.6, 1.6) <= (R - (L + 96)) else 0.7
-    T(c, L + 96, H - 84, kicker, "Inter-Semi", 6.6, spec.GOLD_PALE, trk)
+    k_avail = R - (L + 96)
+    k_sz, trk = 6.6, 1.6
+    for c_sz, c_trk in ((6.6, 1.6), (6.4, 0.9), (6.0, 0.5), (5.5, 0.2)):
+        if typeset.width(kicker, "Inter-Semi", c_sz, c_trk) <= k_avail:
+            k_sz, trk = c_sz, c_trk
+            break
+    else:
+        k_sz, trk = 5.2, 0.1
+    T(c, L + 96, H - 84, kicker, "Inter-Semi", k_sz, spec.GOLD_PALE, trk)
 
     tlines = meta.get("title_lines") or [meta["title"]]
     ty = H - 112
+    avail_tw = R - (L + 96)
     for ln in tlines:
-        sz = 27.0 if typeset.width(ln, "Playfair-Med", 27.0) <= (R - (L + 96)) else 22.5
+        sz = 27.0
+        for cand in (27.0, 23.5, 20.5, 18.0):
+            if typeset.width(ln, "Playfair-Med", cand) <= avail_tw:
+                sz = cand
+                break
+        else:
+            sz = 17.0
         T(c, L + 96, ty, ln, "Playfair-Med", sz, spec.PAPER)
         ty -= sz * 1.15
 
@@ -169,9 +190,12 @@ def chapter_opener(c, meta):
         art_fn(c, L + 16, card_y + 22, (R - L) - 32, card_h - 32)
     if meta.get("art_caption"):
         cap_s = plain(meta["art_caption"])
-        if len(cap_s) > 112:
-            cap_s = cap_s[:110] + "\u2026"
-        T(c, L + 14, card_y + 8, cap_s, "Inter", 6.4, spec.INK_MUTE)
+        cap_sz = 6.4
+        for csz in (6.4, 6.0, 5.6, 5.2):
+            if typeset.width(cap_s, "Inter", csz) <= (R - L - 28):
+                cap_sz = csz
+                break
+        T(c, L + 14, card_y + 8, cap_s, "Inter", cap_sz, spec.INK_MUTE)
 
     # Lead paragraph
     ly = card_y - 16
@@ -198,15 +222,32 @@ def chapter_opener(c, meta):
 
     # Three MYP concept boxes
     by = sy - sh - 12
-    bh = 48
     bw = (R - L - 16) / 3.0
     rel_list = meta.get("related") or meta.get("related_concepts", [])
+    gc_raw = meta["global_context"]
+    lens_raw = meta.get("lens", "Personal, Local & Global")
+    if "(" in gc_raw or not lens_raw or lens_raw.lower() in gc_raw.lower():
+        gc_disp = gc_raw
+    else:
+        gc_disp = f"{gc_raw} ({lens_raw})"
     boxes = [
         ("KEY CONCEPT", meta["key_concept"]),
         ("RELATED CONCEPTS", ", ".join(rel_list)),
-        ("GLOBAL CONTEXT", f"{meta['global_context']} ({meta.get('lens', 'Personal, Local & Global')})"),
+        ("GLOBAL CONTEXT", gc_disp),
     ]
-    for i, (blbl, bval) in enumerate(boxes):
+    built_bps = []
+    for blbl, bval in boxes:
+        bp = None
+        bph = 0
+        for fsz, ldg in ((8.2, 10.6), (7.6, 9.8), (7.0, 9.0), (6.5, 8.3)):
+            bp = Paragraph(inline(bval), style(f"opbx_{fsz}", fontName="SourceSerif", fontSize=fsz,
+                                               leading=ldg, textColor=spec.PAPER, alignment=0))
+            bph = bp.wrap(bw - 18, 90)[1]
+            if bph <= 34:
+                break
+        built_bps.append((blbl, bp, bph))
+    bh = max(48, max(x[2] for x in built_bps) + 20)
+    for i, (blbl, bp, bph) in enumerate(built_bps):
         bx = L + i * (bw + 8)
         c.saveState()
         c.setFillColor(br["mid"])
@@ -215,9 +256,6 @@ def chapter_opener(c, meta):
         c.roundRect(bx, by - bh, bw, bh, 3.5, stroke=1, fill=1)
         c.restoreState()
         T(c, bx + 9, by - 12, blbl, "Inter-Semi", 5.9, spec.GOLD_PALE, 1.35)
-        bp = Paragraph(inline(bval), style("opbx", fontName="SourceSerif", fontSize=8.2,
-                                           leading=10.6, textColor=spec.PAPER, alignment=0))
-        bph = bp.wrap(bw - 18, bh - 16)[1]
         bp.drawOn(c, bx + 9, by - 16 - bph)
 
     T(c, L, 30, spec.BOOK_AUTHOR, "Inter", 6.8, spec.GOLD_PALE, 1.1)
@@ -253,7 +291,7 @@ def back_cover(c):
     feats = [
         "Complete IB MYP coverage across Number, Algebra, Geometry & Trigonometry, and Statistics & Probability",
         "Aligned with the IB MYP Mathematics Subject Guide and the 2027 Enhanced MYP curriculum framework",
-        "Over 1,500 verified questions per book with 40%+ visual diagrams, tables, constructions & graphs",
+        "Over 2,400 verified questions per book with 65%+ visual diagrams, tables, constructions & graphs",
         "6+ graded Worked Examples with 'Try it yourself' drills, Criteria A\u2013D sets, eAssessment & Unit Tests",
         "Cumulative Reviews, 2 Full Mock Exams, Formula Reference, Complete Worked Solutions, Glossary & Index",
     ]

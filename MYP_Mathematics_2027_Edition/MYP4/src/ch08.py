@@ -12,8 +12,14 @@ SPEC = {
     "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  CURVE FAMILIES, ASYMPTOTES & SYSTEMS",
     "key_concept": "Relationships",
     "related_concepts": "Change, Representation, Models",
-    "global_context": "Personal and cultural expression",
-    "soi": "Every algebraic family—parabolic, cubic, hyperbolic, and exponential—carries a unmistakable geometric signature of roots, turning points, and asymptotes.",
+    "global_context": "Scientific and technical innovation",
+    "exploration": "the natural world and its laws",
+    "soi": "Comparing quadratic, cubic, reciprocal, and exponential representations uncovers non-linear relationships of change across mathematical models of nature.",
+    "factual": "How do standard/factored/vertex parabolas, cubics, rectangular hyperbolas, exponential curves, and linear-quadratic intersections behave?",
+    "conceptual": "How do turning points, roots, and asymptotes on a graph representation immediately distinguish polynomial, reciprocal, and exponential change?",
+    "debatable": "When modelling natural phenomena from cooling curves to projectile arches, how do scientists choose the simplest valid curve family?",
+    "concept_link": "Matching algebraic families to curve **representations** illuminates non-linear **relationships** of **change** across physical **models**.",
+    "gc_link": "Connected to **Scientific and technical innovation** (*the natural world and its laws*), Boyle's hyperbolas, Newton's cooling curves, and projectile parabolas map nature's laws.",
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (switching fluently among 3 parabola forms) & Communication (asymptote equations)",
     "intro": (
@@ -29,7 +35,7 @@ SPEC = {
         "Identify **vertical (`x = h`)** and **horizontal (`y = q`) asymptotes** and domains/ranges of `y = a/(x - h) + q` and `y = k b^x + c`.",
         "**`[EXTENDED]`** Solve **linear–quadratic** and **linear–reciprocal** simultaneous systems and use `\u0394` to classify `2`, `1` (`tangent`), or `0` intersections.",
     ],
-    "prior": "MYP 3 Chapter 8 (Introductory parabolas) and MYP 4 Chapters 4 & 5 (Completing the square, `\u0394`, domain & range)",
+    "prior": "MYP 3 Chapter 8 (Introductory parabolas) and MYP 4 Chapters 6 & 7 (Completing the square, `\u0394`, domain & range)",
     "warmup_diag": lambda c, x, y, w, h: D.curve_graph(c, x, y, w, h, kind="cubic", coeffs=(1, 0, -3, 0), xlim=(-2.5, 2.5), ylim=(-4, 4), label="y = x\u00b3 - 3x"),
     "warmup_diag_h": 60,
     "explore": {
@@ -184,9 +190,9 @@ SPEC = {
     ],
     "reflections": [
         "Why did `y = kb^x + c` have `y`-intercept `k + c` instead of `k`?",
-        "Notice how every single graph in `6.3` (`(x - h)` and `+ q`) is really a **geometric translation** of a parent curve—previewing MYP 5 Chapter 4 Function Transformations!",
+        "Notice how every single graph in `8.3` (`(x - h)` and `+ q`) is really a **geometric translation** of a parent curve—previewing MYP 5 Chapter 4 Function Transformations!",
         "How do linear, quadratic, and exponential functions behave when we sample them only at `n = 1, 2, 3, \u2026`?",
-        "Welcome to Chapter 7: **Arithmetic, Quadratic, and Geometric Sequences**!",
+        "Welcome to Chapter 9: **Arithmetic, Quadratic, and Geometric Sequences**!",
     ],
 }
 

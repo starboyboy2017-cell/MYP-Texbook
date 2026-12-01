@@ -11,9 +11,15 @@ SPEC = {
     "title": "Linear Sequences (nth Term), Mappings and Straight-Line Graphs (y = mx + c)",
     "kicker": "ALGEBRA  \u00b7  GRADIENT m, INTERCEPT c & PARALLEL LINES",
     "key_concept": "Relationships",
-    "related_concepts": "Change, Representation, Equivalence",
+    "related_concepts": "Change, Patterns, Representation",
     "global_context": "Scientific and technical innovation",
-    "soi": "Every constant rate of change translates into a straight line `y = mx + c` whose gradient `m` encodes rate and whose `y`-intercept `c` encodes starting state.",
+    "exploration": "systems, models, methods; products, processes and solutions",
+    "soi": "When discrete patterns grow at a constant rate of change, tables, rules, and straight-line representations unite into one predictive relationship.",
+    "factual": "How do linear `n`th-term rules (`dn + c`) connect to coordinate tables, gradients, axes intercepts, and `y = mx + c`?",
+    "conceptual": "Why does the common difference `d` of an arithmetic pattern equal the gradient `m` of its continuous straight-line representation?",
+    "debatable": "When modelling real manufacturing or sensor processes, how far beyond measured inputs can a linear relationship be trusted?",
+    "concept_link": "Linking sequence **patterns** to `y = mx + c` **representations** shows how constant **change** defines every linear **relationship**.",
+    "gc_link": "Within **Scientific and technical innovation** (*systems, models, methods; products, processes and solutions*), linear calibration curves power engineering sensors and tariffs.",
     "criteria": "A, B, C, D",
     "atl_focus": "Communication (connecting tables, equations, graphs & contexts) & Thinking (rate interpretation)",
     "intro": (
@@ -28,7 +34,7 @@ SPEC = {
         "Determine the equation `y = mx + c` from a graph, gradient + point, or two points, and identify parallel lines (`m_1 = m_2`).",
         "Interpret `m` (unit rate of change) and `c` (initial value at `x = 0`) in real-life linear models.",
     ],
-    "prior": "MYP 1 Chapters 7 & 10 (Arithmetic `n`-th terms & 4-quadrant coordinates) and MYP 2 Chapter 2 (Rates)",
+    "prior": "MYP 1 Chapters 7 & 11 (Arithmetic `n`-th terms & 4-quadrant coordinates) and MYP 2 Chapter 3 (Rates)",
     "warmup_diag": lambda c, x, y, w, h: D.linear_graph(c, x, y, w, h, xlim=(-3, 4), ylim=(-4, 7), lines=((2, 1, "y = 2x + 1"), (-1, 3, "y = -x + 3"))),
     "warmup_diag_h": 64,
     "explore": {
@@ -207,10 +213,10 @@ SPEC = {
         ("Linear model", "Representation `y = mx + c` of a process changing at constant rate `m` from start `c`."),
     ],
     "reflections": [
-        "How does `y = mx + c` unify Chapter 2's direct proportion (`c = 0`) and MYP 1 Chapter 7's arithmetic sequences (`u_n = dn + c`)?",
+        "How does `y = mx + c` unify Chapter 3's direct proportion (`c = 0`) and MYP 1 Chapter 7's arithmetic sequences (`u_n = dn + c`)?",
         "Why is plotting a 3rd check point the best habit in coordinate graphing?",
         "Where do real processes stop being linear (requiring restricted domains like `0 \u2264 t \u2264 30`)?",
-        "How do parallel lines on a coordinate grid connect to parallel-line angle proofs and compass bearings in Chapter 7?",
+        "How do parallel lines on a coordinate grid connect to parallel-line angle proofs and compass bearings in Chapter 8?",
     ],
 }
 

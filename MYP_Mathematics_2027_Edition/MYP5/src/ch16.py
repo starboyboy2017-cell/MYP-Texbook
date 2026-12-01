@@ -10,10 +10,16 @@ SPEC = {
     "unit_title": "Instantaneous Rates of Change, Derivatives, Stationary Points & Kinematics",
     "title": "Rates of Change, Gradients of Curves and Pre-Calculus Foundations [EXTENDED]",
     "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  RATES OF CHANGE & CALCULUS FOUNDATIONS",
-    "key_concept": "Change",
-    "related_concepts": "Approximation, Generalization, Models",
+    "key_concept": "Relationships",
+    "related_concepts": "Change, Approximation, Models",
     "global_context": "Scientific and technical innovation",
-    "soi": "As secant intervals shrink toward zero, average change crystallises into the derivative—unifying curve tangents, kinematics, and non-linear optimization.",
+    "exploration": "systems, models, methods; products, processes and solutions",
+    "soi": "As secant approximations shrink toward zero, the derivative captures instantaneous relationships of change to optimize kinematic and engineering models.",
+    "factual": "How do first-principles limits, the power rule `nx^{n-1}`, curve tangents/normals, stationary-point tests, kinematics (`s, v, a`), and optimization work?",
+    "conceptual": "How does factoring out `h` before taking the limit `h → 0` resolve the paradox of measuring instantaneous change at a single instant?",
+    "debatable": "Did Newton and Leibniz discover calculus as an inherent relationship of nature, or invent an approximation language tailored to physics?",
+    "concept_link": "Shrinking secant **approximations** into exact derivatives unifies curve gradients, velocity **change**, and non-linear optimization **models** into one **relationship**.",
+    "gc_link": "Through **Scientific and technical innovation** (*systems, models, methods; products, processes and solutions*), calculus minimises material waste and models motion.",
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (taking limits `h \u2192 0` after algebraic cancellation & classifying stationary points) & Transfer",
     "intro": (
@@ -29,7 +35,7 @@ SPEC = {
         "**`[EXTENDED]`** Differentiate sums of rational/negative powers `ax^n` (`n \u2208 \u211a`) via **`f'(x) = nax^{n-1}`**, and find equations of **tangents and normals**.",
         "**`[EXTENDED]`** Locate and classify **stationary points (`f'(x) = 0`)** via sign charts or `f''(x)`, solve **kinematics `s(t) \u2192 v(t) \u2192 a(t)`**, and optimise 2D/3D designs.",
     ],
-    "prior": "MYP 4 Chapter 6 (Graphical tangent gradient estimates) & MYP 5 Chapters 1, 3 & 6 (Indices, polynomials & optimization)",
+    "prior": "MYP 4 Chapter 8 (Graphical tangent gradient estimates) & MYP 5 Chapters 1, 5 & 9 (Indices, polynomials & optimization)",
     "warmup_diag": lambda c, x, y, w, h: D.curve_graph(c, x, y, w, h, kind="parabola", coeffs=(1, -2, 1), xlim=(-1, 4), ylim=(-1, 10), label="y = (x - 1)^2, tangent at x = 2.5", tangent_x=2.5),
     "warmup_diag_h": 58,
     "explore": {
@@ -191,7 +197,7 @@ SPEC = {
         "How did factoring out `h` before letting `h \u2192 0` solve Zeno and Newton's `2,000`-year puzzle of instantaneous motion?",
         "Why do soup cans in supermarkets sometimes deviate slightly from `h = 2r` (`double-thick rims/lids change cost weights—Criterion D!`)?",
         "How did reversing `s'(t) = v(t)` give you your first glimpse of IB Diploma **Integral Calculus**?",
-        "Next in Chapter 13: our grand finale—**The MYP Personal Project & On-Screen eAssessment Mastery (`Tasks 1, 2 & 3`)**!",
+        "Next in Chapter 17: our grand finale—**The MYP Personal Project & On-Screen eAssessment Mastery (`Tasks 1, 2 & 3`)**!",
     ],
 }
 

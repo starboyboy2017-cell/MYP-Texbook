@@ -13,11 +13,17 @@ SPEC = {
     "key_concept": "Relationships",
     "related_concepts": "Equivalence, Quantity, Space",
     "global_context": "Orientation in space and time",
-    "soi": "Equivalent proportional relationships preserve relative structure across wildly different physical scales, allowing maps and architectural blueprints to represent vast landscapes faithfully.",
+    "exploration": "natural and human landscapes and resources",
+    "soi": "Equivalent proportional relationships link map quantities to real spatial distances, letting planners design human landscapes accurately.",
+    "factual": "How do part-to-part and part-to-whole ratios, unitary proportions, and `1 : n` scale drawings convert lengths and areas?",
+    "conceptual": "Why does scaling linear dimensions by `1 : n` multiply spatial area quantities by `n^2` rather than `n`?",
+    "debatable": "Can any flat two-dimensional scale map represent curved planetary landscapes without distorting spatial relationships?",
+    "concept_link": "Scale ratios maintain proportional **relationships** and **equivalence** between blueprint **quantities** and full-size **space**.",
+    "gc_link": "Exploring **Orientation in space and time** (*natural and human landscapes and resources*), architectural plans and park maps guide sustainable land use.",
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (transfer across linear & area scales) & Communication (scale notation)",
     "intro": (
-        "Building directly on MYP 1 Chapter 6's two-part ratios, MYP 2 opens by extending proportional "
+        "Building directly on MYP 1 Chapter 6's two-part ratios, Chapter 2 extends proportional "
         "reasoning to three-part and chained ratios (`A : B` combined with `B : C`), algebraic proportions "
         "`a/b = c/d`, and `1 : n` topographic maps and architectural blueprints\u2014including the crucial "
         "discovery that scaling lengths by `n` scales areas by `n^2` and volumes by `n^3`."
@@ -74,7 +80,7 @@ SPEC = {
         {
             "num": "2.3",
             "title": "Algebraic Proportions (`a/b = c/d`) & Cross-Multiplication",
-            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  BALANCE",
+            "Badge": "CRITERION A, C  \u2666  EQUIVALENCE  \u2666  EQUIVALENCE",
             "paragraphs": [
                 "A **proportion** states that two ratios are equal: `a : b = c : d`, or equivalently `a/b = c/d` (`b, d \u2260 0`). Multiplying both sides by the common denominator `bd` clears fractions in one clean step to give `ad = bc`.",
                 "Even when an unknown appears inside a binomial\u2014such as `(x + 3)/4 = (2x - 1)/5`\u2014multiplying both sides by `20` produces `5(x + 3) = 4(2x - 1)`.",
@@ -199,7 +205,7 @@ SPEC = {
         "Why does squaring the linear scale factor (`n^2`) surprise people when estimating paint, turf, or flood area from a blueprint?",
         "Where did drawing a bar model clarify a share-difference problem faster than guessing equations?",
         "How do cartographers choose between `1 : 2,500` street plans and `1 : 1,000,000` aviation charts?",
-        "How will linear scaling connect to rates and direct proportion `y = kx` in Chapter 2?",
+        "How will linear scaling connect to rates and direct proportion `y = kx` in Chapter 3?",
     ],
 }
 

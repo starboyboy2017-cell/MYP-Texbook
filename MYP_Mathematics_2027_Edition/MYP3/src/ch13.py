@@ -13,11 +13,17 @@ SPEC = {
     "key_concept": "Relationships",
     "related_concepts": "Representation, Validity, Change",
     "global_context": "Globalization and sustainability",
-    "soi": "Cumulative ogives, area-proportional histograms, and bivariate scatter models uncover quantiles, densities, and genuine trends while guarding against visual distortion and causal fallacies.",
+    "exploration": "human impact on the environment",
+    "soi": "Unbiased statistical representations and scatter trends test the validity of relationships measuring human impact and environmental change.",
+    "factual": "How do unbiased sampling, grouped frequency tables, cumulative-frequency ogives, histograms, and scatter lines of best fit analyse continuous data?",
+    "conceptual": "Why can two environmental variables display a strong linear relationship on a scatter representation without one directly causing the change in the other?",
+    "debatable": "When environmental datasets contain uncertainty, when is interpolating or extrapolating a trend line scientifically valid for policy action?",
+    "concept_link": "Cumulative ogives and bivariate scatter **representations** quantify **relationships** of **change** while guarding statistical **validity** against bias and confounding.",
+    "gc_link": "Anchored in **Globalization and sustainability** (*human impact on the environment*), air-quality histograms and emissions-versus-temperature plots inform climate stewardship.",
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (correlation `\u2260` causation & interpolation vs extrapolation) & Media-literacy",
     "intro": (
-        "Extending MYP 2 Chapter 11's grouped tables and box plots, Chapter 13 plots smooth **cumulative frequency "
+        "Extending MYP 2 Chapter 12's grouped tables and box plots, Chapter 13 plots smooth **cumulative frequency "
         "curves (`ogives`)** at upper class boundaries to read medians, quartiles, and percentiles of continuous data; "
         "masters **unequal-width histograms** where **bar AREA = frequency** via **`Frequency Density = f / class width`**; "
         "and transitions from one variable to **two** variables (`(x, y)` **bivariate scatter plots**, lines of best fit "
@@ -29,7 +35,7 @@ SPEC = {
         "Plot **bivariate scatter diagrams**, classify correlation (direction, strength, linearity), and draw a **line of best fit** passing through `(x\u0304, y\u0304)`.",
         "Distinguish **interpolation** (reliable) from **extrapolation** (risky) and explain why **correlation does not imply causation**.",
     ],
-    "prior": "MYP 2 Chapters 6 & 11 (`y = mx + c` linear models, grouped tables, quartiles & box plots)",
+    "prior": "MYP 2 Chapters 7 & 12 (`y = mx + c` linear models, grouped tables, quartiles & box plots)",
     "warmup_diag": lambda c, x, y, w, h: D.cum_freq_curve(c, x, y, w, h, xs=(0, 10, 20, 30, 40, 50), ys=(0, 8, 26, 48, 57, 60), xlab="Time (s)"),
     "warmup_diag_h": 64,
     "explore": {
@@ -196,9 +202,9 @@ SPEC = {
     ],
     "reflections": [
         "Why did Simpson's Paradox completely reverse the hospital rankings when mild and severe cases were lumped together?",
-        "How does `Frequency = Width \u00d7 Density` mirror `Mass = Volume \u00d7 Density` from MYP 2 Chapter 2?",
+        "How does `Frequency = Width \u00d7 Density` mirror `Mass = Volume \u00d7 Density` from MYP 2 Chapter 3?",
         "Why is distinguishing interpolation from extrapolation essential whenever newspapers project climate or economic trends?",
-        "Finally, in Chapter 12, how does knowing Event `B` occurred shrink the sample space into **Conditional Probability `P(A \u2223 B)`**?",
+        "Finally, in Chapter 14, how does knowing Event `B` occurred shrink the sample space into **Conditional Probability `P(A \u2223 B)`**?",
     ],
 }
 

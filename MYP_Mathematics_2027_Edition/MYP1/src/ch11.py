@@ -11,9 +11,15 @@ SPEC = {
     "title": "Coordinates, Compass Location, Scale Diagrams and Transformations",
     "kicker": "GEOMETRY & TRIG  \u00b7  YEAR 1  \u00b7  LOCATION, SCALES & TRANSFORMATIONS",
     "key_concept": "Form",
-    "related_concepts": "Space, Movement, Representation",
+    "related_concepts": "Space, Representation, Equivalence",
     "global_context": "Orientation in space and time",
-    "soi": "Coordinate systems, directional compass scales, and isometric transformations provide precise mathematical language to locate, map, and move shapes across space.",
+    "exploration": "peoples, boundaries, exchange and interaction",
+    "soi": "Coordinate representations and rigid transformations preserve congruent form across space, helping communities map boundaries and navigate exchanges.",
+    "factual": "How do four-quadrant coordinates, compass directions, map scales, translations, reflections, and rotations describe position and motion in space?",
+    "conceptual": "Why do translations, reflections, and rotations keep side lengths and angles equivalent even when a shape's orientation changes?",
+    "debatable": "Does satellite navigation make paper map representations and compass skills obsolete, or vital when technology fails?",
+    "concept_link": "Ordered pairs and vectors give precise **representations** of **space**, showing how rigid transformations preserve geometric **form** and **equivalence**.",
+    "gc_link": "Exploring **Orientation in space and time** (*peoples, boundaries, exchange and interaction*), scale maps and bearings connect towns, ports, and shared borders.",
     "criteria": "A, B, C, D",
     "atl_focus": "Communication (precise transformation descriptions) & Thinking (coordinate sign invariants)",
     "intro": (
@@ -63,7 +69,7 @@ SPEC = {
         {
             "num": "11.3",
             "title": "Translations & Reflections Across Axes and `x = k, y = k`",
-            "Badge": "CRITERION A, C  \u2666  MOVEMENT  \u2666  SLIDES & MIRRORS",
+            "Badge": "CRITERION A, C  \u2666  SPACE  \u2666  SLIDES & MIRRORS",
             "paragraphs": [
                 "\u2022 **Translation `(a` right/left, `b` up/down`)`:** slides every point identically via **`(x, y) \u2192 (x + a, y + b)`** (`+a` right, `-a` left; `+b` up, `-b` down).\n"
                 "\u2022 **Reflection in a Mirror Line:** every image point `P'` lies the **same perpendicular distance** on the opposite side of the mirror! Specifically: in the **`x`-axis**: `(x, y) \u2192 (x, -y)`; in the **`y`-axis**: `(x, y) \u2192 (-x, y)`; in vertical line **`x = k`**: `(x, y) \u2192 (2k - x, y)`!",
@@ -77,7 +83,7 @@ SPEC = {
         {
             "num": "11.4",
             "title": "Rotations (`90\u00b0` Clockwise/Anticlockwise & `180\u00b0`) About a Centre",
-            "Badge": "CRITERION A, B, C  \u2666  MOVEMENT  \u2666  TURNS",
+            "Badge": "CRITERION A, B, C  \u2666  SPACE  \u2666  TURNS",
             "paragraphs": [
                 "A full description of a **rotation** ALWAYS requires **three facts**: (1) **angle** (`90\u00b0` or `180\u00b0`), (2) **direction** (`clockwise` or `anticlockwise`—not needed for `180\u00b0`!), and (3) **centre of rotation `(a, b)`**!\n"
                 "About the origin **`(0, 0)`**:\n"

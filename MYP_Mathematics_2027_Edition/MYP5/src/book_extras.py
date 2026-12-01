@@ -1,7 +1,7 @@
 """Back-Matter Flagship Suite for MYP Mathematics 5 (17 Chapters · Standard + [EXTENDED] + Personal Project & eAssessment):
 4 Cumulative Reviews, 2 Full On-Screen Mock eAssessments, Master Formula Bank & Verified Mark Schemes.
 """
-from qgen_myp5 import CH_GEN_MAP
+from qgen_myp5 import CH_GEN_MAP, draw_unique_ch
 from chapter_builder import _fmt_short_block, _fmt_full_block
 
 
@@ -9,7 +9,7 @@ def _build_cum_review(idx, title, chapters_covered, branch, ch_list):
     items = []
     for j in range(20):
         ch = ch_list[j % len(ch_list)]
-        qd, sa, fs = CH_GEN_MAP[ch](ch * 10000 + idx * 100 + j)
+        qd, sa, fs = draw_unique_ch(ch, ch * 10000 + idx * 100 + j)
         qcopy = dict(qd)
         qcopy["q"] = f"**[Cumulative {idx}.{j+1}]** {qd['q']}"
         items.append((qcopy, sa, fs))
@@ -27,7 +27,7 @@ def _build_mock_exam(idx, title, duration_min, instructions, seed_offset):
     items = []
     for j, mk in enumerate(marks_list):
         ch = (j + (idx - 1) * 7) % 17 + 1
-        qd, sa, fs = CH_GEN_MAP[ch](ch * 20000 + seed_offset + j, marks=mk)
+        qd, sa, fs = draw_unique_ch(ch, ch * 20000 + seed_offset + j, marks=mk)
         qcopy = dict(qd)
         task_lbl = "Task 1 (Crit A/C)" if j < 8 else ("Task 2 (Crit B/C)" if j < 12 else "Task 3 (Crit D/C)")
         qcopy["q"] = f"**[Mock {idx} \u00b7 Q{j+1} \u00b7 {task_lbl}]** {qd['q']}"

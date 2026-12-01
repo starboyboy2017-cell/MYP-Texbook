@@ -44,109 +44,110 @@ Every single chapter across all 5 volumes follows the full **10-Stage Flagship C
 
 ---
 
-## 3. Complete Chapter-by-Chapter Lineup (All 75 Chapters)
+## 3. Complete 75-Chapter IB MYP Conceptual Inquiry Matrix (Volumes 1–5)
 
-### Volume 1 — *MYP Mathematics 1* (14 Chapters)
-1. **Number Systems, Place Value, Scales and Time** (*Number*)
-2. **Directed Numbers and the Four Operations** (*Number*)
-3. **Powers, Roots and Order of Operations** (*Number*)
-4. **Factors, Multiples and Prime Factorisation** (*Number*)
-5. **Fractions, Decimals and Rational Operations** (*Number*)
-6. **Percentages and Introductory Ratios** (*Number*)
-7. **Patterns, Flowcharts, Sequences and Generalisation** (*Algebra*)
-8. **Algebraic Expressions, Equations and Formulae** (*Algebra*)
-9. **Angles, Polygons and Geometric Constructions** (*Geometry and Trigonometry*)
-10. **Perimeter, Area, 3D Solids, Nets, Surface Area and Volume** (*Geometry and Trigonometry*)
-11. **Coordinates, Compass Location, Scale Diagrams and Transformations** (*Geometry and Trigonometry*)
-12. **Sets, Logical Classification and Two-Set Venn Diagrams** (*Statistics and Probability*)
-13. **Data Management, Averages, Pictograms and Line Graphs** (*Statistics and Probability*)
-14. **Chance, Sample Spaces and Introductory Probability** (*Statistics and Probability*)
+Every chapter across *MYP Mathematics 1–5* uses strictly official IB *MYP Mathematics guide (2020/2022)* terminology:
+- **Key Concepts (`3`):** `Form`, `Logic`, `Relationships` (all 3 balanced across every volume).
+- **Related Concepts (`12`):** `Approximation`, `Change`, `Equivalence`, `Generalization`, `Models`, `Patterns`, `Quantity`, `Representation`, `Simplification`, `Space`, `Systems`, `Validity` (`2–3` per chapter; all 12 represented in every volume).
+- **Global Contexts (`6`):** `Identities and relationships`, `Orientation in space and time`, `Personal and cultural expression`, `Scientific and technical innovation`, `Globalization and sustainability`, `Fairness and development` (all 6 represented in every volume, each paired with an official IB MYP exploration).
 
-### Volume 2 — *MYP Mathematics 2* (13 Chapters)
-1. **Integers, Absolute Value, Prime Factorisation and Rational Operations** (*Number*)
-2. **Ratios, Proportions and Scale Drawings** (*Number*)
-3. **Rates, Currency Conversions, Travel Graphs and Compound Measures** (*Number*)
-4. **Significant Figures, Percentages, Tax, Discount and Simple Interest** (*Number*)
-5. **Index Laws, Expanding Brackets and Factorising Expressions** (*Algebra*)
-6. **Multi-Step Linear Equations, Flowcharts, Formulae and Inequalities** (*Algebra*)
-7. **Linear Sequences, Mappings and Straight-Line Graphs** (*Algebra*)
-8. **Parallel Lines, Triangle Proofs, Compass Constructions and Bearings** (*Geometry and Trigonometry*)
-9. **Circles, Trapezia, Kites and Composite Mensuration** (*Geometry and Trigonometry*)
-10. **3D Solids, Cylinders, Surface Area, Volume, Capacity and Plans** (*Geometry and Trigonometry*)
-11. **Geometric Transformations: Reflections, Rotations, Translations and Enlargements** (*Geometry and Trigonometry*)
-12. **Data Collection, Stem-and-Leaf, Grouped Data, Quartiles and Box Plots** (*Statistics and Probability*)
-13. **Sample Spaces, Venn Diagrams, Two-Way Tables, Tree Diagrams and Experimental Probability** (*Statistics and Probability*)
+### Volume 1 — *MYP Mathematics 1* (14 Chapters · Ages 11–12)
 
-### Volume 3 — *MYP Mathematics 3* (15 Chapters)
-1. **Sets, Real Number Systems and Venn Diagrams** (*Number*)
-2. **Exponent Laws, Negative Indices and Standard Form** (*Number*)
-3. **Irrational Numbers, Surds and Measurement Bounds** (*Number*)
-4. **Ratios, Rates, World Time Zones and Financial Mathematics** (*Number*)
-5. **Linear Equations, Formulae, Algebraic Fractions and Sequence Rules** (*Algebra*)
-6. **Expanding Binomials and Factorising Quadratics** (*Algebra*)
-7. **Coordinate Geometry: Gradient, Midpoint, Distance and Perpendicular Lines** (*Algebra*)
-8. **Simultaneous Linear Equations and Linear Inequality Regions** (*Algebra*)
-9. **Quadratic Equations, Non-Linear Sequences and Parabolas** (*Algebra*)
-10. **Congruence, Similarity, Tessellations and Deductive Proofs** (*Geometry and Trigonometry*)
-11. **Pythagoras' Theorem in 2D and 3D** (*Geometry and Trigonometry*)
-12. **Right-Angled Trigonometry, Bearings and Angles of Elevation** (*Geometry and Trigonometry*)
-13. **Circles, Sectors and 3D Mensuration: Cylinders, Cones, Pyramids and Spheres** (*Geometry and Trigonometry*)
-14. **Sampling, Grouped Data, Box Plots and Bivariate Correlation** (*Statistics and Probability*)
-15. **Probability: Venn Diagrams, Two-Way Tables, Expectation and Tree Diagrams — plus MYP Community Project Capstone** *(Wait: Ch 14 Statistics, Ch 15 Probability & Community Project? NO — keep Probability and Community Project separate or check exact numbering below!)*
+| Chapter | Key concept | Related concepts | Global context + exploration | Statement of inquiry |
+|---|---|---|---|---|
+| **Ch 1: Number Systems, Place Value, Scales and Time** *(Number)* | **Form** | Quantity, Representation, Approximation | *Orientation in space and time* — scale, duration, frequency and variability | Positional form and clear representations of quantity allow people to measure scale, duration, and sensible approximations across everyday life. |
+| **Ch 2: Directed Numbers and the Four Operations** *(Number)* | **Logic** | Systems, Quantity, Change | *Scientific and technical innovation* — the natural world and its laws | Logical sign systems extend quantity in opposite directions so that scientists and citizens can track net change across the natural world. |
+| **Ch 3: Powers, Roots and Order of Operations** *(Number)* | **Form** | Simplification, Patterns, Equivalence | *Scientific and technical innovation* — digital life, virtual environments and the Information Age | Compact exponential forms and shared operational rules capture multiplicative patterns through simplification while preserving exact equivalence in digital computing. |
+| **Ch 4: Factors, Multiples and Prime Factorisation** *(Number)* | **Logic** | Patterns, Equivalence, Validity | *Fairness and development* — authority, security and freedom | Through deductive logic, prime patterns establish unique multiplicative equivalence and guarantee the validity of digital security. |
+| **Ch 5: Fractions, Decimals and Rational Operations** *(Number)* | **Relationships** | Equivalence, Representation, Quantity | *Personal and cultural expression* — artistry, craft, creation, beauty | In musical rhythm and craft, equivalent representations of fractional and decimal quantities reveal harmonious part-to-whole relationships. |
+| **Ch 6: Percentages and Introductory Ratios** *(Number)* | **Relationships** | Equivalence, Quantity, Change | *Fairness and development* — inequality, difference and inclusion | Comparing proportional relationships through equivalent percentages and ratios of quantity helps communities judge relative change and address inequality fairly. |
+| **Ch 7: Patterns, Flowcharts, Sequences and Generalisation** *(Algebra)* | **Relationships** | Patterns, Generalization, Representation | *Personal and cultural expression* — metacognition and abstract thinking | Generalizing visual and numerical patterns into algebraic representations uncovers enduring relationships through abstract thinking. |
+| **Ch 8: Algebraic Expressions, Equations and Formulae** *(Algebra)* | **Form** | Equivalence, Simplification, Models | *Scientific and technical innovation* — systems, models, methods; products, processes and solutions | By simplifying symbolic forms while maintaining balance and equivalence, algebraic models turn everyday puzzles into clear practical solutions. |
+| **Ch 9: Angles, Polygons and Geometric Constructions** *(Geometry and Trigonometry)* | **Logic** | Space, Equivalence, Validity | *Orientation in space and time* — natural and human landscapes and resources | Deductive logic establishes valid angle equivalences across geometric space, guiding accurate construction in human landscapes. |
+| **Ch 10: Perimeter, Area, 3D Solids, Nets, Surface Area and Volume** *(Geometry and Trigonometry)* | **Form** | Space, Quantity, Equivalence | *Globalization and sustainability* — consumption, conservation, natural resources and public goods | Unfolding three-dimensional forms into equivalent flat nets links spatial surface area and volume quantities to responsible resource conservation. |
+| **Ch 11: Coordinates, Compass Location, Scale Diagrams and Transformations** *(Geometry and Trigonometry)* | **Form** | Space, Representation, Equivalence | *Orientation in space and time* — peoples, boundaries, exchange and interaction | Coordinate representations and rigid transformations preserve congruent form across space, helping communities map boundaries and navigate exchanges. |
+| **Ch 12: Sets, Logical Classification and Two-Set Venn Diagrams** *(Statistics and Probability)* | **Logic** | Systems, Representation, Equivalence | *Identities and relationships* — competition and cooperation; teams, affiliation and leadership | Logical set systems and Venn representations classify overlapping team affiliations cleanly while preserving total count equivalence. |
+| **Ch 13: Data Management, Averages, Pictograms and Line Graphs** *(Statistics and Probability)* | **Relationships** | Representation, Validity, Quantity | *Globalization and sustainability* — data-driven decision-making | Honest statistical representations and well-chosen averages reveal valid relationships among quantities for data-driven decision-making. |
+| **Ch 14: Chance, Sample Spaces and Introductory Probability** *(Statistics and Probability)* | **Relationships** | Models, Patterns, Validity | *Identities and relationships* — health and well-being; lifestyle choices | Probability models link long-run empirical patterns to theoretical relationships, supporting valid everyday lifestyle choices under uncertainty. |
 
-> **Exact MYP 3 Final 15-Chapter Numbering:**
-> - Ch 1: *Sets, Real Number Systems and Venn Diagrams* (*Number*)
-> - Ch 2: *Exponent Laws, Standard Form, Surds and Measurement Bounds* *(Wait — keep existing Ch 1 & Ch 2 intact!)*
-> Let's preserve 100% of existing MYP 3 chapters without merging any existing chapter:
-> - Ch 01: *Sets, Real Number Systems and Venn Diagrams* (*Number*) — **NEW**
-> - Ch 02: *Exponent Laws, Negative Indices and Standard Form* (*Number*) — *(existing Ch 1 recalibrated)*
-> - Ch 03: *Irrational Numbers, Surds and Measurement Bounds* (*Number*) — *(existing Ch 2)*
-> - Ch 04: *Ratios, Rates, World Time Zones and Financial Mathematics* (*Number*) — *(existing Ch 3 expanded)*
-> - Ch 05: *Linear Equations, Formulae, Algebraic Fractions and Binomials* (*Algebra*) — *(existing Ch 4 expanded with Linear Eqs, Formulae & Alg Fractions!)*
-> - Ch 06: *Coordinate Geometry: Distance, Midpoint, Perpendicular Lines and Linear Models* (*Algebra*) — *(existing Ch 7 moved before Simultaneous!)*
-> - Ch 07: *Simultaneous Linear Equations and Linear Inequality Regions* (*Algebra*) — *(existing Ch 5)*
-> - Ch 08: *Quadratic Equations, Non-Linear Sequences and Parabolas* (*Algebra*) — *(existing Ch 6)*
-> - Ch 09: *Congruence, Similarity, Tessellations and Deductive Proofs* (*Geometry and Trigonometry*) — *(existing Ch 8 deepened)*
-> - Ch 10: *Pythagoras' Theorem in 2D and 3D* (*Geometry and Trigonometry*) — *(existing Ch 9)*
-> - Ch 11: *Right-Angled Trigonometry and Angles of Elevation/Depression* (*Geometry and Trigonometry*) — *(existing Ch 10)*
-> - Ch 12: *Circles, Sectors and 3D Mensuration: Cylinders, Cones, Pyramids and Spheres* (*Geometry and Trigonometry*) — **NEW**
-> - Ch 13: *Sampling, Grouped Data, Box Plots and Bivariate Correlation* (*Statistics and Probability*) — *(existing Ch 11 deepened)*
-> - Ch 14: *Compound Probability: Two-Way Tables, Venn Diagrams, Expectation and Tree Diagrams* (*Statistics and Probability*) — *(existing Ch 12 deepened)*
-> - Ch 15: *The MYP Community Project: Mathematical Inquiry, Budgeting and Impact* (*Statistics and Probability*) — **NEW**
+### Volume 2 — *MYP Mathematics 2* (13 Chapters · Ages 12–13)
 
-### Volume 4 — *MYP Mathematics 4* (16 Chapters · Standard + `[EXTENDED]`)
-1. **Number Systems, Sets, Interval Notation and Venn Diagrams** (*Number*) — **NEW**
-2. **Indices, Standard Form, Surds, Bounds and Number Proofs** (*Number*) — *(existing Ch 1 deepened)*
-3. **Direct & Inverse Proportion, Financial Mathematics and Exponential Growth** (*Number*) — *(existing Ch 2 deepened)*
-4. **Algebraic Fractions, Rearranging Formulae and Rational Equations** (*Algebra*) — *(existing Ch 3)*
-5. **Coordinate Geometry, Linear Functions, Simultaneous Equations and Inequalities** (*Algebra*) — **NEW**
-6. **Quadratic Equations: Completing the Square, Formula and the Discriminant** (*Algebra*) — *(existing Ch 4)*
-7. **Functions, Mappings, Domain, Range and Piecewise Models** (*Algebra*) — *(existing Ch 5)*
-8. **Quadratic, Cubic, Reciprocal and Exponential Functions** (*Algebra*) — *(existing Ch 6)*
-9. **Arithmetic, Quadratic and Geometric Sequences** (*Algebra*) — *(existing Ch 7)*
-10. **Deductive Geometry, Similarity Scale Factors and Circle Theorems** (*Geometry and Trigonometry*) — *(existing Ch 8 deepened)*
-11. **Right & Non-Right Trigonometry, Bearings and 3D Problems** (*Geometry and Trigonometry*) — *(existing Ch 9 deepened)*
-12. **Arcs, Sectors, Segments and 3D Composite Mensuration** (*Geometry and Trigonometry*) — *(existing Ch 10)*
-13. **Sampling, Box Plots, Cumulative Frequency, Histograms and Bivariate Scatter** (*Statistics and Probability*) — *(existing Ch 11 deepened)*
-14. **Probability: Sample Spaces, Venn & Tree Diagrams, Conditional Events and Expectation** (*Statistics and Probability*) — *(existing Ch 12 deepened)*
-15. **Algorithms, Flowcharts and Network Graph Theory `[EXTENDED]`** (*Statistics and Probability*) — *(existing Ch 13)*
-16. **The MYP Community Project: Sampling, Optimization and Sustainable Action** (*Statistics and Probability*) — *(existing Ch 14)*
+| Chapter | Key concept | Related concepts | Global context + exploration | Statement of inquiry |
+|---|---|---|---|---|
+| **Ch 1: Integers, Divisibility, Prime Factorisation (HCF & LCM) and Rational Numbers** *(Number)* | **Form** | Equivalence, Quantity, Representation | *Personal and cultural expression* — histories of ideas, fields and disciplines | Across the history of mathematical ideas, prime factorizations and signed rational representations reveal equivalent forms of quantity. |
+| **Ch 2: Ratios, Proportions and Scale Drawings** *(Number)* | **Relationships** | Equivalence, Quantity, Space | *Orientation in space and time* — natural and human landscapes and resources | Equivalent proportional relationships link map quantities to real spatial distances, letting planners design human landscapes accurately. |
+| **Ch 3: Rates, Travel Graphs, Currency Exchange and Direct/Inverse Proportion** *(Number)* | **Relationships** | Change, Models, Quantity | *Globalization and sustainability* — markets, commodities and commercialization | Unit rates and variation models express relationships of change between linked quantities across transport networks and global currency markets. |
+| **Ch 4: Rational Numbers, Integer Indices, Significant Figures and Percentage Change** *(Number)* | **Form** | Approximation, Equivalence, Validity | *Fairness and development* — rights, law, civic responsibility and the public sphere | Choosing equivalent multiplier forms and disciplined significant-figure approximations protects the validity of financial claims in public life. |
+| **Ch 5: Algebraic Manipulation, Index Laws and Factorising Linear Expressions** *(Algebra)* | **Form** | Equivalence, Simplification, Generalization | *Scientific and technical innovation* — mathematical puzzles, principles and discoveries | Transforming algebraic forms through expansion, factorisation, and simplification uncovers equivalent generalizations behind mathematical puzzles. |
+| **Ch 6: Multi-Step Linear Equations, Flowcharts, Formulae and Inequalities** *(Algebra)* | **Logic** | Equivalence, Representation, Systems | *Fairness and development* — human capability and development | Applying logical inverse operations across equations, flowcharts, and inequality representations solves constrained systems for human development. |
+| **Ch 7: Linear Sequences (nth Term), Mappings and Straight-Line Graphs (y = mx + c)** *(Algebra)* | **Relationships** | Change, Patterns, Representation | *Scientific and technical innovation* — systems, models, methods; products, processes and solutions | When discrete patterns grow at a constant rate of change, tables, rules, and straight-line representations unite into one predictive relationship. |
+| **Ch 8: Geometric Reasoning: Parallel Lines, Triangle Proofs, Constructions and Bearings** *(Geometry and Trigonometry)* | **Logic** | Space, Generalization, Validity | *Orientation in space and time* — civilizations and social histories, heritage, pilgrimage, migration, displacement and exchange | Deductive logic transforms parallel-line and polygon properties into valid spatial generalizations that guided navigation across civilizations. |
+| **Ch 9: Circles, Trapezia, Kites and Composite 2D Mensuration** *(Geometry and Trigonometry)* | **Form** | Space, Approximation, Equivalence | *Personal and cultural expression* — artistry, craft, creation, beauty | Dissecting polygons and approximating curved circular forms into equivalent sectors unlocks the spatial geometry of architectural beauty. |
+| **Ch 10: 3D Solids, Plans & Elevations, Surface Area and Volume of Prisms & Cylinders** *(Geometry and Trigonometry)* | **Form** | Space, Representation, Quantity | *Globalization and sustainability* — urban planning, strategy and infrastructure | Orthogonal 2D representations and nets encode three-dimensional solid forms, enabling accurate material and capacity quantities in urban infrastructure. |
+| **Ch 11: Geometric Transformations: Translations, Reflections, Rotations and Enlargements** *(Geometry and Trigonometry)* | **Relationships** | Change, Space, Equivalence | *Personal and cultural expression* — products, systems and institutions | Coordinate transformations classify geometric change across space, distinguishing congruent equivalence from proportional scaling in graphic design systems. |
+| **Ch 12: Sampling, Categorical Graphs, Grouped Data, Stem-and-Leaf and Box Plots** *(Statistics and Probability)* | **Relationships** | Representation, Approximation, Validity | *Identities and relationships* — physical, psychological and social development; transitions | Unbiased samples, quartile representations, and grouped-data approximations protect the validity of relationships compared across adolescent development. |
+| **Ch 13: Venn Diagrams, Two-Way Tables, Sample-Space Grids, Tree Diagrams and Experimental Probability** *(Statistics and Probability)* | **Logic** | Systems, Models, Validity | *Identities and relationships* — personal efficacy and agency | Structuring compound chance systems through Venn tables, grids, and tree models strengthens valid reasoning and personal agency. |
 
-### Volume 5 — *MYP Mathematics 5* (17 Chapters · Standard + `[EXTENDED]`)
-1. **Number Systems, Exponents, Surds, Bounds, Sets and Venn Diagrams** (*Number*) — **NEW**
-2. **Direct & Inverse Variation, Power Models and Dimensional Analysis** (*Number*) — *(existing Ch 1)*
-3. **Exponential Functions, Growth Models and Logarithms `[EXTENDED]`** (*Number*) — *(existing Ch 2 deepened)*
-4. **Algebraic Fractions, Quadratic Equations, Parabola Models and Non-Linear Systems** (*Algebra*) — **NEW**
-5. **Polynomials, Remainder & Factor Theorems and Rational Functions `[EXTENDED]`** (*Algebra*) — *(existing Ch 3)*
-6. **Relations, Functions, Domain & Range, Transformations, Composites and Inverses** (*Algebra*) — *(existing Ch 4 deepened)*
-7. **Number Sequences: Arithmetic, Quadratic, Geometric and Financial Recurrences** (*Algebra*) — **NEW**
-8. **Arithmetic & Geometric Series, Sigma Notation `[EXTENDED]` and Annuities** (*Algebra*) — *(existing Ch 5)*
-9. **Linear Inequalities, Linear Programming `[EXTENDED]` and Non-Linear Inequalities** (*Algebra*) — *(existing Ch 6 deepened)*
-10. **Coordinate Geometry, Similarity Scale Factors, 3D Mensuration and 3D Trigonometry** (*Geometry and Trigonometry*) — **NEW**
-11. **Circle Theorems: Formal Proofs and Intersecting Chords `[EXTENDED]`** (*Geometry and Trigonometry*) — *(existing Ch 7)*
-12. **Sine & Cosine Rules, Bearings, Unit Circle, Radians and Trigonometric Identities `[EXTENDED]`** (*Geometry and Trigonometry*) — *(existing Ch 8 deepened)*
-13. **Vectors in 2D & 3D and Transformation Matrices `[EXTENDED]`** (*Geometry and Trigonometry*) — *(existing Ch 9)*
-14. **Univariate Continuous Data, Box Plots, Cumulative Frequency, Standard Deviation and Regression** (*Statistics and Probability*) — *(existing Ch 10 expanded)*
-15. **Compound Probability, Venn & Tree Diagrams, Conditional Events and Combinatorics** (*Statistics and Probability*) — *(existing Ch 11 expanded & rebuilt)*
-16. **Rates of Change, Gradients of Curves and Introductory Calculus `[EXTENDED]`** (*Algebra*) — *(existing Ch 12)*
-17. **The MYP Personal Project & On-Screen eAssessment Mastery** (*Statistics and Probability*) — *(existing Ch 13 deepened)*
+### Volume 3 — *MYP Mathematics 3* (15 Chapters · Ages 13–14)
+
+| Chapter | Key concept | Related concepts | Global context + exploration | Statement of inquiry |
+|---|---|---|---|---|
+| **Ch 1: Sets, Real Numbers and Venn Diagrams** *(Number)* | **Logic** | Systems, Representation, Equivalence | *Personal and cultural expression* — critical literacy, languages and linguistic systems | Formal set logic and Venn representations act as a precise symbolic language, classifying real-number systems and equivalent partitions without ambiguity. |
+| **Ch 2: Integer & Fractional Indices and Standard Form (A × 10^n)** *(Number)* | **Form** | Representation, Quantity, Simplification | *Orientation in space and time* — epochs, eras, turning points and "big history" | Negative indices and scientific standard form achieve extreme simplification, representing quantities from sub-atomic wavelengths to cosmic big history. |
+| **Ch 3: Irrational Numbers, Surds and Measurement Bounds** *(Number)* | **Form** | Equivalence, Approximation, Validity | *Scientific and technical innovation* — modernization, industrialization and engineering | Distinguishing equivalent radical forms from continuous approximation bounds ensures structural validity in precision engineering. |
+| **Ch 4: Ratios, Rates, Proportion, Time Zones and Financial Mathematics** *(Number)* | **Relationships** | Change, Models, Quantity | *Globalization and sustainability* — markets, commodities and commercialization | Proportional and compound-multiplier models reveal how quantities change across global time zones, tax regimes, and interconnected financial markets. |
+| **Ch 5: Linear Equations, Formulae, Algebraic Fractions, Binomials and Factorising** *(Algebra)* | **Form** | Equivalence, Simplification, Patterns | *Scientific and technical innovation* — mathematical puzzles, principles and discoveries | Rewriting linear, fractional, and quadratic forms through simplification and binomial patterns preserves equivalence while unlocking hidden solutions. |
+| **Ch 6: Coordinate Geometry: Distance, Midpoint, Perpendicular Lines and Locus** *(Algebra)* | **Relationships** | Space, Equivalence, Representation | *Orientation in space and time* — peoples, boundaries, exchange and interaction | Coordinate representations translate spatial distances, midpoints, and perpendicular boundaries into equivalent linear relationships. |
+| **Ch 7: Simultaneous Linear Equations and Linear Regions** *(Algebra)* | **Logic** | Systems, Equivalence, Models | *Fairness and development* — inequality, difference and inclusion | Logical elimination and graphical intersection solve coupled linear systems and inequality models to balance competing community needs fairly. |
+| **Ch 8: Quadratic Equations, Non-Linear Sequences and Parabolas** *(Algebra)* | **Relationships** | Change, Patterns, Models | *Scientific and technical innovation* — the natural world and its laws | Constant second-difference patterns and symmetric parabolic models unite accelerating change with the quadratic relationships of natural motion. |
+| **Ch 9: Congruence, Similarity, Deductive Proofs and Tessellations** *(Geometry and Trigonometry)* | **Logic** | Space, Equivalence, Validity | *Personal and cultural expression* — artistry, craft, creation, beauty | Deductive logic proves triangle congruence and similarity equivalence across space, explaining the valid symmetries of tessellated art and architecture. |
+| **Ch 10: Pythagoras' Theorem in 2D and 3D** *(Geometry and Trigonometry)* | **Logic** | Space, Generalization, Equivalence | *Orientation in space and time* — evolution, constraints and adaptation | Logical area dissection generalizes Pythagoras' equivalence from flat triangles into three-dimensional space to overcome structural design constraints. |
+| **Ch 11: Right-Angled Trigonometry (sin, cos, tan) and Angles of Elevation/Depression** *(Geometry and Trigonometry)* | **Relationships** | Equivalence, Space, Models | *Scientific and technical innovation* — adaptation, ingenuity and progress | Because similar right triangles share equivalent side ratios, trigonometric models turn angle-and-space relationships into ingenious surveying tools. |
+| **Ch 12: Circles, Arcs, Sectors and 3D Mensuration: Prisms, Cylinders, Cones, Pyramids and Spheres** *(Geometry and Trigonometry)* | **Form** | Space, Generalization, Quantity | *Globalization and sustainability* — consumption, conservation, natural resources and public goods | Generalizing circular sector and tapered solid forms links spatial surface and capacity quantities to sustainable material conservation. |
+| **Ch 13: Sampling, Grouped Data, Cumulative Frequency, Histograms and Bivariate Scatter** *(Statistics and Probability)* | **Relationships** | Representation, Validity, Change | *Globalization and sustainability* — human impact on the environment | Unbiased statistical representations and scatter trends test the validity of relationships measuring human impact and environmental change. |
+| **Ch 14: Sample Spaces, Two-Way Tables, Conditional Probability, Tree Diagrams and Venn Diagrams** *(Statistics and Probability)* | **Logic** | Systems, Validity, Models | *Identities and relationships* — moral reasoning and ethical judgment | Conditional probability logic updates multi-stage models when new evidence arrives, supporting valid and ethical judgment in complex systems. |
+| **Ch 15: The MYP Community Project: Needs-Assessment Surveys, Budgeting and Impact Evaluation** *(Statistics and Probability)* | **Form** | Models, Validity, Quantity | *Fairness and development* — social entrepreneurs | Social entrepreneurs combine valid survey quantities, break-even budget forms, and spatial models to turn community empathy into measurable impact. |
+
+### Volume 4 — *MYP Mathematics 4* (16 Chapters · Ages 14–15 · Standard & [EXTENDED])
+
+| Chapter | Key concept | Related concepts | Global context + exploration | Statement of inquiry |
+|---|---|---|---|---|
+| **Ch 1: Number Systems, Sets, Interval Notation and Venn Diagrams** *(Number)* | **Form** | Representation, Equivalence, Systems | *Personal and cultural expression* — critical literacy, languages and linguistic systems | Interval, set-builder, and Venn representations give real-number systems an unambiguous symbolic form and De Morgan equivalence. |
+| **Ch 2: Indices, Standard Form, Surds, Bounds and Algebraic Number Proof** *(Number)* | **Logic** | Equivalence, Approximation, Validity | *Scientific and technical innovation* — opportunity, risk, consequences and responsibility | Deductive algebraic logic proves universal equivalences while propagated approximation bounds quantify engineering risk and valid safety margins. |
+| **Ch 3: Direct & Inverse Proportion, Financial Mathematics and Exponential Growth** *(Number)* | **Relationships** | Change, Models, Quantity | *Fairness and development* — rights, law, civic responsibility and the public sphere | Power-proportion and compound exponential models clarify relationships of change among financial quantities, informing responsible civic choices. |
+| **Ch 4: Algebraic Fractions, Rational Expressions and Complex Formulae** *(Algebra)* | **Form** | Equivalence, Simplification, Systems | *Scientific and technical innovation* — systems, models, methods; products, processes and solutions | Factoring rational algebraic forms achieves valid simplification and domain-aware equivalence across coupled physical and electrical systems. |
+| **Ch 5: Coordinate Geometry, Linear Functions, Simultaneous Equations and Inequalities** *(Algebra)* | **Relationships** | Representation, Equivalence, Space | *Globalization and sustainability* — urban planning, strategy and infrastructure | Coordinate representations translate spatial lines, intersections, and feasible half-planes into equivalent algebraic relationships for urban infrastructure. |
+| **Ch 6: Quadratic Equations: Factorising, Completing the Square & Quadratic Formula** *(Algebra)* | **Logic** | Equivalence, Generalization, Representation | *Personal and cultural expression* — histories of ideas, fields and disciplines | Through completing-the-square logic, geometric area representations generalize into the universal quadratic formula and discriminant equivalence across mathematical history. |
+| **Ch 7: Functions, Domain, Range and Piecewise/Modulus Models** *(Algebra)* | **Form** | Models, Representation, Systems | *Fairness and development* — inequality, difference and inclusion | Piecewise, modulus, and domain-restricted function forms give multi-rule representations to transparent mathematical models of fair tax and utility systems. |
+| **Ch 8: Quadratic, Cubic, Reciprocal and Exponential Functions & Graphs** *(Algebra)* | **Relationships** | Change, Representation, Models | *Scientific and technical innovation* — the natural world and its laws | Comparing quadratic, cubic, reciprocal, and exponential representations uncovers non-linear relationships of change across mathematical models of nature. |
+| **Ch 9: Arithmetic, Quadratic and Geometric Sequences** *(Algebra)* | **Relationships** | Patterns, Generalization, Change | *Globalization and sustainability* — population and demography | Generalizing arithmetic, quadratic, and geometric patterns clarifies how additive, accelerating, and compounding relationships of change shape demographic futures. |
+| **Ch 10: Deductive Geometry, Similarity Scale Factors and Circle Theorems** *(Geometry and Trigonometry)* | **Logic** | Space, Equivalence, Validity | *Personal and cultural expression* — artistry, craft, creation, beauty | Deductive logic proves valid similarity equivalence and cyclic invariants across space, explaining optical projection in camera obscuras and classical art. |
+| **Ch 11: Right & Non-Right Trigonometry, Bearings and 3D Problems** *(Geometry and Trigonometry)* | **Relationships** | Space, Models, Quantity | *Orientation in space and time* — scale, duration, frequency and variability | Non-right triangle laws and orthogonal 3D projections model spatial relationships among distance and angular quantities across varied terrain scales. |
+| **Ch 12: Circular Arcs, Sectors, Segments and Frustums / Composite 3D Solids** *(Geometry and Trigonometry)* | **Form** | Space, Approximation, Quantity | *Orientation in space and time* — natural and human landscapes and resources | Decomposing circular segments, frustums, and composite solid forms yields exact and approximated spatial quantities for reservoirs and built landscapes. |
+| **Ch 13: Sampling, Box Plots, Cumulative Frequency, Histograms and Bivariate Scatter** *(Statistics and Probability)* | **Relationships** | Representation, Validity, Approximation | *Identities and relationships* — health and well-being; lifestyle choices | Stratified sampling, frequency-density representations, and regression approximations safeguard statistical validity when studying health and lifestyle relationships. |
+| **Ch 14: Probability: Sample Spaces, Venn & Tree Diagrams, Conditional Events and Expectation** *(Statistics and Probability)* | **Logic** | Systems, Models, Validity | *Identities and relationships* — moral reasoning and ethical judgment | Bayesian tree logic and expected-value models expose base-rate fallacies across uncertain systems, strengthening valid and ethical judgment. |
+| **Ch 15: Algorithms, Flowcharts, Networks and Graph Theory [EXTENDED]** *(Algebra)* | **Logic** | Systems, Models, Simplification | *Scientific and technical innovation* — digital life, virtual environments and the Information Age | Deterministic algorithmic logic and vertex-edge network models achieve dramatic simplification across routing and communication systems in the Information Age. |
+| **Ch 16: The MYP Community Project: Sampling, Optimization and Sustainable Action** *(Statistics and Probability)* | **Form** | Models, Validity, Approximation | *Globalization and sustainability* — data-driven decision-making | Structuring Year 4 Community Projects with unbiased sampling models, constrained optimization forms, and honest approximations grounds sustainable action in data-driven validity. |
+
+### Volume 5 — *MYP Mathematics 5* (17 Chapters · Ages 15–16 · Standard & [EXTENDED])
+
+| Chapter | Key concept | Related concepts | Global context + exploration | Statement of inquiry |
+|---|---|---|---|---|
+| **Ch 1: Number Systems, Exponents, Surds, Bounds, Sets and Venn Diagrams** *(Number)* | **Form** | Equivalence, Representation, Approximation | *Scientific and technical innovation* — modernization, industrialization and engineering | Equivalent radical, exponential, and set representations preserve exact mathematical form while rigorous approximation bounds safeguard precision engineering. |
+| **Ch 2: Direct and Inverse Variation, Power Models and Dimensional Analysis** *(Number)* | **Relationships** | Change, Models, Generalization | *Scientific and technical innovation* — the natural world and its laws | Power-law models and dimensional generalizations uncover universal scaling relationships governing how physical quantities change across nature. |
+| **Ch 3: Exponential Functions, Growth Models and Logarithms [EXTENDED]** *(Number)* | **Form** | Equivalence, Change, Representation | *Globalization and sustainability* — human impact on the environment | Exponential and logarithmic forms provide equivalent inverse representations that linearize multiplicative change across environmental and seismic scales. |
+| **Ch 4: Algebraic Fractions, Quadratic Equations, Parabola Models and Non-Linear Systems** *(Algebra)* | **Form** | Equivalence, Simplification, Models | *Scientific and technical innovation* — adaptation, ingenuity and progress | Moving fluently among simplified rational and equivalent quadratic forms unlocks roots, extrema, and tangency conditions in engineering optimization models. |
+| **Ch 5: Polynomials, Remainder & Factor Theorems and Rational Functions [EXTENDED]** *(Algebra)* | **Logic** | Equivalence, Patterns, Representation | *Personal and cultural expression* — metacognition and abstract thinking | Euclidean division logic connects algebraic factor equivalence to the root multiplicities and asymptotic patterns of polynomial and rational representations. |
+| **Ch 6: Relations, Functions, Domain & Range, Transformations, Composites and Inverses** *(Algebra)* | **Relationships** | Change, Representation, Equivalence | *Identities and relationships* — identity formation; self-esteem; status; roles and role models | Transformations, compositions, and inverse symmetries organize functional relationships through equivalent algebraic and geometric representations of reversible change. |
+| **Ch 7: Number Sequences: Arithmetic, Quadratic, Geometric and Financial Recurrences** *(Algebra)* | **Relationships** | Patterns, Generalization, Models | *Fairness and development* — human capability and development | Generalizing discrete difference and ratio patterns into explicit and recursive models reveals long-term growth relationships for human capability and development. |
+| **Ch 8: Arithmetic & Geometric Series, Sigma Notation [EXTENDED] and Annuities** *(Algebra)* | **Logic** | Patterns, Generalization, Quantity | *Fairness and development* — imagining a hopeful future | Convergence logic and closed-form generalizations sum finite and infinite series patterns into exact quantities for sustainable pensions and future funds. |
+| **Ch 9: Linear Inequalities, Linear Programming [EXTENDED] and Non-Linear Inequalities** *(Algebra)* | **Logic** | Systems, Models, Validity | *Globalization and sustainability* — consumption, conservation, natural resources and public goods | Inequality systems and sign-chart logic carve out valid feasible models whose boundary vertices optimize scarce natural resources and public goods. |
+| **Ch 10: Coordinate Geometry, Similarity Scale Factors, 3D Mensuration and 3D Trigonometry** *(Geometry and Trigonometry)* | **Form** | Space, Equivalence, Generalization | *Orientation in space and time* — natural and human landscapes and resources | Analytic coordinate forms, `k : k^2 : k^3` similarity generalizations, and orthogonal projections unify planar equivalence with three-dimensional built space. |
+| **Ch 11: Circle Theorems and Formal Deductive Geometric Proof** *(Geometry and Trigonometry)* | **Logic** | Space, Equivalence, Validity | *Personal and cultural expression* — analysis and argument | From the single symmetry of equal radii, deductive logic builds an airtight argument proving valid angle and chord equivalences across circular space. |
+| **Ch 12: Sine & Cosine Rules, Bearings, Unit Circle, Radians and Trigonometric Identities [EXTENDED]** *(Geometry and Trigonometry)* | **Relationships** | Space, Change, Models | *Orientation in space and time* — scale, duration, frequency and variability | Extending trigonometry onto the radian unit circle links spatial triangle relationships to periodic wave models of changing frequency and natural variability. |
+| **Ch 13: Vectors in 2D/3D and 2x2 Transformation Matrices** *(Geometry and Trigonometry)* | **Form** | Space, Representation, Systems | *Scientific and technical innovation* — digital life, virtual environments and the Information Age | Vector and matrix forms provide compact algebraic representations that drive spatial motion, lighting, and linear transformation systems in virtual environments. |
+| **Ch 14: Univariate Continuous Data, Box Plots, Cumulative Frequency, Standard Deviation and Regression** *(Statistics and Probability)* | **Relationships** | Validity, Approximation, Models | *Globalization and sustainability* — data-driven decision-making | Standard deviation, least-squares regression approximations, and normal models test the statistical validity of bivariate relationships for global data-driven decision-making. |
+| **Ch 15: Compound Probability, Venn & Tree Diagrams, Conditional Events and Combinatorics** *(Statistics and Probability)* | **Logic** | Systems, Validity, Patterns | *Identities and relationships* — personal efficacy and agency | Combinatorial counting patterns and Bayesian conditional logic evaluate uncertainty across complex systems, strengthening valid reasoning and personal agency. |
+| **Ch 16: Rates of Change, Gradients of Curves and Pre-Calculus Foundations [EXTENDED]** *(Algebra)* | **Relationships** | Change, Approximation, Models | *Scientific and technical innovation* — systems, models, methods; products, processes and solutions | As secant approximations shrink toward zero, the derivative captures instantaneous relationships of change to optimize kinematic and engineering models. |
+| **Ch 17: The MYP Personal Project & On-Screen eAssessment Mastery** *(Statistics and Probability)* | **Form** | Models, Validity, Generalization | *Personal and cultural expression* — entrepreneurship, practice and competency | Synthesizing algebraic, geometric, statistical, and calculus forms into generalized models with tested validity demonstrates creative competency in the MYP Personal Project and eAssessment. |
+

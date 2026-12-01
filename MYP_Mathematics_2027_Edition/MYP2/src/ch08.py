@@ -11,9 +11,15 @@ SPEC = {
     "title": "Geometric Reasoning: Parallel Lines, Triangle Proofs, Constructions and Bearings",
     "kicker": "GEOMETRY  \u00b7  DEDUCTIVE PROOFS, POLYGONS & 3-FIGURE BEARINGS",
     "key_concept": "Logic",
-    "related_concepts": "Justification, Space, Generalization",
+    "related_concepts": "Space, Generalization, Validity",
     "global_context": "Orientation in space and time",
-    "soi": "Deductive angle theorems and parallel North-line invariants enable navigators, surveyors, and architects to justify spatial orientation without physical re-measurement.",
+    "exploration": "civilizations and social histories, heritage, pilgrimage, migration, displacement and exchange",
+    "soi": "Deductive logic transforms parallel-line and polygon properties into valid spatial generalizations that guided navigation across civilizations.",
+    "factual": "How do parallel-line theorems, isosceles and exterior-angle proofs, polygon sums, locus constructions, and three-figure bearings work?",
+    "conceptual": "Why does triangulating an `n`-gon from one vertex validly generalize the interior angle sum to `(n - 2) × 180°` for every polygon?",
+    "debatable": "Did geometric navigation and bearing logic shape historical maritime exchange even more than shipbuilding materials?",
+    "concept_link": "Chain-of-reason **logic** proves the **validity** of angle **generalizations** and three-figure bearings across planar **space**.",
+    "gc_link": "Exploring **Orientation in space and time** (*civilizations and social histories, heritage, pilgrimage, migration, displacement and exchange*), bearings and loci steered sea and desert routes.",
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (multi-step deductive chains) & Communication (formal geometric reasons)",
     "intro": (
@@ -28,7 +34,7 @@ SPEC = {
         "Measure, construct, and calculate three-figure bearings (`000\u00b0\u2013360\u00b0` clockwise from North).",
         "Deduce back-bearings (`\u03b8 \u00b1 180\u00b0`) using co-interior and alternate angles between parallel North lines.",
     ],
-    "prior": "MYP 1 Chapter 9 (Parallel lines, triangle/polygon angle sums) and MYP 2 Chapter 1 (Scale drawings)",
+    "prior": "MYP 1 Chapter 9 (Parallel lines, triangle/polygon angle sums) and MYP 2 Chapter 2 (Scale drawings)",
     "warmup_diag": lambda c, x, y, w, h: D.angle_figure(c, x, y, w, h, mode="bearing", labels=("064\u00b0",)),
     "warmup_diag_h": 64,
     "explore": {
@@ -45,7 +51,7 @@ SPEC = {
         {
             "num": "8.1",
             "title": "Multi-Step Deductive Proofs & Auxiliary Parallel Lines",
-            "Badge": "CRITERION A, C  \u2666  LOGIC  \u2666  JUSTIFICATION",
+            "Badge": "CRITERION A, C  \u2666  LOGIC  \u2666  VALIDITY",
             "paragraphs": [
                 "In MYP 2 and IB eAssessments, colloquial nicknames ('Z-angle', 'F-angle') earn **zero communication credit**: state the exact theorem (*alternate interior angles, `AB \u2225 CD`*; *co-interior angles sum to `180\u00b0`, `AB \u2225 CD`*; *exterior angle of `\u25b3`*).When a bend vertex sits between two parallel rails, draw an **auxiliary parallel line** right through the vertex to split the reflex/obtuse bend into two clean alternate angles!",
             ],
@@ -213,7 +219,7 @@ SPEC = {
         "Why does drawing a miniature North arrow at every station make bearing problems visual instead of guesswork?",
         "Why do local harbour charts treat North lines as parallel while trans-oceanic flights must account for Earth's curvature?",
         "How did exterior angles (`+120\u00b0`) solve the regatta triangle in one step?",
-        "How do polygons whose side count `n \u2192 \u221e` lead directly to circles (`2\u03c0r` and `\u03c0r^2`) in Chapter 8?",
+        "How do polygons whose side count `n \u2192 \u221e` lead directly to circles (`2\u03c0r` and `\u03c0r^2`) in Chapter 9?",
     ],
 }
 

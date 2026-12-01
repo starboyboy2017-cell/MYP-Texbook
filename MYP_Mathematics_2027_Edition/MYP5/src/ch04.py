@@ -10,9 +10,15 @@ SPEC = {
     "title": "Algebraic Fractions, Quadratic Equations, Parabola Models and Non-Linear Systems",
     "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  QUADRATICS, ALGEBRAIC FRACTIONS & SYSTEMS",
     "key_concept": "Form",
-    "related_concepts": "Equivalence, Simplification, Representation, Models",
+    "related_concepts": "Equivalence, Simplification, Models",
     "global_context": "Scientific and technical innovation",
-    "soi": "Moving fluently among equivalent algebraic forms unlocks hidden geometric invariants—roots, symmetry axes, optimal extrema, and curve intersections.",
+    "exploration": "adaptation, ingenuity and progress",
+    "soi": "Moving fluently among simplified rational and equivalent quadratic forms unlocks roots, extrema, and tangency conditions in engineering optimization models.",
+    "factual": "How do rational equations, the three equivalent quadratic forms, discriminant parameter inequalities (`Δ > 0, = 0, < 0`), and line-curve systems work?",
+    "conceptual": "Why does each equivalent quadratic form—standard, factored, and vertex—expose a different geometric invariant without altering the underlying parabola?",
+    "debatable": "When designing arches, antennas, or pricing models, is algebraic completing-the-square optimization superior to numerical trial and error?",
+    "concept_link": "Algebraic **simplification** and three-form **equivalence** let quadratic and rational **forms** solve constrained engineering **models**.",
+    "gc_link": "Through **Scientific and technical innovation** (*adaptation, ingenuity and progress*), parabolic reflectors, bridge spans, and tangent trajectories depend on quadratic structure.",
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (selecting the optimal quadratic form for roots vs turning points) & Communication (factor-before-cancelling discipline)",
     "intro": (
@@ -29,7 +35,7 @@ SPEC = {
         "Convert fluently among **standard (`ax^2+bx+c`)**, **factored (`a(x-p)(x-q)`)**, and **vertex (`a(x-h)^2+k`)** parabola forms to model projectiles, suspension cables, and maximum revenue.",
         "Solve **simultaneous linear–quadratic systems** algebraically and graphically (including **`[EXTENDED]` tangency conditions `\u0394 = 0`** and **rational equations**).",
     ],
-    "prior": "MYP 4 Chapters 3–6 (Expansion, quadratic factorisation, parabola graphs) & MYP 5 Chapter 1 (Surds & set intervals)",
+    "prior": "MYP 4 Chapters 4 & 6 (Algebraic fractions, quadratic equations & parabola graphs) & MYP 5 Chapter 1 (Surds & set intervals)",
     "warmup_diag": lambda c, x, y, w, h: D.curve_graph(
         c, x, y, w, h, kind="parabola", coeffs=(1, -4, -5), xlim=(-3, 7), ylim=(-10, 10), label="y = (x - 2)^2 - 9"
     ),

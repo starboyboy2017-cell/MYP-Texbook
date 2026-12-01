@@ -10,10 +10,16 @@ SPEC = {
     "unit_title": "Finite & Infinite Series, Sigma Summation & Financial Annuities",
     "title": "Arithmetic & Geometric Series, Sigma Notation [EXTENDED] and Annuities",
     "kicker": "ALGEBRA  \u00b7  STANDARD & [EXTENDED]  \u00b7  SERIES, SIGMA & ANNUITIES",
-    "key_concept": "Patterns",
-    "related_concepts": "Generalization, Change, Quantity",
+    "key_concept": "Logic",
+    "related_concepts": "Patterns, Generalization, Quantity",
     "global_context": "Fairness and development",
-    "soi": "Closed-form summation formulas and convergence criteria compress thousands—or infinitely many—payments and geometric terms into exact finite totals.",
+    "exploration": "imagining a hopeful future",
+    "soi": "Convergence logic and closed-form generalizations sum finite and infinite series patterns into exact quantities for sustainable pensions and future funds.",
+    "factual": "How do arithmetic sums `S_n`, sigma notation `∑`, finite geometric sums, infinite convergence (`|r| < 1`, `S_∞ = u_1/(1-r)`), and annuities work?",
+    "conceptual": "How can adding infinitely many positive geometric terms logically converge to a finite quantity `u_1/(1 - r)` whenever `|r| < 1`?",
+    "debatable": "In designing intergenerational endowment and pension annuities for a hopeful future, how sensitive are fair payouts to small shifts in discount rate `r`?",
+    "concept_link": "Pairing/telescoping **logic** compresses recurring series **patterns** into closed-form **generalizations** that evaluate thousand-term or infinite **quantities**.",
+    "gc_link": "Through **Fairness and development** (*imagining a hopeful future*), geometric series govern scholarships, green-infrastructure bonds, and equitable retirement annuities.",
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (proving `S_n` by reversal/telescoping & checking `|r| < 1` before invoking `S_\u221e`) & Self-management",
     "intro": (
@@ -140,7 +146,7 @@ SPEC = {
                 ("Apply finite geometric formula", "`S_8 = 6(2^8 - 1)/(2 - 1) = 6(255) = 1530`"),
             ],
             "answer": "`1530`",
-            "check": "`N = 12 - 5 + 1 = 8` (NOT `7`!) is the #1 Sigma trap on IB papers!",
+            "check": "`N = 12 - 5 + 1 = 8` (NOT `7`!) is the most common Sigma trap on IB papers!",
         },
         {
             "title": "Retirement Savings Annuity via Geometric Series",
@@ -188,7 +194,7 @@ SPEC = {
         "How does the Koch Snowflake (`infinite perimeter wrapping finite area 8/5`) challenge everyday geometric intuition?",
         "Why is checking `|r| < 1` BEFORE writing `S_\u221e = u_1 / (1 - r)` non-negotiable in higher mathematics?",
         "How does the Keynesian multiplier `1 / (1 - MPC)` turn pure geometric series into macroeconomic policy?",
-        "Next in Chapter 6: **Systems of Inequalities, Linear Programming & `[EXTENDED]` Non-Linear Sign-Chart Inequalities**!",
+        "Next in Chapter 9: **Systems of Inequalities, Linear Programming & `[EXTENDED]` Non-Linear Sign-Chart Inequalities**!",
     ],
 }
 

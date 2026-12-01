@@ -13,12 +13,18 @@ SPEC = {
     "key_concept": "Relationships",
     "related_concepts": "Space, Equivalence, Representation",
     "global_context": "Orientation in space and time",
-    "soi": "Descartes' coordinate plane translates Euclidean distance, perpendicularity, and equidistant locus rules into exact algebraic equations.",
+    "exploration": "peoples, boundaries, exchange and interaction",
+    "soi": "Coordinate representations translate spatial distances, midpoints, and perpendicular boundaries into equivalent linear relationships.",
+    "factual": "How are midpoint, distance, gradient, parallel and perpendicular line equations, and equidistant perpendicular bisectors found analytically?",
+    "conceptual": "Why does rotating a gradient triangle through `90°` prove that perpendicular non-vertical lines always satisfy `m_1 m_2 = -1`?",
+    "debatable": "Should regional service boundaries and emergency zones be drawn strictly along mathematical perpendicular bisectors or follow human geography?",
+    "concept_link": "Analytic geometry bridges **space** and algebraic **representation**, turning geometric loci into **equivalent** gradient-intercept **relationships**.",
+    "gc_link": "Linked to **Orientation in space and time** (*peoples, boundaries, exchange and interaction*), Voronoi-style equidistant boundaries allocate clinics, towers, and borders.",
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (bridging Euclidean locus & analytic equations) & Communication (exact surd distances)",
     "intro": (
         "Ren\u00e9 Descartes unified algebra and geometry by placing shapes onto a coordinate grid. Building on "
-        "MYP 2 Chapter 6's `y = mx + c` and parallel lines (`m_1 = m_2`), Chapter 6 derives the **exact Euclidean "
+        "MYP 2 Chapter 7's `y = mx + c` and parallel lines (`m_1 = m_2`), Chapter 6 derives the **exact Euclidean "
         "distance formula**, proves the **perpendicular gradient law (`m_1 m_2 = -1`)**, finds equations of "
         "**perpendicular bisectors**, and connects them directly to classical ruler-and-compass **geometric loci**."
     ),
@@ -28,14 +34,14 @@ SPEC = {
         "Determine the equation of the **perpendicular bisector** of any segment `AB` and classify coordinate polygons.",
         "Construct and describe planar **loci** (circle around `O`, stadium around `AB`, perpendicular bisector of `AB`, angle bisector).",
     ],
-    "prior": "MYP 2 Chapters 6 & 10 (Straight lines `y = mx + c` & `90\u00b0` rotations) and MYP 3 Chapter 2 (Surds)",
+    "prior": "MYP 2 Chapters 7 & 11 (Straight lines `y = mx + c` & `90\u00b0` rotations) and MYP 3 Chapter 3 (Surds)",
     "warmup_diag": lambda c, x, y, w, h: D.compass_construction(c, x, y, w, h, kind="bisector"),
     "warmup_diag_h": 62,
     "explore": {
         "title": "Why Does Rotating a Gradient Triangle by `90\u00b0` Force `m_1 \u00d7 m_2 = -1`?",
         "intro": "Draw segment `OP` from `(0, 0)` to `(a, b)` (`a, b > 0`), with right-triangle run `a`, rise `b`, and gradient `m_1 = b/a`.",
         "steps": [
-            "Recall from MYP 2 Chapter 10 that rotating `(a, b)` by `90\u00b0` anticlockwise about `(0, 0)` lands at `P'(-b, a)`!",
+            "Recall from MYP 2 Chapter 11 that rotating `(a, b)` by `90\u00b0` anticlockwise about `(0, 0)` lands at `P'(-b, a)`!",
             "Calculate the gradient of `OP'`: `m_2 = (a - 0)/(-b - 0) = -a/b`.",
             "Multiply `m_1 \u00d7 m_2 = (b/a) \u00d7 (-a/b)`: what happens for **every** non-zero `a` and `b`?",
         ],
@@ -45,7 +51,7 @@ SPEC = {
         {
             "num": "6.1",
             "title": "Exact Distance Formula & Midpoint Coordinates",
-            "Badge": "CRITERION A, C  \u2666  SPACE  \u2666  MEASUREMENT",
+            "Badge": "CRITERION A, C  \u2666  SPACE  \u2666  QUANTITY",
             "paragraphs": [
                 "Between `A(x_1, y_1)` and `B(x_2, y_2)`, horizontal run `\u0394x = x_2 - x_1` and vertical rise `\u0394y = y_2 - y_1` form a right triangle of hypotenuse **`AB = \u221a((x_2 - x_1)^2 + (y_2 - y_1)^2)`** (leave in simplified surd form like `2\u221a5` unless rounding is requested!).",
                 "Averaging coordinates gives the exact **midpoint** `M = ((x_1 + x_2)/2, (y_1 + y_2)/2)`. Watch the distinction: **distance subtracts** coordinates, whereas **midpoint adds and halves**!",
@@ -150,7 +156,7 @@ SPEC = {
                 ("Within `6 m` of `D`", "Inside quarter-circle arc of centre `D`, radius `6 m` (`intersection` of both regions)"),
             ],
             "answer": "Intersection of half-plane left of mid-line `x = 5` and quarter-disc of radius `6 m` centred at `D`",
-            "check": "Combines locus #1 and locus #3 cleanly \u2713.",
+            "check": "Combines locus 1 and locus 3 cleanly \u2713.",
         },
     ],
     "mispractices": [
@@ -188,7 +194,7 @@ SPEC = {
     ],
     "reflections": [
         "Why does EVERY point on the perpendicular bisector of `AB` form two `SAS`-congruent right triangles `\u25b3PMA \u2245 \u25b3PMB`?",
-        "How does that observation launch us straight into formal Congruence & Similarity in Chapter 8?",
+        "How does that observation set the stage for Simultaneous Linear Equations & 2D Regions in Chapter 7?",
         "Why do hospital planners use perpendicular bisectors (Voronoi edges) to assign ambulance zones?",
         "When is analytic coordinate proof faster than synthetic Euclidean proof, and vice versa?",
     ],

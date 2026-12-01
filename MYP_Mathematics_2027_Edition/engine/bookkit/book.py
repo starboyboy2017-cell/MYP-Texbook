@@ -34,6 +34,8 @@ class Book:
         self.page_empty = False
         self.labels = {}
         self.suppress_marks = False
+        self.toc_links = []
+        self.c._toc_links = self.toc_links
 
     def start_frontmatter(self):
         self.numbering = "roman"
@@ -112,19 +114,25 @@ class Book:
         c.setFillColor(br["dark"])
         c.rect(tab_x, base - 7, 10, 18, stroke=0, fill=1)
 
+        left_used = 0.0
         if self.part_label:
+            p_str = plain(self.part_label).upper()
             icons.draw_icon(c, br["icon"], self.left + 4.5, base + 2.4, 3.8, br["dark"])
-            typeset.draw(c, self.left + 13, base, plain(self.part_label).upper(),
+            typeset.draw(c, self.left + 13, base, p_str,
                          "Inter-Semi", 6.3, br["dark"], 1.45)
+            left_used = 18.0 + typeset.width(p_str, "Inter-Semi", 6.3, 1.45)
         if self.chapter_label:
             ch_txt = plain(self.chapter_label)
-            max_ch_w = spec.TEXT_W - 220
-            if c.stringWidth(ch_txt, "SourceSerifItalic", 7.8) > max_ch_w:
-                while len(ch_txt) > 12 and c.stringWidth(ch_txt + "\u2026", "SourceSerifItalic", 7.8) > max_ch_w:
-                    ch_txt = ch_txt[:-1].rstrip()
-                ch_txt = ch_txt + "\u2026"
+            max_ch_w = max(210.0, spec.TEXT_W - left_used - 14.0)
+            ch_sz = 7.8
+            for cand_sz in (7.8, 7.2, 6.6, 6.1, 5.6, 5.2, 4.8):
+                if c.stringWidth(ch_txt, "SourceSerifItalic", cand_sz) <= max_ch_w:
+                    ch_sz = cand_sz
+                    break
+            else:
+                ch_sz = 4.8
             typeset.draw(c, spec.PAGE_W - self.right, base, ch_txt,
-                         "SourceSerifItalic", 7.8, spec.INK_MUTE, 0, "right")
+                         "SourceSerifItalic", ch_sz, spec.INK_MUTE, 0, "right")
         c.setStrokeColor(br["edge"])
         c.setLineWidth(0.55)
         c.line(self.left, spec.HEAD_RULE_Y + 3, spec.PAGE_W - self.right, spec.HEAD_RULE_Y + 3)
@@ -157,9 +165,18 @@ class Book:
 
 
 class Registry:
-    def __init__(self):
+    def __init__(self, bk=None):
+        self.bk = bk
         self.entries = []
+        self.phys_pages = []
 
-    def record(self, kind, ch, title, page_label, branch="Number"):
+    def record(self, kind, ch, title, page_label, branch="Number", phys_page=None):
         self.entries.append((kind, ch, title, page_label, branch))
+        if phys_page is None:
+            phys_page = self.bk.pages if self.bk is not None else 1
+        self.phys_pages.append(phys_page)
+
+    @property
+    def entries_with_phys(self):
+        return [(*e, pp) for e, pp in zip(self.entries, self.phys_pages)]
 

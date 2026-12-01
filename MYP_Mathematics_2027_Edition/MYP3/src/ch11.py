@@ -11,13 +11,19 @@ SPEC = {
     "title": "Right-Angled Trigonometry (sin, cos, tan) and Angles of Elevation/Depression",
     "kicker": "TRIGONOMETRY  \u00b7  SOH-CAH-TOA, EXACT SURDS & ELEVATION",
     "key_concept": "Relationships",
-    "related_concepts": "Equivalence, Measurement, Space",
+    "related_concepts": "Equivalence, Space, Models",
     "global_context": "Scientific and technical innovation",
-    "soi": "Because all right triangles sharing an acute angle `\u03b8` are similar, their side ratios (`sin \u03b8, cos \u03b8, tan \u03b8`) are universal functions of `\u03b8` alone—unlocking inaccessible heights and distances.",
+    "exploration": "adaptation, ingenuity and progress",
+    "soi": "Because similar right triangles share equivalent side ratios, trigonometric models turn angle-and-space relationships into ingenious surveying tools.",
+    "factual": "How do `sin θ`, `cos θ`, `tan θ`, inverse ratios, exact special angles (`30°, 45°, 60°`), elevation/depression angles, and bearings solve triangles?",
+    "conceptual": "Why do the trigonometric ratios depend solely on acute angle `θ` and remain invariant regardless of how large the right triangle grows in space?",
+    "debatable": "Did trigonometric surveying models drive human engineering ingenuity more than any advances in construction machinery?",
+    "concept_link": "Similarity **equivalence** locks angle-to-side **relationships** across **space**, letting right-triangle **models** measure inaccessible heights.",
+    "gc_link": "Through **Scientific and technical innovation** (*adaptation, ingenuity and progress*), clinometers, coastal beacons, and accessible ramp gradients rely on `sin, cos, tan`.",
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (labelling `Opp, Adj, Hyp` relative to `\u03b8`) & Self-management (DEGREE mode verification!)",
     "intro": (
-        "Chapter 8 proved that all right triangles with acute angle `\u03b8` are `AA`-similar! Therefore the ratios "
+        "Chapter 9 proved that all right triangles with acute angle `\u03b8` are `AA`-similar! Therefore the ratios "
         "`Opposite/Hypotenuse`, `Adjacent/Hypotenuse`, and `Opposite/Adjacent` depend **purely on `\u03b8`**, never on "
         "triangle size! Chapter 11 defines **`sin \u03b8`, `cos \u03b8`, and `tan \u03b8`**, derives exact surd values at "
         "**`30\u00b0, 45\u00b0, 60\u00b0`**, finds unknown sides and angles (`sin^{-1}, cos^{-1}, tan^{-1}`), and solves **2D/3D "
@@ -29,7 +35,7 @@ SPEC = {
         "Derive and use **exact trigonometric values** for `0\u00b0, 30\u00b0, 45\u00b0, 60\u00b0, 90\u00b0` without a calculator.",
         "Model real-world **angles of elevation**, **angles of depression**, bearings, and 3D right-triangle inclinations.",
     ],
-    "prior": "MYP 3 Chapters 2, 8 & 9 (Surds, `AA` similar triangles & Pythagoras' theorem)",
+    "prior": "MYP 3 Chapters 3, 9 & 10 (Surds, `AA` similar triangles & Pythagoras' theorem)",
     "warmup_diag": lambda c, x, y, w, h: D.right_triangle_trig(c, x, y, w, h, a="Adj", b="Opp", hyp="Hyp", angle_lbl="\u03b8", mode="trig"),
     "warmup_diag_h": 64,
     "explore": {
@@ -185,7 +191,7 @@ SPEC = {
         "Why does typing `sin(30)` at the start of every calculator test (`= 0.5`) save students from Radian-mode disasters?",
         "How did two tiny triangles `(1,1,\u221a2)` and `(1,\u221a3,2)` replace memorising `9` surd fractions?",
         "How will we find sides and angles in **non-right** scalene triangles in *MYP Mathematics 4*? (`Sine Rule` & `Cosine Rule`!)",
-        "Now into Statistics & Probability: cumulative frequency, frequency-density histograms, and bivariate correlation in Chapter 11!",
+        "Next in Chapter 12: circular arcs, sectors, cones, pyramids, and spheres powered by Pythagoras and trigonometry!",
     ],
 }
 

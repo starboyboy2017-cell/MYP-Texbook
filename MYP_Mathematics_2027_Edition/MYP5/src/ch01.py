@@ -10,9 +10,15 @@ SPEC = {
     "title": "Number Systems, Exponents, Surds, Bounds, Sets and Venn Diagrams",
     "kicker": "NUMBER  \u00b7  STANDARD & [EXTENDED]  \u00b7  SETS, VENN, EXPONENTS, SURDS & BOUNDS",
     "key_concept": "Form",
-    "related_concepts": "Equivalence, Representation, Approximation, Systems",
+    "related_concepts": "Equivalence, Representation, Approximation",
     "global_context": "Scientific and technical innovation",
-    "soi": "Formal set architecture and equivalent symbolic representations allow mathematicians to classify numbers precisely, preserve exact radical structure, and bound physical measurement uncertainty.",
+    "exploration": "modernization, industrialization and engineering",
+    "soi": "Equivalent radical, exponential, and set representations preserve exact mathematical form while rigorous approximation bounds safeguard precision engineering.",
+    "factual": "How do rational exponents `a^{m/n}`, conjugate surds, non-linear error-bound propagation, and three-set inclusion-exclusion equations interact?",
+    "conceptual": "Why do exact algebraic surd and set representations eliminate cumulative rounding drift before engineering approximation bounds are evaluated?",
+    "debatable": "In safety-critical engineering, should standards mandate worst-case deterministic bounds or probabilistic tolerance intervals?",
+    "concept_link": "Switching fluently across radical, index, and set **representations** maintains exact **form** and **equivalence** prior to bounding **approximation** uncertainty.",
+    "gc_link": "Connected to **Scientific and technical innovation** (*modernization, industrialization and engineering*), precision manufacturing and sensor fusion rely on exact algebra plus error bounds.",
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (deductive set-partition logic & exact radical vs bounded approximation reasoning) & Communication (set-builder and interval notation)",
     "intro": (
@@ -57,7 +63,7 @@ SPEC = {
                 "\u2022 **Natural numbers `N = {0, 1, 2, 3, \u2026}`** (with positive integers `Z^+ = {1, 2, 3, \u2026}`).\n"
                 "\u2022 **Integers `Z = {\u2026, -2, -1, 0, 1, 2, \u2026}`**.\n"
                 "\u2022 **Rational numbers `Q = {p / q : p, q \u2208 Z, q \u2260 0}`** — every terminating decimal (`0.375 = 3/8`) and every recurring decimal (`0.2727\u2026 = 3/11`) belongs to `Q`!\n"
-                "\u2022 **Irrational numbers `Q'`** (`R \\ Q`) — non-terminating, non-recurring decimals such as `\u221a2, \u221a15, \u03c0, e`, and `log_2(5)`. Notice `Q \u2229 Q' = \u2205` and `Q \u222a Q' = R`!\n"
+                "\u2022 **Irrational numbers `Q'`** (`R ∖ Q`) — non-terminating, non-recurring decimals such as `\u221a2, \u221a15, \u03c0, e`, and `log_2(5)`. Notice `Q \u2229 Q' = \u2205` and `Q \u222a Q' = R`!\n"
                 "Continuous subsets of `R` are written interchangeably in **set-builder notation** `{x \u2208 R : -2 \u2264 x < 5}` and **interval notation** **`[-2, 5)`**, where square brackets `[ ]` mark **included** endpoints (`\u2264, \u2265`, solid dots) and round parentheses `( )` mark **excluded** endpoints (`<, >`, open circles, and ALWAYS `-\u221e` or `+\u221e`).",
             ],
             "key_terms": [
@@ -117,13 +123,13 @@ SPEC = {
         },
         {
             "num": "1.5",
-            "title": "Formal Set Operations (`A', \u2229, \u222a, \\`), Subsets & De Morgan's Laws",
+            "title": "Formal Set Operations (`A', \u2229, \u222a, ∖`), Subsets & De Morgan's Laws",
             "crit": "A, B, C",
             "paragraphs": [
                 "Relative to a **universal set `U`**, for any subsets `A, B \u2286 U`:\n"
                 "\u2022 **Complement `A'`:** `{x \u2208 U : x \u2209 A}`, with `n(A') = n(U) - n(A)` and `(A')' = A`.\n"
                 "\u2022 **Intersection `A \u2229 B` (`AND`):** elements in *both* `A` and `B` (`disjoint / mutually exclusive` iff `A \u2229 B = \u2205`).\n"
-                "\u2022 **Union `A \u222a B` (`OR`, inclusive):** elements in `A` or `B` or both; **Set difference `A \\ B = A \u2229 B'`** (`in A only`).\n"
+                "\u2022 **Union `A \u222a B` (`OR`, inclusive):** elements in `A` or `B` or both; **Set difference `A ∖ B = A \u2229 B'`** (`in A only`).\n"
                 "\u2022 **Subsets:** `A \u2286 B` means every `x \u2208 A` also satisfies `x \u2208 B` (`so A \u2229 B = A` and `A \u222a B = B`). A finite set with `k` elements has **`2^k` subsets** (`including \u2205 and A itself`)!\n"
                 "\u2022 **De Morgan's Laws:** **`(A \u222a B)' = A' \u2229 B'`** (*neither A nor B*) and **`(A \u2229 B)' = A' \u222a B'`** (*not both*).",
             ],

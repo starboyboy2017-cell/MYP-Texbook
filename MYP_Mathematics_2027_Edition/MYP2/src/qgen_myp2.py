@@ -8,6 +8,15 @@ CITIES = [
     "Porto-Novo", "Nairobi", "Quito", "Osaka", "Geneva", "Singapore", "Accra", "Lima",
     "Montreal", "Auckland", "Helsinki", "Cairo", "Kigali", "Lisbon", "Bogota", "Seoul",
     "Dakar", "Jakarta", "Prague", "Dublin", "Amman", "Tunis", "Santiago", "Hanoi",
+    "Tallinn", "Bergen", "Lyon", "Perth", "Zurich", "Valletta", "Ottawa", "Kampala",
+    "Lusaka", "Muscat", "Reykjavik", "Suva", "Gaborone",
+]
+NAMES = [
+    "Amina", "Kofi", "Mateo", "Yuki", "Lina", "Tariq", "Zuri", "Noah",
+    "Mei", "Lucas", "Priya", "Idris", "Elena", "Samir", "Chloe", "Kwame",
+    "Sofia", "Malik", "Hana", "Diego", "Nadia", "Ethan", "Fatima", "Leo",
+    "Asha", "Omar", "Clara", "Rohan", "Sora", "Tendai", "Eva", "Kenji",
+    "Zainab", "Hugo", "Ananya", "Darius", "Leila", "Felix", "Mina", "Jaime", "Noor",
 ]
 
 
@@ -22,13 +31,14 @@ def _fmt_frac(fr):
 
 def _ch01_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     city = CITIES[k % len(CITIES)]
     if v in (0, 1):
         a, b, c = (k % 4) + 2, ((k * 2) % 4) + 3, ((k * 3) % 4) + 1
         unit = 15 + 5 * (k % 9)
         tot = (a + b + c) * unit
         qd = q(
-            f"Divide `${tot}` among Solar, Wind, and Hydro micro-grants in {city} (Grant #{k}) in the three-part ratio `{a} : {b} : {c}`.",
+            f"Divide `${tot}` among Solar, Wind, and Hydro micro-grants in {city} in the three-part ratio `{a} : {b} : {c}`.",
             diag_fn=D.bar_model, diag_h=58,
             diag_kwargs={"parts": ((f"{a}p", a), (f"{b}p", b), (f"{c}p", c)), "total_lbl": f"Total = ${tot}"},
             marks=marks,
@@ -43,7 +53,7 @@ def _ch01_item(k, marks=None):
         g = math.gcd(math.gcd(A, B), C)
         A, B, C = A // g, B // g, C // g
         qd = q(
-            f"In Alloy #{k}, `A : B = {a} : {b1}` and `B : C = {b2} : {c}`. Combine these into a single simplest integer ratio `A : B : C`.",
+            f"In a metallurgical alloy, `A : B = {a} : {b1}` and `B : C = {b2} : {c}`. Combine these into a single simplest integer ratio `A : B : C`.",
             table_data=(["Component", "`A`", "`B`", "`C`"], [["Ratio 1", str(a), str(b1), "-"], ["Ratio 2", "-", str(b2), str(c)], ["Combined", "?", "?", "?"]]),
             marks=marks,
         )
@@ -54,7 +64,7 @@ def _ch01_item(k, marks=None):
         real_m = map_cm * scale_n / 100
         real_km = real_m / 1000
         qd = q(
-            f"On a `1 : {scale_n:,}` topographic map of {city} (Segment #{k}), two solar wells lie `{map_cm} cm` apart. Calculate the real ground distance in metres (`m`) and kilometres (`km`).",
+            f"On a `1 : {scale_n:,}` topographic map of {city}, two solar wells lie `{map_cm} cm` apart. Calculate the real ground distance in metres (`m`) and kilometres (`km`).",
             diag_fn=D.number_line, diag_h=54,
             diag_kwargs={"vmin": 0, "vmax": int(map_cm) + 2, "step": 1, "marks": ((0, "W1"), (map_cm, f"W2 ({map_cm}cm)"))},
             marks=marks,
@@ -66,7 +76,7 @@ def _ch01_item(k, marks=None):
         plan_area = (k % 8) + 3
         real_area = plan_area * (s_m ** 2)
         qd = q(
-            f"Architectural Plan #{k} uses linear scale `1 cm : {s_m} m`. A courtyard has area `{plan_area} cm^2` on the plan. Find its true ground area in `m^2`, explaining why the scale factor is squared.",
+            f"An architectural floor plan uses linear scale `1 cm : {s_m} m`. A courtyard has area `{plan_area} cm^2` on the plan. Find its true ground area in `m^2`, explaining why the scale factor is squared.",
             diag_fn=D.mensuration_shape, diag_h=58,
             diag_kwargs={"kind": "parallelogram", "dims": (f"{plan_area} cm\u00b2", f"1cm:{s_m}m", "Area?")},
             marks=marks,
@@ -78,7 +88,7 @@ def _ch01_item(k, marks=None):
         unit = diff // (p1 - p2)
         tot = (p1 + p2) * unit
         qd = q(
-            f"Two schools share seedlings in ratio `{p1} : {p2}` (Batch #{k}). The larger share exceeds the smaller by `{diff}` seedlings. Find the total seedlings distributed.",
+            f"Two schools share seedlings in ratio `{p1} : {p2}`. The larger share exceeds the smaller by `{diff}` seedlings. Find the total seedlings distributed.",
             marks=marks,
         )
         return qd, f"`{tot}` seedlings", f"`{p1} - {p2} = {p1-p2}` parts `= {diff} \u21d2 1` part `= {unit}`; total `= {p1+p2} \u00d7 {unit} = {tot}`."
@@ -88,7 +98,7 @@ def _ch01_item(k, marks=None):
         c = ((k * 2) % 7) + 4
         x_v = Fraction(b * c, a)
         qd = q(
-            f"Solve the proportion `{a} / {b} = {c} / x` (Proportion #{k}) for `x`, giving an exact simplified fraction or integer.",
+            f"Solve the proportion `{a} / {b} = {c} / x` for `x`, giving an exact simplified fraction or integer.",
             marks=marks,
         )
         return qd, f"`x = {_fmt_frac(x_v)}`", f"Cross-multiply `{a}x = {b*c} \u21d2 x = {b*c}/{a} = {_fmt_frac(x_v)}`."
@@ -96,7 +106,7 @@ def _ch01_item(k, marks=None):
     drawn_cm = 6 + 3 * (k % 5)
     n_val = Fraction(real_len_m * 100, drawn_cm)
     qd = q(
-        f"A `{real_len_m} m` bridge span is drawn `{drawn_cm} cm` long on Blueprint #{k}. Express the scale in the form `1 : n`.",
+        f"A `{real_len_m} m` bridge span is drawn `{drawn_cm} cm` long on an architectural blueprint. Express the scale in the form `1 : n`.",
         marks=marks,
     )
     return qd, f"`1 : {float(n_val):g}`", f"`{drawn_cm} cm : {real_len_m*100} cm \u21d2 1 : {_fmt_frac(n_val)}` (`1 : {float(n_val):g}`)."
@@ -104,13 +114,14 @@ def _ch01_item(k, marks=None):
 
 def _ch02_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     city = CITIES[k % len(CITIES)]
     if v in (0, 1):
         spd = 40 + 10 * (k % 7)
         hrs = Fraction((k % 5) + 2, 2)
         dist = spd * hrs
         qd = q(
-            f"Electric Coach #{k} from {city} travels at an average speed of `{spd} km/h` for `{float(hrs):g} hours`. Calculate the distance covered, and convert `{spd} km/h` into `m/s` (to `2` d.p. if needed).",
+            f"An electric coach from {city} travels at an average speed of `{spd} km/h` for `{float(hrs):g} hours`. Calculate the distance covered, and convert `{spd} km/h` into `m/s` (to `2` d.p. if needed).",
             diag_fn=D.linear_graph, diag_h=62,
             diag_kwargs={"xlim": (0, 5), "ylim": (0, int(spd * 4)), "lines": ((spd, 0, f"d = {spd}t"),)},
             marks=marks,
@@ -124,7 +135,7 @@ def _ch02_item(k, marks=None):
         t_tot = Fraction(d1, s1) + Fraction(d2, s2)
         avg_s = Fraction(d1 + d2, 1) / t_tot
         qd = q(
-            f"Cyclist #{k} rides `{d1} km` uphill at `{s1} km/h` and returns `{d2} km` downhill at `{s2} km/h`. Calculate the true average speed for the `{d1+d2} km` round trip.",
+            f"A road cyclist rides `{d1} km` uphill at `{s1} km/h` and returns `{d2} km` downhill at `{s2} km/h`. Calculate the true average speed for the `{d1+d2} km` round trip.",
             table_data=(["Leg", "Distance (`km`)", "Speed (`km/h`)", "Time (`h`)"], [["Outward", str(d1), str(s1), "?"], ["Return", str(d2), str(s2), "?"]]),
             marks=marks,
         )
@@ -137,7 +148,7 @@ def _ch02_item(k, marks=None):
         x2 = x1 + 6
         y2 = k_const * x2
         qd = q(
-            f"`y` is directly proportional to `x` (`y \u221d x`, Model #{k}), and `y = {float(y1):g}` when `x = {x1}`. Find the proportionality equation `y = kx` and calculate `y` when `x = {x2}`.",
+            f"`y` is directly proportional to `x` (`y \u221d x`), and `y = {float(y1):g}` when `x = {x1}`. Find the proportionality equation `y = kx` and calculate `y` when `x = {x2}`.",
             diag_fn=D.linear_graph, diag_h=60,
             diag_kwargs={"xlim": (0, x2 + 2), "ylim": (0, int(float(y2)) + 5), "lines": ((float(k_const), 0, f"y = {float(k_const):g}x"),)},
             marks=marks,
@@ -151,7 +162,7 @@ def _ch02_item(k, marks=None):
         pumps2 = [2, 3, 4, 6][k % 4]
         hrs2 = Fraction(prod, pumps2)
         qd = q(
-            f"`{pumps1}` identical solar pumps empty Reservoir #{k} in `{hrs1} hours` (`t \u221d 1/p`). Assuming constant pump rates, how long will `{pumps2}` pumps take?",
+            f"`{pumps1}` identical solar pumps empty an irrigation reservoir in `{hrs1} hours` (`t \u221d 1/p`). Assuming constant pump rates, how long will `{pumps2}` pumps take?",
             diag_fn=D.curve_graph, diag_h=60,
             diag_kwargs={"kind": "recip", "coeffs": (prod,), "xlim": (1, 10), "ylim": (0, prod), "label": f"p \u00b7 t = {prod}"},
             marks=marks,
@@ -163,7 +174,7 @@ def _ch02_item(k, marks=None):
         dens = round(1.5 + 0.4 * (k % 12), 1)
         mass = round(vol * dens, 1)
         qd = q(
-            f"Metal Specimen #{k} has volume `{vol} cm^3` and density `{dens} g/cm^3`. Calculate its mass in grams and kilograms.",
+            f"A metal laboratory specimen has volume `{vol} cm^3` and density `{dens} g/cm^3`. Calculate its mass in grams and kilograms.",
             marks=marks,
         )
         return qd, f"`{mass:g} g` (`{mass/1000:g} kg`)", f"`m = \u03c1V = {dens} \u00d7 {vol} = {mass:g} g = {mass/1000:g} kg`."
@@ -173,7 +184,7 @@ def _ch02_item(k, marks=None):
         area = round(0.4 + 0.2 * (k % 6), 1)
         press = Fraction(force, 1) / Fraction(str(area))
         qd = q(
-            f"Crate #{k} exerts a downward weight force of `{force} N` over a rectangular contact area of `{area} m^2`. Calculate the pressure `P = F/A` in `N/m^2` (`Pa`).",
+            f"A supply crate exerts a downward weight force of `{force} N` over a rectangular contact area of `{area} m^2`. Calculate the pressure `P = F/A` in `N/m^2` (`Pa`).",
             marks=marks,
         )
         return qd, f"`{float(press):g} Pa`", f"`P = F / A = {force} / {area} = {float(press):g} N/m^2`."
@@ -181,7 +192,7 @@ def _ch02_item(k, marks=None):
     mins = 12 + 3 * (k % 5)
     rate = Fraction(litres, mins)
     qd = q(
-        f"Filter Pipe #{k} delivers `{litres} L` in `{mins} minutes`. Find the flow rate in `L/min` and the volume delivered in `1.5 hours`.",
+        f"A water-filtration pipe delivers `{litres} L` in `{mins} minutes`. Find the flow rate in `L/min` and the volume delivered in `1.5 hours`.",
         marks=marks,
     )
     vol90 = rate * 90
@@ -190,6 +201,7 @@ def _ch02_item(k, marks=None):
 
 def _ch03_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1):
         # Reverse percentage!
         orig = 120 + 40 * (k % 12)
@@ -199,7 +211,7 @@ def _ch03_item(k, marks=None):
         sale = orig * mult
         word = f"after a `{pct}%` discount" if disc else f"including `{pct}%` VAT tax"
         qd = q(
-            f"Solar Inverter #{k} costs `${float(sale):g}` {word}. Use a reverse-percentage multiplier equation to find its original pre-change price.",
+            f"A solar inverter unit costs `${float(sale):g}` {word}. Use a reverse-percentage multiplier equation to find its original pre-change price.",
             diag_fn=D.bar_model, diag_h=56,
             diag_kwargs={"parts": ((f"{100-pct if disc else 100}%", 4), (f"{pct}%", 1)), "total_lbl": f"New = ${float(sale):g}"},
             marks=marks,
@@ -210,7 +222,7 @@ def _ch03_item(k, marks=None):
         val = round(0.003456 + 0.000713 * (k % 25), 6)
         sf2 = float(f"{val:.2g}")
         qd = q(
-            f"Round the laboratory concentration `{val:.6f} mol/L` (Sample #{k}) to `2` significant figures, noting why leading zeros are not significant.",
+            f"Round the laboratory concentration `{val:.6f} mol/L` to `2` significant figures, noting why leading zeros are not significant.",
             diag_fn=D.bounds_interval, diag_h=54,
             diag_kwargs={"center": f"{sf2:g}", "lo": f"{sf2 - 0.00005:.5f}", "hi": f"{sf2 + 0.00005:.5f}", "unit": "M"},
             marks=marks,
@@ -222,45 +234,48 @@ def _ch03_item(k, marks=None):
         meas = exact + ((-1) ** k) * ((k % 5) + 2)
         err_pct = Fraction(abs(meas - exact) * 100, exact)
         qd = q(
-            f"Student #{k} measures a `{exact} cm` pendulum string as `{meas} cm`. Calculate the percentage error to `2` decimal places.",
+            f"A physics student measures a `{exact} cm` pendulum string as `{meas} cm`. Calculate the percentage error to `2` decimal places.",
             table_data=(["Measured", "True Exact", "Absolute Error", "`% Error`"], [[f"{meas} cm", f"{exact} cm", f"{abs(meas-exact)} cm", "?"]]),
             marks=marks,
         )
         return qd, f"`{float(err_pct):.2f}%`", f"`(|{meas} - {exact}| / {exact}) \u00d7 100% = ({abs(meas-exact)}/{exact})\u00d7100% = {float(err_pct):.2f}%`."
     if v in (4, 5):
         # Negative integer indices preview / evaluation
-        base = [2, 3, 4, 5][k % 4]
-        exp = -((k % 3) + 1)
+        base = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12][k % 11]
+        exp = -(((k // 11) % 4) + 1)
+        shift_e = ((k // 44) % 5) + 3
         fr = Fraction(1, base ** abs(exp))
         qd = q(
-            f"Evaluate `{base}^{{{exp}}}` as an exact unit fraction and simplify `{base}^{{{exp + 4}}} \u00d7 {base}^{{{exp}}}` (Item #{k}).",
+            f"Evaluate `{base}^{{{exp}}}` as an exact unit fraction and simplify `{base}^{{{exp + shift_e}}} \u00d7 {base}^{{{exp}}}`.",
             marks=marks,
         )
-        prod_e = 2 * exp + 4
+        prod_e = 2 * exp + shift_e
         return qd, f"`{_fmt_frac(fr)}`; `{base}^{{{prod_e}}}`", f"`{base}^{{{exp}}} = 1/{base}^{abs(exp)} = {_fmt_frac(fr)}`; adding exponents gives `{base}^{{{prod_e}}}`."
     if v == 6:
         # Simple interest I = Prt / 100
-        P = 500 + 250 * (k % 10)
-        r = [4, 5, 6, 8][k % 4]
-        t = (k % 4) + 2
-        I = (P * r * t) // 100
+        P = 400 + 150 * (k % 23)
+        r = [3, 4, 5, 6, 7, 8, 9][(k // 23) % 7]
+        t = ((k // 5) % 6) + 2
+        I = Fraction(P * r * t, 100)
+        I_s = f"{int(I)}" if I.denominator == 1 else f"{float(I):.2f}"
+        A_s = f"{int(P + I)}" if I.denominator == 1 else f"{float(P + I):.2f}"
         qd = q(
-            f"Savings Bond #{k} invests `${P}` at `{r}%` per annum **simple interest** for `{t}` years. Find the interest `I` earned and the total final balance `A`.",
+            f"A community savings bond invests `${P}` at `{r}%` per annum **simple interest** for `{t}` years. Find the interest `I` earned and the total final balance `A`.",
             diag_fn=D.growth_curve, diag_h=58,
             diag_kwargs={"p0": P, "rate": r / 100, "years": t, "label": f"Simple Interest {r}% p.a."},
             marks=marks,
         )
-        return qd, f"`I = ${I}`, `A = ${P + I}`", f"`I = P \u00d7 (r/100) \u00d7 t = {P} \u00d7 {r/100} \u00d7 {t} = ${I}`; `A = ${P + I}`."
+        return qd, f"`I = ${I_s}`, `A = ${A_s}`", f"`I = P \u00d7 (r/100) \u00d7 t = {P} \u00d7 {r/100} \u00d7 {t} = ${I_s}`; `A = ${A_s}`."
     if v == 7:
         # Successive percentage changes
-        p0 = 200 * ((k % 5) + 1)
-        r1 = [10, 20, 25][k % 3]
-        r2 = [10, 15, 20][(k + 1) % 3]
+        p0 = 120 + 40 * (k % 19)
+        r1 = [10, 15, 20, 25, 30][(k // 19) % 5]
+        r2 = [5, 10, 15, 20, 25][(k // 7) % 5]
         m = Fraction(100 + r1, 100) * Fraction(100 - r2, 100)
         fin = p0 * m
         net_pct = (m - 1) * 100
         qd = q(
-            f"An item priced at `${p0}` (Stock #{k}) rises by `{r1}%` and is later discounted by `{r2}%`. Find the final price and the single net percentage change.",
+            f"An item priced at `${p0}` rises by `{r1}%` and is later discounted by `{r2}%`. Find the final price and the single net percentage change.",
             marks=marks,
         )
         return qd, f"`${float(fin):g}` (`{float(net_pct):+g}%`)", f"Combined multiplier `= {(100+r1)/100:.2f} \u00d7 {(100-r2)/100:.2f} = {float(m):g}` (`{float(net_pct):+g}%`); `${p0} \u00d7 {float(m):g} = ${float(fin):g}`."
@@ -270,7 +285,7 @@ def _ch03_item(k, marks=None):
         f2 = Fraction((k % 4) + 1, 4)
         res = f1 - f2
         qd = q(
-            f"Evaluate the signed rational expression `({_fmt_frac(f1)}) - ({_fmt_frac(f2)})` (Rational #{k}) in lowest terms.",
+            f"Evaluate the signed rational expression `({_fmt_frac(f1)}) - ({_fmt_frac(f2)})` in lowest terms.",
             marks=marks,
         )
         return qd, f"`{_fmt_frac(res)}`", f"Over `LCD = 12`: `{f1.numerator*2}/12 - {f2.numerator*3}/12 = {_fmt_frac(res)}`."
@@ -279,7 +294,7 @@ def _ch03_item(k, marks=None):
     f2 = -Fraction(3, (k % 5) + 4)
     res = f1 * f2
     qd = q(
-        f"Compute `({_fmt_frac(f1)}) \u00d7 ({_fmt_frac(f2)})` (Product #{k}), justifying the positive sign.",
+        f"Compute `({_fmt_frac(f1)}) \u00d7 ({_fmt_frac(f2)})`, justifying the positive sign.",
         marks=marks,
     )
     return qd, f"`{_fmt_frac(res)}`", f"Two negative rationals multiply to positive: `{_fmt_frac(res)}`."
@@ -287,6 +302,7 @@ def _ch03_item(k, marks=None):
 
 def _ch04_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1):
         # Factorising linear expressions via HCF area model
         g = (k % 6) + 2
@@ -296,7 +312,7 @@ def _ch04_item(k, marks=None):
             b += 1
         t1, t2 = g * a, g * b
         qd = q(
-            f"Factorise `{t1}x + {t2}` completely by extracting `HCF({t1}, {t2})` using Area Model #{k}.",
+            f"Factorise `{t1}x + {t2}` completely by extracting `HCF({t1}, {t2})` using the area model below.",
             diag_fn=D.area_brackets, diag_h=58,
             diag_kwargs={"top_terms": (f"{a}x", f"+ {b}"), "side_terms": (f"{g}",), "cells": ((f"{t1}x", f"+{t2}"),)},
             marks=marks,
@@ -309,7 +325,7 @@ def _ch04_item(k, marks=None):
         if math.gcd(a, b) > 1:
             b += 1
         qd = q(
-            f"Factorise `{g*a}x^2 - {g*b}xy` completely (Expression #{k}), checking by re-expanding.",
+            f"Factorise `{g*a}x^2 - {g*b}xy` completely, checking by re-expanding.",
             marks=marks,
         )
         return qd, f"`{g}x({a}x - {b}y)`", f"Common factor of `{g*a}x^2` and `{g*b}xy` is `{g}x` \u2192 `{g}x({a}x - {b}y)`."
@@ -320,7 +336,7 @@ def _ch04_item(k, marks=None):
         m, n, p_e = (k % 4) + 3, ((k * 2) % 4) + 2, (k % 3) + 1
         coef = (c1 * c2) // 2
         qd = q(
-            f"Simplify `({c1}x^{m} \u00d7 {c2}x^{n}) / (2x^{p_e})` (Index Algebra #{k}).",
+            f"Simplify `({c1}x^{m} \u00d7 {c2}x^{n}) / (2x^{p_e})`.",
             table_data=(["Numerator", "Denominator", "Simplified `ax^k`"], [[f"{c1}x^{m} \u00b7 {c2}x^{n}", f"2x^{p_e}", "?"]]),
             marks=marks,
         )
@@ -331,7 +347,7 @@ def _ch04_item(k, marks=None):
         m, n = (k % 3) + 2, ((k * 2) % 3) + 1
         pw = 2 if k % 2 == 0 else 3
         qd = q(
-            f"Expand `({a}x^{m}y^{n})^{pw}` (Monomial #{k}) completely.",
+            f"Expand `({a}x^{m}y^{n})^{pw}` completely.",
             marks=marks,
         )
         return qd, f"`{a**pw}x^{{{m*pw}}}y^{{{n*pw}}}`", f"Raise numerical coefficient `{a}^{pw} = {a**pw}` and multiply each variable exponent by `{pw}`."
@@ -342,7 +358,7 @@ def _ch04_item(k, marks=None):
         cx = a * b - d * e
         cc = a * c + d * f
         qd = q(
-            f"Expand and simplify `{a}({b}x + {c}) - {d}(x - {f})` (Subtraction #{k}), watching the double-negative term.",
+            f"Expand and simplify `{a}({b}x + {c}) - {d}(x - {f})`, watching the double-negative term.",
             marks=marks,
         )
         return qd, f"`{cx}x + {cc}`", f"`{a*b}x + {a*c} - {d}x + {d*f} = {cx}x + {cc}`."
@@ -355,7 +371,7 @@ def _ch04_item(k, marks=None):
         cc = m1 * ((k % 4) + 1) - m2 * 1
         a_const = (k % 4) + 1
         qd = q(
-            f"Combine `(x + {a_const})/{d1} + (x - 1)/{d2}` into a single simplified fraction over `{lcd}` (Fraction #{k}).",
+            f"Combine `(x + {a_const})/{d1} + (x - 1)/{d2}` into a single simplified fraction over `{lcd}`.",
             marks=marks,
         )
         ans_num = f"{cx}x {'+' if cc >= 0 else '-'} {abs(cc)}" if cc != 0 else f"{cx}x"
@@ -365,7 +381,7 @@ def _ch04_item(k, marks=None):
         g = (k % 5) + 2
         a = (k % 4) + 2
         qd = q(
-            f"Factorise the numerator to simplify `({g*a}x + {g}) / {g}` (Item #{k}), explaining why cancelling only one summand would fail.",
+            f"Factorise the numerator to simplify `({g*a}x + {g}) / {g}`, explaining why cancelling only one summand would fail.",
             diag_fn=D.area_brackets, diag_h=54,
             diag_kwargs={"top_terms": (f"{a}x", "+ 1"), "side_terms": (f"{g}",), "cells": ((f"{g*a}x", f"+{g}"),)},
             marks=marks,
@@ -375,7 +391,7 @@ def _ch04_item(k, marks=None):
     a = (k % 4) + 2
     b = (k % 5) + 3
     qd = q(
-        f"A rectangle has width `{a} cm` and length `(2x + {b}) cm` (Frame #{k}). Write expanded expressions for its area and its perimeter.",
+        f"A rectangle has width `{a} cm` and length `(2x + {b}) cm`. Write expanded expressions for its area and its perimeter.",
         marks=marks,
     )
     return qd, f"Area `= {2*a}x + {a*b}`; Perimeter `= 4x + {2*(a+b)}`", f"`A = {a}(2x+{b}) = {2*a}x + {a*b}`; `P = 2({a} + 2x + {b}) = 4x + {2*(a+b)}`."
@@ -383,6 +399,7 @@ def _ch04_item(k, marks=None):
 
 def _ch05_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1):
         # Unknowns on both sides
         x_sol = ((k % 9) + 2) * (-1 if k % 3 == 0 else 1)
@@ -393,7 +410,7 @@ def _ch05_item(k, marks=None):
         b_s = f"+ {b}" if b >= 0 else f"- {abs(b)}"
         d_s = f"+ {d}" if d >= 0 else f"- {abs(d)}"
         qd = q(
-            f"Solve `{a}x {b_s} = {c}x {d_s}` (Balance #{k}) with unknowns on both sides, and verify your root.",
+            f"Solve `{a}x {b_s} = {c}x {d_s}` with unknowns on both sides, and verify your root.",
             diag_fn=D.balance_scale, diag_h=60,
             diag_kwargs={"left_lbl": f"{a}x {b_s}", "right_lbl": f"{c}x {d_s}"},
             marks=marks,
@@ -408,7 +425,7 @@ def _ch05_item(k, marks=None):
         strict = (k % 2 == 0)
         op = "<" if strict else "\u2264"
         qd = q(
-            f"Solve the linear inequality `{a}x + {b} {op} {rhs}` (Inequality #{k}), represent the solution ray on the number line, and state the largest integer satisfying it.",
+            f"Solve the linear inequality `{a}x + {b} {op} {rhs}`, represent the solution ray on the number line, and state the largest integer satisfying it.",
             diag_fn=D.number_line, diag_h=56,
             diag_kwargs={"vmin": -4, "vmax": 6, "step": 2, "marks": (), "ray": (bound, "left", not strict)},
             marks=marks,
@@ -422,7 +439,7 @@ def _ch05_item(k, marks=None):
         b = 20 + (k % 9)
         rhs = b + a * sol
         qd = q(
-            f"Solve `{b} - {abs(a)}x \u2265 {rhs}` (Signed Inequality #{k}), explaining why dividing by `{a}` reverses the inequality direction.",
+            f"Solve `{b} - {abs(a)}x \u2265 {rhs}`, explaining why dividing by `{a}` reverses the inequality direction.",
             marks=marks,
         )
         return qd, f"`x \u2264 {sol}`", f"`-{abs(a)}x \u2265 {rhs - b}`; dividing both sides by negative `{a}` reverses order \u2192 `x \u2264 {sol}`."
@@ -438,7 +455,7 @@ def _ch05_item(k, marks=None):
         f_eq, subj, ans_f, steps_s = formulas[k % len(formulas)]
         val_test = (k % 7) + 3
         qd = q(
-            f"Rearrange the formula `{f_eq}` (Formula Card #{k}, parameter `{val_test}`) to make `{subj}` the subject.",
+            f"Rearrange the formula `{f_eq}` (parameter `{val_test}`) to make `{subj}` the subject.",
             table_data=(["Original Formula", "Target Subject", "Rearranged Formula"], [[f"`{f_eq}`", f"`{subj}`", "?"]]),
             marks=marks,
         )
@@ -453,7 +470,7 @@ def _ch05_item(k, marks=None):
         a = (2 * b - x_s) // 3
         a_s = f"+ {a}" if a >= 0 else f"- {abs(a)}"
         qd = q(
-            f"Clear denominators by multiplying by `6` to solve `(x {a_s})/2 = (x + {b})/3` (Equation #{k}).",
+            f"Clear denominators by multiplying by `6` to solve `(x {a_s})/2 = (x + {b})/3`.",
             marks=marks,
         )
         return qd, f"`x = {x_s}`", f"`3(x {a_s}) = 2(x + {b}) \u21d2 3x + {3*a} = 2x + {2*b} \u21d2 x = {x_s}`."
@@ -463,7 +480,7 @@ def _ch05_item(k, marks=None):
         hi_x = (k % 4) + 2
         c_v = (k % 4) + 1
         qd = q(
-            f"Solve the double inequality `{2*lo_x + c_v} < 2x + {c_v} \u2264 {2*hi_x + c_v}` (Range #{k}) and list all integer solutions.",
+            f"Solve the double inequality `{2*lo_x + c_v} < 2x + {c_v} \u2264 {2*hi_x + c_v}` and list all integer solutions.",
             marks=marks,
         )
         ints = list(range(lo_x + 1, hi_x + 1))
@@ -471,7 +488,7 @@ def _ch05_item(k, marks=None):
     # Word equation with brackets on both sides
     x_s = (k % 7) + 5
     qd = q(
-        f"`4` identical packs of `(x - 2)` pens hold the same total as `2` packs of `(x + {x_s - 4})` pens (Supply #{k}). Solve `4(x - 2) = 2(x + {x_s - 4})` for `x`.",
+        f"`4` identical packs of `(x - 2)` pens hold the same total as `2` packs of `(x + {x_s - 4})` pens. Solve `4(x - 2) = 2(x + {x_s - 4})` for `x`.",
         marks=marks,
     )
     return qd, f"`x = {x_s}`", f"`4x - 8 = 2x + {2*(x_s-4)} \u21d2 2x = {2*x_s} \u21d2 x = {x_s}`."
@@ -479,17 +496,18 @@ def _ch05_item(k, marks=None):
 
 def _ch06_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1, 2):
         m = [-2, -1, 1, 2, 3][k % 5]
         c_v = ((k * 2) % 7) - 3
         lbl = f"y = {m}x {'+' if c_v >= 0 else '-'} {abs(c_v)}" if c_v != 0 else f"y = {m}x"
         qd = q(
-            f"For Straight Line #{k} shown below, state its gradient `m`, its `y`-intercept `(0, c)`, its equation in the form `y = mx + c`, and decide whether `(4, {4*m + c_v})` lies on the line.",
+            f"For the straight line through `(0, {c_v})` and `(1, {m + c_v})` shown below, state its gradient `m`, its equation in the form `y = mx + c`, and verify that `({3 + k % 7}, {(3 + k % 7)*m + c_v})` lies on the line.",
             diag_fn=D.linear_graph, diag_h=68,
             diag_kwargs={"xlim": (-4, 4), "ylim": (-6, 6), "lines": ((m, c_v, lbl),), "points": [(0, c_v, f"(0,{c_v})"), (1, m + c_v, "")]},
             marks=marks,
         )
-        return qd, f"`m = {m}`, `(0, {c_v})`, `{lbl}`, Yes", f"Gradient `m = {m}`, intercept `c = {c_v}` \u2192 `{lbl}`; at `x=4`, `y = {4*m+c_v}` (Yes)."
+        return qd, f"`m = {m}`, `(0, {c_v})`, `{lbl}`, Yes", f"Gradient `m = {m}`, intercept `c = {c_v}` \u2192 `{lbl}`; substituting confirms the point lies on the line."
     if v in (3, 4):
         x1, y1 = -((k % 3) + 1), (k % 4) - 2
         m = ((k % 4) + 1) * (-1 if k % 2 else 1)
@@ -497,7 +515,7 @@ def _ch06_item(k, marks=None):
         x2, y2 = x1 + dx, y1 + m * dx
         c_v = y1 - m * x1
         qd = q(
-            f"Calculate the gradient `m = (y_2 - y_1)/(x_2 - x_1)` of the line through `A({x1}, {y1})` and `B({x2}, {y2})` (Pair #{k}), and write its equation `y = mx + c`.",
+            f"Calculate the gradient `m = (y_2 - y_1)/(x_2 - x_1)` of the line through `A({x1}, {y1})` and `B({x2}, {y2})`, and write its equation `y = mx + c`.",
             table_data=(["Point", "`x`", "`y`"], [["`A`", str(x1), str(y1)], ["`B`", str(x2), str(y2)]]),
             marks=marks,
         )
@@ -510,7 +528,7 @@ def _ch06_item(k, marks=None):
         px, py = (k % 4) + 1, (k % 7) - 2
         c_new = py - m * px
         qd = q(
-            f"Find the equation of the line **parallel** to `y = {m}x + {c0}` that passes through `({px}, {py})` (Line #{k}).",
+            f"Find the equation of the line **parallel** to `y = {m}x + {c0}` that passes through `({px}, {py})`.",
             marks=marks,
         )
         eq = f"y = {m}x {'+' if c_new >= 0 else '-'} {abs(c_new)}" if c_new != 0 else f"y = {m}x"
@@ -522,7 +540,7 @@ def _ch06_item(k, marks=None):
         C = a * b * ((k % 3) + 1)
         xi, yi = C // a, C // b
         qd = q(
-            f"Find both axis intercepts (`x`-intercept and `y`-intercept) and the gradient of `{a}x + {b}y = {C}` (Implicit Line #{k}).",
+            f"Find both axis intercepts (`x`-intercept and `y`-intercept) and the gradient of `{a}x + {b}y = {C}`.",
             marks=marks,
         )
         m_f = -Fraction(a, b)
@@ -532,7 +550,7 @@ def _ch06_item(k, marks=None):
         xv = (k % 7) - 3
         yv = ((k * 2) % 7) - 2
         qd = q(
-            f"State the equations and gradients of the horizontal line and the vertical line intersecting at `P({xv}, {yv})` (Crosshair #{k}).",
+            f"State the equations and gradients of the horizontal line and the vertical line intersecting at `P({xv}, {yv})`.",
             marks=marks,
         )
         return qd, f"Horizontal `y = {yv}` (`m = 0`); Vertical `x = {xv}` (`m` undefined)", f"`y = {yv}` has rise `0` (`m=0`); `x = {xv}` has run `0` (`\u00f70` undefined)."
@@ -542,7 +560,7 @@ def _ch06_item(k, marks=None):
     t_v = (k % 6) + 3
     tot = rate * t_v + c0
     qd = q(
-        f"Solar Repair Callout #{k} charges a fixed fee of `${c0}` plus `${rate}` per hour `t` (`C = {rate}t + {c0}`). Interpret the gradient and `C`-intercept in context, and find `t` when `C = ${tot}`.",
+        f"A solar technician callout service charges a fixed fee of `${c0}` plus `${rate}` per hour `t` (`C = {rate}t + {c0}`). Interpret the gradient and `C`-intercept in context, and find `t` when `C = ${tot}`.",
         diag_fn=D.func_machine, diag_h=52,
         diag_kwargs={"op1": f"\u00d7 {rate}", "op2": f"+ {c0}", "inp": "t", "out": f"{rate}t + {c0}"},
         marks=marks,
@@ -552,12 +570,13 @@ def _ch06_item(k, marks=None):
 
 def _ch07_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1, 2):
         # Three-figure compass bearings & back-bearings!
         brg = 25 + (k * 13) % 145  # 025 to 169
         back = brg + 180
         qd = q(
-            f"From Lighthouse `A`, Vessel `B` lies on a three-figure bearing of `{brg:03d}\u00b0` (Chart #{k}). Calculate the **back-bearing** of `A` from `B`, justifying via co-interior North lines.",
+            f"From Lighthouse `A`, Vessel `B` lies on a three-figure bearing of `{brg:03d}\u00b0`. Calculate the **back-bearing** of `A` from `B`, justifying via co-interior North lines.",
             diag_fn=D.angle_figure, diag_h=68,
             diag_kwargs={"mode": "bearing", "labels": (f"{brg:03d}\u00b0",)},
             marks=marks,
@@ -566,7 +585,7 @@ def _ch07_item(k, marks=None):
     if v in (3, 4):
         a = 42 + (k * 7) % 82
         qd = q(
-            f"Parallel beams `PQ \u2225 RS` are crossed by a brace at `{a}\u00b0` (Truss #{k}). Prove step-by-step the size of alternate angle `x` and co-interior angle `y`.",
+            f"Parallel beams `PQ \u2225 RS` are crossed by a brace at `{a}\u00b0`. Prove step-by-step the size of alternate angle `x` and co-interior angle `y`.",
             diag_fn=D.angle_figure, diag_h=64,
             diag_kwargs={"mode": "parallel", "labels": (f"{a}\u00b0", "x")},
             marks=marks,
@@ -577,7 +596,7 @@ def _ch07_item(k, marks=None):
         ext = 360 // n
         intr = 180 - ext
         qd = q(
-            f"Regular Polygon #{k} has exterior angle `{ext}\u00b0`. Find the number of sides `n`, one interior angle, and the total interior angle sum.",
+            f"A regular polygon has exterior angle `{ext}\u00b0`. Find the number of sides `n`, one interior angle, and the total interior angle sum.",
             table_data=(["Exterior `\u03b8_e`", "Sides `n`", "Interior `\u03b8_i`", "Total Sum"], [[f"{ext}\u00b0", "?", "?", "?"]]),
             marks=marks,
         )
@@ -589,14 +608,14 @@ def _ch07_item(k, marks=None):
         s4 = 10 * x_v - 10
         last = 540 - s4
         qd = q(
-            f"The five interior angles of convex Pentagon #{k} are `2x\u00b0`, `3x\u00b0`, `(2x + 10)\u00b0`, `(3x - 20)\u00b0`, and `{last}\u00b0`. Solve for `x`.",
+            f"The five interior angles of a convex pentagon are `2x\u00b0`, `3x\u00b0`, `(2x + 10)\u00b0`, `(3x - 20)\u00b0`, and `{last}\u00b0`. Solve for `x`.",
             marks=marks,
         )
         return qd, f"`x = {x_v}`", f"Pentagon sum `= (5-2)\u00d7180\u00b0 = 540\u00b0`: `10x - 10 + {last} = 540 \u21d2 10x = {550 - last} \u21d2 x = {x_v}`."
     if v == 8:
         a1, a2 = 38 + (k * 3) % 45, 47 + (k * 5) % 45
         qd = q(
-            f"Use the Exterior Angle Theorem on Triangle #{k} with remote interior angles `{a1}\u00b0` and `{a2}\u00b0` to find the exterior angle `e`.",
+            f"Use the Exterior Angle Theorem on a triangle with remote interior angles `{a1}\u00b0` and `{a2}\u00b0` to find the exterior angle `e`.",
             diag_fn=D.angle_figure, diag_h=60,
             diag_kwargs={"mode": "ext_angle", "labels": (f"{a1}\u00b0", f"{a2}\u00b0", "e")},
             marks=marks,
@@ -605,7 +624,7 @@ def _ch07_item(k, marks=None):
     brg_b = 195 + (k * 11) % 150
     back_b = brg_b - 180
     qd = q(
-        f"Aircraft #{k} flies on bearing `{brg_b:03d}\u00b0` from Airport `P` to `Q`. State the three-figure return bearing from `Q` to `P`.",
+        f"A reconnaissance aircraft flies on bearing `{brg_b:03d}\u00b0` from Airport `P` to `Q`. State the three-figure return bearing from `Q` to `P`.",
         marks=marks,
     )
     return qd, f"`{back_b:03d}\u00b0`", f"Since `{brg_b}\u00b0 > 180\u00b0`, subtract `180\u00b0`: `{brg_b} - 180 = {back_b:03d}\u00b0`."
@@ -613,6 +632,7 @@ def _ch07_item(k, marks=None):
 
 def _ch08_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1, 2):
         r = (k % 11) + 3
         c_ex = 2 * r
@@ -620,7 +640,7 @@ def _ch08_item(k, marks=None):
         c_num = round(2 * math.pi * r, 2)
         a_num = round(math.pi * r * r, 2)
         qd = q(
-            f"Circle Disk #{k} has radius `r = {r} cm`. Calculate its circumference `C` and area `A` both in **exact `\u03c0` form** and rounded to `2` d.p.",
+            f"A circular disc has radius `r = {r} cm`. Calculate its circumference `C` and area `A` both in **exact `\u03c0` form** and rounded to `2` d.p.",
             diag_fn=D.mensuration_shape, diag_h=62,
             diag_kwargs={"kind": "circle", "dims": (f"r = {r} cm",)},
             marks=marks,
@@ -632,7 +652,7 @@ def _ch08_item(k, marks=None):
         h = 5 + (k % 7)
         area = Fraction((a + b) * h, 2)
         qd = q(
-            f"Trapezium Canal-Section #{k} has parallel sides `a = {a} m`, `b = {b} m`, and perpendicular depth `h = {h} m`. Calculate its cross-sectional area.",
+            f"A trapezium canal cross-section has parallel sides `a = {a} m`, `b = {b} m`, and perpendicular depth `h = {h} m`. Calculate its cross-sectional area.",
             diag_fn=D.mensuration_shape, diag_h=62,
             diag_kwargs={"kind": "trapezium", "dims": (f"{a} m", f"{b} m", f"{h} m")},
             marks=marks,
@@ -644,7 +664,7 @@ def _ch08_item(k, marks=None):
         perim = round(math.pi * r + 2 * r, 2)
         area = round(0.5 * math.pi * r * r, 2)
         qd = q(
-            f"A semicircular window (#{k}) has radius `r = {r} cm` (diameter `{2*r} cm`). Calculate its **total perimeter** (including straight base!) and area to `2` d.p.",
+            f"A semicircular arch window has radius `r = {r} cm` (diameter `{2*r} cm`). Calculate its **total perimeter** (including straight base!) and area to `2` d.p.",
             marks=marks,
         )
         return qd, f"`P = {r}\u03c0 + {2*r} \u2248 {perim:.2f} cm`, `A \u2248 {area:.2f} cm^2`", f"Arc `= \u03c0r = {r}\u03c0` plus straight diameter `{2*r}` \u2192 `{perim:.2f} cm`; `A = (1/2)\u03c0r^2 \u2248 {area:.2f} cm^2`."
@@ -654,7 +674,7 @@ def _ch08_item(k, marks=None):
         d2 = 6 + 2 * ((k * 3) % 8)
         area = (d1 * d2) // 2
         qd = q(
-            f"Kite Sail #{k} has perpendicular diagonals `d_1 = {d1} cm` and `d_2 = {d2} cm`. Calculate its area using `A = (1/2) d_1 d_2`.",
+            f"A kite sail has perpendicular diagonals `d_1 = {d1} cm` and `d_2 = {d2} cm`. Calculate its area using `A = (1/2) d_1 d_2`.",
             table_data=(["Diagonal `d_1`", "Diagonal `d_2`", "Kite Area"], [[f"{d1} cm", f"{d2} cm", "?"]]),
             marks=marks,
         )
@@ -666,7 +686,7 @@ def _ch08_item(k, marks=None):
         diff_sq = R_out ** 2 - r_in ** 2
         num_a = round(math.pi * diff_sq, 2)
         qd = q(
-            f"A circular walkway (#{k}) surrounds a pond of inner radius `{r_in} m` with outer radius `{R_out} m`. Find the shaded ring area in exact `\u03c0` form and to `2` d.p.",
+            f"A circular stone walkway surrounds a pond of inner radius `{r_in} m` with outer radius `{R_out} m`. Find the shaded ring area in exact `\u03c0` form and to `2` d.p.",
             diag_fn=D.mensuration_shape, diag_h=60,
             diag_kwargs={"kind": "circle", "dims": (f"R={R_out}, r={r_in}",)},
             marks=marks,
@@ -675,7 +695,7 @@ def _ch08_item(k, marks=None):
     # Reverse circle: find radius from exact area or circumference
     r = (k % 12) + 4
     qd = q(
-        f"Circular Solar Dish #{k} has exact area `{r*r}\u03c0 m^2`. Find its radius `r` and exact circumference `C`.",
+        f"A circular solar collector dish has exact area `{r*r}\u03c0 m^2`. Find its radius `r` and exact circumference `C`.",
         marks=marks,
     )
     return qd, f"`r = {r} m`, `C = {2*r}\u03c0 m`", f"`\u03c0r^2 = {r*r}\u03c0 \u21d2 r = {r} m`; `C = 2\u03c0({r}) = {2*r}\u03c0 m`."
@@ -683,6 +703,7 @@ def _ch08_item(k, marks=None):
 
 def _ch09_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1, 2):
         r = (k % 7) + 3
         h = ((k * 2) % 9) + 5
@@ -691,7 +712,7 @@ def _ch09_item(k, marks=None):
         vol_n = round(math.pi * vol_ex, 2)
         tsa_n = round(math.pi * tsa_ex, 2)
         qd = q(
-            f"Closed Cylinder Silo #{k} has radius `r = {r} cm` and height `h = {h} cm`. Calculate its volume `V = \u03c0r^2h` and total surface area `TSA = 2\u03c0r^2 + 2\u03c0rh` in exact `\u03c0` form and to `1` d.p.",
+            f"A closed cylindrical grain silo has radius `r = {r} cm` and height `h = {h} cm`. Calculate its volume `V = \u03c0r^2h` and total surface area `TSA = 2\u03c0r^2 + 2\u03c0rh` in exact `\u03c0` form and to `1` d.p.",
             diag_fn=D.mensuration_shape, diag_h=66,
             diag_kwargs={"kind": "cylinder", "dims": (f"r = {r} cm", f"h = {h} cm")},
             marks=marks,
@@ -705,7 +726,7 @@ def _ch09_item(k, marks=None):
         cross = ((a + b) * ht) // 2
         vol = cross * ln
         qd = q(
-            f"Drainage Trough #{k} is a trapezoidal prism (`a = {a} cm`, `b = {b} cm`, depth `h = {ht} cm`) of length `{ln} cm`. Calculate its volume.",
+            f"A concrete drainage trough is a trapezoidal prism (`a = {a} cm`, `b = {b} cm`, depth `h = {ht} cm`) of length `{ln} cm`. Calculate its volume.",
             diag_fn=D.mensuration_shape, diag_h=60,
             diag_kwargs={"kind": "trapezium", "dims": (f"{b} cm", f"{a} cm", f"{ht} cm")},
             marks=marks,
@@ -721,7 +742,7 @@ def _ch09_item(k, marks=None):
         ]
         pname, V, E, F = polys[k % len(polys)]
         qd = q(
-            f"Convex Polyhedron #{k} (a **{pname}**, scale `{k%7+2}`) has `V = {V}` vertices and `F = {F}` faces. Use Euler's theorem `V - E + F = 2` to determine its number of edges `E`.",
+            f"A convex polyhedron (a **{pname}**, scale `{k%7+2}`) has `V = {V}` vertices and `F = {F}` faces. Use Euler's theorem `V - E + F = 2` to determine its number of edges `E`.",
             table_data=(["Polyhedron", "Vertices `V`", "Faces `F`", "Edges `E`"], [[pname.title(), str(V), str(F), "?"]]),
             marks=marks,
         )
@@ -730,7 +751,7 @@ def _ch09_item(k, marks=None):
         # Plan & front/side elevation areas of a cuboid block
         l, w, h = 6 + (k % 5), 4 + (k % 4), 3 + (k % 4)
         qd = q(
-            f"Block #{k} is a `{l} cm \u00d7 {w} cm \u00d7 {h} cm` cuboid (`length \u00d7 width \u00d7 height`). State the rectangular dimensions of its **Plan view** (from above), **Front elevation**, and **Side elevation**.",
+            f"A machined block is a `{l} cm \u00d7 {w} cm \u00d7 {h} cm` cuboid (`length \u00d7 width \u00d7 height`). State the rectangular dimensions of its **Plan view** (from above), **Front elevation**, and **Side elevation**.",
             diag_fn=D.mensuration_shape, diag_h=60,
             diag_kwargs={"kind": "net_cuboid", "dims": (f"{l}", f"{w}", f"{h}")},
             marks=marks,
@@ -741,7 +762,7 @@ def _ch09_item(k, marks=None):
     ln = 10 + 2 * (k % 6)
     vol_ex = Fraction(r * r * ln, 2)
     qd = q(
-        f"Half-Cylinder Polytunnel #{k} has semicircular cross-section of radius `r = {r} m` and length `{ln} m`. Find its internal air volume in exact `\u03c0` form and to `1` d.p.",
+        f"A half-cylinder greenhouse polytunnel has semicircular cross-section of radius `r = {r} m` and length `{ln} m`. Find its internal air volume in exact `\u03c0` form and to `1` d.p.",
         marks=marks,
     )
     return qd, f"`{_fmt_frac(vol_ex)}\u03c0 \u2248 {float(vol_ex)*math.pi:.1f} m^3`", f"`V = (1/2)\u03c0({r}^2)({ln}) = {_fmt_frac(vol_ex)}\u03c0 \u2248 {float(vol_ex)*math.pi:.1f} m^3`."
@@ -749,68 +770,70 @@ def _ch09_item(k, marks=None):
 
 def _ch10_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1):
         # Translation by column vector (dx, dy)
-        ax, ay = -3, 1
-        dx, dy = (k % 4) + 2, -((k % 3) + 1)
+        ax, ay = -4 + (k % 5), -1 + ((k // 5) % 4)
+        dx, dy = ((k // 20) % 5) + 1, -(((k // 7) % 4) + 1)
         poly1 = [(ax, ay), (ax + 2, ay), (ax + 1, ay + 2)]
         poly2 = [(x + dx, y + dy) for x, y in poly1]
         qd = q(
-            f"Translate `\u25b3ABC` with `A({ax}, {ay})` by column vector `({dx}, {dy})` (Grid #{k}). State the image coordinates `A'` and the vector that maps `A'B'C'` back onto `ABC`.",
+            f"Translate `\u25b3ABC` with `A({ax}, {ay})` by column vector `({dx}, {dy})`. State the image coordinates `A'` and the vector that maps `A'B'C'` back onto `ABC`.",
             diag_fn=D.coord_grid, diag_h=70,
-            diag_kwargs={"xlim": (-5, 5), "ylim": (-4, 4), "polygon_pts": poly1, "poly2_pts": poly2},
+            diag_kwargs={"xlim": (-6, 7), "ylim": (-6, 6), "polygon_pts": poly1, "poly2_pts": poly2},
             marks=marks,
         )
         return qd, f"`A'({ax+dx}, {ay+dy})`; inverse `({-dx}, {-dy})`", f"`({ax}+{dx}, {ay}+({dy})) = ({ax+dx}, {ay+dy})`; inverse vector negates both components."
     if v in (2, 3):
         # Reflection in y = x, y = -x, x = a, y = b
-        px, py = (k % 5) + 1, -((k % 4) + 2)
+        px, py = (k % 9) + 1, -(((k // 9) % 7) + 1)
         modes = [
-            ("line `y = x`", (py, px), "Swap `(x, y) \u2192 (y, x)`"),
-            ("line `y = -x`", (-py, -px), "`(x, y) \u2192 (-y, -x)`"),
-            ("vertical line `x = 1`", (2 - px, py), "`x' = 2(1) - x`, `y` unchanged"),
-            ("horizontal line `y = -1`", (px, -2 - py), "`y' = 2(-1) - y`, `x` unchanged"),
+            ("line `y = x`", (py, px), "Swap `(x, y) \u2192 (y, x)`", "yx"),
+            ("line `y = -x`", (-py, -px), "`(x, y) \u2192 (-y, -x)`", None),
+            ("vertical line `x = 1`", (2 - px, py), "`x' = 2(1) - x`, `y` unchanged", None),
+            ("horizontal line `y = -1`", (px, -2 - py), "`y' = 2(-1) - y`, `x` unchanged", None),
         ]
-        m_lbl, img, rule_s = modes[k % 4]
+        m_lbl, img, rule_s, m_ax = modes[(k // 3) % 4]
+        lim = max(6, abs(px) + 1, abs(py) + 1, abs(img[0]) + 1, abs(img[1]) + 1)
         qd = q(
-            f"Find the image of point `P({px}, {py})` after reflection across the **{m_lbl}** (Mirror #{k}).",
+            f"Find the image of point `P({px}, {py})` after reflection across the **{m_lbl}**.",
             diag_fn=D.coord_grid, diag_h=66,
-            diag_kwargs={"xlim": (-6, 6), "ylim": (-6, 6), "points": [(px, py, "P"), (img[0], img[1], "P'")], "mirror_axis": "yx" if k % 4 == 0 else "y"},
+            diag_kwargs={"xlim": (-lim, lim), "ylim": (-lim, lim), "points": [(px, py, "P"), (img[0], img[1], "P'")], "mirror_axis": m_ax},
             marks=marks,
         )
         return qd, f"`P'{img}`", f"{rule_s} \u2192 `P'{img}`."
     if v in (4, 5):
         # Rotation about (0,0): 90 cw, 90 acw, 180
-        px, py = (k % 5) + 2, (k % 4) + 1
+        px, py = (k % 9) + 1, ((k // 9) % 8) + 1
         rots = [
             ("`90\u00b0` clockwise about `(0, 0)`", (py, -px), "`(x, y) \u2192 (y, -x)`"),
             ("`90\u00b0` anticlockwise about `(0, 0)`", (-py, px), "`(x, y) \u2192 (-y, x)`"),
             ("`180\u00b0` about `(0, 0)`", (-px, -py), "`(x, y) \u2192 (-x, -y)`"),
         ]
-        r_lbl, img, rule_s = rots[k % 3]
+        r_lbl, img, rule_s = rots[(k // 3) % 3]
         qd = q(
-            f"Rotate vertex `Q({px}, {py})` by {r_lbl} (Rotation #{k}) and state `Q'`.",
+            f"Rotate vertex `Q({px}, {py})` by {r_lbl} and state `Q'`.",
             table_data=(["Original `Q`", "Rotation", "Image `Q'`"], [[f"({px}, {py})", r_lbl, "?"]]),
             marks=marks,
         )
         return qd, f"`Q'{img}`", f"Under {r_lbl}: {rule_s} \u2192 `Q'{img}`."
     if v in (6, 7):
         # Positive scale-factor enlargement from centre C
-        sf = [2, 3][k % 2]
-        cx, cy = 1, 1
-        px, py = cx + (k % 3) + 1, cy + ((k * 2) % 3) + 1
+        sf = [2, 3, 4][k % 3]
+        cx, cy = (k // 3) % 3, (k // 9) % 3
+        px, py = cx + ((k // 5) % 5) + 1, cy + ((k // 11) % 5) + 1
         ix, iy = cx + sf * (px - cx), cy + sf * (py - cy)
-        orig_area = (k % 5) + 3
+        orig_area = (k % 9) + 3
         img_area = orig_area * (sf ** 2)
         qd = q(
-            f"Shape #{k} (area `{orig_area} cm^2`) has vertex `A({px}, {py})` and is enlarged by scale factor `k = {sf}` about centre `C({cx}, {cy})`. Find image vertex `A'` and the area of the enlarged image.",
+            f"A polygon (area `{orig_area} cm^2`) has vertex `A({px}, {py})` and is enlarged by scale factor `k = {sf}` about centre `C({cx}, {cy})`. Find image vertex `A'` and the area of the enlarged image.",
             marks=marks,
         )
-        return qd, f"`A'({ix}, {iy})`; Image area `= {img_area} cm^2`", f"Ray vector `({px-cx}, {py-cy}) \u00d7 {sf} = ({sf*(px-cx)}, {sf*(py-cy)})` from `C(1,1)` \u2192 `({ix},{iy})`; area scales by `k^2 = {sf**2} \u2192 {img_area} cm^2`."
+        return qd, f"`A'({ix}, {iy})`; Image area `= {img_area} cm^2`", f"Ray vector `({px-cx}, {py-cy}) \u00d7 {sf} = ({sf*(px-cx)}, {sf*(py-cy)})` from `C({cx},{cy})` \u2192 `({ix},{iy})`; area scales by `k^2 = {sf**2} \u2192 {img_area} cm^2`."
     # Combined / congruence vs similarity invariance
-    px, py = -((k % 4) + 1), (k % 5) + 2
+    px, py = -((k % 9) + 1), ((k // 9) % 9) + 2
     qd = q(
-        f"Point `R({px}, {py})` (Set #{k}) is reflected in the `x`-axis and then reflected in the `y`-axis. Find final image `R''` and describe the **single** transformation equivalent to both reflections.",
+        f"Point `R({px}, {py})` is reflected in the `x`-axis and then reflected in the `y`-axis. Find final image `R''` and describe the **single** transformation equivalent to both reflections.",
         marks=marks,
     )
     return qd, f"`R''({-px}, {-py})`; rotation `180\u00b0` about `(0, 0)`", f"`({px},{py}) \u2192 ({px},{-py}) \u2192 ({-px},{-py})`, which is `(x,y) \u2192 (-x,-y)` (`180\u00b0` rotation about origin)."
@@ -818,6 +841,7 @@ def _ch10_item(k, marks=None):
 
 def _ch11_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1, 2):
         mn = 10 + (k % 8)
         q1 = mn + 5 + (k % 4)
@@ -827,9 +851,9 @@ def _ch11_item(k, marks=None):
         iqr = q3 - q1
         rng = mx - mn
         qd = q(
-            f"From Box-and-Whisker Plot #{k} (`min = {mn}`, `Q_1 = {q1}`, `median = {med}`, `Q_3 = {q3}`, `max = {mx}`), determine the median, range, interquartile range (`IQR`), and percentage of data between `{q1}` and `{q3}`.",
+            f"From the box-and-whisker plot below (`min = {mn}`, `Q_1 = {q1}`, `median = {med}`, `Q_3 = {q3}`, `max = {mx}`), determine the median, range, interquartile range (`IQR`), and percentage of data between `{q1}` and `{q3}`.",
             diag_fn=D.box_plot, diag_h=62,
-            diag_kwargs={"stats": ((mn, q1, med, q3, mx, f"Set #{k}"),), "vmin": mn - 2, "vmax": mx + 2},
+            diag_kwargs={"stats": ((mn, q1, med, q3, mx, f"Dataset"),), "vmin": mn - 2, "vmax": mx + 2},
             marks=marks,
         )
         return qd, f"Median `= {med}`, Range `= {rng}`, `IQR = {iqr}`, `50%`", f"`Range = {mx}-{mn} = {rng}`; `IQR = Q_3 - Q_1 = {q3}-{q1} = {iqr}`; central box always spans the middle `50%`."
@@ -841,7 +865,7 @@ def _ch11_item(k, marks=None):
         sum_fm = 5 * f1 + 15 * f2 + 25 * f3 + 35 * f4
         est_m = Fraction(sum_fm, tot_f)
         qd = q(
-            f"Calculate the **estimated mean** and identify the **modal class** from Grouped Frequency Table #{k} using class midpoints.",
+            f"Calculate the **estimated mean** and identify the **modal class** from a grouped frequency table using class midpoints.",
             table_data=(["Time `t` (min)", "`0 \u2264 t < 10`", "`10 \u2264 t < 20`", "`20 \u2264 t < 30`", "`30 \u2264 t < 40`"], [["Frequency `f`", str(f1), str(f2), str(f3), str(f4)]]),
             marks=marks,
         )
@@ -853,7 +877,7 @@ def _ch11_item(k, marks=None):
         # n=11: Q1=3rd (arr[2]), med=6th (arr[5]), Q3=9th (arr[8])
         iqr = arr[8] - arr[2]
         qd = q(
-            f"Ordered Stem-and-Leaf Dataset #{k} has `11` scores: `{', '.join(map(str, arr))}`. Find `Q_1`, the median `Q_2`, `Q_3`, and `IQR`.",
+            f"Ordered stem-and-leaf dataset has `11` scores: `{', '.join(map(str, arr))}`. Find `Q_1`, the median `Q_2`, `Q_3`, and `IQR`.",
             marks=marks,
         )
         return qd, f"`Q_1 = {arr[2]}`, `Q_2 = {arr[5]}`, `Q_3 = {arr[8]}`, `IQR = {iqr}`", f"For `n = 11`: `Q_2` is 6th (`{arr[5]}`), `Q_1` is middle of lower 5 (`{arr[2]}`), `Q_3` is middle of upper 5 (`{arr[8]}`) \u2192 `IQR = {iqr}`."
@@ -862,7 +886,7 @@ def _ch11_item(k, marks=None):
         med_a, iqr_a = 62 + (k % 8), 10 + (k % 4)
         med_b, iqr_b = med_a + 6, iqr_a + 7
         qd = q(
-            f"Compare Class A (`median = {med_a}`, `IQR = {iqr_a}`) and Class B (`median = {med_b}`, `IQR = {iqr_b}`) in Study #{k} using one statement on **average performance** and one on **consistency**.",
+            f"Compare Class A (`median = {med_a}`, `IQR = {iqr_a}`) and Class B (`median = {med_b}`, `IQR = {iqr_b}`) in an environmental study using one statement on **average performance** and one on **consistency**.",
             diag_fn=D.box_plot, diag_h=66,
             diag_kwargs={"stats": ((40, med_a - iqr_a//2, med_a, med_a + iqr_a - iqr_a//2, 90, "A"), (38, med_b - iqr_b//2, med_b, med_b + iqr_b - iqr_b//2, 95, "B")), "vmin": 35, "vmax": 98},
             marks=marks,
@@ -871,7 +895,7 @@ def _ch11_item(k, marks=None):
     # Why grouped mean is only an estimate
     n_tot = 30 + 5 * (k % 6)
     qd = q(
-        f"In Grouped Survey #{k} of `{n_tot}` commuters, why is `\u03a3(f \u00d7 midpoint) / {n_tot}` called an **estimated** mean rather than the exact mean?",
+        f"In a grouped statistical survey of `{n_tot}` commuters, why is `\u03a3(f \u00d7 midpoint) / {n_tot}` called an **estimated** mean rather than the exact mean?",
         marks=marks,
     )
     return qd, "Raw individual values inside each interval are unknown (assumed at midpoint)", "Grouping loses exact data values; assuming every item equals its class midpoint yields an estimate."
@@ -879,6 +903,7 @@ def _ch11_item(k, marks=None):
 
 def _ch12_item(k, marks=None):
     v = k % 10
+    k = (k // 10) * 131 + v * 17 + 7
     if v in (0, 1, 2):
         # Two-stage tree diagram (independent spinners / replacement)
         r = (k % 4) + 2
@@ -889,7 +914,7 @@ def _ch12_item(k, marks=None):
         p_both_r = pr * pr
         p_diff = 2 * pr * pb
         qd = q(
-            f"Bag #{k} holds `{r}` Red and `{b}` Blue marbles. A marble is drawn, its colour recorded, and **replaced** before a second draw. Using Tree Diagram #{k}, find `P(RR)` and `P(one of each colour)`.",
+            f"An opaque bag holds `{r}` Red and `{b}` Blue marbles. A marble is drawn, its colour recorded, and **replaced** before a second draw. Using the probability tree diagram below, find `P(RR)` and `P(one of each colour)`.",
             diag_fn=D.tree_diagram, diag_h=72,
             diag_kwargs={"s1": (("R", _fmt_frac(pr)), ("B", _fmt_frac(pb))), "s2_top": (("R", _fmt_frac(pr)), ("B", _fmt_frac(pb))), "s2_bot": (("R", _fmt_frac(pr)), ("B", _fmt_frac(pb)))},
             marks=marks,
@@ -904,7 +929,7 @@ def _ch12_item(k, marks=None):
         fav = sum(1 for i in range(1, m1 + 1) for j in range(1, m2 + 1) if i + j >= target_sum)
         pr = Fraction(fav, tot)
         qd = q(
-            f"Fair Spinner X (`1..{m1}`) and Fair Spinner Y (`1..{m2}`) are spun together and their scores **added** (Grid #{k}, `{tot}` outcomes). Find `P(sum \u2265 {target_sum})`.",
+            f"Fair Spinner X (`1..{m1}`) and Fair Spinner Y (`1..{m2}`) are spun together and their scores **added** ( `{tot}` outcomes). Find `P(sum \u2265 {target_sum})`.",
             table_data=(["`+`", *[str(j) for j in range(1, m2 + 1)]], [[str(i), *[str(i + j) for j in range(1, m2 + 1)]] for i in range(1, min(4, m1) + 1)]),
             marks=marks,
         )
@@ -917,7 +942,7 @@ def _ch12_item(k, marks=None):
         neither = round((1 - p1) * (1 - p2), 4)
         at_least_1 = round(1 - neither, 4)
         qd = q(
-            f"Independent Solar Sensors `A` (`P(alert) = {p1}`) and `B` (`P(alert) = {p2}`) monitor Array #{k}. Find `P(both alert)` and `P(at least one alerts)`.",
+            f"Independent Solar Sensors `A` (`P(alert) = {p1}`) and `B` (`P(alert) = {p2}`) monitor a sensor array. Find `P(both alert)` and `P(at least one alerts)`.",
             diag_fn=D.tree_diagram, diag_h=68,
             diag_kwargs={"s1": (("A", f"{p1}"), ("A'", f"{1-p1:.1f}")), "s2_top": (("B", f"{p2}"), ("B'", f"{1-p2:.1f}")), "s2_bot": (("B", f"{p2}"), ("B'", f"{1-p2:.1f}"))},
             marks=marks,
@@ -929,7 +954,7 @@ def _ch12_item(k, marks=None):
         p_b = Fraction(2, [5, 7][(k + 1) % 2])
         p_or = p_a + p_b
         qd = q(
-            f"Mutually exclusive outcomes `X` and `Y` in Trial #{k} have `P(X) = {_fmt_frac(p_a)}` and `P(Y) = {_fmt_frac(p_b)}`. Find `P(X \u222a Y)` and `P(neither X nor Y)`.",
+            f"Mutually exclusive outcomes `X` and `Y` in a laboratory trial have `P(X) = {_fmt_frac(p_a)}` and `P(Y) = {_fmt_frac(p_b)}`. Find `P(X \u222a Y)` and `P(neither X nor Y)`.",
             marks=marks,
         )
         return qd, f"`P(X\u222aY) = {_fmt_frac(p_or)}`, `P(neither) = {_fmt_frac(1 - p_or)}`", f"Disjoint events add: `{_fmt_frac(p_a)} + {_fmt_frac(p_b)} = {_fmt_frac(p_or)}`; complement `= {_fmt_frac(1-p_or)}`."
@@ -937,7 +962,7 @@ def _ch12_item(k, marks=None):
     pct = [20, 30, 40, 60, 70, 80][k % 6]
     d_hi = (pct // 10) - 1
     qd = q(
-        f"In Simulation #{k}, a basketball player makes `{pct}%` of free throws. Assign digits `0\u20139` to simulate a `2`-shot trip and calculate the theoretical probability of making **both** shots.",
+        f"In a Monte Carlo sports simulation, a basketball player makes `{pct}%` of free throws. Assign digits `0\u20139` to simulate a `2`-shot trip and calculate the theoretical probability of making **both** shots.",
         marks=marks,
     )
     p_both = round((pct / 100) ** 2, 2)
@@ -1327,7 +1352,7 @@ def _make_crit_c(ch, gen_fn):
     ]
     out = []
     for i in range(8):
-        base_q, sa, fs = gen_fn(ch * 1000 + 700 + i)
+        base_q, sa, fs = unique_draw(gen_fn, ch * 1000 + 700 + i)
         nq = dict(base_q)
         nq["q"] = f"{prompts[i]} {base_q['q']}"
         out.append((nq, sa, f"[Criterion C communication & notation] {fs}"))
@@ -1337,14 +1362,26 @@ def _make_crit_c(ch, gen_fn):
 def _make_exam_qs(ch, gen_fn):
     out = []
     for i in range(9):
-        base_q, sa, fs = gen_fn(ch * 1000 + 800 + i, marks=(2 if i < 5 else 3))
-        nq = dict(base_q)
         if i in (0, 3, 6):
+            # Pick a visual item from this chapter so the eAssessment panel renders the exact matching diagram
+            base_q, sa, fs = None, None, None
+            for off in range(10):
+                cand_q, cand_sa, cand_fs = gen_fn(ch * 1000 + 800 + i * 10 + off, marks=(2 if i < 5 else 3))
+                if cand_q.get("diag_fn") is not None:
+                    base_q, sa, fs = unique_draw(gen_fn, ch * 1000 + 800 + i * 10 + off, marks=(2 if i < 5 else 3))
+                    if base_q.get("diag_fn") is not None:
+                        break
+            if base_q is None:
+                base_q, sa, fs = unique_draw(gen_fn, ch * 1000 + 800 + i, marks=(2 if i < 5 else 3))
+        else:
+            base_q, sa, fs = unique_draw(gen_fn, ch * 1000 + 800 + i, marks=(2 if i < 5 else 3))
+        nq = dict(base_q)
+        if i in (0, 3, 6) and base_q.get("diag_fn") is not None:
             nq["diag_fn"] = D.eassess_panel
             nq["diag_h"] = 72
             nq["diag_kwargs"] = {
                 "title": f"MYP 2 eASSESSMENT SIMULATOR  \u00b7  CH {ch}.{i+1}",
-                "left_fn": base_q.get("diag_fn") or D.linear_graph,
+                "left_fn": base_q["diag_fn"],
                 "left_kw": base_q.get("diag_kwargs") or {},
                 "notes": (f"MYP 2 Ch {ch} Interactive", "Show exact working", "Check units & form"),
             }
@@ -1353,17 +1390,50 @@ def _make_exam_qs(ch, gen_fn):
     return out
 
 
+_BOOK_SEEN_STEMS = set()
+
+
+def _norm_qstem(qd):
+    txt = qd["q"] if isinstance(qd, dict) else str(qd)
+    return " ".join(txt.strip().lower().split())
+
+
+def unique_draw(gen_fn, seed, marks=None):
+    want_vis = False
+    for step in range(600):
+        if step == 0:
+            s = seed
+        elif step < 45:
+            s = seed + step * 10
+        else:
+            s = seed + (step - 44) * 17
+        cand = gen_fn(s, marks=marks)
+        q0 = cand[0]
+        is_vis = isinstance(q0, dict) and ((q0.get("diag_fn") is not None) or (q0.get("table_data") is not None))
+        if step == 0:
+            want_vis = is_vis
+        elif step >= 45 and want_vis and not is_vis and step < 400:
+            continue
+        key = _norm_qstem(q0)
+        if key not in _BOOK_SEEN_STEMS:
+            _BOOK_SEEN_STEMS.add(key)
+            return cand
+    return gen_fn(seed, marks=marks)
+
+
 def build_chapter_qpack(ch, n_wes=6):
+    if ch == 1:
+        _BOOK_SEEN_STEMS.clear()
     gen = CH_GEN_MAP[ch]
     base = ch * 1000
-    warmup = [gen(base + 1 + i) for i in range(5)]
-    try_sets = [[gen(base + 20 + w * 10 + j) for j in range(4)] for w in range(n_wes)]
-    core = [gen(base + 100 + i) for i in range(25)]
-    developing = [gen(base + 200 + i) for i in range(20)]
-    challenge = [gen(base + 300 + i) for i in range(15)]
-    mixed = [gen(base + 400 + i) for i in range(20)]
-    applications = [gen(base + 500 + i) for i in range(10)]
-    crit_a = [gen(base + 600 + i) for i in range(10)]
+    warmup = [unique_draw(gen, base + 1 + i) for i in range(5)]
+    try_sets = [[unique_draw(gen, base + 20 + w * 10 + j) for j in range(4)] for w in range(n_wes)]
+    core = [unique_draw(gen, base + 100 + i) for i in range(25)]
+    developing = [unique_draw(gen, base + 200 + i) for i in range(20)]
+    challenge = [unique_draw(gen, base + 300 + i) for i in range(15)]
+    mixed = [unique_draw(gen, base + 400 + i) for i in range(20)]
+    applications = [unique_draw(gen, base + 500 + i) for i in range(10)]
+    crit_a = [unique_draw(gen, base + 600 + i) for i in range(10)]
     crit_b = _make_crit_b(ch)
     crit_c = _make_crit_c(ch, gen)
     crit_d = make_crit_d_new(1) if ch == 1 else _make_crit_d(ch)
@@ -1372,13 +1442,13 @@ def build_chapter_qpack(ch, n_wes=6):
     marks_pattern = [2, 2, 2, 3, 3, 2, 3, 3]
     unit_test = []
     for idx, mk in enumerate(marks_pattern):
-        qd, sa, fs = gen(base + 900 + idx, marks=mk)
+        qd, sa, fs = unique_draw(gen, base + 900 + idx, marks=mk)
         unit_test.append((qd, sa, f"[{mk} marks: M1 method + A1 accuracy] {fs}"))
 
     spiral = []
     for i in range(10):
         prev_ch = ((i % (ch - 1)) + 1) if ch > 1 else 1
-        sq, s_sa, s_fs = CH_GEN_MAP[prev_ch](prev_ch * 1000 + 950 + ch * 13 + i)
+        sq, s_sa, s_fs = unique_draw(CH_GEN_MAP[prev_ch], prev_ch * 1000 + 950 + ch * 13 + i)
         sq_copy = dict(sq)
         tag = f"[Spiral \u2190 MYP 2 Ch {prev_ch}]" if ch > 1 else "[Spiral \u2190 MYP 1 Prime Factors & Rationals]"
         sq_copy["q"] = f"**{tag}** {sq['q']}"

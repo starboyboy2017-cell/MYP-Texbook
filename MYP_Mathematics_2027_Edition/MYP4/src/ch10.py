@@ -11,13 +11,19 @@ SPEC = {
     "title": "Deductive Geometry, Similarity Scale Factors and Circle Theorems",
     "kicker": "GEOMETRY  \u00b7  STANDARD & [EXTENDED]  \u00b7  SIMILARITY, k\u00b2/k\u00b3 & CIRCLE THEOREMS",
     "key_concept": "Logic",
-    "related_concepts": "Space, Justification, Equivalence",
-    "global_context": "Identities and relationships",
-    "soi": "Signed enlargements (`k < 0`), deductive similarity chains, and `k^2 / k^3` scaling invariants link pinhole camera optics, right-triangle altitudes, and engineering prototypes.",
+    "related_concepts": "Space, Equivalence, Validity",
+    "global_context": "Personal and cultural expression",
+    "exploration": "artistry, craft, creation, beauty",
+    "soi": "Deductive logic proves valid similarity equivalence and cyclic invariants across space, explaining optical projection in camera obscuras and classical art.",
+    "factual": "How do signed enlargements (`k < 0`), altitude geometric-mean theorems, `k : k^2 : k^3` scaling, and circle chord/angle theorems work?",
+    "conceptual": "Why does drawing radii to form isosceles triangles logically prove the validity of the angle-at-the-centre and cyclic-quadrilateral theorems?",
+    "debatable": "Did Renaissance perspective craft and optical geometry transform visual art through mathematical logic more than any stylistic movement?",
+    "concept_link": "Formal deductive **logic** proves similarity **equivalence** and cyclic angle **validity** across two- and three-dimensional **space**.",
+    "gc_link": "Grounded in **Personal and cultural expression** (*artistry, craft, creation, beauty*), pinhole optics (`k < 0`), domes, and sculptural scale models rest on geometric proof.",
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (`[EXTENDED]` geometric-mean altitude proof) & Communication (two-column/paragraph rigour)",
     "intro": (
-        "Advancing from MYP 3 Chapter 8's foundational congruence and positive similarity, Chapter 10 introduces "
+        "Advancing from MYP 3 Chapter 9's foundational congruence and positive similarity, Chapter 10 introduces "
         "**fractional and negative scale-factor enlargements (`k < 0`, pinhole-camera inversion!)** about arbitrary "
         "centres, **multi-step deductive similarity proofs** (`Midsegment Theorem`, **`[EXTENDED]` Right-Triangle "
         "Altitude Geometric Mean `h^2 = pq`**), and **compound `k \u2194 k^2 \u2194 k^3` frustum & liquid-depth problems**."
@@ -28,7 +34,7 @@ SPEC = {
         "**`[EXTENDED]`** Prove `\u25b3ACD \u223c \u25b3CBD \u223c \u25b3ABC` for altitude `CD` onto hypotenuse `AB`, deriving `CD^2 = AD \u00b7 DB` and `AC^2 = AD \u00b7 AB`.",
         "Solve synthesis problems combining `k, k^2,` and `k^3` across nested trapezium strips, conical liquid depths, and frustums.",
     ],
-    "prior": "MYP 2 Chapter 10 (Positive enlargements) and MYP 3 Chapters 8 & 9 (`AA/SAS/SSS` similarity & Pythagoras)",
+    "prior": "MYP 2 Chapter 11 (Positive enlargements) and MYP 3 Chapters 9 & 10 (`AA/SAS/SSS` similarity & Pythagoras)",
     "warmup_diag": lambda c, x, y, w, h: D.angle_figure(c, x, y, w, h, mode="parallel", labels=("AD:AB = p:(p+q)", "Area p\u00b2:(p+q)\u00b2")),
     "warmup_diag_h": 60,
     "explore": {
@@ -57,7 +63,7 @@ SPEC = {
         {
             "num": "10.2",
             "title": "Midsegment Theorem & Multi-Step Deductive Proofs",
-            "Badge": "CRITERION A, C  \u2666  JUSTIFICATION  \u2666  DEDUCTION",
+            "Badge": "CRITERION A, C  \u2666  VALIDITY  \u2666  DEDUCTION",
             "paragraphs": [
                 "**Triangle Midsegment Theorem:** Joining the midpoints `D` of `AB` and `E` of `AC` gives `AD/AB = AE/AC = 1/2` with shared `\u2220A` (`SAS` similarity!), proving **`DE \u2225 BC`**, **`DE = (1/2)BC`**, and **`Area(\u25b3ADE) = (1/4)Area(\u25b3ABC)`** (so trapezium `DBCE` has **`3/4`** of `\u25b3ABC`'s area!).",
             ],
@@ -211,7 +217,7 @@ SPEC = {
     "reflections": [
         "Why does a conical rain gauge make light `1 mm` drizzle super easy to read at the narrow bottom tip?",
         "How did similarity (`b^2 = pc` + `a^2 = qc`) give a brand-new algebraic proof of Pythagoras' Theorem?!",
-        "Next in Chapter 9: taking right-angled trigonometry into **multi-triangle bearings and 3D planes**!",
+        "Next in Chapter 11: taking right-angled trigonometry into **multi-triangle bearings and 3D planes**!",
         "Notice how every camera lens (`including the human eye!`) forms an enlargement with `k < 0` on the retina!",
     ],
 }

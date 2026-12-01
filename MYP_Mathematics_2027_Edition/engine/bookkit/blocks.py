@@ -377,9 +377,19 @@ class WorkedExample(Flow):
                      6.4, spec.CREAM, 1.4)
         if self.title:
             ts = plain(self.title).upper()
-            if len(ts) > 54:
-                ts = ts[:52] + "\u2026"
-            typeset.draw(c, x + w - 10, top - 13.2, ts, "Inter-Semi", 6.1, spec.GOLD_PALE, 1.0, "right")
+            avail_ts = w - 148.0
+            ts_sz, ts_trk = 6.1, 1.0
+            for csz, ctrk in ((6.1, 1.0), (5.8, 0.55), (5.4, 0.25), (5.0, 0.1)):
+                if typeset.width(ts, "Inter-Semi", csz, ctrk) <= avail_ts:
+                    ts_sz, ts_trk = csz, ctrk
+                    break
+            else:
+                ts_sz, ts_trk = 5.0, 0.1
+                words = ts.split()
+                while len(words) > 3 and typeset.width(" ".join(words) + "\u2026", "Inter-Semi", ts_sz, ts_trk) > avail_ts:
+                    words.pop()
+                ts = " ".join(words) + "\u2026"
+            typeset.draw(c, x + w - 10, top - 13.2, ts, "Inter-Semi", ts_sz, spec.GOLD_PALE, ts_trk, "right")
 
         y = top - 27
         pw = w - 26
@@ -592,9 +602,12 @@ class PracticeTier(Flow):
         hdr_left = f"{self.tname} {self.ref}{cont}" if self.ref else f"{self.tname}{cont}"
         typeset.draw(c, x + 9, top - 11.4, hdr_left.upper(), "Inter-Bold", 6.4, self.tcol, 1.35)
         if self.tsub and not self.continued:
-            sub_u = self.tsub.upper()
-            if typeset.width(hdr_left.upper(), "Inter-Bold", 6.4, 1.35) + typeset.width(sub_u, "Inter-Semi", 5.8, 1.0) + 28 < w:
-                typeset.draw(c, x + w - 6, top - 11.2, sub_u, "Inter-Semi", 5.8, spec.INK_MUTE, 1.0, "right")
+            sub_u = plain(self.tsub).upper()
+            left_w = typeset.width(hdr_left.upper(), "Inter-Bold", 6.4, 1.35)
+            for s_sz, s_trk in ((5.8, 1.0), (5.4, 0.5), (5.0, 0.2)):
+                if left_w + typeset.width(sub_u, "Inter-Semi", s_sz, s_trk) + 24 < w:
+                    typeset.draw(c, x + w - 6, top - 11.2, sub_u, "Inter-Semi", s_sz, spec.INK_MUTE, s_trk, "right")
+                    break
 
         y = top - 22
         for idx, (it, (p, ph, ex, tbl_flow)) in enumerate(zip(self.items, self._measured)):
@@ -615,9 +628,12 @@ class PracticeTier(Flow):
                 c.setStrokeColor(spec.RULE_SOFT)
                 c.setLineWidth(0.45)
                 c.roundRect(dx, cy - dh - 4, w - 21, dh + 4, 3, stroke=1, fill=1)
-                c.restoreState()
+                pth = c.beginPath()
+                pth.rect(dx + 1, cy - dh - 3.5, w - 23, dh + 3)
+                c.clipPath(pth, stroke=0, fill=0)
                 it["diag_fn"](c, dx + (w - 21 - dw) / 2, cy - dh - 2, dw, dh,
                               *it.get("diag_args", ()), **it.get("diag_kwargs", {}))
+                c.restoreState()
                 cy -= dh + 7
             if tbl_flow is not None:
                 th_h = tbl_flow.wrap(w - 24)
@@ -652,11 +668,14 @@ class MispracticeCard(Flow):
         self.num = num
         self.title = title
         if isinstance(work, (list, tuple)):
-            self.work = "\n".join(f"**Line {i+1}:**  {ln}" for i, ln in enumerate(work))
+            if len(work) == 1:
+                self.work = f"**Student's Working:**  {work[0]}"
+            else:
+                self.work = "\n".join(f"**Line {i+1}:**  {ln}" for i, ln in enumerate(work))
         else:
-            self.work = work
+            self.work = f"**Student's Working:**  {work}"
         self.prompts = prompts or [
-            "Identify the exact line where the mathematical error occurs.",
+            "Identify the exact step where the mathematical error occurs.",
             "Explain clearly *why* that step is invalid.",
             "Write out a complete, correct solution.",
         ]
@@ -689,10 +708,19 @@ class MispracticeCard(Flow):
 
         icons.draw_icon(c, "challenge", x + 11, top - 9.5, 3.8, spec.CREAM)
         hdr = f"SPOT THE MISTAKE {self.num}  \u00b7  {plain(self.title).upper()}"
-        if len(hdr) > 74:
-            hdr = hdr[:72] + "\u2026"
-        trk = 1.2 if typeset.width(hdr, "Inter-Bold", 6.3, 1.2) <= (w - 30) else 0.4
-        typeset.draw(c, x + 21, top - 12.6, hdr, "Inter-Bold", 6.3, spec.CREAM, trk)
+        avail_hdr = w - 30.0
+        h_sz, h_trk = 6.3, 1.2
+        for csz, ctrk in ((6.3, 1.2), (6.1, 0.6), (5.7, 0.3), (5.3, 0.1)):
+            if typeset.width(hdr, "Inter-Bold", csz, ctrk) <= avail_hdr:
+                h_sz, h_trk = csz, ctrk
+                break
+        else:
+            h_sz, h_trk = 5.3, 0.1
+            words = hdr.split()
+            while len(words) > 4 and typeset.width(" ".join(words) + "\u2026", "Inter-Bold", h_sz, h_trk) > avail_hdr:
+                words.pop()
+            hdr = " ".join(words) + "\u2026"
+        typeset.draw(c, x + 21, top - 12.6, hdr, "Inter-Bold", h_sz, spec.CREAM, h_trk)
 
         y = top - 25
         pw = w - 24
@@ -741,9 +769,12 @@ class Diagram(Flow):
         c.setStrokeColor(spec.RULE_SOFT)
         c.setLineWidth(0.45)
         c.roundRect(x, top - self.height - 8, w, self.height + 8, 3.5, stroke=1, fill=1)
-        c.restoreState()
+        pth = c.beginPath()
+        pth.rect(x + 1, top - self.height - 7.5, w - 2, self.height + 7)
+        c.clipPath(pth, stroke=0, fill=0)
         ix = x + (w - self.iw) / 2.0
         self.fn(c, ix, top - self.height - 4, self.iw, self.height, *self.args, **self.kwargs)
+        c.restoreState()
         if self._cap or self.number:
             cy = top - self.height - 17
             if self.number:

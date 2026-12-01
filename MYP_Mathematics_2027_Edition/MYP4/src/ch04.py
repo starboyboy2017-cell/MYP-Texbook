@@ -13,11 +13,17 @@ SPEC = {
     "key_concept": "Form",
     "related_concepts": "Equivalence, Simplification, Systems",
     "global_context": "Scientific and technical innovation",
-    "soi": "Rational expressions obey the exact same factor-and-LCD structure as numerical fractions, provided excluded zero-denominator values are respected at every step.",
+    "exploration": "systems, models, methods; products, processes and solutions",
+    "soi": "Factoring rational algebraic forms achieves valid simplification and domain-aware equivalence across coupled physical and electrical systems.",
+    "factual": "How do non-monic factorisation, algebraic-fraction operations, subject transposition with repeated variables, and rational equations work?",
+    "conceptual": "Why must excluded zero-denominator values be tracked throughout simplification so rational equations never admit extraneous roots?",
+    "debatable": "Do computer algebra systems reduce the need for manual rational-expression fluency, or make structural insight into extraneous roots even more vital?",
+    "concept_link": "Factoring trinomials and LCD fractions transforms symbolic **form** via **simplification**, preserving **equivalence** across constrained algebraic **systems**.",
+    "gc_link": "Through **Scientific and technical innovation** (*systems, models, methods; products, processes and solutions*), parallel-resistor and thin-lens equations rely on rational algebra.",
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (factorise BEFORE cancelling!) & Self-management (checking extraneous roots)",
     "intro": (
-        "Extending MYP 2 Chapter 4's numerical-denominator fractions and MYP 3 Chapter 4's quadratic factorisation, "
+        "Extending MYP 2 Chapter 5's numerical-denominator fractions and MYP 3 Chapter 5's quadratic factorisation, "
         "Chapter 4 unlocks **full rational algebra**: simplifying quotients of quadratics, adding/subtracting/multiplying/"
         "dividing algebraic fractions with linear and **`[EXTENDED]` quadratic denominators**, **changing the subject "
         "when the target variable appears in TWO or more places**, and solving **`[EXTENDED]` rational equations** "
@@ -29,7 +35,7 @@ SPEC = {
         "Rearrange complex formulas where the desired subject appears **twice** (`y = (ax + b)/(cx + d)`, `1/f = 1/u + 1/v`).",
         "**`[EXTENDED]`** Solve rational equations leading to linear or quadratic equations, rejecting any **extraneous roots**.",
     ],
-    "prior": "MYP 2 Chapters 4 & 5 (Linear fractions & rearranging) and MYP 3 Chapter 4 (Factorising quadratics)",
+    "prior": "MYP 2 Chapters 5 & 6 (Linear fractions & rearranging) and MYP 3 Chapter 5 (Factorising quadratics)",
     "warmup_diag": lambda c, x, y, w, h: D.balance_scale(c, x, y, w, h, left_lbl="y(cx - d)", right_lbl="ax + b"),
     "warmup_diag_h": 58,
     "explore": {
@@ -128,7 +134,7 @@ SPEC = {
                 ("Rearrange to `2x^2 - 5x - 6 = 0`", "`\u0394 = (-5)^2 - 4(2)(-6) = 73 \u21d2 x = (5 \u00b1 \u221a73)/4`"),
             ],
             "answer": "`x = (5 \u00b1 \u221a73)/4` (`x \u2248 3.39` or `-0.89`, neither is `1` or `-2`)",
-            "check": "Catching non-factorisable `\u0394 = 73` seamlessly previews Chapter 4's Quadratic Formula!",
+            "check": "Catching non-factorisable `\u0394 = 73` seamlessly previews Chapter 6's Quadratic Formula!",
         },
         {
             "title": "Upstream–Downstream River Kayak Problem",
@@ -183,10 +189,10 @@ SPEC = {
         ("Harmonic combination", "Reciprocal-sum law `1/T = 1/t_1 + 1/t_2 \u21d4 T = t_1 t_2/(t_1 + t_2)`."),
     ],
     "reflections": [
-        "Why did `y = (ax + b)/(cx + d)` show up here as a formula rearrangement—and how will it reappear in Chapter 5 & MYP 5 as an **inverse function** `f^{-1}(x)`?!",
+        "Why did `y = (ax + b)/(cx + d)` show up here as a formula rearrangement—and how will it reappear in Chapter 7 & MYP 5 as an **inverse function** `f^{-1}(x)`?!",
         "Why does flying into a `100 km/h` headwind and back with a `100 km/h` tailwind always lose time?",
         "What did we do in Worked Example 4 when `2x^2 - 5x - 6 = 0` refused to factorise over `\u2124`?",
-        "Turn the page to Chapter 4 to derive **Completing the Square** and the **Quadratic Formula**!",
+        "Next in Chapter 5: coordinate geometry, simultaneous systems, and linear inequalities—followed by Completing the Square & the Quadratic Formula in Chapter 6!",
     ],
 }
 

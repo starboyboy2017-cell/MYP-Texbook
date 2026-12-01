@@ -10,10 +10,16 @@ SPEC = {
     "unit_title": "Right-Triangle Invariants Across Two & Three Dimensions",
     "title": "Pythagoras' Theorem in 2D and 3D",
     "kicker": "GEOMETRY  \u00b7  PYTHAGORAS a\u00b2+b\u00b2=c\u00b2, CONVERSE & 3D DIAGONALS",
-    "key_concept": "Relationships",
-    "related_concepts": "Space, Justification, Generalization",
+    "key_concept": "Logic",
+    "related_concepts": "Space, Generalization, Equivalence",
     "global_context": "Orientation in space and time",
-    "soi": "The Pythagorean area invariant `a^2 + b^2 = c^2` bridges orthogonal lengths across two and three dimensions, powering structural carpentry, 3D architecture, and navigation.",
+    "exploration": "evolution, constraints and adaptation",
+    "soi": "Logical area dissection generalizes Pythagoras' equivalence from flat triangles into three-dimensional space to overcome structural design constraints.",
+    "factual": "How do Pythagoras' theorem, its converse, Pythagorean triples, and the 3D space-diagonal law `d^2 = l^2 + w^2 + h^2` solve length problems?",
+    "conceptual": "How does applying two-dimensional right-triangle equivalence twice in perpendicular planes generalize distance seamlessly into 3D space?",
+    "debatable": "Why did distinct ancient cultures independently discover Pythagorean triples centuries before formal deductive proof evolved?",
+    "concept_link": "Deductive **logic** proves right-triangle area **equivalence** and extends that **generalization** into three-dimensional **space**.",
+    "gc_link": "Connected to **Orientation in space and time** (*evolution, constraints and adaptation*), bracing diagonals and 3D clearances solve structural constraints from carpentry to robotics.",
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (spotting 2D right-triangle slices inside 3D solids) & Communication (exact surds)",
     "intro": (
@@ -29,7 +35,7 @@ SPEC = {
         "Calculate altitudes and areas of isosceles/equilateral triangles, circle chords, and tangent segments.",
         "Solve **3D Pythagoras** problems: cuboid space diagonals `d = \u221a(l^2 + w^2 + h^2)` and cone/pyramid vertical vs slant heights.",
     ],
-    "prior": "MYP 3 Chapters 2, 7 & 8 (Surds, 2D distance formula & similar triangles)",
+    "prior": "MYP 3 Chapters 3, 6 & 9 (Surds, 2D distance formula & similar triangles)",
     "warmup_diag": lambda c, x, y, w, h: D.right_triangle_trig(c, x, y, w, h, a="5 cm", b="12 cm", hyp="c = 13 cm", mode="pythag"),
     "warmup_diag_h": 64,
     "explore": {
@@ -186,8 +192,8 @@ SPEC = {
     "reflections": [
         "Why did Henry Perigal and Bhaskara's dissection proofs convince you visually in seconds?",
         "How does `d = \u221a(l^2 + w^2 + h^2)` generalise seamlessly to `n` dimensions in data science?!",
-        "Pythagoras links **three sides** of a right triangle—what if you know **one side and one acute angle `\u03b8`**? Welcome to **Trigonometry** in Chapter 10!",
-        "Notice how Chapter 8 similarity (`AA`) is the exact reason `sin \u03b8, cos \u03b8, tan \u03b8` depend only on `\u03b8`!",
+        "Pythagoras links **three sides** of a right triangle—what if you know **one side and one acute angle `\u03b8`**? Welcome to **Trigonometry** in Chapter 11!",
+        "Notice how Chapter 9 similarity (`AA`) is the exact reason `sin \u03b8, cos \u03b8, tan \u03b8` depend only on `\u03b8`!",
     ],
 }
 

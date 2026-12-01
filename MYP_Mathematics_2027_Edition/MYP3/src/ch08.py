@@ -11,13 +11,19 @@ SPEC = {
     "title": "Quadratic Equations, Non-Linear Sequences and Parabolas",
     "kicker": "ALGEBRA  \u00b7  QUADRATIC EQUATIONS, SEQUENCES & PARABOLAS",
     "key_concept": "Relationships",
-    "related_concepts": "Change, Pattern, Representation",
+    "related_concepts": "Change, Patterns, Models",
     "global_context": "Scientific and technical innovation",
-    "soi": "Constant second differences, factorised roots, and symmetric parabolic turning points are three faces of the same quadratic relationship governing projectiles, bridges, and area optimisation.",
+    "exploration": "the natural world and its laws",
+    "soi": "Constant second-difference patterns and symmetric parabolic models unite accelerating change with the quadratic relationships of natural motion.",
+    "factual": "How do zero-product factorisation, parabolic intercepts and turning points, and second differences (`2a`) characterise quadratic relationships?",
+    "conceptual": "Why does symmetry halfway between the two roots (`x = (r_1 + r_2)/2`) always locate the maximum or minimum turning point of a parabola?",
+    "debatable": "How closely do idealised parabolic projectile models match motion in the natural world once air resistance enters?",
+    "concept_link": "Linking second-difference **patterns** to parabolic **models** reveals how accelerating **change** creates symmetric quadratic **relationships**.",
+    "gc_link": "Exploring **Scientific and technical innovation** (*the natural world and its laws*), gravity-driven trajectories, suspension cables, and area extrema follow quadratic laws.",
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (connecting roots, symmetry & vertex) & Critical-thinking (Zero-Product Property)",
     "intro": (
-        "Chapter 8 brings Chapter 4's quadratic factorisation to life! Using the **Null Factor (Zero-Product) Law** "
+        "Chapter 8 brings Chapter 5's quadratic factorisation to life! Using the **Null Factor (Zero-Product) Law** "
         "(`AB = 0 \u21d4 A = 0` or `B = 0`), we solve quadratic equations `ax^2 + bx + c = 0`, discover how constant "
         "**second differences (`2a`)** unlock the `n`-th term of **quadratic sequences** alongside **geometric "
         "sequences** (`u_1 r^{n-1}`), and sketch **parabolas** with their roots, `y`-intercept, axis of symmetry, and vertex."
@@ -28,7 +34,7 @@ SPEC = {
         "Sketch and analyse **parabolas** `y = ax^2 + bx + c`: concavity (`a > 0` vs `a < 0`), `y`-intercept `(0, c)`, `x`-intercepts, axis of symmetry `x = (r_1+r_2)/2 = -b/(2a)`, and vertex.",
         "Model projectile paths, arch clearances, and revenue/area optimisation, rejecting unphysical roots.",
     ],
-    "prior": "MYP 3 Chapter 4 (Factorising quadratics) and MYP 1 Chapter 7 (Linear sequences)",
+    "prior": "MYP 3 Chapter 5 (Factorising quadratics) and MYP 1 Chapter 7 (Linear sequences)",
     "warmup_diag": lambda c, x, y, w, h: D.curve_graph(c, x, y, w, h, kind="parabola", coeffs=(1, -2, -3), xlim=(-3, 5), ylim=(-5, 6), label="y = x\u00b2 - 2x - 3"),
     "warmup_diag_h": 66,
     "explore": {
@@ -188,7 +194,7 @@ SPEC = {
         "How did parabolic symmetry let us maximise the `40 m` barn fence area (`200 m^2`) without any calculus?",
         "Why is dividing an equation by an unknown variable `x` one of the riskiest moves in algebra?",
         "What if a parabola like `y = x^2 - 4x + 1` crosses the `x`-axis at **irrational** surd roots? In *MYP 4* we will complete the square to derive the famous Quadratic Formula!",
-        "Next in Geometry & Trigonometry: coordinate distance, perpendicular gradients, and loci in Chapter 7!",
+        "Next in Geometry & Trigonometry: formal congruence, similarity, deductive proofs, and tessellations in Chapter 9!",
     ],
 }
 
