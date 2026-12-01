@@ -335,3 +335,137 @@ def back_cover(c):
 
 front_cover = cover
 
+
+
+def unit_divider(c, unit):
+    """Full-page unit divider plate introducing one IB MYP unit."""
+    W, H = spec.PAGE_W, spec.PAGE_H
+    c.saveState()
+    c.setFillColor(spec.GREEN)
+    c.rect(0, 0, W, H, stroke=0, fill=1)
+    c.restoreState()
+
+    # slim four-branch spine strip (thin, not blocky)
+    bh = H / 4.0
+    for i, bname in enumerate(["Statistics and Probability", "Geometry and Trigonometry",
+                               "Algebra", "Number"]):
+        c.saveState()
+        c.setFillColor(spec.BRANCHES[bname]["accent"])
+        c.rect(0, i * bh, 4.5, bh + 0.5, stroke=0, fill=1)
+        c.restoreState()
+
+    _golden_spiral_motif(c, 250, 260, 300, 330, spec.GOLD, 0.11)
+
+    L, R = 58, W - 52
+    c.saveState()
+    c.setStrokeColor(spec.GOLD)
+    c.setLineWidth(0.75)
+    c.line(L, H - 46, R, H - 46)
+    c.line(L, 66, R, 66)
+    c.restoreState()
+
+    T(c, L, H - 66, f"{spec.BOOK_TITLE.upper()}  \u00b7  {spec.BOOK_EDITION.upper()}",
+      "Inter-Semi", 6.6, spec.GOLD, 1.8)
+    T(c, R, H - 66, unit.get("range_label", ""), "Inter-Semi", 6.6, spec.GOLD_PALE, 1.8, "right")
+
+    T(c, L, H - 112, "IB MYP UNIT", "Inter-Semi", 7.2, spec.GOLD_PALE, 2.2)
+
+    # Unit number, then the title on its own full-width block
+    lab = unit.get("label", "Unit")
+    T(c, L, H - 186, lab, "Playfair-Display", 60, spec.GOLD, 0.3)
+    if unit.get("duration"):
+        nw = typeset.width(lab, "Playfair-Display", 60)
+        T(c, L + nw + 18, H - 176, unit["duration"].upper(), "Inter-Semi", 7.0, spec.PAPER, 1.7)
+
+    ty = H - 214
+    for ln in _wrap_title(unit["title"], R - L - 6, "Playfair-Display", 26.5, max_lines=3):
+        T(c, L, ty, ln, "Playfair-Display", 26.5, spec.PAPER, 0.2)
+        ty -= 31
+
+    # Statement of Inquiry panel
+    py = ty - 20
+    p_w = R - L
+    soi = Paragraph(inline(unit.get("soi", "")),
+                    style("uso", fontName="SourceSerifItalic", fontSize=11.6, leading=16.2,
+                          textColor=spec.INK))
+    soi_h = soi.wrap(p_w - 36, 220)[1]
+    box_h = soi_h + 50
+    c.saveState()
+    c.setFillColor(spec.CREAM)
+    c.roundRect(L, py - box_h, p_w, box_h, 4, stroke=0, fill=1)
+    c.setFillColor(spec.GOLD)
+    c.rect(L, py - box_h, 4.5, box_h, stroke=0, fill=1)
+    c.restoreState()
+    T(c, L + 18, py - 17, "STATEMENT OF INQUIRY", "Inter-Semi", 6.3, spec.GOLD_DEEP, 1.7)
+    soi.drawOn(c, L + 20, py - 34 - soi_h)
+    py -= box_h + 20
+
+    # Key / Related / Global context strip
+    cells = [("KEY CONCEPT", [unit.get("key_concept", "")]),
+             ("RELATED CONCEPTS", [r for r in unit.get("related", [])]),
+             ("GLOBAL CONTEXT", [unit.get("global_context", "")])]
+    cw = (p_w - 16) / 3.0
+    for i, (hdr, vals) in enumerate(cells):
+        cx0 = L + i * (cw + 8)
+        c.saveState()
+        c.setFillColor(spec.GREEN_DEEP)
+        c.setStrokeColor(spec.GOLD)
+        c.setLineWidth(0.45)
+        c.roundRect(cx0, py - 56, cw, 56, 3, stroke=1, fill=1)
+        c.restoreState()
+        T(c, cx0 + 11, py - 16, hdr, "Inter-Semi", 5.9, spec.GOLD, 1.6)
+        yy = py - 30
+        for v in vals[:3]:
+            for ln in _wrap_title(v, cw - 20, "SourceSerif", 8.4, max_lines=1):
+                T(c, cx0 + 11, yy, ln, "SourceSerif", 8.4, spec.CREAM)
+                yy -= 10.6
+    py -= 56 + 18
+
+    if unit.get("exploration"):
+        T(c, L, py, "GLOBAL CONTEXT EXPLORATION", "Inter-Semi", 5.9, spec.GOLD, 1.6)
+        yy = py - 13
+        for ln in _wrap_title(unit["exploration"], p_w - 30, "SourceSerifItalic", 9.2, max_lines=2):
+            T(c, L, yy, ln, "SourceSerifItalic", 9.2, spec.GOLD_PALE)
+            yy -= 11.6
+        py = yy - 8
+
+    chapters = unit.get("chapters") or []
+    if chapters:
+        c.saveState()
+        c.setStrokeColor(spec.GOLD)
+        c.setLineWidth(0.4)
+        c.line(L, py, R, py)
+        c.restoreState()
+        py -= 15
+        T(c, L, py, "IN THIS UNIT", "Inter-Semi", 5.9, spec.GOLD, 1.6)
+        yy = py - 15
+        for num, title in chapters[:6]:
+            T(c, L, yy, f"{num:02d}", "Playfair-Bold", 10.0, spec.GOLD)
+            first = True
+            for ln in _wrap_title(title, p_w - 40, "SourceSerif", 9.0, max_lines=2):
+                T(c, L + 26, yy, ln, "SourceSerif", 9.0, spec.PAPER if first else spec.GOLD_PALE)
+                yy -= 11.2
+                first = False
+            yy -= 2.6
+
+    T(c, L, 44, spec.BOOK_AUTHOR, "Inter-Semi", 6.4, spec.GOLD, 1.6)
+    T(c, R, 44, f"{unit.get('label', 'Unit').upper()}  \u00b7  {spec.BOOK_TITLE.upper()}",
+      "Inter-Semi", 6.4, spec.GOLD_PALE, 1.6, "right")
+
+
+def _wrap_title(text, max_w, font, size, max_lines=3):
+    words = str(text).split()
+    lines, cur = [], []
+    for w in words:
+        trial = " ".join(cur + [w])
+        if cur and typeset.width(trial, font, size) > max_w:
+            lines.append(" ".join(cur))
+            cur = [w]
+        else:
+            cur.append(w)
+    if cur:
+        lines.append(" ".join(cur))
+    # shrink to fit rather than truncate
+    if len(lines) > max_lines and max_lines >= 3:
+        return lines[:max_lines - 1] + [" ".join(lines[max_lines - 1:])]
+    return lines[:max_lines]

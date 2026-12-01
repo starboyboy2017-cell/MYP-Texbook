@@ -1,20 +1,20 @@
 {
   "level": 1,
-  "pages": 507,
+  "pages": 517,
   "min_pages": 460,
   "chapters": 14,
   "total_questions": 2588,
-  "visual_questions": 1741,
-  "visual_pct": 67.3,
-  "print_pdf_mb": 4.07,
-  "screen_pdf_mb": 3.08,
-  "docx_mb": 2.23,
+  "visual_questions": 1737,
+  "visual_pct": 67.1,
+  "print_pdf_mb": 4.24,
+  "screen_pdf_mb": 3.2,
+  "docx_mb": 2.26,
   "docx_xml_mb": 4.9,
   "chapter_docx_count": 15,
-  "pdf_bookmarks": 207,
-  "clickable_toc_links": 25,
-  "docx_paragraphs": 6806,
-  "docx_tables": 537,
+  "pdf_bookmarks": 213,
+  "clickable_toc_links": 31,
+  "docx_paragraphs": 6803,
+  "docx_tables": 536,
   "chapter_stats": [
     {
       "chapter": 1,
@@ -42,7 +42,7 @@
       "title": "Factors, Multiples and Prime Factorisation",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 55.7
+      "visual_pct": 52.8
     },
     {
       "chapter": 5,
@@ -84,7 +84,7 @@
       "title": "Perimeter, Area, 3D Solids, Nets, Surface Area and Volume",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 92.6
+      "visual_pct": 93.2
     },
     {
       "chapter": 11,
@@ -118,5 +118,5 @@
   "errors": [],
   "warnings": [],
   "passed": true,
-  "pdf_mb": 3.08
+  "pdf_mb": 3.2
 }

@@ -1,69 +1,69 @@
 {
   "level": 3,
-  "pages": 536,
+  "pages": 624,
   "min_pages": 460,
-  "chapters": 15,
-  "total_questions": 2768,
-  "visual_questions": 1874,
-  "visual_pct": 67.7,
-  "print_pdf_mb": 4.05,
-  "screen_pdf_mb": 3.05,
-  "docx_mb": 1.97,
-  "docx_xml_mb": 5.5,
-  "chapter_docx_count": 16,
-  "pdf_bookmarks": 222,
-  "clickable_toc_links": 26,
-  "docx_paragraphs": 7016,
-  "docx_tables": 758,
+  "chapters": 16,
+  "total_questions": 3002,
+  "visual_questions": 2038,
+  "visual_pct": 67.9,
+  "print_pdf_mb": 4.68,
+  "screen_pdf_mb": 3.53,
+  "docx_mb": 2.11,
+  "docx_xml_mb": 6.23,
+  "chapter_docx_count": 17,
+  "pdf_bookmarks": 242,
+  "clickable_toc_links": 32,
+  "docx_paragraphs": 7698,
+  "docx_tables": 866,
   "chapter_stats": [
     {
       "chapter": 1,
-      "title": "Sets, Real Numbers and Venn Diagrams",
-      "worked_examples": 6,
-      "questions": 176,
-      "visual_pct": 44.9
-    },
-    {
-      "chapter": 2,
-      "title": "Integer & Fractional Indices and Standard Form (A \u00d7 10^n)",
-      "worked_examples": 6,
-      "questions": 176,
-      "visual_pct": 65.3
-    },
-    {
-      "chapter": 3,
-      "title": "Irrational Numbers, Surds and Measurement Bounds",
-      "worked_examples": 6,
-      "questions": 176,
-      "visual_pct": 73.3
-    },
-    {
-      "chapter": 4,
       "title": "Ratios, Rates, Proportion, Time Zones and Financial Mathematics",
       "worked_examples": 7,
       "questions": 180,
       "visual_pct": 48.9
     },
     {
+      "chapter": 2,
+      "title": "Sets, Real Numbers and Venn Diagrams",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 44.9
+    },
+    {
+      "chapter": 3,
+      "title": "Integer & Fractional Indices and Standard Form (A \u00d7 10^n)",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 65.3
+    },
+    {
+      "chapter": 4,
+      "title": "Irrational Numbers, Surds and Measurement Bounds",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 72.7
+    },
+    {
       "chapter": 5,
-      "title": "Linear Equations, Formulae, Algebraic Fractions, Binomials and Factorising",
+      "title": "Congruence, Similarity, Deductive Proofs and Tessellations",
       "worked_examples": 7,
       "questions": 180,
-      "visual_pct": 77.8
+      "visual_pct": 75.0
     },
     {
       "chapter": 6,
-      "title": "Coordinate Geometry: Distance, Midpoint, Perpendicular Lines and Locus",
+      "title": "Pythagoras' Theorem in 2D and 3D",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 75.6
+      "visual_pct": 71.0
     },
     {
       "chapter": 7,
-      "title": "Simultaneous Linear Equations and Linear Regions",
-      "worked_examples": 6,
-      "questions": 176,
-      "visual_pct": 75.0
+      "title": "Linear Equations, Formulae, Algebraic Fractions, Binomials and Factorising",
+      "worked_examples": 7,
+      "questions": 180,
+      "visual_pct": 76.7
     },
     {
       "chapter": 8,
@@ -74,31 +74,31 @@
     },
     {
       "chapter": 9,
-      "title": "Congruence, Similarity, Deductive Proofs and Tessellations",
-      "worked_examples": 7,
-      "questions": 180,
-      "visual_pct": 73.3
-    },
-    {
-      "chapter": 10,
-      "title": "Pythagoras' Theorem in 2D and 3D",
-      "worked_examples": 6,
-      "questions": 176,
-      "visual_pct": 72.7
-    },
-    {
-      "chapter": 11,
       "title": "Right-Angled Trigonometry (sin, cos, tan) and Angles of Elevation/Depression",
       "worked_examples": 6,
       "questions": 176,
       "visual_pct": 74.4
     },
     {
+      "chapter": 10,
+      "title": "Coordinate Geometry: Distance, Midpoint, Perpendicular Lines and Locus",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 75.0
+    },
+    {
+      "chapter": 11,
+      "title": "Simultaneous Linear Equations and Linear Regions",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 75.0
+    },
+    {
       "chapter": 12,
       "title": "Circles, Arcs, Sectors and 3D Mensuration: Prisms, Cylinders, Cones, Pyramids and Spheres",
       "worked_examples": 7,
       "questions": 180,
-      "visual_pct": 59.4
+      "visual_pct": 58.9
     },
     {
       "chapter": 13,
@@ -109,21 +109,28 @@
     },
     {
       "chapter": 14,
+      "title": "Transformations, Symmetry and Cultural Pattern",
+      "worked_examples": 18,
+      "questions": 234,
+      "visual_pct": 72.6
+    },
+    {
+      "chapter": 15,
       "title": "Sample Spaces, Two-Way Tables, Conditional Probability, Tree Diagrams and Venn Diagrams",
       "worked_examples": 6,
       "questions": 176,
       "visual_pct": 84.7
     },
     {
-      "chapter": 15,
+      "chapter": 16,
       "title": "The MYP Community Project: Needs-Assessment Surveys, Budgeting and Impact Evaluation",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 46.6
+      "visual_pct": 46.0
     }
   ],
   "errors": [],
   "warnings": [],
   "passed": true,
-  "pdf_mb": 3.05
+  "pdf_mb": 3.53
 }

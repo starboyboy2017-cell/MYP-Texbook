@@ -35,8 +35,14 @@ def start_chapter(bk, meta):
     FIGN[0] = 0
     TABN[0] = 0
     bk.branch_name = meta["branch"]
-    bk.part_label = f"Branch \u00b7 {meta['branch']}"
+    unit = getattr(bk, "current_unit", None)
+    if unit:
+        bk.part_label = f"Unit {unit['number']} \u00b7 {unit['title']}"
+    else:
+        bk.part_label = f"Branch \u00b7 {meta['branch']}"
     bk.chapter_label = f"Chapter {ch} \u00b7 {meta['title']}"
+    meta["unit_label"] = f"Unit {unit['number']}" if unit else ""
+    meta["unit_title"] = unit["title"] if unit else ""
     CHAPTER_AST[ch] = {"meta": meta, "blocks": []}
 
 
@@ -376,7 +382,7 @@ def unit_test_section(p, ref, total_marks, duration_min, questions):
     meta = CHMETA[0] or {}
     kc = meta.get("key_concept", "Logic")
     rels = meta.get("related", ["Equivalence", "Validity"])
-    section(p, f"Ch {ref} \u00b7 Test", f"End-of-Chapter {ref} Unit Test ({total_marks} Marks)",
+    section(p, f"Ch {ref} \u00b7 Test", f"End-of-Chapter Unit Test ({total_marks} Marks)",
             "Summative Synthesis", _dedup_concepts([kc, *rels[:2]], limit=3))
     body(p, f"**Recommended time:** `{duration_min} minutes`   |   **Total marks:** `{total_marks}`   |   Show clear step-by-step working on every question to earn full method (`M`) and communication (`C`) marks.")
     p.add(PracticeTier("Test", ref, questions, space_before=4,

@@ -27,6 +27,7 @@ CHAPTERS = [
     ("ch14", "Probability: Sample Spaces, Venn & Tree Diagrams, Conditional Events and Expectation", "Statistics and Probability"),
     ("ch15", "Algorithms, Flowcharts, Networks and Graph Theory [EXTENDED]", "Algebra"),
     ("ch16", "The MYP Community Project: Sampling, Optimization and Sustainable Action", "Statistics and Probability"),
+    ("ch17", "The Unit Circle, Sine and Cosine Functions and Periodic Motion", "Geometry and Trigonometry"),
 ]
 
 
@@ -42,6 +43,7 @@ def main():
         extras_module_name="book_extras",
         out_pdf=out_pdf,
         out_docx=out_docx,
+        use_units=True,
     )
     rep = qa_check.audit_book(
         level=4,

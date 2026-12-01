@@ -599,7 +599,12 @@ class PracticeTier(Flow):
         c.rect(x, top - 17, 3.2, 17, stroke=0, fill=1)
         c.restoreState()
         cont = " (CONTINUED)" if self.continued else ""
-        hdr_left = f"{self.tname} {self.ref}{cont}" if self.ref else f"{self.tname}{cont}"
+        if self.custom_title:
+            hdr_left = f"{self.tname}{cont}"
+        elif self.ref:
+            hdr_left = f"{self.tname} {self.ref}{cont}"
+        else:
+            hdr_left = f"{self.tname}{cont}"
         typeset.draw(c, x + 9, top - 11.4, hdr_left.upper(), "Inter-Bold", 6.4, self.tcol, 1.35)
         if self.tsub and not self.continued:
             sub_u = plain(self.tsub).upper()

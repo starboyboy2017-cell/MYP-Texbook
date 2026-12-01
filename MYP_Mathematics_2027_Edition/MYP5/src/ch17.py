@@ -236,7 +236,7 @@ SPEC = {
         ("Verification vs proof", "Checking one unseen concrete case `n = k` vs establishing universal validity for all `n \u2208 \u2124^+`."),
     ],
     "reflections": [
-        "Looking back from *MYP Mathematics 1* Chapter 1 (`Place Value`) to *MYP Mathematics 5* Chapter 17 (`Calculus, Matrices, Bayes & Logistic Models`), which mathematical idea changed how you see the world most?",
+        "Looking back from *MYP Mathematics 1* Chapter 1 (`Number Systems, Place Value, Scales and Time`) to *MYP Mathematics 5* Chapter 17 (`The MYP Personal Project & On-Screen eAssessment Mastery`), which mathematical idea changed how you see the world most?",
         "Which real-world passion will you quantify in your **MYP Personal Project**?",
         "Which IB Diploma pathway—**`AA SL`**, **`AA HL`**, **`AI SL`**, or **`AI HL`**—best matches your curiosity and future goals?",
         "Congratulations on completing all `63` chapters of the **MYP Mathematics 1\u20135 (2027 Flagship Edition)** series! Carry curiosity, rigour, and intellectual honesty into the IB Diploma and beyond!",

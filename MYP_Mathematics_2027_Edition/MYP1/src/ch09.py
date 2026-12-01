@@ -227,7 +227,7 @@ SPEC = {
             "**Conceptual:** Why is a triangle rigid under `SSS`, whereas four hinged rods of fixed lengths can flex into infinitely many parallelograms/rhombuses?",
             "**Debatable:** On Earth's curved spherical surface, a triangle bounded by the Equator and two meridians `90\u00b0` apart has **three `90\u00b0` angles (`270\u00b0` total!)**. Does that make Euclid wrong?",
         ],
-        "next_note": "In **Chapter 10 (*Coordinates, Symmetry, Perimeter, Area and Volume*)**, we place geometric figures onto the `4`-quadrant Cartesian plane and measure their 1D boundaries, 2D areas, and 3D capacities.",
+        "next_note": "In **Chapter 10 (*Perimeter, Area, 3D Solids, Nets, Surface Area and Volume*)**, we measure 1D boundaries, 2D areas and 3D capacities of the shapes we have just constructed; Chapter 11 then places those figures onto the `4`-quadrant Cartesian plane.",
     },
 }
 

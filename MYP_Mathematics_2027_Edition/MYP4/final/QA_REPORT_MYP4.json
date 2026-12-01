@@ -1,20 +1,20 @@
 {
   "level": 4,
-  "pages": 581,
+  "pages": 656,
   "min_pages": 460,
-  "chapters": 16,
-  "total_questions": 3092,
-  "visual_questions": 2232,
-  "visual_pct": 72.2,
-  "print_pdf_mb": 5.0,
-  "screen_pdf_mb": 3.8,
-  "docx_mb": 2.33,
-  "docx_xml_mb": 6.15,
-  "chapter_docx_count": 17,
-  "pdf_bookmarks": 242,
-  "clickable_toc_links": 29,
-  "docx_paragraphs": 8202,
-  "docx_tables": 499,
+  "chapters": 17,
+  "total_questions": 3314,
+  "visual_questions": 2341,
+  "visual_pct": 70.6,
+  "print_pdf_mb": 5.85,
+  "screen_pdf_mb": 4.45,
+  "docx_mb": 2.57,
+  "docx_xml_mb": 6.54,
+  "chapter_docx_count": 18,
+  "pdf_bookmarks": 258,
+  "clickable_toc_links": 32,
+  "docx_paragraphs": 8885,
+  "docx_tables": 503,
   "chapter_stats": [
     {
       "chapter": 1,
@@ -25,112 +25,119 @@
     },
     {
       "chapter": 2,
-      "title": "Indices, Standard Form, Surds, Bounds and Algebraic Number Proof",
+      "title": "Sampling, Box Plots, Cumulative Frequency, Histograms and Bivariate Scatter",
       "worked_examples": 7,
       "questions": 188,
-      "visual_pct": 47.3
+      "visual_pct": 79.8
     },
     {
       "chapter": 3,
-      "title": "Direct & Inverse Proportion, Financial Mathematics and Exponential Growth",
-      "worked_examples": 8,
-      "questions": 192,
-      "visual_pct": 81.2
+      "title": "Indices, Standard Form, Surds, Bounds and Algebraic Number Proof",
+      "worked_examples": 7,
+      "questions": 188,
+      "visual_pct": 47.9
     },
     {
       "chapter": 4,
-      "title": "Algebraic Fractions, Rational Expressions and Complex Formulae",
-      "worked_examples": 6,
-      "questions": 184,
-      "visual_pct": 58.7
+      "title": "Direct & Inverse Proportion, Financial Mathematics and Exponential Growth",
+      "worked_examples": 8,
+      "questions": 192,
+      "visual_pct": 82.8
     },
     {
       "chapter": 5,
-      "title": "Coordinate Geometry, Linear Functions, Simultaneous Equations and Inequalities",
-      "worked_examples": 7,
-      "questions": 188,
-      "visual_pct": 67.0
-    },
-    {
-      "chapter": 6,
       "title": "Quadratic Equations: Factorising, Completing the Square & Quadratic Formula",
       "worked_examples": 6,
       "questions": 184,
-      "visual_pct": 58.2
+      "visual_pct": 57.1
     },
     {
-      "chapter": 7,
-      "title": "Functions, Domain, Range and Piecewise/Modulus Models",
-      "worked_examples": 6,
-      "questions": 184,
-      "visual_pct": 92.9
-    },
-    {
-      "chapter": 8,
-      "title": "Quadratic, Cubic, Reciprocal and Exponential Functions & Graphs",
-      "worked_examples": 6,
-      "questions": 184,
-      "visual_pct": 82.1
-    },
-    {
-      "chapter": 9,
-      "title": "Arithmetic, Quadratic and Geometric Sequences",
-      "worked_examples": 6,
-      "questions": 184,
-      "visual_pct": 65.2
-    },
-    {
-      "chapter": 10,
-      "title": "Deductive Geometry, Similarity Scale Factors and Circle Theorems",
-      "worked_examples": 7,
-      "questions": 188,
-      "visual_pct": 81.4
-    },
-    {
-      "chapter": 11,
+      "chapter": 6,
       "title": "Right & Non-Right Trigonometry, Bearings and 3D Problems",
       "worked_examples": 7,
       "questions": 188,
-      "visual_pct": 48.4
+      "visual_pct": 48.9
     },
     {
-      "chapter": 12,
+      "chapter": 7,
+      "title": "The Unit Circle, Sine and Cosine Functions and Periodic Motion",
+      "worked_examples": 15,
+      "questions": 222,
+      "visual_pct": 48.2
+    },
+    {
+      "chapter": 8,
       "title": "Circular Arcs, Sectors, Segments and Frustums / Composite 3D Solids",
       "worked_examples": 6,
       "questions": 184,
       "visual_pct": 79.3
     },
     {
-      "chapter": 13,
-      "title": "Sampling, Box Plots, Cumulative Frequency, Histograms and Bivariate Scatter",
+      "chapter": 9,
+      "title": "Deductive Geometry, Similarity Scale Factors and Circle Theorems",
       "worked_examples": 7,
       "questions": 188,
       "visual_pct": 80.9
     },
     {
-      "chapter": 14,
+      "chapter": 10,
+      "title": "Algebraic Fractions, Rational Expressions and Complex Formulae",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 59.2
+    },
+    {
+      "chapter": 11,
       "title": "Probability: Sample Spaces, Venn & Tree Diagrams, Conditional Events and Expectation",
       "worked_examples": 7,
       "questions": 188,
       "visual_pct": 65.4
     },
     {
+      "chapter": 12,
+      "title": "Coordinate Geometry, Linear Functions, Simultaneous Equations and Inequalities",
+      "worked_examples": 7,
+      "questions": 188,
+      "visual_pct": 66.0
+    },
+    {
+      "chapter": 13,
+      "title": "Functions, Domain, Range and Piecewise/Modulus Models",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 92.9
+    },
+    {
+      "chapter": 14,
+      "title": "Quadratic, Cubic, Reciprocal and Exponential Functions & Graphs",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 81.5
+    },
+    {
       "chapter": 15,
+      "title": "Arithmetic, Quadratic and Geometric Sequences",
+      "worked_examples": 6,
+      "questions": 184,
+      "visual_pct": 65.8
+    },
+    {
+      "chapter": 16,
       "title": "Algorithms, Flowcharts, Networks and Graph Theory [EXTENDED]",
       "worked_examples": 6,
       "questions": 184,
       "visual_pct": 65.2
     },
     {
-      "chapter": 16,
+      "chapter": 17,
       "title": "The MYP Community Project: Sampling, Optimization and Sustainable Action",
       "worked_examples": 6,
       "questions": 184,
-      "visual_pct": 88.0
+      "visual_pct": 89.7
     }
   ],
   "errors": [],
   "warnings": [],
   "passed": true,
-  "pdf_mb": 3.8
+  "pdf_mb": 4.45
 }

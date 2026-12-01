@@ -1,7 +1,7 @@
 # Scope and Sequence — *MYP Mathematics 1–5* (2027 Flagship Edition)
 
 **Author:** Sadikou Moukoddim  
-**Edition:** 2027 Edition (Post-Audit Enriched Series · **75 Chapters** across Volumes 1–5)  
+**Edition:** 2027 Edition (Unit-Mapped Flagship Series · **77 Chapters** in **45 IB Units** across Volumes 1–5)  
 **Curriculum Alignment:** Official IB *MYP Mathematics guide (2020/2022)* + *Enhancing the MYP (2027)* transition, benchmarked against Haese Mathematics 3rd Ed. (`MYP 1`–`MYP 5 Standard/Extended`), Oxford *MYP Mathematics: A Concept-Based Approach* (`1`–`4&5 Standard/Extended`), and Hodder *Mathematics for the IB MYP* (`1`–`4&5`). *(See `CONTENT_AUDIT_SOURCES.md` and `CONTENT_AUDIT.md`.)*
 
 ---
@@ -10,12 +10,14 @@
 
 | Volume | MYP Year | Typical Ages | Pathway | Chapters | Target Pages |
 |---|---|---|---|---:|---:|
-| **MYP Mathematics 1** | Year 1 | 11–12 | Foundation & Transition from PYP | **14** | 495–525 pp |
+| **MYP Mathematics 1** | Year 1 | 11–12 | Foundation & Transition from PYP | **14** | 505–530 pp |
 | **MYP Mathematics 2** | Year 2 | 12–13 | Consolidation & Pre-Algebraic Reasoning | **13** | 485–515 pp |
-| **MYP Mathematics 3** | Year 3 | 13–14 | Bridge to Upper MYP + **Community Project** | **15** | 545–580 pp |
-| **MYP Mathematics 4** | Year 4 | 14–15 | Standard + `[EXTENDED]` + **Community Project** | **16** | 565–600 pp |
-| **MYP Mathematics 5** | Year 5 | 15–16 | Standard + `[EXTENDED]` + **Personal Project & eAssessment** | **17** | 660–710 pp |
-| **TOTAL** | **Years 1–5** | **11–16** | **Complete IB MYP Continuum** | **75** | **~2,750–2,930 pp** |
+| **MYP Mathematics 3** | Year 3 | 13–14 | Bridge to Upper MYP + **Community Project** | **16** | 600–635 pp |
+| **MYP Mathematics 4** | Year 4 | 14–15 | Standard + `[EXTENDED]` + **Community Project** | **17** | 640–670 pp |
+| **MYP Mathematics 5** | Year 5 | 15–16 | Standard + `[EXTENDED]` + **Personal Project & eAssessment** | **17** | 705–740 pp |
+| **TOTAL** | **Years 1–5** | **11–16** | **Complete IB MYP Continuum** | **77** | **~3,000 pp (built: 3,008)** |
+
+**Unit structure:** every volume is taught in IB units (MYP 1 `10` · MYP 2 `7` · MYP 3 `9` · MYP 4 `8` · MYP 5 `11` = **`45` units**). Each unit opens with a divider page stating its duration, key concept, related concepts, global context and exploration, Statement of Inquiry and chapter list; the mapped tables live in `engine/unit_maps.py`.
 
 Every single chapter across all 5 volumes follows the full **10-Stage Flagship Chapter Structure**:
 1. Chapter Opener (Statement of Inquiry, Key & Related Concepts, Global Context, Factual/Conceptual/Debatable Inquiry Questions, Objectives, Topic-Matched Dual Vector Opener)
@@ -38,13 +40,64 @@ Every single chapter across all 5 volumes follows the full **10-Stage Flagship C
 | **Sets, Logic & Venn Diagrams** | Ch 12: Set notation ($\in, \subset, A', \cap, \cup$), universal/empty sets, 2-set Venn classification & surveys | Ch 1 & Ch 13: Rational number sets, 2-set Venn inclusion–exclusion & Venn probability | Ch 1: Real number sets ($\mathbb{N},\mathbb{Z},\mathbb{Q},\mathbb{Q}',\mathbb{R}$), formal set algebra, 2- & 3-set Venn region shading & cardinality equations | Ch 1: Special number sets, set-builder & interval notation, De Morgan's laws, 3-set Venn algebraic problem solving | Ch 1 & Ch 15: Complete number systems, interval algebra, 2- & 3-set Venn modelling, conditional 3-set Venn probability |
 | **Number, Exponents, Surds, Bounds & Finance** | Ch 1–6: Place value, bases, scales/time/timetables, directed numbers, powers/roots/BIDMAS, primes/HCF/LCM, FDP `+−×÷`, `%` & intro ratios | Ch 1–4: Integers, $|x|$, divisibility (`2..11`), factor-tree HCF/LCM, signed rationals & recurring decimals, ratios/scales, rates/currencies/travel graphs, s.f., `%` change & simple interest | Ch 2–4: Integer/negative exponents, standard form, surds & rounding bounds, multi-part ratios, rate conversions, world UTC time zones, VAT/GST, compound interest & depreciation | Ch 2–3: Integer & `[EXT]` fractional indices, standard form, $|x|$, surds & `[EXT]` conjugate rationalisation, `[EXT]` bounds, direct/inverse power proportion ($kx^n, k/x^n$), simple/compound finance & `[EXT]` EAR/amortisation | Ch 1–3: Rational exponents `[EXT]`, standard form, surds & `[EXT]` conjugates, `[EXT]` error propagation, power/joint variation & dimensional analysis, exponential $ka^x+c$, continuous $e^{kt}$ & `[EXT]` logarithms |
 | **Algebra, Equations, Functions, Sequences & Series** | Ch 7–8: Visual/numerical patterns, flowcharts/function machines, linear $an+b$, algebraic expressions, single brackets, 1–2 step equations & formulae | Ch 5–7: Index laws, expansion & HCF factorising, multi-step equations, **algebraic flowcharts**, formulae, inequalities, linear sequences ($n$th term), mappings & $y=mx+c$ | Ch 5–8: Multi-step equations, formula rearrangement, algebraic fractions, sequence rules, binomials & quadratic factorising, coordinate geometry ($y=mx+c$, $\parallel,\perp$), simultaneous equations & quadratic parabolas | Ch 4–9 & 15: Algebraic fractions & `[EXT]` rational eqs, coordinate geometry/straight lines/simultaneous eqs/compound inequalities, quadratics (completing square, formula, `[EXT]` $\Delta$), functions/domain/range/`|x|`, cubic/reciprocal/exp curves, arithmetic/quadratic/geometric sequences, algorithms & `[EXT]` networks | Ch 4–9, 16: Algebraic fractions, 3 parabola forms, quadratic optimisation & non-linear systems, `[EXT]` polynomials & rational functions, relations/domain/range/sign diagrams/transformations/composites/inverses, **dedicated Sequences chapter** + **dedicated Series/$\Sigma$/$S_\infty$/Annuities chapter**, linear programming & `[EXT]` sign-chart inequalities, `[EXT]` pre-calculus |
-| **Geometry, Mensuration, Transformations, Trig & Vectors** | Ch 9–11: Lines, rays, angles, parallel lines, polygons & constructions; **Perimeter, Area, 3D Solids, Nets, Surface Area & Prism Volume**; **Grid Refs, Compass, 4-Quad Coordinates, Scale & Transformations (translation, reflection, rotation)** | Ch 8–11: Parallel/polygon/isosceles/exterior proofs, **compass bisectors** & bearings; circles ($2\pi r, \pi r^2$), trapezia & kites; cylinders, nets, plans/elevations, volume–capacity–mass; enlargements & combined transformations | Ch 9–12: Congruence (`SSS,SAS,ASA,RHS`), similarity, **tessellations** & circle vocabulary; 2D & 3D Pythagoras; right-angled trig (`sin,cos,tan`, elevation/depression); **Circles, Sectors & 3D Mensuration (cylinders, cones, pyramids, spheres)** | Ch 10–12: Deductive similarity/congruence proofs, $k, k^2, k^3$ scaling & **core circle theorems**; right trig, bearings, 3D trig & **`[EXT]` obtuse angles / Sine & Cosine Rules**; sectors, segments, cones, spheres & frustums | Ch 10–13: **2D & `[EXT]` 3D Coordinate Geometry, Similarity ($k,k^2,k^3$), 3D Mensuration & 3D Trig/Bearings**; full **Circle Theorem proofs & `[EXT]` intersecting chords**; **Sine/Cosine Rules, SSA, `[EXT]` radians, unit circle, trig waves, identities & equations**; 2D/`[EXT]` 3D **Vectors & $2\times 2$ Matrices** |
+| **Geometry, Mensuration, Transformations, Trig & Vectors** | Ch 9–11: Lines, rays, angles, parallel lines, polygons & constructions; **Perimeter, Area, 3D Solids, Nets, Surface Area & Prism Volume**; **Grid Refs, Compass, 4-Quad Coordinates, Scale & Transformations (translation, reflection, rotation)** | Ch 8–11: Parallel/polygon/isosceles/exterior proofs, **compass bisectors** & bearings; circles ($2\pi r, \pi r^2$), trapezia & kites; cylinders, nets, plans/elevations, volume–capacity–mass; enlargements & combined transformations | Ch 9–12 & 16: Congruence (`SSS,SAS,ASA,RHS`), similarity, **tessellations** & circle vocabulary; 2D & 3D Pythagoras; right-angled trig (`sin,cos,tan`, elevation/depression); **Circles, Sectors & 3D Mensuration (cylinders, cones, pyramids, spheres)**; **Transformations, Symmetry & Cultural Pattern** (column-vector translations, reflections, rotations, the three scale factors, composites, ornament) | Ch 10–12 & 17: Deductive similarity/congruence proofs, $k, k^2, k^3$ scaling & **core circle theorems**; right trig, bearings, 3D trig & **`[EXT]` obtuse angles / Sine & Cosine Rules**; sectors, segments, cones, spheres & frustums; **Unit Circle, Radians, Sine/Cosine/Tangent Graphs, Amplitude–Period–Midline, Trig Equations & Periodic-Motion Models** | Ch 10–13: **2D & `[EXT]` 3D Coordinate Geometry, Similarity ($k,k^2,k^3$), 3D Mensuration & 3D Trig/Bearings**; full **Circle Theorem proofs & `[EXT]` intersecting chords**; **Sine/Cosine Rules, SSA, `[EXT]` radians, unit circle, trig waves, identities & equations**; 2D/`[EXT]` 3D **Vectors & $2\times 2$ Matrices** |
 | **Statistics & Probability** | Ch 13–14: Data collection, **pictograms**, bar/pie/dot, **line/travel/conversion graphs**, averages/range, misleading graphs; qualitative & `[0,1]` probability scale, sample spaces, complements & relative frequency | Ch 12–13: **Census vs sample**, categorical comparisons, stem-and-leaf, grouped tables, outliers, quartiles/box plots; sample-space grids, **2-set Venn probability**, **two-way tables**, tree diagrams & **experimental accuracy** | Ch 13–14: **Sampling bias & grouped frequency averages**, box plots, **bivariate scatter, correlation vs causation & line of best fit**; sample spaces, **two-way tables, relative frequency, expectation**, 2-/3-set Venn & independent/dependent trees | Ch 13–14: Stratified sampling, box plots, cumulative frequency, `[EXT]` histograms AND **bivariate scatter/correlation/best-fit line**; **sample spaces, two-way tables, Venn probability, addition rule, with/without-replacement trees**, expectation, conditional/Bayes & `[EXT]` quadratic probability | Ch 14–15: **Grouped continuous data, box plots, cumulative frequency, percentiles, `[EXT]` histograms**, `[EXT]` $\sigma$, normal curve, Pearson's $r$ & linear regression; **full MYP 5 Probability** (grids, two-way tables, 2-/3-set Venn, mutually exclusive & addition law, independent & dependent trees, expectation, `[EXT]` conditional $P(A\mid B)$ & Bayes, `[EXT]` $^nP_r, {^nC_r}$ & Binomial) |
 | **MYP Capstone Projects & Assessment** | Integrated Criteria A–D, eAssessment & Service in all 14 Ch | Integrated Criteria A–D, eAssessment & Service in all 13 Ch | **Ch 15: The MYP Community Project** (Inquiry, Budgeting & Impact) | **Ch 16: The MYP Community Project** (Sampling, Optimization & Action) | **Ch 17: The MYP Personal Project & On-Screen eAssessment Mastery** (Tasks 1–3, `[EXT]` Networks & DP Bridge) |
 
+
+### Unit map (the teaching order of every volume)
+
+| Volume | Unit | Chapters | Duration | Key concept | Global context |
+|---|---:|---|---|---|---|
+| **MYP 1** | 1. Number Systems, Place Value, Scales and Time | `1` (Ch 01) | 5 weeks | Form | Orientation in space and time |
+| **MYP 1** | 2. Directed Numbers and the Four Operations | `1` (Ch 02) | 5 weeks | Logic | Scientific and technical innovation |
+| **MYP 1** | 3. Powers, Roots and Order of Operations | `1` (Ch 03) | 4 weeks | Form | Scientific and technical innovation |
+| **MYP 1** | 4. Factors, Multiples and Prime Factorisation | `1` (Ch 04) | 4 weeks | Logic | Fairness and development |
+| **MYP 1** | 5. Fractions, Decimals, Percentages and Ratio | `2` (Ch 05, Ch 06) | 7 weeks | Relationships | Personal and cultural expression |
+| **MYP 1** | 6. Patterns, Sequences, Expressions and Equations | `2` (Ch 07, Ch 08) | 7 weeks | Relationships | Scientific and technical innovation |
+| **MYP 1** | 7. Angles, Polygons and Geometric Constructions | `1` (Ch 09) | 6 weeks | Form | Personal and cultural expression |
+| **MYP 1** | 8. Perimeter, Area, 3D Solids, Nets and Volume | `1` (Ch 10) | 6 weeks | Form | Globalization and sustainability |
+| **MYP 1** | 9. Coordinates, Scale Diagrams and Transformations | `1` (Ch 11) | 5 weeks | Relationships | Orientation in space and time |
+| **MYP 1** | 10. Sets, Data and Probability | `3` (Ch 12, Ch 13, Ch 14) | 7 weeks | Logic | Identities and relationships |
+| **MYP 2** | 1. Ratios, Rates and Proportions: Sharing Our World Fairly | `3` (Ch 02, Ch 03, Ch 04) | 6 weeks | Relationships | Globalization and sustainability |
+| **MYP 2** | 2. Sets, Venn Diagrams and Probability | `1` (Ch 13) | 6 weeks | Logic | Fairness and development |
+| **MYP 2** | 3. Integers: Charting Human Exploration | `1` (Ch 01) | 5 weeks | Relationships | Orientation in space and time |
+| **MYP 2** | 4. Speaking in Symbols: Algebraic Expressions and Equations | `2` (Ch 05, Ch 06) | 6 weeks | Relationships | Personal and cultural expression |
+| **MYP 2** | 5. Shaping Fair Spaces: 2D and 3D Geometry in Community Design | `3` (Ch 08, Ch 09, Ch 10) | 6 weeks | Form | Fairness and development |
+| **MYP 2** | 6. The Average Story: Summarizing Data for a Sustainable School | `1` (Ch 12) | 5 weeks | Form | Globalization and sustainability |
+| **MYP 2** | 7. Patterns and Position: Transformations, Sequences and Graphs | `2` (Ch 11, Ch 07) | 5 weeks | Relationships | Scientific and technical innovation |
+| **MYP 3** | 1. Real Numbers and Their Utility in Life | `4` (Ch 04, Ch 01, Ch 02, Ch 03) | 6 weeks | Logic | Scientific and technical innovation |
+| **MYP 3** | 2. Triangles: Classification, Congruence and Similarity | `5` (Ch 09, Ch 10, Ch 05, Ch 08, Ch 11) | 6 weeks | Form | Orientation in space and time |
+| **MYP 3** | 3. Lines of Consequence: Linear Relationships and Human Decision-Making | `1` (Ch 06) | 5 weeks | Relationships | Personal and cultural expression |
+| **MYP 3** | 4. Where Lines Meet: Linear Systems for Social Entrepreneurs | `1` (Ch 07) | 6 weeks | Logic | Fairness and development |
+| **MYP 3** | 5. Minimal Waste, Maximum Space: 3D Shapes and Sustainable Design | `1` (Ch 12) | 6 weeks | Relationships | Globalization and sustainability |
+| **MYP 3** | 6. Paired Up: Investigating Relationships in Data | `1` (Ch 13) | 5 weeks | Relationships | Identities and relationships |
+| **MYP 3** | 7. Transformed: The Mathematics of Pattern Across Cultures | `1` (Ch 16) | 6 weeks | Form | Personal and cultural expression |
+| **MYP 3** | 8. Chance and Reasoning: Probability | `1` (Ch 14) | 5 weeks | Logic | Fairness and development |
+| **MYP 3** | 9. The MYP Community Project: Inquiry, Budgeting and Impact | `1` (Ch 15) | 6 weeks | Form | Globalization and sustainability |
+| **MYP 4** | 1. Representation: Turning Data into Valid Evidence | `2` (Ch 01, Ch 13) | 4 weeks | Form | Globalization and sustainability |
+| **MYP 4** | 2. Many Forms, One Quantity | `3` (Ch 02, Ch 03, Ch 06) | 8 weeks | Form | Globalization and sustainability |
+| **MYP 4** | 3. Full Circle: Modelling Shape, Motion and Space | `3` (Ch 11, Ch 17, Ch 12) | 8 weeks | Relationships | Scientific and technical innovation |
+| **MYP 4** | 4. The Logic of Proof: Circles, Fractions and Rational Functions | `2` (Ch 10, Ch 04) | 7 weeks | Logic | Personal and cultural expression |
+| **MYP 4** | 5. Reading Between the Points: Scatter Graphs, Regression and Reasonable Conclusions | `1` (Ch 14) | 6 weeks | Relationships | Globalization and sustainability |
+| **MYP 4** | 6. Living Within the Lines: Equivalence, Inequalities and Real-World Limits | `2` (Ch 05, Ch 07) | 6 weeks | Logic | Fairness and development |
+| **MYP 4** | 7. Functions, Sequences and Algorithmic Thinking | `3` (Ch 08, Ch 09, Ch 15) | 5 weeks | Logic | Scientific and technical innovation |
+| **MYP 4** | 8. The MYP Community Project: Sampling, Optimization and Sustainable Action | `1` (Ch 16) | 4 weeks | Form | Globalization and sustainability |
+| **MYP 5** | 1. Patterns that Predict: Sequences & Generalisations | `3` (Ch 07, Ch 08, Ch 05) | 3–4 weeks | Form | Scientific and technical innovation |
+| **MYP 5** | 2. Chance & Certainty: Probability Systems | `1` (Ch 15) | 3 weeks | Logic | Identities and relationships |
+| **MYP 5** | 3. Transforming Change: Functions & Exponentials | `2` (Ch 06, Ch 03) | 3–4 weeks | Form | Orientation in space and time |
+| **MYP 5** | 4. Measuring the World: Trigonometry & Periodic Functions | `2` (Ch 12, Ch 13) | 3–4 weeks | Relationships | Scientific and technical innovation |
+| **MYP 5** | 5. Shaping Space: Circles, Volumes & 3D Orientation | `1` (Ch 10) | 3 weeks | Relationships | Personal and cultural expression |
+| **MYP 5** | 6. Reasoning with Circles & Triangles | `1` (Ch 11) | 3 weeks | Logic | Personal and cultural expression |
+| **MYP 5** | 7. Rational Worlds: Algebraic Fractions & Functions | `2` (Ch 04, Ch 16) | 3–4 weeks | Form | Scientific and technical innovation |
+| **MYP 5** | 8. Number Systems, Variation and Mathematical Models | `2` (Ch 01, Ch 02) | 4 weeks | Relationships | Scientific and technical innovation |
+| **MYP 5** | 9. Inequalities and Constrained Optimization | `1` (Ch 09) | 3 weeks | Logic | Fairness and development |
+| **MYP 5** | 10. Statistics: Interpreting Continuous Data | `1` (Ch 14) | 4 weeks | Relationships | Globalization and sustainability |
+| **MYP 5** | 11. The MYP Personal Project & eAssessment Mastery | `1` (Ch 17) | 4 weeks | Form | Personal and cultural expression |
+
 ---
 
-## 3. Complete 75-Chapter IB MYP Conceptual Inquiry Matrix (Volumes 1–5)
+## 3. Complete 77-Chapter IB MYP Conceptual Inquiry Matrix (Volumes 1–5)
 
 Every chapter across *MYP Mathematics 1–5* uses strictly official IB *MYP Mathematics guide (2020/2022)* terminology:
 - **Key Concepts (`3`):** `Form`, `Logic`, `Relationships` (all 3 balanced across every volume).
@@ -88,7 +141,7 @@ Every chapter across *MYP Mathematics 1–5* uses strictly official IB *MYP Math
 | **Ch 12: Sampling, Categorical Graphs, Grouped Data, Stem-and-Leaf and Box Plots** *(Statistics and Probability)* | **Relationships** | Representation, Approximation, Validity | *Identities and relationships* — physical, psychological and social development; transitions | Unbiased samples, quartile representations, and grouped-data approximations protect the validity of relationships compared across adolescent development. |
 | **Ch 13: Venn Diagrams, Two-Way Tables, Sample-Space Grids, Tree Diagrams and Experimental Probability** *(Statistics and Probability)* | **Logic** | Systems, Models, Validity | *Identities and relationships* — personal efficacy and agency | Structuring compound chance systems through Venn tables, grids, and tree models strengthens valid reasoning and personal agency. |
 
-### Volume 3 — *MYP Mathematics 3* (15 Chapters · Ages 13–14)
+### Volume 3 — *MYP Mathematics 3* (16 Chapters · Ages 13–14)
 
 | Chapter | Key concept | Related concepts | Global context + exploration | Statement of inquiry |
 |---|---|---|---|---|
@@ -107,8 +160,9 @@ Every chapter across *MYP Mathematics 1–5* uses strictly official IB *MYP Math
 | **Ch 13: Sampling, Grouped Data, Cumulative Frequency, Histograms and Bivariate Scatter** *(Statistics and Probability)* | **Relationships** | Representation, Validity, Change | *Globalization and sustainability* — human impact on the environment | Unbiased statistical representations and scatter trends test the validity of relationships measuring human impact and environmental change. |
 | **Ch 14: Sample Spaces, Two-Way Tables, Conditional Probability, Tree Diagrams and Venn Diagrams** *(Statistics and Probability)* | **Logic** | Systems, Validity, Models | *Identities and relationships* — moral reasoning and ethical judgment | Conditional probability logic updates multi-stage models when new evidence arrives, supporting valid and ethical judgment in complex systems. |
 | **Ch 15: The MYP Community Project: Needs-Assessment Surveys, Budgeting and Impact Evaluation** *(Statistics and Probability)* | **Form** | Models, Validity, Quantity | *Fairness and development* — social entrepreneurs | Social entrepreneurs combine valid survey quantities, break-even budget forms, and spatial models to turn community empathy into measurable impact. |
+| **Ch 16: Transformations, Symmetry and Cultural Pattern** *(Geometry and Trigonometry)* | **Form** | Space, Patterns, Representation | *Personal and cultural expression* — histories of ideas, fields and disciplines | The form of a pattern survives transformation, and the rule of that survival — held in space and repeated in patterns — is written into the craft of cultures across the world. |
 
-### Volume 4 — *MYP Mathematics 4* (16 Chapters · Ages 14–15 · Standard & [EXTENDED])
+### Volume 4 — *MYP Mathematics 4* (17 Chapters · Ages 14–15 · Standard & [EXTENDED])
 
 | Chapter | Key concept | Related concepts | Global context + exploration | Statement of inquiry |
 |---|---|---|---|---|
@@ -128,6 +182,7 @@ Every chapter across *MYP Mathematics 1–5* uses strictly official IB *MYP Math
 | **Ch 14: Probability: Sample Spaces, Venn & Tree Diagrams, Conditional Events and Expectation** *(Statistics and Probability)* | **Logic** | Systems, Models, Validity | *Identities and relationships* — moral reasoning and ethical judgment | Bayesian tree logic and expected-value models expose base-rate fallacies across uncertain systems, strengthening valid and ethical judgment. |
 | **Ch 15: Algorithms, Flowcharts, Networks and Graph Theory [EXTENDED]** *(Algebra)* | **Logic** | Systems, Models, Simplification | *Scientific and technical innovation* — digital life, virtual environments and the Information Age | Deterministic algorithmic logic and vertex-edge network models achieve dramatic simplification across routing and communication systems in the Information Age. |
 | **Ch 16: The MYP Community Project: Sampling, Optimization and Sustainable Action** *(Statistics and Probability)* | **Form** | Models, Validity, Approximation | *Globalization and sustainability* — data-driven decision-making | Structuring Year 4 Community Projects with unbiased sampling models, constrained optimization forms, and honest approximations grounds sustainable action in data-driven validity. |
+| **Ch 17: The Unit Circle, Sine and Cosine Functions and Periodic Motion** *(Geometry and Trigonometry)* | **Relationships** | Space, Models, Movement | *Scientific and technical innovation* — systems, models, methods; products, processes and solutions | Extending triangle relationships onto the unit circle turns a ratio into a function, and that function models every repeating motion in the physical world. |
 
 ### Volume 5 — *MYP Mathematics 5* (17 Chapters · Ages 15–16 · Standard & [EXTENDED])
 

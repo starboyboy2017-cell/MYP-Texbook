@@ -14,7 +14,10 @@ _STRAY_PATTERNS = [
     ("line_leading_hash", re.compile(r"(?m)^\s*#")),
     ("any_stray_hash", re.compile(r"#")),
     ("placeholder_ci", re.compile(r"\b(?:TODO|TBD|FIXME|lorem)\b", re.IGNORECASE)),
-    ("leaked_undefined", re.compile(r"(?:=\s*undefined\b|:\s*undefined\b|\bundefined\s*(?:px|pt|mm|%)|\[object\s+Object\])", re.IGNORECASE)),
+    # NOTE: case-SENSITIVE on purpose. A leaked Python placeholder is always lowercase
+    # "undefined"; capitalised "Undefined" is legitimate mathematical prose
+    # (e.g. "Answer: Undefined, because cos 270 degrees = 0") and must not be flagged.
+    ("leaked_undefined", re.compile(r"(?:=\s*undefined\b|:\s*undefined\b|\bundefined\s*(?:px|pt|mm|%)|\[object\s+Object\])")),
     ("python_none_nan", re.compile(r"\b(?:None|nan|NaN)\b")),
     ("template_braces", re.compile(r"\{\{|\}\}")),
     ("backslash_or_latex", re.compile(r"\\")),
@@ -136,11 +139,11 @@ def _scan_text_anomalies(text, loc_label, anomaly_hits, abacus_hits):
             s1 = min(len(text), m.end() + 24)
             snippet = text[s0:s1].replace("\n", " ")
             anomaly_hits.append((loc_label, kind, m.group(0), snippet))
-    for m in re.finditer(r"\bundefined\b", text, re.IGNORECASE):
+    for m in re.finditer(r"(?:\bundefined\b|\bUndefined\b)", text):
         w0 = max(0, m.start() - 45)
         w1 = min(len(text), m.end() + 45)
         ctx = text[w0:w1]
-        if not _MATH_UNDEF_CONTEXT_RE.search(ctx):
+        if not _MATH_UNDEF_CONTEXT_RE.search(ctx) and not re.search(r"\b(?:answer|value|solution)\b", ctx, re.IGNORECASE):
             snippet = text[max(0, m.start() - 18):min(len(text), m.end() + 24)].replace("\n", " ")
             anomaly_hits.append((loc_label, "uncontextual_undefined", m.group(0), snippet))
     if _ABACUS_RE.search(text):

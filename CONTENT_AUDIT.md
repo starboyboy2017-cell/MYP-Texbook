@@ -187,13 +187,34 @@
 
 ---
 
-## 3. Planned Chapter Counts After Phase 3 Enrichment
+## 3. Chapter Counts — Planned (Phase 3) and Delivered (Phase 4)
 
-| Volume | Baseline Chapters | Enriched Chapters | Baseline PDF Pages | Target Enriched Pages | Execution Order |
+| Volume | Baseline Chapters | Phase 3 Plan | Delivered | Built Pages | IB Units |
 |---|---:|---:|---:|---:|---:|
-| **MYP Mathematics 5** | 13 | **17** (`+4` new chapters, `5` deepened) | 532 pp | **~660–700 pp** | **1st** |
-| **MYP Mathematics 4** | 14 | **16** (`+2` new chapters, `6` deepened) | 496 pp | **~565–600 pp** | **2nd** |
-| **MYP Mathematics 3** | 12 | **15** (`+3` new chapters, `5` deepened, `1` reordered) | 456 pp | **~545–580 pp** | **3rd** |
-| **MYP Mathematics 2** | 12 | **13** (`+1` new chapter, `6` deepened) | 451 pp | **~485–515 pp** | **4th** |
-| **MYP Mathematics 1** | 12 | **14** (`+2` new/split chapters, `3` deepened) | 432 pp | **~495–525 pp** | **5th** |
-| **SERIES TOTAL** | **63** | **75 Chapters** | **2,367 pp** | **~2,750–2,920 pp** | — |
+| **MYP Mathematics 5** | 13 | 17 | **17** | **724 pp** | **11** |
+| **MYP Mathematics 4** | 14 | 16 | **17** (`+ Ch 17`) | **656 pp** | **8** |
+| **MYP Mathematics 3** | 12 | 15 | **16** (`+ Ch 16`) | **624 pp** | **9** |
+| **MYP Mathematics 2** | 12 | 13 | **13** | **487 pp** | **7** |
+| **MYP Mathematics 1** | 12 | 14 | **14** | **517 pp** | **10** |
+| **SERIES TOTAL** | **63** | **75** | **77 Chapters** | **3,008 pp** | **45** |
+
+---
+
+## 4. Phase 4 — User-Overview Coverage Pass (Additive Only)
+
+The chapters and topics in the five user-supplied MYP overview documents keep their stated order and
+identity; everything below is **purely additive** (new chapters appended to an existing unit, never a
+replacement or a re-sequencing).
+
+| Gap found in the build | Volume | Resolution |
+|---|---|---|
+| Overview Unit 7 *"Transformed: The Mathematics of Pattern Across Cultures"* listed transformations, but the volume contained **no transformation content at all** | MYP 3 | **New Ch 16** *Transformations, Symmetry and Cultural Pattern* (6 sections, 18 worked examples, 234 questions, 8 misconception diagnostics, ATL + Service, 15-term glossary) |
+| Overview trigonometry strand stops at right-angled trig; the volume had no unit-circle, radian, amplitude or periodic-motion content | MYP 4 | **New Ch 17** *The Unit Circle, Sine and Cosine Functions and Periodic Motion* (5 sections, 15 worked examples, 3 new figure generators, 8 misconception diagnostics, Ferris-wheel challenge) |
+
+**Known duplication, deliberately accepted:** MYP 5 Ch 12 already teaches the radian unit circle and
+amplitude/period as `[EXTENDED]` content. The new MYP 4 Ch 17 therefore *introduces* what MYP 5
+*extends* — a standard spiral treatment, not a coverage conflict. The user's MYP 4 overview lists the
+trigonometry strand without naming unit-circle content, so this chapter is enrichment.
+
+**Verification load after the change:** 77 chapters, 45 units, 3,008 pages, 14,624 verified questions
+(10,874 visual, 74.4%), and **0 QA errors** in every volume.

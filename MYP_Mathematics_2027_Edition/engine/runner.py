@@ -12,16 +12,23 @@ from bookkit.docx_export import export_docx
 import helpers as H
 import front
 import back
+import unit_maps
+from bookkit import spec as _spec_mod
 
 
-def _assemble_toc(reg, chapter_modules):
+def _assemble_toc(reg, chapter_modules, use_units=False):
     toc = []
     last_branch = None
     for kind, ch, title, page_lbl, br_name, phys_p in reg.entries_with_phys:
         if kind == "front":
             toc.append(("front", 0, title, page_lbl, "Number", phys_p))
+        elif kind == "unit":
+            ch_no = next((x[1] for x in reg.entries_with_phys
+                          if x[0] == "chapter" and x[5] >= phys_p), None)
+            toc.append(("unit", ch_no or 0, title, page_lbl, br_name, phys_p))
+            last_branch = None
         elif kind == "chapter":
-            if br_name != last_branch:
+            if not use_units and br_name != last_branch:
                 last_branch = br_name
                 toc.append(("branch", 0, br_name, "", br_name, phys_p))
             toc.append(("chapter", ch, title, page_lbl, br_name, phys_p))
@@ -43,10 +50,15 @@ def _build_pdf_outline(reg, total_pages):
         if kind in ("front_meta", "front", "front_toc"):
             outline.append([1, clean_t, target])
             has_l2 = False
+        elif kind == "unit":
+            outline.append([1, clean_t, target])
+            last_branch = br_name
+            has_chapter_in_branch = True
+            has_l2 = False
         elif kind == "chapter":
-            if br_name != last_branch:
-                last_branch = br_name
-                outline.append([1, f"Branch \u00b7 {br_name}", target])
+            if br_name != last_branch and not any(o[0] == 1 and o[1].startswith("Unit ")
+                                                 for o in outline[-1:]):
+                pass
             outline.append([2, f"Chapter {ch}: {clean_t}", target])
             has_chapter_in_branch = True
             has_l2 = True
@@ -115,7 +127,50 @@ def _inject_navigation_and_write_editions(raw_pdf, reg, toc_links, total_pages,
     return len(outline), link_count
 
 
-def _run_pass(out_pdf, chapter_modules, extras_mod, toc_entries=None):
+def _part_display(plan_entry):
+    """Short 'Part' chips shown under the unit divider (only for multi-part units)."""
+    parts = plan_entry.get("parts", [])
+    if len(parts) <= 1:
+        return []
+    return [p["label"] for p in parts]
+
+
+def _unit_plan_for(level, chapter_modules):
+    new_mods, plan = unit_maps.resequence(level, chapter_modules)
+    return new_mods, plan
+
+
+def chapter_number_maps(level, chapter_modules):
+    """authored chapter number -> printed chapter number, for every level (1..5)."""
+    from bookkit.markup import CHREF_CTX
+    maps = {}
+    for lv in (1, 2, 3, 4, 5):
+        mods = _volume_modules(lv)
+        if not mods:
+            continue
+        plan = unit_maps.units(lv)
+        num_of, n = {}, 0
+        for u in plan:
+            for p_ in u.parts:
+                for m_ in p_.modules:
+                    if any(m_ == x[0] for x in mods):
+                        n += 1
+                        num_of[m_] = n
+        maps[lv] = {int(m_.replace("ch", "")): num_of[m_] for m_ in num_of}
+    return maps
+
+
+def _volume_modules(level):
+    import re, os
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        f"MYP{level}", "src", f"build_myp{level}.py")
+    if not os.path.exists(path):
+        return []
+    src = open(path, encoding="utf-8").read()
+    return re.findall(r'\("(ch\d+)", "(.*?)", "(.*?)"\)', src)
+
+
+def _run_pass(out_pdf, chapter_modules, extras_mod, toc_entries=None, use_units=False):
     H.CHAPTER_AST.clear()
     front.CONTENTS_ENTRIES = toc_entries
     bk = Book(out_pdf)
@@ -130,11 +185,64 @@ def _run_pass(out_pdf, chapter_modules, extras_mod, toc_entries=None):
     bk.start_frontmatter()
     front.build_front(bk, reg)
 
-    # 3. Main chapters (arabic numerals)
+    # 3. Main chapters (arabic numerals), optionally grouped into IB units
     bk.start_mainmatter()
-    for mod_name, _title, _branch in chapter_modules:
-        mod = importlib.import_module(mod_name)
-        mod.build(bk)
+    if use_units:
+        plan = unit_maps.units(spec.BOOK_LEVEL)
+        # pre-compute the running chapter number of every content module
+        num_of, n = {}, 0
+        for u in plan:
+            for p_ in u.parts:
+                for m_ in p_.modules:
+                    if any(m_ == x[0] for x in chapter_modules):
+                        n += 1
+                        num_of[m_] = n
+        ch_counter = 0
+        for u in plan:
+            u_mods = u.modules
+            if not u_mods:
+                continue
+            bk.current_unit = {"number": u.number, "title": u.title}
+            # a divider is its own page: it must not inherit the previous chapter's running labels
+            bk.part_label = ""
+            bk.chapter_label = ""
+            nums = [num_of[m] for m in u_mods if m in num_of]
+            bk.new_page("none")
+            reg.record("unit", 0, f"Unit {u.number} \u00b7 {u.title}", bk.page_label,
+                       _branch_for_unit(u, chapter_modules), phys_page=bk.pages)
+            plates.unit_divider(bk.c, {
+                "label": f"Unit {u.number}",
+                "title": u.title,
+                "duration": u.duration,
+                "key_concept": u.key_concept,
+                "related": u.related,
+                "global_context": u.global_context,
+                "exploration": u.exploration,
+                "soi": u.soi,
+                "range_label": (f"CHAPTERS {nums[0]}\u2013{nums[-1]}" if len(nums) > 1
+                                else (f"CHAPTER {nums[0]}" if nums else "")),
+                "chapters": [(num_of[m], _short_title(m, chapter_modules))
+                             for m in u_mods if m in num_of],
+            })
+            for part in u.parts:
+                for mod_name in part.modules:
+                    if not any(m == mod_name for m, _t, _b in chapter_modules):
+                        continue
+                    ch_counter += 1
+                    _build_renumbered(bk, mod_name, ch_counter, u)
+        # any module not covered by a unit (defensive) is still built
+        covered = {m for u in plan for m in u.modules}
+        for mod_name, _title, _branch in chapter_modules:
+            if mod_name not in covered:
+                ch_counter += 1
+                _build_renumbered(bk, mod_name, ch_counter)
+    else:
+        for idx, (mod_name, _title, _branch) in enumerate(chapter_modules, start=1):
+            _build_renumbered(bk, mod_name, idx)
+
+    bk.current_unit = None
+    bk.part_label = "Back Matter"
+    bk.chapter_label = ""
 
     # 4. Back matter (Cumulative Reviews, 2 Mock Exams, Formula Bank, Answers & Worked Solutions, Glossary, Index)
     back.build_back(bk, reg, chapter_modules, extras_mod=extras_mod)
@@ -147,28 +255,37 @@ def _run_pass(out_pdf, chapter_modules, extras_mod, toc_entries=None):
     return reg, total_pages, list(bk.toc_links)
 
 
-def build_volume(level, chapter_modules, extras_module_name, out_pdf, out_docx):
+def build_volume(level, chapter_modules, extras_module_name, out_pdf, out_docx, use_units=False):
     t0 = time.time()
     spec.configure_book(level=level)
     final_dir = os.path.dirname(os.path.abspath(out_pdf))
     os.makedirs(final_dir, exist_ok=True)
     extras_mod = importlib.import_module(extras_module_name) if extras_module_name else None
 
+    # activate chapter-reference rewriting for the whole build (PDF + DOCX)
+    from bookkit.markup import CHREF_CTX
+    try:
+        level_maps = chapter_number_maps(level, chapter_modules)
+    except Exception:
+        level_maps = {}
+    own_map = level_maps.get(level, {})
+    _chref_token = CHREF_CTX.set({"auth_to_final": own_map, "level_maps": level_maps})
+
     tmp_p1 = out_pdf + ".pass1.tmp.pdf"
     tmp_raw = out_pdf + ".raw.tmp.pdf"
     print(f"[Pass 1/2] Paginating {spec.BOOK_TITLE} ({len(chapter_modules)} chapters)...")
-    reg1, p1_pages, _ = _run_pass(tmp_p1, chapter_modules, extras_mod, toc_entries=None)
+    reg1, p1_pages, _ = _run_pass(tmp_p1, chapter_modules, extras_mod, toc_entries=None, use_units=use_units)
     if os.path.exists(tmp_p1):
         os.remove(tmp_p1)
 
-    toc = _assemble_toc(reg1, chapter_modules)
+    toc = _assemble_toc(reg1, chapter_modules, use_units=use_units)
     print(f"[Pass 2/2] Rendering vector PDF (Pass 1 = {p1_pages} pages, {len(toc)} TOC entries)...")
-    reg2, final_pages, toc_links = _run_pass(tmp_raw, chapter_modules, extras_mod, toc_entries=toc)
+    reg2, final_pages, toc_links = _run_pass(tmp_raw, chapter_modules, extras_mod, toc_entries=toc, use_units=use_units)
 
-    toc2 = _assemble_toc(reg2, chapter_modules)
+    toc2 = _assemble_toc(reg2, chapter_modules, use_units=use_units)
     if [(x[0], x[2], x[3], x[5]) for x in toc] != [(x[0], x[2], x[3], x[5]) for x in toc2]:
         print("  -> TOC shifted pagination; running convergence pass...")
-        reg2, final_pages, toc_links = _run_pass(tmp_raw, chapter_modules, extras_mod, toc_entries=toc2)
+        reg2, final_pages, toc_links = _run_pass(tmp_raw, chapter_modules, extras_mod, toc_entries=toc2, use_units=use_units)
 
     base_stem = os.path.splitext(out_pdf)[0]
     print_pdf = f"{base_stem}_Print.pdf"
@@ -206,3 +323,53 @@ def build_volume(level, chapter_modules, extras_module_name, out_pdf, out_docx):
         "bookmarks": n_bm,
         "toc_links": n_links,
     }
+
+
+def _branch_for_unit(unit, chapter_modules):
+    br = {m[0]: m[2] for m in chapter_modules}
+    for p in unit.parts:
+        for m in p.modules:
+            if m in br:
+                return br[m]
+    return "Number"
+
+
+def _build_renumbered(bk, mod_name, number, unit=None):
+    """Import a content module, build it, and force the printed chapter number to `number`.
+
+    The module's internal question store / answers / glossary are keyed to the authored
+    chapter number, so they are temporarily restored around the build.
+    """
+    import copy
+    mod = importlib.import_module(mod_name)
+    orig_spec = getattr(mod, "SPEC", None)
+    # deep snapshot: assemble_chapter normalises SPEC in place, so a shallow copy would
+    # let the renumbered values leak back into the module after the build
+    saved_spec = copy.deepcopy(orig_spec) if isinstance(orig_spec, dict) else orig_spec
+    saved_qp = getattr(mod, "QP", None)
+    # NOTE: the module-level QP / ANSWERS were built against the authored SPEC at import
+    # time and are already correct; rebuilding them here would double-register question
+    # stems in the generators' global de-duplication set.
+    try:
+        if isinstance(orig_spec, dict):
+            new_spec = copy.deepcopy(orig_spec)
+            new_spec["authored_num"] = orig_spec.get("num", number)
+            new_spec["num"] = number
+            mod.SPEC = new_spec
+        mod.build(bk)
+    finally:
+        if saved_spec is not None:
+            mod.SPEC = saved_spec
+
+
+def _short_title(mod_name, chapter_modules):
+    """Trim overly long authored chapter titles for the divider list."""
+    for m, title, _b in chapter_modules:
+        if m == mod_name:
+            if len(title) <= 54:
+                return title
+            cut = title[:54]
+            if " " in cut:
+                cut = cut[:cut.rfind(" ")]
+            return cut
+    return mod_name
