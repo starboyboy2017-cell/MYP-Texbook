@@ -102,6 +102,7 @@ def _normalize_spec(s):
             s2["close"] = cl2
         return s2
     ch = s["num"]
+    ach = s.get("authored_num", ch)   # authored (content) number, for prose references
     branch = s["branch"]
     title = s["title"]
     rc_raw = s.get("related_concepts", "Equivalence, Representation")
@@ -144,7 +145,7 @@ def _normalize_spec(s):
         "debatable": s.get("debatable") or _pick_ref("debatable:", 1, "When is an exact symbolic model preferable to a numerical approximation in real-world decisions?"),
         "objectives": s["objectives"],
         "opener_art": opener_fn,
-        "art_caption": s.get("art_caption") or f"Visual structure and geometric/algebraic representations for Chapter {ch}: {title}.",
+        "art_caption": s.get("art_caption") or f"Visual structure and geometric/algebraic representations for Chapter {ach}: {title}.",
     }
 
     bys = {
@@ -152,7 +153,7 @@ def _normalize_spec(s):
         "intro": f"Activate your fluency from {s.get('prior', 'earlier chapters')} with these diagnostic warm-up checks before diving into {title}.",
         "diag_fn": s.get("warmup_diag"),
         "diag_h": s.get("warmup_diag_h", 60),
-        "diag_caption": f"Diagnostic representation for Chapter {ch}.",
+        "diag_caption": f"Diagnostic representation for Chapter {ach}.",
     }
 
     exp_in = s["explore"]
@@ -297,7 +298,7 @@ def _normalize_spec(s):
     clean_refs = [r for r in refs if not r.strip().lower().startswith("next in chapter")]
     next_nt = s.get("next_note") or next(
         (r for r in reversed(refs) if r.strip().lower().startswith("next in chapter")),
-        refs[-1] if refs else f"Continue building your MYP mathematical toolkit in Chapter {ch + 1}.",
+        refs[-1] if refs else f"Continue building your MYP mathematical toolkit in Chapter {ach + 1}.",
     )
     if not any("statement of inquiry" in r.lower() or meta["key_concept"].lower() in r.lower() for r in clean_refs):
         clean_refs.append(
@@ -433,7 +434,11 @@ def assemble_chapter(bk, spec_dict, qpack):
     H.begin_learn(p)
     we_idx = 0
     for sec in spec_dict["sections"]:
-        H.section(p, sec["num"], sec["title"], sec.get("crit", "A, C"), sec.get("rel", meta.get("related", [])[:2]))
+        sec_num = str(sec["num"])
+        if "." in sec_num:
+            tail = sec_num.split(".", 1)[1]
+            sec_num = f"{ch}.{tail}"
+        H.section(p, sec_num, sec["title"], sec.get("crit", "A, C"), sec.get("rel", meta.get("related", [])[:2]))
         for para in sec.get("paragraphs", []):
             H.body(p, para)
         if sec.get("definition"):
@@ -463,7 +468,8 @@ def assemble_chapter(bk, spec_dict, qpack):
         for we_item in sec.get("worked_examples", []):
             we_idx += 1
             ref = f"{ch}.{we_idx}"
-            try_items = qpack["try_sets"][we_idx - 1]
+            try_items = (qpack["try_sets"][we_idx - 1]
+                         if we_idx - 1 < len(qpack.get("try_sets", [])) else qpack["try_sets"][0])
             H.we(
                 p,
                 ref,
@@ -532,7 +538,7 @@ def assemble_chapter(bk, spec_dict, qpack):
         rd,
     )
     H.exam_style_section(p, str(ch), [it[0] for it in qpack["exam"]])
-    ut_marks = sum(it[0].get("marks", 2) for it in qpack["unit_test"])
+    ut_marks = sum(it[0].get("marks") or 2 for it in qpack["unit_test"])
     H.unit_test_section(p, str(ch), ut_marks, spec_dict.get("unit_test_min", 40), [it[0] for it in qpack["unit_test"]])
 
     # Stage 10: Summary, Glossary, Reflection & 10-question Spiral Review

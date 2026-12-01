@@ -1,115 +1,115 @@
 {
   "level": 2,
-  "pages": 481,
+  "pages": 487,
   "min_pages": 450,
   "chapters": 13,
   "total_questions": 2424,
   "visual_questions": 1826,
   "visual_pct": 75.3,
-  "print_pdf_mb": 3.82,
-  "screen_pdf_mb": 2.88,
-  "docx_mb": 1.95,
-  "docx_xml_mb": 4.86,
+  "print_pdf_mb": 3.92,
+  "screen_pdf_mb": 2.96,
+  "docx_mb": 1.99,
+  "docx_xml_mb": 4.87,
   "chapter_docx_count": 14,
-  "pdf_bookmarks": 197,
-  "clickable_toc_links": 24,
-  "docx_paragraphs": 6488,
-  "docx_tables": 553,
+  "pdf_bookmarks": 200,
+  "clickable_toc_links": 27,
+  "docx_paragraphs": 6485,
+  "docx_tables": 554,
   "chapter_stats": [
     {
       "chapter": 1,
-      "title": "Integers, Divisibility, Prime Factorisation (HCF & LCM) and Rational Numbers",
-      "worked_examples": 6,
-      "questions": 176,
-      "visual_pct": 70.5
-    },
-    {
-      "chapter": 2,
       "title": "Ratios, Proportions and Scale Drawings",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 76.1
+      "visual_pct": 76.7
     },
     {
-      "chapter": 3,
+      "chapter": 2,
       "title": "Rates, Travel Graphs, Currency Exchange and Direct/Inverse Proportion",
       "worked_examples": 7,
       "questions": 180,
       "visual_pct": 77.2
     },
     {
-      "chapter": 4,
+      "chapter": 3,
       "title": "Rational Numbers, Integer Indices, Significant Figures and Percentage Change",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 59.7
+      "visual_pct": 60.2
+    },
+    {
+      "chapter": 4,
+      "title": "Venn Diagrams, Two-Way Tables, Sample-Space Grids, Tree Diagrams and Experimental Probability",
+      "worked_examples": 7,
+      "questions": 180,
+      "visual_pct": 91.7
     },
     {
       "chapter": 5,
-      "title": "Algebraic Manipulation, Index Laws and Factorising Linear Expressions",
+      "title": "Integers, Divisibility, Prime Factorisation (HCF & LCM) and Rational Numbers",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 47.2
+      "visual_pct": 70.5
     },
     {
       "chapter": 6,
+      "title": "Algebraic Manipulation, Index Laws and Factorising Linear Expressions",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 44.3
+    },
+    {
+      "chapter": 7,
       "title": "Multi-Step Linear Equations, Flowcharts, Formulae and Inequalities",
       "worked_examples": 7,
       "questions": 180,
       "visual_pct": 81.7
     },
     {
-      "chapter": 7,
-      "title": "Linear Sequences (nth Term), Mappings and Straight-Line Graphs (y = mx + c)",
-      "worked_examples": 7,
-      "questions": 180,
-      "visual_pct": 70.6
-    },
-    {
       "chapter": 8,
       "title": "Geometric Reasoning: Parallel Lines, Triangle Proofs, Constructions and Bearings",
       "worked_examples": 7,
       "questions": 180,
-      "visual_pct": 87.2
+      "visual_pct": 88.3
     },
     {
       "chapter": 9,
       "title": "Circles, Trapezia, Kites and Composite 2D Mensuration",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 82.4
+      "visual_pct": 83.5
     },
     {
       "chapter": 10,
       "title": "3D Solids, Plans & Elevations, Surface Area and Volume of Prisms & Cylinders",
       "worked_examples": 6,
       "questions": 176,
-      "visual_pct": 87.5
+      "visual_pct": 89.2
     },
     {
       "chapter": 11,
-      "title": "Geometric Transformations: Translations, Reflections, Rotations and Enlargements",
-      "worked_examples": 6,
-      "questions": 176,
-      "visual_pct": 69.9
-    },
-    {
-      "chapter": 12,
       "title": "Sampling, Categorical Graphs, Grouped Data, Stem-and-Leaf and Box Plots",
       "worked_examples": 7,
       "questions": 180,
-      "visual_pct": 81.1
+      "visual_pct": 81.7
+    },
+    {
+      "chapter": 12,
+      "title": "Geometric Transformations: Translations, Reflections, Rotations and Enlargements",
+      "worked_examples": 6,
+      "questions": 176,
+      "visual_pct": 70.5
     },
     {
       "chapter": 13,
-      "title": "Venn Diagrams, Two-Way Tables, Sample-Space Grids, Tree Diagrams and Experimental Probability",
+      "title": "Linear Sequences (nth Term), Mappings and Straight-Line Graphs (y = mx + c)",
       "worked_examples": 7,
       "questions": 180,
-      "visual_pct": 90.0
+      "visual_pct": 65.6
     }
   ],
   "errors": [],
   "warnings": [],
   "passed": true,
-  "pdf_mb": 2.88
+  "pdf_mb": 2.96
 }

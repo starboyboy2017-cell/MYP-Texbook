@@ -43,6 +43,7 @@ def main():
         extras_module_name="book_extras",
         out_pdf=out_pdf,
         out_docx=out_docx,
+        use_units=True,
     )
     rep = qa_check.audit_book(
         level=5,

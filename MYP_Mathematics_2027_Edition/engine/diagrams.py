@@ -9,6 +9,10 @@ TERRA  = spec.TERRACOTTA
 SLATE  = spec.SLATE
 GREEN  = spec.GREEN
 GOLD_D = spec.GOLD_DEEP
+GOLD   = spec.GOLD_DEEP
+GOLD_DEEP = spec.GOLD_DEEP
+BLUSH_TINT = spec.BLUSH
+MINT_TINT = spec.MIST
 PAPER  = spec.PAPER
 MIST   = spec.MIST
 SAND   = spec.SAND
@@ -20,6 +24,7 @@ RULE   = spec.RULE
 NAVY   = INDIGO
 INK_MUTE = MUTE
 GOLD_PALE = SAND
+RULE_SOFT = spec.RULE_SOFT if hasattr(spec, "RULE_SOFT") else spec.RULE
 GREEN_TINT = MIST
 NAVY_TINT = MIST
 PLUM   = SLATE
@@ -97,13 +102,13 @@ def poly(c, pts, fill=None, stroke=INK, lw=0.85, close=True):
     c.restoreState()
 
 
-def dot(c, x, y, r=2.6, fill=TERRA, stroke=INK):
+def dot(c, x, y, r=2.6, fill=TERRA, stroke=INK, lw=0.65):
     c.saveState()
     if fill is not None:
         c.setFillColor(fill)
     if stroke is not None:
         c.setStrokeColor(stroke)
-        c.setLineWidth(0.65)
+        c.setLineWidth(lw)
     c.circle(x, y, r, stroke=1 if stroke is not None else 0, fill=1 if fill is not None else 0)
     c.restoreState()
 
@@ -621,7 +626,9 @@ def coord_grid(c, x, y, w, h, xlim=(-5, 5), ylim=(-4, 4), points=None,
     if poly2_pts:
         poly(c, [mp(px, py) for px, py in poly2_pts], fill=BLUSH, stroke=TERRA, lw=1.0)
     if vectors:
-        for vx0, vy0, vx1, vy1, vlbl in vectors:
+        for vec in vectors:
+            vx0, vy0, vx1, vy1 = vec[:4]
+            vlbl = vec[4] if len(vec) > 4 else ""
             p0, p1 = mp(vx0, vy0), mp(vx1, vy1)
             arrow(c, p0[0], p0[1], p1[0], p1[1], INDIGO, 1.3)
             if vlbl:
@@ -629,7 +636,9 @@ def coord_grid(c, x, y, w, h, xlim=(-5, 5), ylim=(-4, 4), points=None,
     if points is None and not polygon_pts and not vectors:
         points = [(-3, 2, "A(-3,2)"), (2, 3, "B(2,3)"), (4, -2, "C(4,-2)")]
     if points:
-        for px, py, lbl in points:
+        for pt in points:
+            px, py = pt[0], pt[1]
+            lbl = pt[2] if len(pt) > 2 else ""
             sx, sy = mp(px, py)
             dot(c, sx, sy, 2.5, fill=TERRA, stroke=INK)
             if lbl:
@@ -1481,3 +1490,193 @@ def scatter_plot(c, x, y, w, h, pts=((1, 2.1), (2, 3.4), (3, 4.2), (4, 5.8), (5,
 
 
 
+
+
+# =====================================================================
+# MYP 4 — UNIT CIRCLE, TRIGONOMETRIC CURVES & PERIODIC MOTION
+# =====================================================================
+def _axes(c, ox, oy, gw, gh, xlab="", ylab=""):
+    arrow(c, ox - 6, oy, ox + gw + 8, oy, INK, 0.75)
+    arrow(c, ox, oy - 6, ox, oy + gh + 8, INK, 0.75)
+    if xlab:
+        txt(c, ox + gw + 6, oy - 9, xlab, 6.4, "Inter-Semi", INK_MUTE)
+    if ylab:
+        txt(c, ox - 4, oy + gh + 10, ylab, 6.4, "Inter-Semi", INK_MUTE, "right")
+
+
+def unit_circle(c, x, y, w, h, angle=52, show_sin=True, show_cos=True,
+                extra_angle=None, labels=True):
+    """Unit circle with a radius at `angle` degrees marked with its sine and cosine legs."""
+    # NOTE: reportlab's y-axis points UP, so a positive angle must be drawn with +sin.
+    r = max(18.0, min(h / 2.0 - 17.0, w * 0.22))
+    ox = x + w / 2.0
+    cy = y + h / 2.0 - 2.0
+    dot(c, ox, cy, r, fill=PAPER, stroke=RULE, lw=0.8)
+    line(c, ox - r - 10, cy, ox + r + 10, cy, INK, 0.6)
+    line(c, ox, cy - r - 10, ox, cy + r + 10, INK, 0.6)
+    for quad in (0, 90, 180, 270):
+        rad0 = math.radians(quad)
+        dot(c, ox + r * math.cos(rad0), cy + r * math.sin(rad0), 1.6, fill=INK)
+    if labels:
+        txt(c, ox + r + 3, cy + 4, "1", 6.2, "Inter-Semi", INK_MUTE)
+        txt(c, ox - r - 9, cy + 4, "-1", 6.2, "Inter-Semi", INK_MUTE)
+        txt(c, ox - 9, cy + r + 4, "-1", 6.2, "Inter-Semi", INK_MUTE)
+        txt(c, ox + 16, cy + r - 3, "1", 6.2, "Inter-Semi", INK_MUTE)
+        txt(c, ox + r + 24, cy - 7, "x", 6.4, "Inter-Semi", INK_MUTE)
+        txt(c, ox + 4, cy + r + 13, "y", 6.4, "Inter-Semi", INK_MUTE)
+    rad = math.radians(angle)
+    px, py = ox + r * math.cos(rad), cy + r * math.sin(rad)
+    if show_cos:
+        line(c, ox, cy, px, cy, OCHRE, 1.5)
+        # keep the leg label on the side away from the radius, or it collides below the axis
+        cos_y = cy + 9.5 if py < cy else cy - 9.0
+        txt(c, (ox + px) / 2.0, cos_y, "cos \u03b8", 6.6, "Inter-Bold", OCHRE, "center")
+    if show_sin:
+        line(c, px, cy, px, py, TERRA, 1.5)
+        if px >= ox:
+            txt(c, px + 5, (cy + py) / 2.0 - 2, "sin \u03b8", 6.6, "Inter-Bold", TERRA)
+        else:
+            txt(c, px - 5, (cy + py) / 2.0 - 2, "sin \u03b8", 6.6, "Inter-Bold", TERRA, "right")
+    line(c, ox, cy, px, py, GREEN, 1.25)
+    dot(c, px, py, 2.4, fill=GREEN)
+    pts = [(ox + r * 0.30 * math.cos(math.radians(a)),
+            cy + r * 0.30 * math.sin(math.radians(a)))
+           for a in range(0, int(angle) + 1, 2)] or []
+    for i in range(len(pts) - 1):
+        line(c, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], INDIGO, 0.8)
+    txt(c, ox + r * 0.34, cy + r * 0.13, f"\u03b8 = {angle}\u00b0", 6.6, "Inter-Bold", INDIGO)
+    if extra_angle is not None:
+        rad2 = math.radians(extra_angle)
+        qx, qy = ox + r * math.cos(rad2), cy + r * math.sin(rad2)
+        line(c, ox, cy, qx, qy, GOLD_DEEP, 1.0)
+        dot(c, qx, qy, 2.0, fill=GOLD_DEEP)
+        txt(c, qx + 4, qy + 4, f"{extra_angle}\u00b0", 6.2, "Inter-Semi", GOLD_DEEP)
+    txt(c, ox, cy - r - 12, "THE UNIT CIRCLE", 6.2, "Inter-Semi", INK_MUTE, "center")
+
+
+def trig_curve(c, x, y, w, h, fn="sin", amp=1.0, period=360.0, phase=0.0, vshift=0.0,
+               degrees=True, xmax=360.0, label=None, show_axes=True, colour=None):
+    """Plot y = a trig(bx + c) + d on clean axes (degrees or radians)."""
+    # NOTE: reportlab y grows UP, so the vertical scale is +, never -.
+    span = max(abs(amp) + abs(vshift), 0.6) * 1.28
+    gh = min(h - 24.0, (h - 24.0) / (2.0 * span) * (2.0 * span))
+    top_pad = 13.0 if label else 8.0
+    gh = min(h - top_pad - 15.0, gh)
+    ox, oy = x + 30.0, y + 15.0 + gh / 2.0
+    gw = w - 62.0
+    def mp(vx, vy):
+        return (ox + (vx / xmax) * gw, oy + (vy / span) * (gh / 2.0))
+    rect(c, ox, oy - gh / 2.0, gw, gh, fill=PAPER, stroke=RULE_SOFT, lw=0.4)
+    if show_axes:
+        line(c, ox - 4, oy, ox + gw + 6, oy, INK, 0.7)
+        arrow(c, ox, oy - gh / 2.0 - 2, ox, oy + gh / 2.0 + 9, INK, 0.7, both=True)
+    step = 90 if degrees else (math.pi / 2)
+    ticks = int(round(xmax / step))
+    for i in range(ticks + 1):
+        vx = i * step
+        px, _ = mp(vx, 0)
+        line(c, px, oy - 2.2, px, oy + 2.2, INK, 0.6)
+        lab = (f"{vx:g}\u00b0" if degrees else
+               ("\u03c0" if abs(vx - math.pi) < 1e-9 else
+                (f"{vx / math.pi:.4g}\u03c0" if vx else "0")))
+        if i == 0:
+            txt(c, px + 3.0, oy - 10.0, lab, 5.6, "Inter-Semi", INK_MUTE)
+        else:
+            txt(c, px, oy - 10.0, lab, 5.6, "Inter-Semi", INK_MUTE, "center")
+        if i:
+            line(c, px, oy - gh / 2.0, px, oy + gh / 2.0, RULE_SOFT, 0.3)
+    # midline
+    if abs(vshift) > 1e-9:
+        my = mp(0, vshift)[1]
+        c.saveState(); c.setStrokeColor(GOLD_DEEP); c.setLineWidth(0.5)
+        c.setDash(1.6, 1.8)
+        c.line(ox, my, ox + gw, my)
+        c.restoreState()
+        txt(c, ox + gw - 2, my + 4, f"y = {vshift:g}", 5.6, "Inter-Semi", GOLD_DEEP, "right")
+    col = colour or INDIGO
+    pts = []
+    n = 260
+    for i in range(n + 1):
+        vx = xmax * i / n
+        arg = math.radians(vx) if degrees else vx
+        arg = arg * (360.0 / period if degrees else (2 * math.pi / period)) + \
+              (math.radians(phase) if degrees else phase)
+        f = math.sin(arg) if fn == "sin" else (math.cos(arg) if fn == "cos" else math.tan(arg))
+        vy = amp * f + vshift
+        if abs(vy) > span * 1.25:
+            pts.append(None)
+            continue
+        pts.append(mp(vx, vy))
+    prev = None
+    for pnt in pts:
+        if pnt is None:
+            prev = None
+            continue
+        if prev is not None:
+            line(c, prev[0], prev[1], pnt[0], pnt[1], col, 1.25)
+        prev = pnt
+    if label:
+        txt(c, ox + 4, oy + gh / 2.0 + 5.5, label, 6.8, "Inter-Bold", col)
+
+
+def periodic_motion(c, x, y, w, h, kind="wave", amp=3.0, period=12.0, vshift=6.0):
+    """A cosine-shaped periodic model with the amplitude, period and midline marked."""
+    # NOTE: reportlab y grows UP. The horizontal axis sits at the model's MEAN value and
+    # is labelled with that mean, so the wave never appears to swing down to zero height.
+    xmax = period * 1.5
+    span = max(abs(amp) * 1.18, 1e-6)
+    gw = w - 58.0
+    gh = h - 38.0
+    ox = x + 30.0
+    oy = y + 16.0 + gh / 2.0
+    def mp(vx, vy):
+        return (ox + vx / xmax * gw, oy + (vy - vshift) / span * (gh / 2.0))
+    line(c, ox - 4, oy, ox + gw + 8, oy, INK, 0.7)
+    arrow(c, ox, oy - gh / 2.0 - 1, ox, oy + gh / 2.0 + 6, INK, 0.7)
+    for vx in (period, xmax):
+        px = ox + vx / xmax * gw
+        line(c, px, oy - 2.2, px, oy + 2.2, INK, 0.6)
+        txt(c, px, oy - 9.5, f"{vx:g}", 5.6, "Inter-Semi", INK_MUTE, "center")
+    txt(c, ox + gw + 10, oy + 3.5, "t", 6.2, "Inter-Semi", INK_MUTE)
+    pts = []
+    for i in range(181):
+        vx = xmax * i / 180.0
+        vy = vshift + amp * math.cos(2 * math.pi * vx / period)
+        pts.append(mp(vx, vy))
+    for i in range(len(pts) - 1):
+        line(c, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], INDIGO, 1.15)
+    y_mid = mp(0, vshift)[1]
+    c.saveState(); c.setStrokeColor(GOLD_DEEP); c.setLineWidth(0.45); c.setDash(1.4, 1.6)
+    c.line(ox, y_mid, ox + gw, y_mid)
+    c.restoreState()
+    txt(c, ox + gw, y_mid + 7.5, f"midline = {vshift:g}", 5.8, "Inter-Semi", GOLD_DEEP, "right")
+    # amplitude arrow from the midline up to a crest (a full period along)
+    cxm = ox + (period / xmax) * gw
+    cyc = mp(period, vshift)[1]
+    crest = mp(period, vshift + amp)[1]
+    line(c, cxm, cyc, cxm, crest, TERRA, 0.9)
+    for yy in (cyc, crest):
+        line(c, cxm - 2.6, yy, cxm + 2.6, yy, TERRA, 0.9)
+    txt(c, cxm - 4.5, (cyc + crest) / 2.0 - 2, f"amplitude {amp:g}", 5.9, "Inter-Bold", TERRA, "right")
+    ty = oy - gh / 2.0 - 7.0
+    q0, q1 = mp(0, vshift), mp(period, vshift)
+    line(c, q0[0], ty, q1[0], ty, GREEN, 0.9)
+    for qx in (q0[0], q1[0]):
+        line(c, qx, ty - 3, qx, ty + 3, GREEN, 0.9)
+    txt(c, (q0[0] + q1[0]) / 2.0, ty - 8.0, f"period = {period:g}", 6.0, "Inter-Bold", GREEN, "center")
+
+
+# ---------------------------------------------------------------------------
+# Tolerate a redundant `h=` keyword so figure calls never crash on layout
+# ---------------------------------------------------------------------------
+def _h_tolerant(fn):
+    import functools
+    @functools.wraps(fn)
+    def inner(c, x, y, w, h, *a, **kw):
+        kw.pop("h", None)
+        return fn(c, x, y, w, h, *a, **kw)
+    return inner
+
+for _nm in ("angle_figure', 'coord_grid', 'linear_graph', 'curve_graph', 'network_graph', 'mensuration_shape', 'right_triangle_trig', 'circle_theorem', 'non_right_trig', 'bar_chart', 'dot_plot', 'pie_chart', 'box_plot', 'histogram_fd', 'cum_freq_curve', 'scatter_plot', 'venn2', 'venn3', 'spinner', 'rel_freq_graph', 'tree_diagram', 'sample_space_grid', 'flowchart_diagram', 'pictograph_chart', 'number_line', 'factor_tree', 'fraction_strip', 'bar_model', 'bounds_interval', 'growth_curve', 'func_machine', 'area_brackets', 'balance_scale', 'unit_circle', 'trig_curve', 'periodic_motion', 'circle_theorem_fig"):
+    if _nm in globals():
+        globals()[_nm] = _h_tolerant(globals()[_nm])

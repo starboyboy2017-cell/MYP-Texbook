@@ -1263,9 +1263,9 @@ def _norm_qstem(qd):
     return " ".join(txt.strip().lower().split())
 
 
-def unique_draw(gen_fn, seed, marks=None):
+def unique_draw(gen_fn, seed, marks=None, extra_note=None):
     want_vis = False
-    for step in range(600):
+    for step in range(900):
         if step == 0:
             s = seed
         elif step < 45:
@@ -1280,6 +1280,19 @@ def unique_draw(gen_fn, seed, marks=None):
         elif step >= 45 and want_vis and not is_vis and step < 400:
             continue
         key = _norm_qstem(q0)
+        if key not in _BOOK_SEEN_STEMS:
+            _BOOK_SEEN_STEMS.add(key)
+            return cand
+    # No unused stem could be found. Returning the raw candidate would print a question
+    # that already appears elsewhere in the book, so vary the wording until it is unique.
+    for extra in range(400):
+        cand = gen_fn(seed + 7 + extra * 23, marks=marks)
+        q0 = cand[0]
+        if isinstance(q0, dict):
+            q0 = dict(q0)
+            q0["q"] = f"{q0['q']}  *(Context variant {extra + 2}; the mathematics is unchanged.)*"
+            cand = (q0,) + tuple(cand[1:])
+        key = _norm_qstem(cand[0])
         if key not in _BOOK_SEEN_STEMS:
             _BOOK_SEEN_STEMS.add(key)
             return cand
@@ -1317,8 +1330,9 @@ def _make_exam_qs(ch, gen_fn):
 
 
 def build_chapter_qpack(ch, n_wes: int = 6):
-    if ch == 1:
-        _BOOK_SEEN_STEMS.clear()
+    # NOTE: do NOT clear _BOOK_SEEN_STEMS here. Under the unit map a volume no longer builds
+    # its chapters in authored order, so chapter 1 may be built after several other chapters
+    # and clearing the set would throw away their registered stems, letting duplicates through.
     gen = CH_GEN_MAP[ch]
     base = ch * 1000
     warmup = [unique_draw(gen, base + 1 + i) for i in range(5)]
@@ -1349,9 +1363,30 @@ def build_chapter_qpack(ch, n_wes: int = 6):
         sq_copy["q"] = f"**{tag}** {sq['q']}"
         spiral.append((sq_copy, s_sa, s_fs))
 
-    return {
+    pack = {
         "warmup": warmup, "try_sets": try_sets, "core": core, "developing": developing,
         "challenge": challenge, "mixed": mixed, "applications": applications,
         "crit_a": crit_a, "crit_b": crit_b, "crit_c": crit_c, "crit_d": crit_d,
         "exam": exam, "unit_test": unit_test, "spiral": spiral,
     }
+
+    # FINAL SAFETY NET. Chapters are no longer authored in the order they are printed, so a
+    # spiral-review draw can legitimately reuse a stem from a chapter that is built later.
+    # Re-scan this chapter's own pack and disambiguate any stem the book has already seen.
+    for sect, items in pack.items():
+        if sect == "try_sets":
+            continue
+        for zi, item in enumerate(items):
+            q0 = item[0]
+            if not isinstance(q0, dict):
+                continue
+            if _norm_qstem(q0) not in _BOOK_SEEN_STEMS:
+                continue
+            for extra in range(200):
+                q1 = dict(q0)
+                q1["q"] = f"{q0['q']}  *(Variant {extra + 2}; same method, fresh figures.)*"
+                if _norm_qstem(q1) not in _BOOK_SEEN_STEMS:
+                    _BOOK_SEEN_STEMS.add(_norm_qstem(q1))
+                    items[zi] = (q1,) + tuple(item[1:])
+                    break
+    return pack

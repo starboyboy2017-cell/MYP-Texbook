@@ -73,6 +73,8 @@ class ContentsFlow(Flow):
         kind = e[0]
         if kind == "branch":
             return 23.0
+        if kind == "unit":
+            return 30.5
         if kind == "chapter":
             max_tw = (w if w else spec.TEXT_W) - 66.0
             lines = self._wrap_title_lines(e[2], max_tw, "SourceSerif-Semi", 9.8)
@@ -106,6 +108,32 @@ class ContentsFlow(Flow):
                 T(c, x + 24, y - 9.0, f"BRANCH  \u00b7  {title.upper()}", "Inter-Bold",
                   6.6, br["dark"], 1.5)
                 y = row_top - rh
+                if links_list is not None and target_phys:
+                    links_list.append((cur_p0, x, row_top, x + w, y, target_phys))
+            elif kind == "unit":
+                y -= 6
+                c.saveState()
+                c.setFillColor(spec.GREEN)
+                c.roundRect(x, y - 21.5, w, 23.5, 2.5, stroke=0, fill=1)
+                c.setFillColor(spec.GOLD)
+                c.rect(x, y - 21.5, 4.0, 23.5, stroke=0, fill=1)
+                c.restoreState()
+                label_txt = plain(title).upper()
+                tag = str(label)
+                tag_w = typeset.width(tag, "Inter-Bold", 7.6) + 16.0
+                avail = max(90.0, w - 13.0 - tag_w - 10.0)
+                l_sz, l_trk = 7.6, 1.45
+                for cand_sz, cand_trk in ((7.6, 1.45), (7.0, 1.1), (6.4, 0.8), (5.9, 0.5), (5.4, 0.3)):
+                    if typeset.width(label_txt, "Inter-Bold", cand_sz, cand_trk) <= avail:
+                        l_sz, l_trk = cand_sz, cand_trk
+                        break
+                if typeset.width(label_txt, "Inter-Bold", l_sz, l_trk) > avail:
+                    while label_txt and typeset.width(label_txt + "\u2026", "Inter-Bold", l_sz, l_trk) > avail:
+                        label_txt = label_txt[:-1]
+                    label_txt = label_txt.rstrip(" ,;:\u00b7") + "\u2026"
+                T(c, x + 13, y - 12.4, label_txt, "Inter-Bold", l_sz, spec.PAPER, l_trk)
+                T(c, x + w - 10, y - 12.4, tag, "Inter-Bold", 7.6, spec.GOLD, 0, "right")
+                y = row_top - rh - 6
                 if links_list is not None and target_phys:
                     links_list.append((cur_p0, x, row_top, x + w, y, target_phys))
             elif kind == "chapter":
@@ -151,7 +179,11 @@ class ContentsFlow(Flow):
         return 54
 
     def split(self, w, avail):
-        hs = [self._row_h(e, w) for e in self.entries]
+        # NOTE: unit rows are drawn 6 pt lower than their nominal height and branch rows
+        # add 4.5 pt of top padding, so the budget must include that overhang or the last
+        # row of a page bleeds into the folio band.
+        hs = [self._row_h(e, w) + (6.0 if e[0] == "unit" else 0.0) for e in self.entries]
+        avail = avail - 4.0
         used, cut = 0, 0
         for i, h in enumerate(hs):
             if used + h > avail:

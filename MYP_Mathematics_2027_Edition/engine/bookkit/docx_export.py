@@ -518,6 +518,8 @@ def _write_chapter_to_doc(doc, ch_no, entry, img_path_map, tmp_dir):
     br = spec.BRANCHES[br_name]
     accent = br["dark"]
     cstyle = _BRANCH_STYLE_KEY.get(br_name, "MYP_Callout_Number")
+    # the AST is keyed by the PRINTED chapter number once units renumber the volume
+    ch_no = meta.get("chapter_no", ch_no)
 
     pk = doc.add_paragraph(style="MYP_Stage")
     pk.add_run(f"CHAPTER {ch_no:02d}  \u00b7  BRANCH: {br_name.upper()}")
@@ -796,17 +798,19 @@ def export_docx(docx_path, chapter_ast, chapter_modules, extras_mod=None, chapte
             for ch_idx, (mod_name, ch_title, _br_name) in enumerate(chapter_modules, start=1):
                 if ch_idx not in chapter_ast:
                     continue
+                printed = chapter_ast[ch_idx]["meta"].get("chapter_no", ch_idx)
+                ch_title = chapter_ast[ch_idx]["meta"].get("title", ch_title)
                 cdoc = _setup_new_doc()
                 ch_img_map = {}
-                _write_chapter_to_doc(cdoc, ch_idx, chapter_ast[ch_idx], ch_img_map, tmp_dir)
+                _write_chapter_to_doc(cdoc, printed, chapter_ast[ch_idx], ch_img_map, tmp_dir)
                 mod = importlib.import_module(mod_name)
                 ans_rows = getattr(mod, "ANSWERS", [])
                 if ans_rows:
                     cdoc.add_page_break()
-                    cdoc.add_paragraph(f"Chapter {ch_idx:02d} \u2014 Verified Answers & Worked Solutions", style="Heading 2")
+                    cdoc.add_paragraph(f"Chapter {printed:02d} \u2014 Verified Answers & Worked Solutions", style="Heading 2")
                     _render_answers_list(cdoc, None, ans_rows)
                 slug = _slugify(ch_title)
-                cpath = os.path.join(chapters_dir, f"MYP{spec.BOOK_LEVEL}_Ch{ch_idx:02d}_{slug}.docx")
+                cpath = os.path.join(chapters_dir, f"MYP{spec.BOOK_LEVEL}_Ch{printed:02d}_{slug}.docx")
                 cdoc.save(cpath)
                 chapter_files.append(cpath)
 

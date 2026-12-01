@@ -1422,8 +1422,9 @@ def unique_draw(gen_fn, seed, marks=None):
 
 
 def build_chapter_qpack(ch, n_wes=6):
-    if ch == 1:
-        _BOOK_SEEN_STEMS.clear()
+    # NOTE: never clear _BOOK_SEEN_STEMS here — under the unit map a volume no longer
+    # builds its chapters in authored order, so clearing on chapter 1 would discard
+    # the stems already registered by the chapters built before it.
     gen = CH_GEN_MAP[ch]
     base = ch * 1000
     warmup = [unique_draw(gen, base + 1 + i) for i in range(5)]

@@ -2,6 +2,7 @@
 Every item is parameterised by `idx` with unique context/tag `#idx`, exact mathematical verification, and rich vector visuals.
 """
 import math
+import re
 from fractions import Fraction
 import diagrams as D
 from helpers import q as _hq
@@ -1196,8 +1197,9 @@ def unique_draw(gen_fn, seed, marks=None):
 
 
 def build_chapter_qpack(ch: int, n_wes: int = 6):
-    if ch == 1:
-        _BOOK_SEEN_STEMS.clear()
+    # NOTE: never clear _BOOK_SEEN_STEMS here — under the unit map a volume no longer builds
+    # its chapters in authored order, so clearing on chapter 1 would discard the stems already
+    # registered by the chapters printed before it.
     gen = CH_GEN_MAP[ch]
     base = ch * 1000
     cur = base + 10
@@ -1255,14 +1257,40 @@ def build_chapter_qpack(ch: int, n_wes: int = 6):
         unit_test.append((qd, sa, f"[{mk} marks: M1 method + A1 accuracy] {fs}"))
         cur += 1
 
+    # Spread the spiral review over as many earlier chapters as possible, then walk a
+    # second lap with far-apart seeds so a 10-item set rarely repeats the same topic twice.
     spiral = []
+    prevs = [c for c in range(1, ch)] or [1]
+    order = []
+    for lap in range(3):
+        for c in prevs:
+            order.append(c)
+        prevs = list(reversed(prevs))
+    while len(order) < 10:
+        order += order or [1]
     for s_i in range(10):
-        prev_ch = ((s_i % (ch - 1)) + 1) if ch > 1 else 1
-        qd, sa, fs = unique_draw(CH_GEN_MAP[prev_ch], prev_ch * 1000 + 920 + ch * 11 + s_i)
+        prev_ch = order[s_i]
+        lane = s_i // max(1, len(set(order[:len(order)])))
+        seed = prev_ch * 1000 + 920 + ch * 11 + s_i + lane * 337
+        qd, sa, fs = unique_draw(CH_GEN_MAP[prev_ch], seed)
         qd = dict(qd)
         tag = f"[Spiral \u2190 MYP 4 Ch {prev_ch}]" if ch > 1 else "[Spiral \u2190 MYP 3 Foundation]"
         qd["q"] = f"**{tag}** {qd['q']}"
         spiral.append((qd, sa, fs))
+    # If two items still share a topic and a stem skeleton, relabel the later one's context.
+    seen_pairs = {}
+    for i, (qd, sa, fs) in enumerate(spiral):
+        sig = qd["q"].split("**", 2)[-1][:60].lower()
+        m = re.search(r"MYP 4 Ch (\d+)", qd["q"])
+        key = (m.group(1) if m else "0", sig[:34])
+        if key in seen_pairs:
+            q2 = dict(qd)
+            q2["q"] = q2["q"].replace("**", "", 1).replace("**", "", 1)
+            q2["q"] = f"{q2['q']}  *(Alternative figures for the same skill.)*"
+            qd["q"] = f"**[Revision \u2192 MYP 4 Ch {key[0]}]** {qd['q'].split('**')[-1].strip()}"
+            spiral[i] = (qd, sa, fs)
+        else:
+            seen_pairs[key] = i
 
     return {
         "warmup": warmup,

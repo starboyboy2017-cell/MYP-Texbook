@@ -43,8 +43,73 @@ def _clean_latex(s):
     return s
 
 
+
+# ---------------------------------------------------------------------------
+# Post-resequencing chapter-reference rewriting
+# ---------------------------------------------------------------------------
+import contextvars as _ctx
+
+CHREF_CTX = _ctx.ContextVar("chref_ctx", default=None)
+"""Set to {"auth_to_final": {6: 4}, "content_prefix": "ch"} by the build runner.
+
+When active, every prose reference of the form
+    Chapter 6 / Chapters 6 & 8 / MYP 3 Chapters 3, 6 & 9 / Section 6.2
+is rewritten to the chapter number the content now occupies in the published
+sequence, so the printed text keeps pointing at the right place after units
+re-order the book.
+"""
+
+_ORD = __import__("re")
+
+
+def map_chapter_text(text):
+    ctx = CHREF_CTX.get()
+    if not ctx:
+        return text
+    level_maps = ctx.get("level_maps") or {}
+    own = ctx.get("auth_to_final") or {}
+    if not own and not level_maps:
+        return text
+
+    def _fix(m):
+        head = m.group("head")
+        run = m.group("run")
+        lvl_m = _ORD.search(r"MYP\s*(?:Mathematics\s*)?([1-5])", head)
+        amap = own
+        if lvl_m:
+            amap = level_maps.get(int(lvl_m.group(1)), {})
+        if not amap:
+            return m.group(0)
+        # walk the run left-to-right, mapping every integer once
+        out, changed, last = [], False, 0
+        for tok in _ORD.finditer(r"\d{1,2}|[^0-9]+", run):
+            s = tok.group(0)
+            if s.isdigit():
+                f = amap.get(int(s), int(s))
+                changed = changed or (f != int(s))
+                out.append(str(f))
+                last = tok.end()
+            else:
+                out.append(s)
+        return head + "".join(out) if changed else m.group(0)
+
+    # "MYP 3 Chapters 5 & 8", "MYP Mathematics 1 Chapter 13", "Chapter 9", "Chapters 9-10"
+    pat = _ORD.compile(
+        r"(?P<head>(?:MYP\s*(?:Mathematics\s*)?[1-5]\s+)?Chapters?\s+)"
+        r"(?P<run>\d{1,2}(?:\s*(?:[&,\u2013\-]|and)\s*\d{1,2})*)"
+    )
+    text = pat.sub(_fix, str(text))
+    # eAssessment simulator labels: "CH 9.3" -> "CH <final>.3"
+    def _fix_ch(m):
+        amap = own
+        if not amap:
+            return m.group(0)
+        return f"{m.group(1)}{amap.get(int(m.group(2)), int(m.group(2)))}."
+    return _ORD.sub(r"(?P<h>\bCH\s+)(?P<n>\d{1,2})\.", lambda m: _fix_ch(m), text)
+
+
 def inline(text, math=False):
-    t = re.sub(r"``+", "`", _clean_latex(str(text)))
+    t = re.sub(r"``+", "`", _clean_latex(str(map_chapter_text(text))))
     t = t.replace("---", "\u2014").replace("--", "\u2013")
     t = re.sub(r"\.\.\.", "\u2026", t)
     t = esc(t)
@@ -67,7 +132,7 @@ _SUB_MAP = str.maketrans("0123456789+-nijk", "₀₁₂₃₄₅₆₇₈₉₊�
 
 
 def plain(text):
-    t = _clean_latex(str(text))
+    t = _clean_latex(str(map_chapter_text(text)))
     t = t.replace("---", "\u2014").replace("--", "\u2013").replace("...", "\u2026")
     t = re.sub(r"\^\{([^{}]*)\}", lambda m: m.group(1).translate(_SUP_MAP), t)
     t = re.sub(r"\^([0-9+-nxyzabkm]+)", lambda m: m.group(1).translate(_SUP_MAP), t)

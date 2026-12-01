@@ -9,6 +9,19 @@ ROMAN = ["", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi",
          "xxi", "xxii", "xxiii", "xxiv"]
 
 
+def _head_plain(text):
+    """Plain-text cleanup for running heads: NO chapter-reference rewriting."""
+    from bookkit.markup import _clean_latex
+    import re as _re
+    s = _clean_latex(str(text))
+    s = s.replace("---", "\u2014").replace("--", "\u2013").replace("...", "\u2026")
+    s = _re.sub(r"\^\{([^{}]*)\}", lambda m: m.group(1), s)
+    s = _re.sub(r"`([^`]*)`", r"\1", s)
+    s = _re.sub(r"\*\*(.+?)\*\*", r"\1", s)
+    s = _re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"\1", s)
+    return s
+
+
 class Book:
     def __init__(self, path, title="", author="", subject=""):
         from . import fonts
@@ -115,22 +128,42 @@ class Book:
         c.rect(tab_x, base - 7, 10, 18, stroke=0, fill=1)
 
         left_used = 0.0
-        if self.part_label:
-            p_str = plain(self.part_label).upper()
-            icons.draw_icon(c, br["icon"], self.left + 4.5, base + 2.4, 3.8, br["dark"])
-            typeset.draw(c, self.left + 13, base, p_str,
-                         "Inter-Semi", 6.3, br["dark"], 1.45)
-            left_used = 18.0 + typeset.width(p_str, "Inter-Semi", 6.3, 1.45)
-        if self.chapter_label:
-            ch_txt = plain(self.chapter_label)
-            max_ch_w = max(210.0, spec.TEXT_W - left_used - 14.0)
-            ch_sz = 7.8
-            for cand_sz in (7.8, 7.2, 6.6, 6.1, 5.6, 5.2, 4.8):
-                if c.stringWidth(ch_txt, "SourceSerifItalic", cand_sz) <= max_ch_w:
+        right_w = 0.0
+        # NOTE: the running head shows an ALREADY-renumbered label, so it must bypass the
+        # chapter-reference rewriter (plain() would map chapter 11 back to authored 6).
+        ch_txt = _head_plain(self.chapter_label) if self.chapter_label else ""
+        if ch_txt:
+            # right-hand chapter label: size it first so the left label can never collide
+            avail = max(150.0, spec.TEXT_W * 0.56)
+            ch_sz = 7.6
+            for cand_sz in (7.6, 7.0, 6.4, 5.9, 5.4, 5.0, 4.6):
+                if c.stringWidth(ch_txt, "SourceSerifItalic", cand_sz) <= avail:
                     ch_sz = cand_sz
                     break
             else:
-                ch_sz = 4.8
+                ch_sz = 4.6
+            # hard-truncate with an ellipsis if even the smallest size overflows
+            if c.stringWidth(ch_txt, "SourceSerifItalic", ch_sz) > avail:
+                while ch_txt and c.stringWidth(ch_txt + "\u2026", "SourceSerifItalic", ch_sz) > avail:
+                    ch_txt = ch_txt[:-1]
+                ch_txt = ch_txt.rstrip(" ,;:\u00b7") + "\u2026"
+            right_w = c.stringWidth(ch_txt, "SourceSerifItalic", ch_sz) + 12.0
+        if self.part_label:
+            p_str = _head_plain(self.part_label).upper()
+            p_avail = max(70.0, spec.TEXT_W - right_w - 18.0)
+            p_sz, p_trk = 6.3, 1.45
+            for cand_sz, cand_trk in ((6.3, 1.45), (5.8, 1.1), (5.3, 0.8), (4.9, 0.5)):
+                if typeset.width(p_str, "Inter-Semi", cand_sz, cand_trk) <= p_avail:
+                    p_sz, p_trk = cand_sz, cand_trk
+                    break
+            if typeset.width(p_str, "Inter-Semi", p_sz, p_trk) > p_avail:
+                while p_str and typeset.width(p_str + "\u2026", "Inter-Semi", p_sz, p_trk) > p_avail:
+                    p_str = p_str[:-1]
+                p_str = p_str.rstrip(" ,;:\u00b7") + "\u2026"
+            icons.draw_icon(c, br["icon"], self.left + 4.5, base + 2.4, 3.8, br["dark"])
+            typeset.draw(c, self.left + 13, base, p_str, "Inter-Semi", p_sz, br["dark"], p_trk)
+            left_used = 18.0 + typeset.width(p_str, "Inter-Semi", p_sz, p_trk)
+        if ch_txt:
             typeset.draw(c, spec.PAGE_W - self.right, base, ch_txt,
                          "SourceSerifItalic", ch_sz, spec.INK_MUTE, 0, "right")
         c.setStrokeColor(br["edge"])

@@ -26,6 +26,7 @@ CHAPTERS = [
     ("ch13", "Sampling, Grouped Data, Cumulative Frequency, Histograms and Bivariate Scatter", "Statistics and Probability"),
     ("ch14", "Sample Spaces, Two-Way Tables, Conditional Probability, Tree Diagrams and Venn Diagrams", "Statistics and Probability"),
     ("ch15", "The MYP Community Project: Needs-Assessment Surveys, Budgeting and Impact Evaluation", "Statistics and Probability"),
+    ("ch16", "Transformations, Symmetry and Cultural Pattern", "Geometry and Trigonometry"),
 ]
 
 
@@ -41,6 +42,7 @@ def main():
         extras_module_name="book_extras",
         out_pdf=out_pdf,
         out_docx=out_docx,
+        use_units=True,
     )
     rep = qa_check.audit_book(
         level=3,
