@@ -73,9 +73,13 @@ def _ch01_item(k, marks=None):
         return qd, f"`{val:,}` = `{exp_str}`", f"Read thousands `{d3}`, hundreds `{d2}`, tens `{d1}`, ones `{d0}` \u2192 `{val:,}` (`{exp_str}`)."
     if variant == 1:
         whole = 12 + (k * 7) % 85
-        t1 = (k % 8) + 1
-        t2 = ((k * 3) % 8) + 1
-        t3 = ((k * 7) % 8) + 1
+        used = {int(c) for c in str(whole)}
+        avail = [d for d in range(1, 10) if d not in used]
+        t1 = avail[k % len(avail)]
+        avail2 = [d for d in avail if d != t1]
+        t2 = avail2[(k * 3) % len(avail2)]
+        avail3 = [d for d in avail2 if d != t2]
+        t3 = avail3[(k * 7) % len(avail3)]
         s_num = f"{whole}.{t1}{t2}{t3}"
         val = round(float(s_num), 2)
         ans = f"{val:.2f}"
