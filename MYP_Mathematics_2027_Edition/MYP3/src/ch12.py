@@ -11,9 +11,15 @@ SPEC = {
     "title": "Circles, Arcs, Sectors and 3D Mensuration: Prisms, Cylinders, Cones, Pyramids and Spheres",
     "kicker": "GEOMETRY  \u00b7  YEAR 3  \u00b7  ARCS, SECTORS, CONES, PYRAMIDS & SPHERES",
     "key_concept": "Form",
-    "related_concepts": "Measurement, Space, Generalization",
-    "global_context": "Scientific and technical innovation",
-    "soi": "Proportional fractions of circles and Archimedes' `1 : 2 : 3` cone–sphere–cylinder volume harmony enable exact material and capacity engineering across 2D and 3D forms.",
+    "related_concepts": "Space, Generalization, Quantity",
+    "global_context": "Globalization and sustainability",
+    "exploration": "consumption, conservation, natural resources and public goods",
+    "soi": "Generalizing circular sector and tapered solid forms links spatial surface and capacity quantities to sustainable material conservation.",
+    "factual": "How are arc length, sector area, and the surface area and volume of cylinders, cones, pyramids, and spheres calculated?",
+    "conceptual": "Why do every cone and pyramid enclose exactly one-third the volume quantity of the prism or cylinder sharing their base and height?",
+    "debatable": "How should sustainable product designers weigh the minimal surface-area form of a sphere against the stacking efficiency of rectangular crates?",
+    "concept_link": "Comparing curved and tapered **forms** in **space** reveals universal `1/3` and `4/3` **generalizations** governing surface and volume **quantities**.",
+    "gc_link": "Within **Globalization and sustainability** (*consumption, conservation, natural resources and public goods*), grain silos, solar concentrators, and water reservoirs optimise 3D form.",
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (connecting slant height `l` via Pythagoras to curved nets) & Self-management (exact `\u03c0` vs `3` s.f.)",
     "intro": (
@@ -65,7 +71,7 @@ SPEC = {
         {
             "num": "12.2",
             "title": "Prisms, Cylinders & Metric Area / Volume / Capacity Conversions",
-            "Badge": "CRITERION A, D  \u2666  MEASUREMENT  \u2666  CAPACITY",
+            "Badge": "CRITERION A, D  \u2666  QUANTITY  \u2666  CAPACITY",
             "paragraphs": [
                 "Every uniform-cross-section **prism** (and **cylinder** `A = \u03c0r^2`) obeys **`V = A_{cross} \u00d7 L`**, with cylinder **`TSA = 2\u03c0r^2 + 2\u03c0rh`** (`unrolling the curved wall into a 2\u03c0r \u00d7 h rectangle`!).\n"
                 "**Unit-Conversion Power Trap:** since `1 m = 100 cm`, **`1 m^2 = 100^2 = 10,000 cm^2`** and **`1 m^3 = 100^3 = 1,000,000 cm^3`**! Anchor capacity with **`1 cm^3 = 1 mL`**, **`1,000 cm^3 = 1 L`**, and **`1 m^3 = 1,000 L`**.",

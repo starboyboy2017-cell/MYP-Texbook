@@ -101,7 +101,8 @@ def _inject_navigation_and_write_editions(raw_pdf, reg, toc_links, total_pages,
     doc.subset_fonts()
 
     # (a) Print-ready PDF: crisp lossless vector graphics, subsetted embedded fonts, standard xref
-    doc.save(print_pdf, garbage=3, deflate=True)
+    # Note: deflate_fonts=False prevents double-deflating subset_fonts() streams (0 MuPDF warnings)
+    doc.save(print_pdf, garbage=3, deflate=True, deflate_fonts=False)
 
     # (b) Fast-opening Screen PDF: full stream deduplication, content cleaning & compressed object streams
     doc.save(screen_pdf, garbage=4, deflate=True, clean=True, use_objstms=1)

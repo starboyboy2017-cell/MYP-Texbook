@@ -11,9 +11,15 @@ SPEC = {
     "title": "Deductive Geometry, Similarity Scale Factors and Circle Theorems",
     "kicker": "GEOMETRY  \u00b7  STANDARD & [EXTENDED]  \u00b7  SIMILARITY, k\u00b2/k\u00b3 & CIRCLE THEOREMS",
     "key_concept": "Logic",
-    "related_concepts": "Space, Justification, Equivalence",
-    "global_context": "Identities and relationships",
-    "soi": "Signed enlargements (`k < 0`), deductive similarity chains, and `k^2 / k^3` scaling invariants link pinhole camera optics, right-triangle altitudes, and engineering prototypes.",
+    "related_concepts": "Space, Equivalence, Validity",
+    "global_context": "Personal and cultural expression",
+    "exploration": "artistry, craft, creation, beauty",
+    "soi": "Deductive logic proves valid similarity equivalence and cyclic invariants across space, explaining optical projection in camera obscuras and classical art.",
+    "factual": "How do signed enlargements (`k < 0`), altitude geometric-mean theorems, `k : k^2 : k^3` scaling, and circle chord/angle theorems work?",
+    "conceptual": "Why does drawing radii to form isosceles triangles logically prove the validity of the angle-at-the-centre and cyclic-quadrilateral theorems?",
+    "debatable": "Did Renaissance perspective craft and optical geometry transform visual art through mathematical logic more than any stylistic movement?",
+    "concept_link": "Formal deductive **logic** proves similarity **equivalence** and cyclic angle **validity** across two- and three-dimensional **space**.",
+    "gc_link": "Grounded in **Personal and cultural expression** (*artistry, craft, creation, beauty*), pinhole optics (`k < 0`), domes, and sculptural scale models rest on geometric proof.",
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (`[EXTENDED]` geometric-mean altitude proof) & Communication (two-column/paragraph rigour)",
     "intro": (
@@ -57,7 +63,7 @@ SPEC = {
         {
             "num": "10.2",
             "title": "Midsegment Theorem & Multi-Step Deductive Proofs",
-            "Badge": "CRITERION A, C  \u2666  JUSTIFICATION  \u2666  DEDUCTION",
+            "Badge": "CRITERION A, C  \u2666  VALIDITY  \u2666  DEDUCTION",
             "paragraphs": [
                 "**Triangle Midsegment Theorem:** Joining the midpoints `D` of `AB` and `E` of `AC` gives `AD/AB = AE/AC = 1/2` with shared `\u2220A` (`SAS` similarity!), proving **`DE \u2225 BC`**, **`DE = (1/2)BC`**, and **`Area(\u25b3ADE) = (1/4)Area(\u25b3ABC)`** (so trapezium `DBCE` has **`3/4`** of `\u25b3ABC`'s area!).",
             ],

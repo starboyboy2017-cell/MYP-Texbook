@@ -1,19 +1,19 @@
 {
   "level": 3,
-  "pages": 529,
+  "pages": 536,
   "min_pages": 460,
   "chapters": 15,
   "total_questions": 2768,
   "visual_questions": 1874,
   "visual_pct": 67.7,
-  "print_pdf_mb": 4.0,
-  "screen_pdf_mb": 3.02,
-  "docx_mb": 2.02,
-  "docx_xml_mb": 7.74,
+  "print_pdf_mb": 4.05,
+  "screen_pdf_mb": 3.05,
+  "docx_mb": 1.97,
+  "docx_xml_mb": 5.5,
   "chapter_docx_count": 16,
   "pdf_bookmarks": 222,
   "clickable_toc_links": 26,
-  "docx_paragraphs": 6979,
+  "docx_paragraphs": 7016,
   "docx_tables": 758,
   "chapter_stats": [
     {
@@ -125,5 +125,5 @@
   "errors": [],
   "warnings": [],
   "passed": true,
-  "pdf_mb": 3.02
+  "pdf_mb": 3.05
 }

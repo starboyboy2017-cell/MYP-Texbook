@@ -13,7 +13,13 @@ SPEC = {
     "key_concept": "Relationships",
     "related_concepts": "Space, Equivalence, Representation",
     "global_context": "Orientation in space and time",
-    "soi": "Descartes' coordinate plane translates Euclidean distance, perpendicularity, and equidistant locus rules into exact algebraic equations.",
+    "exploration": "peoples, boundaries, exchange and interaction",
+    "soi": "Coordinate representations translate spatial distances, midpoints, and perpendicular boundaries into equivalent linear relationships.",
+    "factual": "How are midpoint, distance, gradient, parallel and perpendicular line equations, and equidistant perpendicular bisectors found analytically?",
+    "conceptual": "Why does rotating a gradient triangle through `90°` prove that perpendicular non-vertical lines always satisfy `m_1 m_2 = -1`?",
+    "debatable": "Should regional service boundaries and emergency zones be drawn strictly along mathematical perpendicular bisectors or follow human geography?",
+    "concept_link": "Analytic geometry bridges **space** and algebraic **representation**, turning geometric loci into **equivalent** gradient-intercept **relationships**.",
+    "gc_link": "Linked to **Orientation in space and time** (*peoples, boundaries, exchange and interaction*), Voronoi-style equidistant boundaries allocate clinics, towers, and borders.",
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (bridging Euclidean locus & analytic equations) & Communication (exact surd distances)",
     "intro": (
@@ -45,7 +51,7 @@ SPEC = {
         {
             "num": "6.1",
             "title": "Exact Distance Formula & Midpoint Coordinates",
-            "Badge": "CRITERION A, C  \u2666  SPACE  \u2666  MEASUREMENT",
+            "Badge": "CRITERION A, C  \u2666  SPACE  \u2666  QUANTITY",
             "paragraphs": [
                 "Between `A(x_1, y_1)` and `B(x_2, y_2)`, horizontal run `\u0394x = x_2 - x_1` and vertical rise `\u0394y = y_2 - y_1` form a right triangle of hypotenuse **`AB = \u221a((x_2 - x_1)^2 + (y_2 - y_1)^2)`** (leave in simplified surd form like `2\u221a5` unless rounding is requested!).",
                 "Averaging coordinates gives the exact **midpoint** `M = ((x_1 + x_2)/2, (y_1 + y_2)/2)`. Watch the distinction: **distance subtracts** coordinates, whereas **midpoint adds and halves**!",

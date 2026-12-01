@@ -10,10 +10,16 @@ SPEC = {
     "unit_title": "Capstone Synthesis: Investigating Needs, Optimizing Resources & Measuring Impact",
     "title": "The MYP Community Project: Sampling, Optimization and Sustainable Action",
     "kicker": "INTEGRATED CAPSTONE  \u00b7  COMMUNITY PROJECT  \u00b7  STANDARD & [EXTENDED]",
-    "key_concept": "Relationships",
-    "related_concepts": "Models, Validity, Justification",
+    "key_concept": "Form",
+    "related_concepts": "Models, Validity, Approximation",
     "global_context": "Globalization and sustainability",
-    "soi": "Authentic community service moves from good intentions to measurable sustainable impact when guided by unbiased needs sampling, constrained resource optimization, and transparent statistical evaluation.",
+    "exploration": "data-driven decision-making",
+    "soi": "Structuring Year 4 Community Projects with unbiased sampling models, constrained optimization forms, and honest approximations grounds sustainable action in data-driven validity.",
+    "factual": "How do stratified needs surveys, linear feasible regions, 3D capacity/cost approximations, and pre/post IQR comparisons guide a Community Project?",
+    "conceptual": "Why must the optimal cost or impact of a linear resource model always occur at a corner vertex of the feasible constraint form?",
+    "debatable": "When community evidence and volunteer intuition disagree, to what extent should data-driven decision-making override human judgment?",
+    "concept_link": "Combining feasible-region **forms**, cost **approximations**, and evaluation **models** gives community service transparent Criterion D **validity**.",
+    "gc_link": "Through **Globalization and sustainability** (*data-driven decision-making*), students design, budget, and audit measurable sustainable impact in their own communities.",
     "criteria": "A, B, C, D",
     "atl_focus": "Collaboration, Research (ethical primary data collection) & Reflective critique (Criterion D)",
     "intro": (
@@ -72,7 +78,7 @@ SPEC = {
         {
             "num": "16.3",
             "title": "`[EXTENDED]` Phase 3 (Optimizing): Quadratic Enclosures & Pipe/Sweep Networks",
-            "Badge": "CRITERION B, D  \u2666  JUSTIFICATION  \u2666  [EXTENDED]",
+            "Badge": "CRITERION B, D  \u2666  VALIDITY  \u2666  [EXTENDED]",
             "paragraphs": [
                 "Combine completing-the-square optimization (`garden fencing L + 2W = F`, `parallel-divider beds L + 3W = F`, `workshop ticket pricing`) with Kruskal's **Minimum Spanning Tree** (`minimising PVC drip-irrigation trenching between raised beds`) and **bounds propagation** (`ordering +5\u201310% contingency above UB` so volunteers never run out of paint!).",
             ],

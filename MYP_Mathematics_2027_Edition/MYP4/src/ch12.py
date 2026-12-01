@@ -11,9 +11,15 @@ SPEC = {
     "title": "Circular Arcs, Sectors, Segments and Frustums / Composite 3D Solids",
     "kicker": "GEOMETRY  \u00b7  STANDARD & [EXTENDED]  \u00b7  SECTORS, SEGMENTS, CONES, SPHERES & FRUSTUMS",
     "key_concept": "Form",
-    "related_concepts": "Measurement, Space, Approximation",
-    "global_context": "Globalization and sustainability",
-    "soi": "Proportional angular slices, Archimedes' sphere-cylinder ratio (`2 : 3`), and similarity dissections govern the exact area and capacity of curved architectural and industrial forms.",
+    "related_concepts": "Space, Approximation, Quantity",
+    "global_context": "Orientation in space and time",
+    "exploration": "natural and human landscapes and resources",
+    "soi": "Decomposing circular segments, frustums, and composite solid forms yields exact and approximated spatial quantities for reservoirs and built landscapes.",
+    "factual": "How are minor/major sector areas, chord segment areas (`1/2 r^2(θ_rad - sin θ)`), frustum volumes/areas, and composite solid capacities computed?",
+    "conceptual": "Why must subtracting a smaller similar cone from a full cone always yield the exact frustum volume without needing calculus?",
+    "debatable": "In civic architecture and water storage, when should curved frustum and dome forms be chosen over simpler flat-sided prisms?",
+    "concept_link": "Similarity subtraction and sector dissection analyse curved **forms** in **space**, balancing exact `π`/surd **quantities** against practical decimal **approximations**.",
+    "gc_link": "Connected to **Orientation in space and time** (*natural and human landscapes and resources*), dams, hoppers, amphitheatres, and cisterns rely on curved 3D mensuration.",
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (rolling a sector into a cone!) & Self-management (tracking exposed faces on composite solids)",
     "intro": (
@@ -46,7 +52,7 @@ SPEC = {
         {
             "num": "12.1",
             "title": "Circular Arcs, Sectors & `[EXTENDED]` Chord-Bounded Segments",
-            "Badge": "CRITERION A, C  \u2666  MEASUREMENT  \u2666  STANDARD & [EXTENDED]",
+            "Badge": "CRITERION A, C  \u2666  QUANTITY  \u2666  STANDARD & [EXTENDED]",
             "paragraphs": [
                 "A sector of central angle `\u03b8\u00b0` is fraction `\u03b8 / 360` of a circle: **`Arc = (\u03b8/360) \u00d7 2\u03c0r`**, **`Perimeter = Arc + 2r`** (never forget the two straight radii!), and **`Area_{sector} = (\u03b8/360) \u00d7 \u03c0r^2`**.",
                 "**`[EXTENDED]` Circular Segment:** Slicing off isosceles `\u25b3OAB` (legs `r, r`, included angle `\u03b8`, exact area **`(1/2)r^2 sin \u03b8`** by dropping altitude `r cos(\u03b8/2)` onto `r sin(\u03b8/2)`!) leaves **`Area_{segment} = (\u03b8/360)\u03c0r^2 - (1/2)r^2 sin \u03b8`** and chord **`AB = 2r sin(\u03b8/2)`**!",

@@ -11,9 +11,15 @@ SPEC = {
     "title": "Circles, Trapezia, Kites and Composite 2D Mensuration",
     "kicker": "GEOMETRY  \u00b7  CIRCLES (2\u03c0r, \u03c0r\u00b2), TRAPEZIA, KITES & ANNULI",
     "key_concept": "Form",
-    "related_concepts": "Measurement, Approximation, Space",
-    "global_context": "Scientific and technical innovation",
-    "soi": "Dissecting polygons and slicing circles into limiting sectors reveals exact mensuration formulae (`(1/2)(a+b)h`, `2\u03c0r`, `\u03c0r^2`) for curved and composite regions.",
+    "related_concepts": "Space, Approximation, Equivalence",
+    "global_context": "Personal and cultural expression",
+    "exploration": "artistry, craft, creation, beauty",
+    "soi": "Dissecting polygons and approximating curved circular forms into equivalent sectors unlocks the spatial geometry of architectural beauty.",
+    "factual": "How are areas and perimeters of trapezia, kites, circles, sectors, and composite two-dimensional shapes calculated?",
+    "conceptual": "How does rearranging thinner and thinner circle sectors into a near-parallelogram demonstrate the equivalence behind `A = πr^2`?",
+    "debatable": "Should architectural drawings leave curved dimensions in exact `π` form, or convert immediately to decimal approximations?",
+    "concept_link": "Partitioning composite **forms** in **space** uses rearrangement **equivalence** and `π` **approximations** to measure curved arches and courtyards.",
+    "gc_link": "Grounded in **Personal and cultural expression** (*artistry, craft, creation, beauty*), rose windows, domes, and tiled courtyards blend circular and polygonal harmony.",
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (visual dissection proofs) & Communication (exact `\u03c0` form vs rounded approximations)",
     "intro": (
@@ -81,7 +87,7 @@ SPEC = {
         {
             "num": "9.4",
             "title": "Composite 2D Figures & Working Backwards From Area/Circumference",
-            "Badge": "CRITERION A, D  \u2666  MEASUREMENT  \u2666  PROBLEM SOLVING",
+            "Badge": "CRITERION A, D  \u2666  QUANTITY  \u2666  PROBLEM SOLVING",
             "paragraphs": [
                 "For stadium tracks, arched windows, and keyhole plates, either **add** simple regions (`rectangle + 2 semicircles = rectangle + 1 full circle!`) or **subtract** unshaded cutouts from an enclosing frame.",
             ],

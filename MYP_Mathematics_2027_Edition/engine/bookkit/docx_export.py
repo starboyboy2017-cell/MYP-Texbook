@@ -530,11 +530,14 @@ def _write_chapter_to_doc(doc, ch_no, entry, img_path_map, tmp_dir):
     _add_rich_runs(psub, meta.get("subtitle") or meta.get("lead", ""))
 
     rel_c = meta.get("related_concepts") or meta.get("related", [])
+    gc_raw = meta["global_context"]
+    lens_raw = meta.get("lens", "")
+    gc_disp = gc_raw if ("(" in gc_raw or not lens_raw or lens_raw.lower() in gc_raw.lower()) else f"{gc_raw} ({lens_raw})"
     _add_callout_box(
         doc,
-        f"STATEMENT OF INQUIRY  \u00b7  KEY: {meta['key_concept'].upper()}  \u00b7  GLOBAL CONTEXT: {meta['global_context'].upper()}",
+        f"STATEMENT OF INQUIRY  \u00b7  KEY CONCEPT: {meta['key_concept'].upper()}  \u00b7  GLOBAL CONTEXT: {gc_disp.upper()}",
         None,
-        body_text=f"**{meta['soi']}**  *(Specified / Related Concepts: {', '.join(rel_c)})*",
+        body_text=f"**{meta['soi']}**  *(Key Concept: {meta['key_concept']} \u00b7 Related Concepts: {', '.join(rel_c)} \u00b7 Global Context: {gc_disp})*",
         style_name=cstyle,
     )
 

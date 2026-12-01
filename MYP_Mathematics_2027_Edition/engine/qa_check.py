@@ -8,7 +8,11 @@ import docx
 import helpers as H
 
 _STRAY_PATTERNS = [
+    ("hash_code_2_5", re.compile(r"#\s*\d{2,5}")),
     ("hash_code", re.compile(r"#\s*\d+|##")),
+    ("html_num_entity", re.compile(r"&#")),
+    ("line_leading_hash", re.compile(r"(?m)^\s*#")),
+    ("any_stray_hash", re.compile(r"#")),
     ("placeholder_ci", re.compile(r"\b(?:TODO|TBD|FIXME|lorem)\b", re.IGNORECASE)),
     ("leaked_undefined", re.compile(r"(?:=\s*undefined\b|:\s*undefined\b|\bundefined\s*(?:px|pt|mm|%)|\[object\s+Object\])", re.IGNORECASE)),
     ("python_none_nan", re.compile(r"\b(?:None|nan|NaN)\b")),
@@ -16,6 +20,87 @@ _STRAY_PATTERNS = [
     ("backslash_or_latex", re.compile(r"\\")),
     ("raw_markdown", re.compile(r"\*\*|__|```|`")),
 ]
+
+OFFICIAL_MYP_KEY_CONCEPTS = {"Form", "Logic", "Relationships"}
+OFFICIAL_MYP_RELATED_CONCEPTS = {
+    "Approximation", "Change", "Equivalence", "Generalization",
+    "Models", "Patterns", "Quantity", "Representation",
+    "Simplification", "Space", "Systems", "Validity",
+}
+OFFICIAL_MYP_GLOBAL_CONTEXTS = {
+    "Identities and relationships": {
+        "competition and cooperation; teams, affiliation and leadership",
+        "personal efficacy and agency",
+        "health and well-being; lifestyle choices",
+        "moral reasoning and ethical judgment",
+        "physical, psychological and social development; transitions",
+        "identity formation; self-esteem; status; roles and role models",
+    },
+    "Orientation in space and time": {
+        "scale, duration, frequency and variability",
+        "natural and human landscapes and resources",
+        "peoples, boundaries, exchange and interaction",
+        "epochs, eras, turning points and \"big history\"",
+        "evolution, constraints and adaptation",
+        "civilizations and social histories, heritage, pilgrimage, migration, displacement and exchange",
+    },
+    "Personal and cultural expression": {
+        "artistry, craft, creation, beauty",
+        "critical literacy, languages and linguistic systems",
+        "analysis and argument",
+        "metacognition and abstract thinking",
+        "histories of ideas, fields and disciplines",
+        "products, systems and institutions",
+        "entrepreneurship, practice and competency",
+        "social constructions of reality; philosophies and ways of life",
+    },
+    "Scientific and technical innovation": {
+        "systems, models, methods; products, processes and solutions",
+        "mathematical puzzles, principles and discoveries",
+        "modernization, industrialization and engineering",
+        "digital life, virtual environments and the Information Age",
+        "adaptation, ingenuity and progress",
+        "opportunity, risk, consequences and responsibility",
+        "the natural world and its laws",
+    },
+    "Globalization and sustainability": {
+        "markets, commodities and commercialization",
+        "consumption, conservation, natural resources and public goods",
+        "human impact on the environment",
+        "urban planning, strategy and infrastructure",
+        "population and demography",
+        "data-driven decision-making",
+        "commonality, diversity and interconnection",
+    },
+    "Fairness and development": {
+        "inequality, difference and inclusion",
+        "human capability and development",
+        "rights, law, civic responsibility and the public sphere",
+        "social entrepreneurs",
+        "ecology and disparate impact",
+        "authority, security and freedom",
+        "imagining a hopeful future",
+        "democracy, politics, government and civil society",
+    },
+}
+
+_CONCEPT_STEMS = {
+    "Form": ("form", "forms", "structure", "structural"),
+    "Logic": ("logic", "logical", "logically", "deductive", "reasoning"),
+    "Relationships": ("relationship", "relationships", "relate", "related", "relating", "connect", "proportional"),
+    "Approximation": ("approximat", "estimat", "precision", "bound", "round"),
+    "Change": ("chang", "rate", "growth", "decay", "variat", "transform"),
+    "Equivalence": ("equivalen", "equal", "balance", "invariant", "preserv"),
+    "Generalization": ("generali", "universal", "rule", "formula", "nth"),
+    "Models": ("model", "modell", "predict", "simulat"),
+    "Patterns": ("pattern", "sequence", "series", "regularit", "recurren", "symmetry"),
+    "Quantity": ("quantit", "quantif", "magnitud", "amount", "measure", "total"),
+    "Representation": ("represent", "notat", "diagram", "graph", "visual", "coordinate", "matrix", "symbol"),
+    "Simplification": ("simplif", "compact", "concise", "reduc", "factor"),
+    "Space": ("space", "spatial", "dimension", "planar", "geometric", "solid", "angle", "triangle", "circle"),
+    "Systems": ("system", "network", "set", "coupled", "algorithm", "conditional"),
+    "Validity": ("valid", "reliab", "unbiased", "fair", "justif", "proo", "prove", "accura", "truth"),
+}
 
 _MATH_UNDEF_CONTEXT_RE = re.compile(
     r"(?:gradient|slope|zero|\b0\b|log|ln\b|domain|point|asymptote|\bva\b|tan|cot|sec|csc|division|denominator|"
@@ -202,18 +287,101 @@ def audit_book(level, min_pages, pdf_path, docx_path, chapter_modules, extras_mo
                 pix.save(os.path.join(spot_png_dir, f"myp{level}_page_{idx+1:03d}.png"))
     doc.close()
 
+    # Scan Print PDF & Screen PDF text + vector diagram spans + MuPDF stream warnings
+    for pdf_lbl, ppath in (("PrintPDF", print_pdf_path), ("ScreenPDF", screen_pdf_path)):
+        if os.path.exists(ppath):
+            fitz.TOOLS.mupdf_warnings(reset=True)
+            vdoc = fitz.open(ppath)
+            v_hits, v_abacus = [], []
+            for pno in range(len(vdoc)):
+                vt = vdoc[pno].get_text("text")
+                _scan_text_anomalies(vt, f"{pdf_lbl} p.{pno+1}", v_hits, v_abacus)
+            vdoc.close()
+            mw = fitz.TOOLS.mupdf_warnings(reset=True)
+            if mw:
+                errors.append(f"{pdf_lbl} emitted MuPDF font/stream warnings: {mw[:160]}")
+            if v_hits:
+                errors.append(f"{pdf_lbl} leaked symbols/codes ({len(v_hits)}): {v_hits[:6]}")
+            if v_abacus:
+                errors.append(f"{pdf_lbl} abacus references ({len(v_abacus)}): {v_abacus[:6]}")
+
     # ------------------------------------------------------------------
-    # 2. Chapter-by-Chapter Extension Brief Quota Audit
+    # 2. Chapter-by-Chapter Extension Brief Quota & IB MYP Inquiry Audit
     # ------------------------------------------------------------------
     total_book_qs = 0
     total_book_vis = 0
     seen_stems = {}
     duplicate_questions = []
     chapter_stats = []
+    book_kcs = set()
+    book_gcs = set()
 
     for ch_no in sorted(H.CHAPTER_AST.keys()):
         blocks = H.CHAPTER_AST[ch_no]["blocks"]
         meta = H.CHAPTER_AST[ch_no]["meta"]
+
+        # Problem 2: Official IB MYP Concept, Global Context Exploration & SOI Alignment Gate
+        kc = meta.get("key_concept", "")
+        rels = list(meta.get("related", []))
+        gc = meta.get("global_context", "")
+        lens = meta.get("lens", "")
+        soi = str(meta.get("soi", "")).strip()
+        fac_q = str(meta.get("factual", "")).strip()
+        con_q = str(meta.get("conceptual", "")).strip()
+        deb_q = str(meta.get("debatable", "")).strip()
+
+        if kc not in OFFICIAL_MYP_KEY_CONCEPTS:
+            errors.append(f"Ch{ch_no}: Non-official MYP Math Key Concept '{kc}'")
+        else:
+            book_kcs.add(kc)
+
+        bad_rels = [r for r in rels if r not in OFFICIAL_MYP_RELATED_CONCEPTS]
+        if bad_rels or not (2 <= len(rels) <= 3) or len(set(rels)) != len(rels):
+            errors.append(f"Ch{ch_no}: Related Concepts {rels} must have 2-3 distinct official 2020 MYP Math terms (invalid: {bad_rels})")
+
+        if gc not in OFFICIAL_MYP_GLOBAL_CONTEXTS:
+            errors.append(f"Ch{ch_no}: Non-official Global Context '{gc}'")
+        else:
+            book_gcs.add(gc)
+            if lens not in OFFICIAL_MYP_GLOBAL_CONTEXTS[gc]:
+                errors.append(f"Ch{ch_no}: Exploration '{lens}' is not an official IB exploration for '{gc}'")
+
+        # Single-sentence transferable SOI check + KC & RC weaving check
+        sent_endings = re.findall(r"[.!?](?:\s|$)", soi)
+        if "?" in soi or len(sent_endings) != 1 or not soi.endswith("."):
+            errors.append(f"Ch{ch_no}: SOI must be exactly one declarative sentence ending with '.': {soi!r}")
+        soi_low = soi.lower()
+        kc_stems = _CONCEPT_STEMS.get(kc, (kc.lower()[:4],))
+        if not any(st in soi_low for st in kc_stems):
+            errors.append(f"Ch{ch_no}: SOI does not weave Key Concept '{kc}': {soi!r}")
+        matched_rc = sum(1 for r in rels if any(st in soi_low for st in _CONCEPT_STEMS.get(r, (r.lower()[:5],))))
+        if matched_rc < 2:
+            errors.append(f"Ch{ch_no}: SOI weaves only {matched_rc}/{len(rels)} Related Concepts {rels}: {soi!r}")
+
+        for qlbl, qval in (("Factual", fac_q), ("Conceptual", con_q), ("Debatable", deb_q)):
+            if not qval.endswith("?") or "What definitions, representations, and laws govern" in qval:
+                errors.append(f"Ch{ch_no}: {qlbl} inquiry question is boilerplate or missing '?': {qval!r}")
+
+        # Verify section badges & body text connect to declared concepts and global context
+        body_blob = []
+        for blk in blocks:
+            if blk["kind"] == "section":
+                bad_sec_c = [
+                    c for c in blk.get("rel", [])
+                    if c not in OFFICIAL_MYP_KEY_CONCEPTS and c not in OFFICIAL_MYP_RELATED_CONCEPTS
+                ]
+                if bad_sec_c:
+                    errors.append(f"Ch{ch_no} sec {blk['num']}: Non-official section concept badge(s) {bad_sec_c}")
+            for tk in ("text", "title", "label_text"):
+                if blk.get(tk):
+                    body_blob.append(str(blk[tk]))
+            if blk.get("items"):
+                body_blob.extend(str(x) for x in blk["items"])
+        joined_body = " ".join(body_blob).lower()
+        if kc.lower() not in joined_body:
+            errors.append(f"Ch{ch_no}: Chapter body never references Key Concept '{kc}'")
+        if gc.lower() not in joined_body:
+            errors.append(f"Ch{ch_no}: Chapter body never references Global Context '{gc}'")
 
         we_count = 0
         try_counts = []
@@ -335,6 +503,11 @@ def audit_book(level, min_pages, pdf_path, docx_path, chapter_modules, extras_mo
             "visual_pct": round(ch_vis_pct, 1),
         })
 
+    if book_kcs != OFFICIAL_MYP_KEY_CONCEPTS:
+        errors.append(f"Book MYP {level} missing one or more official Key Concepts: present={sorted(book_kcs)}")
+    if len(book_gcs) < 6:
+        errors.append(f"Book MYP {level} uses only {len(book_gcs)}/6 Global Contexts: present={sorted(book_gcs)}")
+
     # ------------------------------------------------------------------
     # 3. End-of-book sections check
     # ------------------------------------------------------------------
@@ -384,7 +557,7 @@ def audit_book(level, min_pages, pdf_path, docx_path, chapter_modules, extras_mo
         errors.append(f"Book overall visual question % = {overall_vis_pct:.1f}% (< 40.0%)")
 
     # ------------------------------------------------------------------
-    # 4. Full DOCX text scan (paragraphs + table cells) for leaked symbols & abacus
+    # 4. Full DOCX + ALL Per-Chapter DOCX text & XML scan for '#' / leaked symbols & abacus
     # ------------------------------------------------------------------
     wdoc = docx.Document(docx_path)
     docx_paras = len(wdoc.paragraphs)
@@ -398,6 +571,22 @@ def audit_book(level, min_pages, pdf_path, docx_path, chapter_modules, extras_mo
         for ri, row in enumerate(tbl.rows):
             for ci, cell in enumerate(row.cells):
                 _scan_text_anomalies(cell.text, f"DOCX tbl {ti}({ri},{ci})", docx_stray_hits, docx_abacus_hits)
+
+    # Also scan raw XML stripped text of main .docx + every per-chapter .docx (headers, footers, document)
+    all_docx_paths = [("FullDOCX", docx_path)] + [
+        (fn, os.path.join(chapters_dir, fn)) for fn in ch_docx_files
+    ]
+    for dlbl, dpath in all_docx_paths:
+        with zipfile.ZipFile(dpath) as zf:
+            for xname in zf.namelist():
+                if xname.startswith("word/") and xname.endswith(".xml"):
+                    raw_xml = zf.read(xname).decode("utf-8", errors="replace")
+                    if "&amp;#" in raw_xml:
+                        docx_stray_hits.append((f"{dlbl}:{xname}", "double_escaped_entity", "&amp;#", "&amp;#"))
+                    vis_txt = re.sub(r"<[^>]+>", "", raw_xml)
+                    vis_txt = (vis_txt.replace("&amp;", "&").replace("&lt;", "<")
+                               .replace("&gt;", ">").replace("&quot;", '"').replace("&apos;", "'"))
+                    _scan_text_anomalies(vis_txt, f"{dlbl}:{xname}", docx_stray_hits, docx_abacus_hits)
 
     if docx_stray_hits:
         errors.append(f"DOCX leaked symbols/codes ({len(docx_stray_hits)}): {docx_stray_hits[:8]}")

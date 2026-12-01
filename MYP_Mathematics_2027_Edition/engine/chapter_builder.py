@@ -1,6 +1,8 @@
 """Declarative 10-Stage Flagship Chapter Assembler & Verified Solution Formatter."""
+from bookkit import spec as bk_spec
 import helpers as H
 import diagrams as D
+from myp_inquiry_data import WHY_IT_WORKS_PROOFS
 
 
 def _split_title_lines(title, max_chars=32):
@@ -17,14 +19,93 @@ def _split_title_lines(title, max_chars=32):
     return lines
 
 
+_CONCEPT_MAP = {
+    "Justification": "Validity",
+    "Measurement": "Quantity",
+    "Movement": "Space",
+    "Balance": "Equivalence",
+    "Pattern": "Patterns",
+    "Model": "Models",
+    "System": "Systems",
+}
+
+
+def _clean_rel_badges(lst, fallback):
+    raw = [_CONCEPT_MAP.get(x, x) for x in (lst or fallback)]
+    out = []
+    for r in raw:
+        if r and r not in out:
+            out.append(r)
+    return out[:3]
+
+
 def _normalize_spec(s):
     """Support both nested MYP1 SPEC ('meta' key) and streamlined MYP2-5 flat SPEC ('num' key)."""
     if "meta" in s:
-        return s
+        s2 = dict(s)
+        m2 = dict(s2["meta"])
+        m2["related"] = _clean_rel_badges(m2.get("related") or m2.get("related_concepts", []), ["Equivalence", "Representation"])
+        if m2.get("exploration") and not m2.get("lens"):
+            m2["lens"] = m2["exploration"]
+        s2["meta"] = m2
+        s2["sections"] = [
+            {**sec, "rel": _clean_rel_badges(sec.get("rel"), m2["related"][:2])}
+            for sec in s2.get("sections", [])
+        ]
+        clink = s2.get("concept_link") or m2.get("concept_link")
+        glink = s2.get("gc_link") or m2.get("gc_link")
+        if clink and "explore" in s2:
+            exp2 = dict(s2["explore"])
+            if "*Concept link:*" not in exp2.get("discovery", ""):
+                exp2["discovery"] = f"{exp2['discovery']}  *Concept link:* {clink}"
+            s2["explore"] = exp2
+        if glink and "applications" in s2:
+            ap2 = dict(s2["applications"])
+            if "*Global context link:*" not in ap2.get("intro", ""):
+                ap2["intro"] = f"{ap2['intro']}  *Global context link:* {glink}"
+            slinks = list(ap2.get("subject_links", []))
+            gc_tag = f"**Global Context \u2014 {m2['global_context']} ({m2.get('lens', '')}):** {m2['soi']}"
+            if not any("Global Context" in x for x in slinks):
+                slinks.append(gc_tag)
+            ap2["subject_links"] = slinks
+            s2["applications"] = ap2
+        if "atl_service" in s2:
+            at2 = dict(s2["atl_service"])
+            kc_nm = m2["key_concept"]
+            rc_nms = ", ".join(m2["related"])
+            if kc_nm.lower() not in at2.get("atl_text", "").lower():
+                at2["atl_text"] = f"{at2['atl_text']} *(Supporting **{kc_nm}** through {rc_nms}.)*"
+            s2["atl_service"] = at2
+        lvl_no = getattr(bk_spec, "BOOK_LEVEL", 1)
+        ch_id = m2["chapter_no"]
+        if not any(sec.get("why_it_works") for sec in s2["sections"]) and (lvl_no, ch_id) in WHY_IT_WORKS_PROOFS:
+            wt, wb = WHY_IT_WORKS_PROOFS[(lvl_no, ch_id)]
+            s2["sections"][0] = {**s2["sections"][0], "why_it_works": (wt, f"{wb} *(Concept focus: **{m2['key_concept']}** \u00b7 {', '.join(m2['related'][:2])}.)*")}
+        else:
+            upd_secs = []
+            for sec in s2["sections"]:
+                if sec.get("why_it_works"):
+                    wy = list(sec["why_it_works"])
+                    if "Concept focus:" not in wy[1]:
+                        wy[1] = f"{wy[1]} *(Concept focus: **{m2['key_concept']}** \u00b7 {', '.join(m2['related'][:2])}.)*"
+                    sec = {**sec, "why_it_works": tuple(wy)}
+                upd_secs.append(sec)
+            s2["sections"] = upd_secs
+        if "close" in s2:
+            cl2 = dict(s2["close"])
+            rfs = list(cl2.get("reflections", []))
+            if not any("statement of inquiry" in r.lower() for r in rfs):
+                rfs.append(
+                    f"**Statement of Inquiry:** Looking back at **{m2['key_concept']}**, **{', '.join(m2['related'])}**, and **{m2['global_context']}** (*{m2.get('lens', '')}*), explain one concrete problem from this chapter that illustrates our Statement of Inquiry."
+                )
+            cl2["reflections"] = rfs
+            s2["close"] = cl2
+        return s2
     ch = s["num"]
     branch = s["branch"]
     title = s["title"]
-    rel_list = [x.strip() for x in s.get("related_concepts", "Equivalence, Representation").split(",")]
+    rc_raw = s.get("related_concepts", "Equivalence, Representation")
+    rel_list = list(rc_raw) if isinstance(rc_raw, (list, tuple)) else [x.strip() for x in rc_raw.split(",")]
     opener_fn = s.get("opener_art") or D.select_topic_opener(title, branch, ch)
     refs = s.get("reflections", [])
 
@@ -40,9 +121,11 @@ def _normalize_spec(s):
             return val
         return default_q
 
-    short_lens = s.get("unit_title", branch).strip()
+    short_lens = (s.get("exploration") or s.get("lens") or s.get("unit_title", branch)).strip()
     if "(" in short_lens and ")" in short_lens and len(short_lens) > 52:
         short_lens = short_lens.split("(", 1)[0].strip()
+
+    rel_list = _clean_rel_badges(rel_list, ["Equivalence", "Representation"])
 
     meta = {
         "chapter_no": ch,
@@ -73,11 +156,15 @@ def _normalize_spec(s):
     }
 
     exp_in = s["explore"]
+    raw_disc = exp_in.get("discovery") or exp_in.get("conjecture", "")
+    clink = s.get("concept_link", "")
+    if clink and "*Concept link:*" not in raw_disc:
+        raw_disc = f"{raw_disc}  *Concept link:* {clink}"
     explore = {
         "title": exp_in["title"],
         "scenario": exp_in.get("scenario") or exp_in.get("intro", ""),
         "steps": exp_in["steps"],
-        "discovery": exp_in.get("discovery") or exp_in.get("conjecture", ""),
+        "discovery": raw_disc,
         "diag_fn": exp_in.get("diag_fn"),
         "diag_h": exp_in.get("diag_h", 68),
         "diag_caption": exp_in.get("diag_caption"),
@@ -101,7 +188,7 @@ def _normalize_spec(s):
             "num": sec["num"],
             "title": sec["title"],
             "crit": sec.get("crit", "A, C"),
-            "rel": sec.get("rel", rel_list[:2]),
+            "rel": _clean_rel_badges(sec.get("rel"), rel_list[:2]),
             "paragraphs": sec.get("paragraphs", []),
         }
         if sec.get("key_terms"):
@@ -138,6 +225,18 @@ def _normalize_spec(s):
             ns["worked_examples"] = []
         norm_secs.append(ns)
 
+    lvl_no = getattr(bk_spec, "BOOK_LEVEL", 1)
+    if not any(sec.get("why_it_works") for sec in norm_secs) and (lvl_no, ch) in WHY_IT_WORKS_PROOFS:
+        wt, wb = WHY_IT_WORKS_PROOFS[(lvl_no, ch)]
+        norm_secs[0]["why_it_works"] = (wt, f"{wb} *(Concept focus: **{meta['key_concept']}** \u00b7 {', '.join(rel_list[:2])}.)*")
+    else:
+        for sec in norm_secs:
+            if sec.get("why_it_works"):
+                wy = list(sec["why_it_works"])
+                if "Concept focus:" not in wy[1]:
+                    wy[1] = f"{wy[1]} *(Concept focus: **{meta['key_concept']}** \u00b7 {', '.join(rel_list[:2])}.)*"
+                sec["why_it_works"] = tuple(wy)
+
     cs = s.get("challenge_spotlight")
     if isinstance(cs, dict):
         cs_tuple = (
@@ -166,12 +265,19 @@ def _normalize_spec(s):
         mps.append({"title": mp["title"], "work": w_val, "prompts": prompts, "fix": mp["fix"]})
 
     idu = s.get("idu", ("Sciences & Design", f"Interdisciplinary modelling applying {title}."))
+    glink = s.get("gc_link", "")
+    base_app_intro = s.get(
+        "applications_intro",
+        f"Authentic interdisciplinary problems showing how **{meta['key_concept']}** ({', '.join(rel_list)}) guides real-world modelling in {title.lower()}.",
+    )
+    if glink and "*Global context link:*" not in base_app_intro:
+        base_app_intro = f"{base_app_intro}  *Global context link:* {glink}"
     apps = {
         "title": s.get("applications_title", f"Real-World Modelling in {title}"),
-        "intro": f"Authentic interdisciplinary and global contexts demonstrating how {title.lower()} powers science, engineering, economics, and community decision-making.",
+        "intro": base_app_intro,
         "subject_links": [
-            f"**Interdisciplinary Unit — {idu[0]}:** {idu[1]}",
-            f"**Global Context ({s['global_context']}):** {s['soi']}",
+            f"**Interdisciplinary Unit \u2014 {idu[0]}:** {idu[1]}",
+            f"**Global Context \u2014 {s['global_context']} ({short_lens}):** {s['soi']}",
         ],
     }
 
@@ -180,17 +286,34 @@ def _normalize_spec(s):
     atl_service = {
         "atl_category": short_atl,
         "atl_title": f"Mastering {short_atl}",
-        "atl_text": f"Focus on {raw_atl}: verify every calculation with an independent reasonableness, dimensional, or inverse-substitution check before moving on.",
+        "atl_text": (
+            f"Focus on {raw_atl} to connect **{meta['key_concept']}** with **{', '.join(rel_list)}**: "
+            f"verify every calculation using an independent reasonableness, dimensional, or inverse-substitution check."
+        ),
         "service_title": "Service as Action & Community Engagement",
-        "service_text": s.get("service", f"Apply {title.lower()} to design an evidence-based improvement project for your school or local community."),
+        "service_text": s.get("service", f"Apply {title.lower()} within {s['global_context'].lower()} to design an evidence-based community improvement project."),
     }
+
+    clean_refs = [r for r in refs if not r.strip().lower().startswith("next in chapter")]
+    next_nt = s.get("next_note") or next(
+        (r for r in reversed(refs) if r.strip().lower().startswith("next in chapter")),
+        refs[-1] if refs else f"Continue building your MYP mathematical toolkit in Chapter {ch + 1}.",
+    )
+    if not any("statement of inquiry" in r.lower() or meta["key_concept"].lower() in r.lower() for r in clean_refs):
+        clean_refs.append(
+            f"**Statement of Inquiry Reflection:** Looking back at **{meta['key_concept']}**, **{', '.join(rel_list)}**, and **{s['global_context']}** (*{short_lens}*), explain one concrete problem from this chapter that illustrates our Statement of Inquiry."
+        )
 
     close = {
         "summary": s["summary"],
         "glossary": [[k, v] for k, v in s["glossary"]],
-        "reflections": s["reflections"],
-        "next_note": s.get("next_note") or (refs[-1] if refs else f"Continue building your MYP mathematical toolkit in Chapter {ch + 1}."),
+        "reflections": clean_refs,
+        "next_note": next_nt,
     }
+
+    # Ensure every chapter's 1-8 rubrics weave its official Key Concept, Related Concepts & Global Context
+    rub_topic = s.get("rubric_topic") or title
+    aligned_rubrics = default_rubrics(rub_topic, meta=meta)
 
     return {
         "topic_short": title.lower(),
@@ -203,13 +326,13 @@ def _normalize_spec(s):
         "mispractice": mps,
         "applications": apps,
         "atl_service": atl_service,
-        "rubrics": s.get("rubrics"),
+        "rubrics": aligned_rubrics,
         "close": close,
     }
 
 
-def default_rubrics(*args):
-    """Student-friendly 1-8 IB MYP rubrics tailored to the chapter topic."""
+def default_rubrics(*args, meta=None):
+    """Student-friendly 1-8 IB MYP rubrics tailored to the chapter topic, concepts & global context."""
     raw_topic = next(
         (str(a).strip() for a in args if isinstance(a, str) and not str(a).strip().isdigit()),
         "mathematical",
@@ -218,17 +341,23 @@ def default_rubrics(*args):
         w if (any(c.isupper() for c in w[1:]) or (w.isupper() and len(w) >= 2) or any(c.isdigit() for c in w)) else w.lower()
         for w in raw_topic.split()
     )
+    kc = (meta or {}).get("key_concept", "Form")
+    rels = (meta or {}).get("related", ["Patterns", "Generalization"])
+    gc = (meta or {}).get("global_context", "Scientific and technical innovation")
+    lens = (meta or {}).get("lens", "")
+    rc_txt = " and ".join(r.lower() for r in rels[:2])
+    gc_txt = f"{gc.lower()} ({lens})" if lens else gc.lower()
     crit_a = [
         ["1\u20132", f"Selects basic {topic_label} procedures in simple familiar problems and carries them out with occasional arithmetic slips."],
         ["3\u20134", f"Selects appropriate {topic_label} strategies in more complex familiar situations and solves them mostly accurately."],
         ["5\u20136", f"Selects and applies {topic_label} methods accurately across challenging familiar problems, simplifying answers fully."],
-        ["7\u20138", f"Selects and adapts {topic_label} concepts fluently in both challenging familiar and unfamiliar multi-step contexts with complete accuracy."],
+        ["7\u20138", f"Selects and adapts {topic_label} concepts ({kc.lower()}, {rc_txt}) fluently across familiar and unfamiliar multi-step contexts with complete accuracy."],
     ]
     crit_b = [
         ["1\u20132", f"Calculates initial {topic_label} cases and makes simple predictions from observed numerical or geometric examples."],
         ["3\u20134", f"Organises systematic tables of {topic_label} cases and describes a clear verbal pattern linking consecutive or indexed terms."],
-        ["5\u20136", f"States a general algebraic rule consistent with findings and verifies that the rule holds on new {topic_label} test cases."],
-        ["7\u20138", f"Describes, generalises, verifies, and proves or rigorously justifies why the general {topic_label} rule holds for every valid case."],
+        ["5\u20136", f"States a general algebraic rule connecting {kc.lower()} and {rc_txt}, and verifies that the rule holds on new {topic_label} test cases."],
+        ["7\u20138", f"Describes, generalises, verifies, and proves or justifies why the general {topic_label} rule holds for every valid case, illuminating {kc.lower()} and {rc_txt}."],
     ]
     crit_c = [
         ["1\u20132", f"Uses limited {topic_label} notation and presents partial working that is sometimes hard to follow."],
@@ -239,8 +368,8 @@ def default_rubrics(*args):
     crit_d = [
         ["1\u20132", f"Identifies a few relevant real-world quantities and attempts a basic {topic_label} calculation."],
         ["3\u20134", f"Selects an adequate {topic_label} mathematical model, computes a solution, and states whether the answer seems sensible."],
-        ["5\u20136", f"Constructs and solves an effective {topic_label} model, states a sensible degree of accuracy, and interprets the answer in context."],
-        ["7\u20138", f"Identifies all key variables and assumptions, solves the {topic_label} model accurately, justifies rounding precision, and critically evaluates model validity and limitations."],
+        ["5\u20136", f"Constructs and solves an effective {topic_label} model within {gc.lower()}, states a sensible degree of accuracy, and interprets the answer in context."],
+        ["7\u20138", f"Identifies key variables and assumptions, solves the {topic_label} model accurately, justifies precision, and critically evaluates model validity across {gc_txt}."],
     ]
     return crit_a, crit_b, crit_c, crit_d
 
@@ -389,7 +518,7 @@ def assemble_chapter(bk, spec_dict, qpack):
     )
 
     # Stage 09: Dedicated Criteria A-D Exercise Sets (+ 1-8 rubrics), eAssessment (8-10) & Unit Test (~20 marks)
-    ra, rb, rc, rd = spec_dict.get("rubrics") or default_rubrics(spec_dict.get("topic_short", meta["title"].lower()))
+    ra, rb, rc, rd = spec_dict.get("rubrics") or default_rubrics(spec_dict.get("topic_short", meta["title"].lower()), meta=meta)
     H.criteria_sets_section(
         p,
         str(ch),

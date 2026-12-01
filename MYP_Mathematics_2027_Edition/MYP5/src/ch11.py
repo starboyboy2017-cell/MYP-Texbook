@@ -11,9 +11,15 @@ SPEC = {
     "title": "Circle Theorems and Formal Deductive Geometric Proof",
     "kicker": "GEOMETRY & TRIGONOMETRY  \u00b7  STANDARD & [EXTENDED]  \u00b7  CIRCLE THEOREMS & PROOF",
     "key_concept": "Logic",
-    "related_concepts": "Justification, Space, Equivalence",
-    "global_context": "Orientation in space and time",
-    "soi": "From the single defining symmetry that all radii of a circle are equal, deductive logic constructs an interlocking cathedral of angle and chord invariants.",
+    "related_concepts": "Space, Equivalence, Validity",
+    "global_context": "Personal and cultural expression",
+    "exploration": "analysis and argument",
+    "soi": "From the single symmetry of equal radii, deductive logic builds an airtight argument proving valid angle and chord equivalences across circular space.",
+    "factual": "How do the angle-at-the-centre, semicircle, same-segment, cyclic-quadrilateral, alternate-segment, and intersecting-chord/secant theorems work?",
+    "conceptual": "How does one auxiliary line through the centre unify four seemingly separate circle theorems into one logical chain of isosceles-triangle equivalences?",
+    "debatable": "Should formal Euclidean two-column proof remain the gold standard of mathematical analysis and argument in a dynamic-geometry era?",
+    "concept_link": "Rigorous deductive **logic** establishes theorem **validity** by uncovering invariant angular and multiplicative chord **equivalence** in circular **space**.",
+    "gc_link": "Grounded in **Personal and cultural expression** (*analysis and argument*), Euclidean circle proofs model how transparent axioms construct unshakeable deductive arguments.",
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (proving every circle theorem from isosceles radii `\u25b3OAP`) & Communication (exact theorem citations)",
     "intro": (
@@ -76,7 +82,7 @@ SPEC = {
         {
             "num": "11.3",
             "title": "`[EXTENDED]` The Alternate Segment Theorem (Proof & Recognition)",
-            "Badge": "CRITERION B, C  \u2666  JUSTIFICATION  \u2666  [EXTENDED]",
+            "Badge": "CRITERION B, C  \u2666  VALIDITY  \u2666  [EXTENDED]",
             "paragraphs": [
                 "**Alternate Segment Theorem:** If line `TAQ` is tangent to a circle at `A` and `AB` is a chord, then the angle **`\u2220BAQ`** between tangent and chord equals ANY inscribed angle **`\u2220ACB`** subtended by `AB` in the **alternate segment**!\n"
                 "*Three-line Proof:* Draw diameter `AD` and join `BD`. Then `\u2220ABD = 90\u00b0` (`semicircle`) and `\u2220DAQ = 90\u00b0` (`tangent \u22a5 radius`). Let `\u2220BAQ = \u03b8`: then `\u2220DAB = 90\u00b0 - \u03b8`, so in right `\u25b3ABD`, `\u2220ADB = \u03b8`—and `\u2220ACB = \u2220ADB = \u03b8` (`angles in same segment`) \u25a0!",

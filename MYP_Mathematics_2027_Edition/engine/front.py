@@ -272,19 +272,27 @@ def _how_to_use(bk, reg):
     p.add(DataTable(
         ["Stage", "Component", "What You Will Do"],
         [
-            ["01", "Opening Spread & Inquiry", "Statement of Inquiry, Key & Related/Specified Concepts, Global Context, Factual/Conceptual/Debatable questions & Learning Objectives."],
+            ["01", "Opening Spread & Inquiry", "Statement of Inquiry, Key Concept, 2\u20133 Related Concepts, Global Context + Exploration, Inquiry Questions & Learning Objectives."],
             ["02", "Before You Start", "Diagnostic warm-up linking directly to earlier chapters and prior books in the MYP 1\u20135 series."],
-            ["03", "Explore", "Guided discovery investigation where you uncover the mathematical pattern before formal naming."],
-            ["04", "Learn (6+ Worked Examples)", "Crystal-clear explanations, *Why It Works* proofs, *Did You Know?* notes, and **6+ graded Worked Examples**, each followed by a *Try It Yourself* drill."],
+            ["03", "Explore", "Guided discovery investigation uncovering the chapter's Key and Related Concepts before formal naming."],
+            ["04", "Learn (6+ Worked Examples)", "Crystal-clear explanations, concept-linked *Why It Works* proofs, *Did You Know?* notes, and **6+ graded Worked Examples** + *Try It Yourself* drills."],
             ["05", "Practice (Core/Dev/Chal/Mixed)", "**25+ Core**, **20+ Developing**, **15+ Challenge**, and **20+ Mixed Practice** questions\u2014with **over 65% visual figures and tables**."],
             ["06", "Mispractice (8 Items)", "*Spot the Mistake* cards diagnosing authentic student misconceptions line by line."],
-            ["07", "Applications (10+ Questions)", "Contextual real-world problem solving plus links across Sciences, Design, Humanities, and Arts."],
-            ["08", "ATL & Community Engagement", "Explicit IB Approaches to Learning strategies and Service as Action / Community Engagement projects."],
+            ["07", "Applications (10+ Questions)", "Contextual modelling anchored in the chapter's Global Context exploration plus interdisciplinary MYP links."],
+            ["08", "ATL & Community Engagement", "Explicit IB Approaches to Learning habits and Service as Action projects connected to the chapter's inquiry."],
             ["09", "Criteria A\u2013D, eAssessment & Test", "Dedicated **Criteria A, B, C, and D sets** (each with a `1\u20138` rubric), **eAssessment questions**, and a **20-mark Unit Test**."],
-            ["10", "Summary, Glossary & Spiral Review", "Key takeaways, vocabulary glossary, reflection prompts, and **10 Spiral Review questions** on earlier topics."],
+            ["10", "Summary, Glossary & Spiral Review", "Key takeaways, vocabulary glossary, Statement-of-Inquiry reflections, and **10 Spiral Review questions**."],
         ],
-        widths=[0.38, 1.32, 3.05], font_size=7.9
+        widths=[0.38, 1.32, 3.05], font_size=7.8
     ))
+
+    p.add(Panel("note", title="Conceptual Inquiry in IB MYP Mathematics",
+                label_text="KEY CONCEPTS \u00b7 RELATED CONCEPTS \u00b7 GLOBAL CONTEXTS",
+                items=[
+                    "**Key Concepts (3):** **Form**, **Logic**, and **Relationships** frame big transferable ideas across every branch of mathematics.",
+                    "**Related Concepts (12):** *Approximation, Change, Equivalence, Generalization, Models, Patterns, Quantity, Representation, Simplification, Space, Systems,* and *Validity* sharpen mathematical depth inside each chapter.",
+                    "**Global Contexts (6):** *Identities and relationships*, *Orientation in space and time*, *Personal and cultural expression*, *Scientific and technical innovation*, *Globalization and sustainability*, and *Fairness and development*\u2014each paired with an official IB exploration\u2014connect your **Statement of Inquiry** to real-world modelling.",
+                ]))
 
     p.add(H3("2. IB MYP Assessment Criteria A\u2013D & Command Terms", colour=spec.GREEN))
     p.add(Panel("criteria", title="The Four Assessment Criteria (Each Marked 0\u20138, Total /32)",

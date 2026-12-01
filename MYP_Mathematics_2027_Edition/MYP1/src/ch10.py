@@ -10,10 +10,16 @@ SPEC = {
     "unit_title": "2D Mensuration, 3D Polyhedra, Nets & Prism Capacity",
     "title": "Perimeter, Area, 3D Solids, Nets, Surface Area and Volume",
     "kicker": "GEOMETRY & TRIG  \u00b7  YEAR 1  \u00b7  2D AREA, 3D NETS & PRISM VOLUME",
-    "key_concept": "Relationships",
-    "related_concepts": "Measurement, Space, Equivalence",
+    "key_concept": "Form",
+    "related_concepts": "Space, Quantity, Equivalence",
     "global_context": "Globalization and sustainability",
-    "soi": "Dissecting polygons and unfolding 3D solids into flat nets reveal invariant measurement relationships for sustainable packaging and water conservation.",
+    "exploration": "consumption, conservation, natural resources and public goods",
+    "soi": "Unfolding three-dimensional forms into equivalent flat nets links spatial surface area and volume quantities to responsible resource conservation.",
+    "factual": "How are perimeter, polygon area, polyhedron nets, surface area, and prism volume and capacity calculated?",
+    "conceptual": "Why can two containers enclose the exact same volume quantity in space while requiring very different surface-area forms?",
+    "debatable": "Should manufacturers face limits on wasteful packaging forms whose surface-area-to-volume ratio wastes natural resources?",
+    "concept_link": "Dissecting polygons and unfolding 3D **forms** into nets preserve area **equivalence**, letting us compare **space** and material **quantity** directly.",
+    "gc_link": "Within **Globalization and sustainability** (*consumption, conservation, natural resources and public goods*), minimising packaging surface area cuts cardboard and plastic waste.",
     "criteria": "A, B, C, D",
     "atl_focus": "Thinking (dissection & net visualisation) & Self-management (square/cubic unit discipline)",
     "intro": (
@@ -46,7 +52,7 @@ SPEC = {
         {
             "num": "10.1",
             "title": "Perimeter, Square Units & Area of Rectangles, Parallelograms and Triangles",
-            "Badge": "CRITERION A, C  \u2666  MEASUREMENT  \u2666  DISSECTION",
+            "Badge": "CRITERION A, C  \u2666  QUANTITY  \u2666  DISSECTION",
             "paragraphs": [
                 "\u2022 **Perimeter** sums the 1D outer boundary (`cm, m, km`). **Area** counts 2D unit squares (`1 m = 100 cm \u21d2 1 m^2 = 100^2 = 10,000 cm^2`, and `1 hectare = 100 m \u00d7 100 m = 10,000 m^2`!).\n"
                 "\u2022 **Core Area Formulae (`always require b \u22a5 h`):** Rectangle `A = lw`; Parallelogram `A = bh`; Triangle `A = (1/2)bh`.",
@@ -78,7 +84,7 @@ SPEC = {
         {
             "num": "10.4",
             "title": "Volume of Prisms (`V = A_{cross} \u00d7 L`) & Metric Liquid Capacity",
-            "Badge": "CRITERION A, D  \u2666  MEASUREMENT  \u2666  VOLUME & LITRES",
+            "Badge": "CRITERION A, D  \u2666  QUANTITY  \u2666  VOLUME & LITRES",
             "paragraphs": [
                 "Every **prism** has an identical cross-section `A_{cross}` along its length `L`, so **`V = A_{cross} \u00d7 L`** (`cuboid: V = lwh`). Connect solid volume to liquid **capacity** with two exact anchors: **`1 cm^3 = 1 mL`** (`1,000 cm^3 = 1 L`) and **`1 m^3 = 1,000 L`**!",
             ],

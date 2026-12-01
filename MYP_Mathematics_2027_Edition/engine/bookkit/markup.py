@@ -54,10 +54,11 @@ def inline(text, math=False):
     t = re.sub(r"\^([0-9A-Za-z+\-]+)", lambda m: f"<super rise=3.1 size=6.3>{m.group(1)}</super>", t)
     t = re.sub(r"_\{([^{}]*)\}", lambda m: f"<sub rise=-1.7 size=6.3>{m.group(1)}</sub>", t)
     t = re.sub(r"(?<=[A-Za-z0-9)])_([0-9A-Za-z+\-]+)", lambda m: f"<sub rise=-1.7 size=6.3>{m.group(1)}</sub>", t)
-    t = re.sub(r"`([^`]*)`", lambda m: f'<font name="SourceSerifItalic">{m.group(1)}</font>', t)
+    t = re.sub(r"`([^`]*)`", lambda m: f'<font name="SourceSerifItalic">{m.group(1).replace("*", chr(0xE000))}</font>', t)
     t = re.sub(r"\*\*\*([^*]+)\*\*\*", r"<b><i>\1</i></b>", t)
     t = re.sub(r"\*\*(.+?)\*\*(?!\*)", r"<b>\1</b>", t)
     t = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<i>\1</i>", t)
+    t = t.replace(chr(0xE000), "*")
     return t
 
 

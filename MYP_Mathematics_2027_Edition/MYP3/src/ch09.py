@@ -11,9 +11,15 @@ SPEC = {
     "title": "Congruence, Similarity, Deductive Proofs and Tessellations",
     "kicker": "GEOMETRY  \u00b7  SSS/SAS/ASA/RHS CONGRUENCE & k, k\u00b2, k\u00b3 SIMILARITY",
     "key_concept": "Logic",
-    "related_concepts": "Equivalence, Justification, Space",
-    "global_context": "Scientific and technical innovation",
-    "soi": "Four minimal congruence conditions lock triangle rigidity, while angle-preserving similarity extends linear scale `k` into `k^2` area and `k^3` volume laws.",
+    "related_concepts": "Space, Equivalence, Validity",
+    "global_context": "Personal and cultural expression",
+    "exploration": "artistry, craft, creation, beauty",
+    "soi": "Deductive logic proves triangle congruence and similarity equivalence across space, explaining the valid symmetries of tessellated art and architecture.",
+    "factual": "Which four minimal conditions prove triangle congruence, how does angle-angle similarity scale lengths, areas, and volumes, and which polygons tessellate?",
+    "conceptual": "Why does `SSA` fail to guarantee valid triangle congruence whereas `RHS` locks a right-angled triangle into a single rigid shape?",
+    "debatable": "Do geometric tessellations in Islamic, gothic, and modern art derive their beauty from strict logical rules or from creative rule-breaking?",
+    "concept_link": "Formal congruence and similarity proofs apply **logic** to **space**, certifying geometric **validity** and proportional **equivalence**.",
+    "gc_link": "Grounded in **Personal and cultural expression** (*artistry, craft, creation, beauty*), edge-to-edge tessellations and similar architectural motifs unite proof with visual art.",
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (why `ASS` fails!) & Communication (vertex-correspondence order `\u25b3ABC \u2245 \u25b3DEF`)",
     "intro": (
@@ -45,7 +51,7 @@ SPEC = {
         {
             "num": "9.1",
             "title": "The Four Congruence Criteria (`SSS, SAS, ASA/AAS, RHS`) & Proofs",
-            "Badge": "CRITERION A, C  \u2666  LOGIC  \u2666  JUSTIFICATION",
+            "Badge": "CRITERION A, C  \u2666  LOGIC  \u2666  VALIDITY",
             "paragraphs": [
                 "Writing `\u25b3ABC \u2245 \u25b3PQR` asserts **six** simultaneous equalities in exact slot order (`A\u2194P, B\u2194Q, C\u2194R`). To prove congruence, establish **three** valid matching facts (`(S)`, `(A)`, `(R)`/`(H)`), cite the reason for each fact (*given*, *common side*, *alternate interior angles*, *radii of same circle*), and conclude with **`\u2234 \u25b3ABC \u2245 \u25b3PQR` (`SAS`)** + *CPCTC* (*corresponding parts of congruent triangles are equal*).",
             ],

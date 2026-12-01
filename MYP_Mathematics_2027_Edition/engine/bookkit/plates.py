@@ -239,7 +239,7 @@ def chapter_opener(c, meta):
     for blbl, bval in boxes:
         bp = None
         bph = 0
-        for fsz, ldg in ((8.2, 10.6), (7.6, 9.8), (7.0, 9.0)):
+        for fsz, ldg in ((8.2, 10.6), (7.6, 9.8), (7.0, 9.0), (6.5, 8.3)):
             bp = Paragraph(inline(bval), style(f"opbx_{fsz}", fontName="SourceSerif", fontSize=fsz,
                                                leading=ldg, textColor=spec.PAPER, alignment=0))
             bph = bp.wrap(bw - 18, 90)[1]

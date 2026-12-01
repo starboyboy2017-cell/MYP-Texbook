@@ -11,9 +11,15 @@ SPEC = {
     "title": "Geometric Reasoning: Parallel Lines, Triangle Proofs, Constructions and Bearings",
     "kicker": "GEOMETRY  \u00b7  DEDUCTIVE PROOFS, POLYGONS & 3-FIGURE BEARINGS",
     "key_concept": "Logic",
-    "related_concepts": "Justification, Space, Generalization",
+    "related_concepts": "Space, Generalization, Validity",
     "global_context": "Orientation in space and time",
-    "soi": "Deductive angle theorems and parallel North-line invariants enable navigators, surveyors, and architects to justify spatial orientation without physical re-measurement.",
+    "exploration": "civilizations and social histories, heritage, pilgrimage, migration, displacement and exchange",
+    "soi": "Deductive logic transforms parallel-line and polygon properties into valid spatial generalizations that guided navigation across civilizations.",
+    "factual": "How do parallel-line theorems, isosceles and exterior-angle proofs, polygon sums, locus constructions, and three-figure bearings work?",
+    "conceptual": "Why does triangulating an `n`-gon from one vertex validly generalize the interior angle sum to `(n - 2) × 180°` for every polygon?",
+    "debatable": "Did geometric navigation and bearing logic shape historical maritime exchange even more than shipbuilding materials?",
+    "concept_link": "Chain-of-reason **logic** proves the **validity** of angle **generalizations** and three-figure bearings across planar **space**.",
+    "gc_link": "Exploring **Orientation in space and time** (*civilizations and social histories, heritage, pilgrimage, migration, displacement and exchange*), bearings and loci steered sea and desert routes.",
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (multi-step deductive chains) & Communication (formal geometric reasons)",
     "intro": (
@@ -45,7 +51,7 @@ SPEC = {
         {
             "num": "8.1",
             "title": "Multi-Step Deductive Proofs & Auxiliary Parallel Lines",
-            "Badge": "CRITERION A, C  \u2666  LOGIC  \u2666  JUSTIFICATION",
+            "Badge": "CRITERION A, C  \u2666  LOGIC  \u2666  VALIDITY",
             "paragraphs": [
                 "In MYP 2 and IB eAssessments, colloquial nicknames ('Z-angle', 'F-angle') earn **zero communication credit**: state the exact theorem (*alternate interior angles, `AB \u2225 CD`*; *co-interior angles sum to `180\u00b0`, `AB \u2225 CD`*; *exterior angle of `\u25b3`*).When a bend vertex sits between two parallel rails, draw an **auxiliary parallel line** right through the vertex to split the reflex/obtuse bend into two clean alternate angles!",
             ],

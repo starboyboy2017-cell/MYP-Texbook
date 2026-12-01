@@ -10,16 +10,28 @@ TABN = [0]
 REG = None
 CHNUM = [0]
 CHBRANCH = ["Number"]
+CHMETA = [{}]
 _CURRENT_BOOK = [None]
 
 CHAPTER_AST = {}
 EXTRAS_AST = {}
 
 
+def _dedup_concepts(items, limit=3):
+    out = []
+    for it in items:
+        if it and it not in out:
+            out.append(it)
+        if len(out) >= limit:
+            break
+    return out
+
+
 def start_chapter(bk, meta):
     ch = meta["chapter_no"]
     CHNUM[0] = ch
     CHBRANCH[0] = meta["branch"]
+    CHMETA[0] = meta
     FIGN[0] = 0
     TABN[0] = 0
     bk.branch_name = meta["branch"]
@@ -261,11 +273,20 @@ def mispractice_section(p, cases):
 
 def applications_section(p, app_title, context_intro, questions, subject_links,
                          diag_fn=None, diag_h=72, diag_caption=None, diag_kwargs=None, table_spec=None):
+    meta = CHMETA[0] or {}
+    kc = meta.get("key_concept", "Relationships")
+    rels = meta.get("related", ["Models", "Validity"])
+    gc = meta.get("global_context", "Scientific and technical innovation")
+    lens = meta.get("lens", "")
+    app_badges = _dedup_concepts([kc, *rels, "Models", "Validity"], limit=3)
+    gc_sub = f"Global context: {gc}" + (f" ({lens})" if lens else "")
+    if len(gc_sub) > 78:
+        gc_sub = f"Global context: {gc}"
     p.add(Stage("07", "PROBLEM SOLVING, REAL-WORLD APPLICATIONS & LINKS",
                 "Apply mathematical modelling to ten authentic global problems and allied MYP subject groups.",
                 branch=CHBRANCH[0]))
     _rec("stage", num="07", name="PROBLEM SOLVING, REAL-WORLD APPLICATIONS & LINKS")
-    section(p, "Applications", app_title, "D \u00b7 i\u2013v", ["Models", "Validity"])
+    section(p, "Applications", app_title, "D \u00b7 i\u2013v", app_badges)
     body(p, context_intro)
     if diag_fn is not None:
         diag(p, diag_h, diag_fn, diag_caption, kwargs=diag_kwargs)
@@ -274,7 +295,7 @@ def applications_section(p, app_title, context_intro, questions, subject_links,
         table(p, hd, rows, caption=cap)
     p.add(PracticeTier("CritD", f"{CHNUM[0]}", questions, space_before=5,
                        custom_title="PROBLEM SOLVING & APPLICATIONS",
-                       custom_sub="Real-world modelling across global contexts"))
+                       custom_sub=gc_sub))
     _rec("applications_qs", ref=str(CHNUM[0]), questions=questions)
     panel(p, "note", title="Links to Other MYP Subjects", items=subject_links,
           label_text="INTERDISCIPLINARY CONNECTIONS")
@@ -293,46 +314,58 @@ def atl_and_service_section(p, atl_category, atl_title, atl_text, service_title,
 
 def criteria_sets_section(p, ref, crit_a_qs, crit_a_rubric, crit_b_tasks, crit_b_rubric,
                           crit_c_qs, crit_c_rubric, crit_d_tasks, crit_d_rubric):
+    meta = CHMETA[0] or {}
+    kc = meta.get("key_concept", "Form")
+    rels = meta.get("related", ["Equivalence", "Representation"])
+    gc = meta.get("global_context", "Scientific and technical innovation")
     p.add(Stage("09", "CRITERIA A\u2013D EXERCISE SETS, eASSESSMENT & UNIT TEST",
                 "Dedicated criterion-aligned practice sets (each with a 1\u20138 student rubric), eAssessment items, and a 20-mark Unit Test.",
                 branch=CHBRANCH[0]))
     _rec("stage", num="09", name="CRITERIA A\u2013D EXERCISE SETS, eASSESSMENT & UNIT TEST")
 
     # Criterion A
-    section(p, f"Ch {ref} \u00b7 Crit A", "Criterion A: Knowing and Understanding Set", "A \u00b7 i\u2013iii", ["Equivalence", "Quantity"])
+    section(p, f"Ch {ref} \u00b7 Crit A", "Criterion A: Knowing and Understanding Set",
+            "A \u00b7 i\u2013iii", _dedup_concepts([kc, *rels[:2]], limit=3))
     p.add(PracticeTier("CritA", ref, crit_a_qs, space_before=4))
     table(p, ["Achievement Band", "Criterion A Student Descriptor (Knowing & Understanding)"],
           crit_a_rubric, widths=[0.85, 4.15], fs=7.7)
     _rec("crit_set", criterion="A", ref=ref, questions=crit_a_qs, rubric=crit_a_rubric)
 
     # Criterion B
-    section(p, f"Ch {ref} \u00b7 Crit B", "Criterion B: Investigating Patterns", "B \u00b7 i\u2013iii", ["Patterns", "Generalization"])
+    b_badges = _dedup_concepts([kc, *(r for r in rels if r in ("Patterns", "Generalization", "Equivalence", "Change", "Space")), "Patterns", "Generalization"], limit=3)
+    section(p, f"Ch {ref} \u00b7 Crit B", "Criterion B: Investigating Patterns", "B \u00b7 i\u2013iii", b_badges)
     p.add(PracticeTier("CritB", ref, crit_b_tasks, space_before=4,
                        custom_title="CRITERION B INVESTIGATIONS",
-                       custom_sub="Explore, describe, generalise, verify & justify"))
+                       custom_sub=f"Concept focus: {kc} & {', '.join(rels[:2])} \u00b7 Generalise & verify"))
     table(p, ["Achievement Band", "Criterion B Student Descriptor (Investigating Patterns)"],
           crit_b_rubric, widths=[0.85, 4.15], fs=7.7)
     _rec("crit_set", criterion="B", ref=ref, questions=crit_b_tasks, rubric=crit_b_rubric)
 
     # Criterion C
-    section(p, f"Ch {ref} \u00b7 Crit C", "Criterion C: Communicating in Mathematics", "C \u00b7 i\u2013v", ["Representation", "Justification"])
+    c_badges = _dedup_concepts(["Representation", kc, *(r for r in rels if r in ("Equivalence", "Simplification", "Validity", "Systems"))], limit=3)
+    section(p, f"Ch {ref} \u00b7 Crit C", "Criterion C: Communicating in Mathematics", "C \u00b7 i\u2013v", c_badges)
     p.add(PracticeTier("CritC", ref, crit_c_qs, space_before=4))
     table(p, ["Achievement Band", "Criterion C Student Descriptor (Communicating)"],
           crit_c_rubric, widths=[0.85, 4.15], fs=7.7)
     _rec("crit_set", criterion="C", ref=ref, questions=crit_c_qs, rubric=crit_c_rubric)
 
     # Criterion D
-    section(p, f"Ch {ref} \u00b7 Crit D", "Criterion D: Applying Mathematics in Real-Life Contexts", "D \u00b7 i\u2013v", ["Models", "Validity"])
+    d_badges = _dedup_concepts([kc, *(r for r in rels if r in ("Models", "Validity", "Approximation", "Quantity", "Change", "Systems")), "Models", "Validity"], limit=3)
+    section(p, f"Ch {ref} \u00b7 Crit D", "Criterion D: Applying Mathematics in Real-Life Contexts", "D \u00b7 i\u2013v", d_badges)
     p.add(PracticeTier("CritD", ref, crit_d_tasks, space_before=4,
                        custom_title="CRITERION D MODELLING TASKS",
-                       custom_sub="Model, solve, justify accuracy & evaluate real-life validity"))
+                       custom_sub=f"{gc} \u00b7 Model, solve & evaluate validity"))
     table(p, ["Achievement Band", "Criterion D Student Descriptor (Real-Life Contexts)"],
           crit_d_rubric, widths=[0.85, 4.15], fs=7.7)
     _rec("crit_set", criterion="D", ref=ref, questions=crit_d_tasks, rubric=crit_d_rubric)
 
 
 def exam_style_section(p, ref, questions):
-    section(p, f"Ch {ref} \u00b7 Exam", "MYP eAssessment-Style Questions", "A, B, C, D", ["Models", "Representation"])
+    meta = CHMETA[0] or {}
+    kc = meta.get("key_concept", "Relationships")
+    rels = meta.get("related", ["Models", "Representation"])
+    section(p, f"Ch {ref} \u00b7 Exam", "MYP eAssessment-Style Questions", "A, B, C, D",
+            _dedup_concepts([kc, *rels[:2]], limit=3))
     p.add(PracticeTier("Exam", ref, questions, space_before=4,
                        custom_title="eASSESSMENT PRACTICE",
                        custom_sub="Short-answer & multi-step items with interactive-style visuals"))
@@ -340,8 +373,11 @@ def exam_style_section(p, ref, questions):
 
 
 def unit_test_section(p, ref, total_marks, duration_min, questions):
+    meta = CHMETA[0] or {}
+    kc = meta.get("key_concept", "Logic")
+    rels = meta.get("related", ["Equivalence", "Validity"])
     section(p, f"Ch {ref} \u00b7 Test", f"End-of-Chapter {ref} Unit Test ({total_marks} Marks)",
-            "Summative Synthesis", ["Logic", "Justification"])
+            "Summative Synthesis", _dedup_concepts([kc, *rels[:2]], limit=3))
     body(p, f"**Recommended time:** `{duration_min} minutes`   |   **Total marks:** `{total_marks}`   |   Show clear step-by-step working on every question to earn full method (`M`) and communication (`C`) marks.")
     p.add(PracticeTier("Test", ref, questions, space_before=4,
                        custom_title=f"UNIT TEST {ref}",

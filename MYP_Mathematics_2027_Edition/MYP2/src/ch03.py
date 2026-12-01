@@ -11,9 +11,15 @@ SPEC = {
     "title": "Rates, Travel Graphs, Currency Exchange and Direct/Inverse Proportion",
     "kicker": "NUMBER  \u00b7  COMPOUND MEASURES, DIRECT (y=kx) & INVERSE (xy=k)",
     "key_concept": "Relationships",
-    "related_concepts": "Change, Measurement, Model",
-    "global_context": "Scientific and technical innovation",
-    "soi": "Quantifying how one physical quantity changes per unit of another produces compound measures and algebraic variation models (`y = kx` and `xy = k`) that govern motion, materials, and work.",
+    "related_concepts": "Change, Models, Quantity",
+    "global_context": "Globalization and sustainability",
+    "exploration": "markets, commodities and commercialization",
+    "soi": "Unit rates and variation models express relationships of change between linked quantities across transport networks and global currency markets.",
+    "factual": "How are unit prices, speed, density, travel-graph gradients, currency spreads, and direct or inverse variation calculated?",
+    "conceptual": "What distinguishes the multiplicative relationship of direct variation (`y = kx`) from inverse variation (`xy = k`) as quantities change?",
+    "debatable": "Should foreign-exchange services display a single transparent percentage fee rather than dual buy-sell rate spreads in global markets?",
+    "concept_link": "Compound rates and variation **models** quantify **relationships** of **change** between linked physical and financial **quantities**.",
+    "gc_link": "Connected to **Globalization and sustainability** (*markets, commodities and commercialization*), unit pricing, freight kinematics, and currency exchange link world trade.",
     "criteria": "A, B, C, D",
     "atl_focus": "Critical-thinking (distinguishing direct vs inverse variation) & Self-management (dimensional analysis)",
     "intro": (
@@ -45,7 +51,7 @@ SPEC = {
         {
             "num": "3.1",
             "title": "Unit Rates, Speed–Distance–Time & Multi-Stage Average Speed",
-            "Badge": "CRITERION A, D  \u2666  CHANGE  \u2666  MEASUREMENT",
+            "Badge": "CRITERION A, D  \u2666  CHANGE  \u2666  QUANTITY",
             "paragraphs": [
                 "Average speed is defined globally as `v_{avg} = (Total Distance) / (Total Time)`. On a multi-stage journey, **never** average the speeds of individual legs unless those legs lasted for **equal times**!",
                 "To convert between `km/h` and `m/s`, use pure unit algebra: `1 km/h = 1,000 m / 3,600 s = (1 / 3.6) m/s`. Thus divide by `3.6` to go `km/h \u2192 m/s`, and multiply by `3.6` to go `m/s \u2192 km/h`.",
@@ -60,7 +66,7 @@ SPEC = {
         {
             "num": "3.2",
             "title": "Density (`\u03c1 = m/V`), Pressure (`P = F/A`) & Dimensional Units",
-            "Badge": "CRITERION A, C  \u2666  MEASUREMENT  \u2666  EQUIVALENCE",
+            "Badge": "CRITERION A, C  \u2666  QUANTITY  \u2666  EQUIVALENCE",
             "paragraphs": [
                 "**Density** measures how tightly mass is packed per unit volume: `\u03c1 = m / V` (`g/cm^3` or `kg/m^3`; note `1 g/cm^3 = 1,000 kg/m^3`, the density of liquid water!). Objects with `\u03c1 < 1.0 g/cm^3` float in freshwater.",
                 "**Pressure** measures how concentrated a perpendicular force is over a contact area: `P = F / A` (`N/m^2 = Pascals, Pa`). Wide snowshoes increase `A` to reduce `P` so you don't sink, whereas a sharp needle shrinks `A` to maximise `P`!",
